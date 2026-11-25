@@ -1,15 +1,15 @@
 # STATE — single source of truth
 
-The project is on phase **1 — Sourcing (done)**; next is **2 — Extraction** of the pipeline (phases 0–6, defined in `agent_instructions/orchestrator.md`).
+The project is on phase **2 — Extraction (done)**; next is **3 — Verify facts** of the pipeline (phases 0–6, defined in `agent_instructions/orchestrator.md`).
 
-**Valuation date:** not yet set. The orchestrator records it in DECISIONS.
+**Valuation date:** 2026-11-25, using the 2026-11-24 closes (D-007, D-010).
 
 ## Agent status
 
 | Agent | Model | Status | Last output | Next step |
 |---|---|---|---|---|
-| orchestrator | main session | phase 1 done (2026-11-25) | 26 docs downloaded with curl (user approved); data/SOURCES.md filled with sha256; D-006 | Phase 2 running (D-008): adidas = Claude subagent; puma, on = claude CLI in terminal; market-ir = Codex gpt-6-sol; sentiment = Codex gpt-6.1-terra. Then merge staging facts → data/facts.csv, fold Codex STATUS.md files into STATE |
-| filings-analyst | opus | phase 1 list done; downloads completed by orchestrator (2026-11-25) | findings/filings/download_list.md (26 required docs: 10 ARs, 5 On 20-Fs, 5 On AR PDFs, 6 interims; 8 optional extras; 0 NOT FOUND) | Phase 2 extraction, one instance per company |
+| orchestrator | main session | phase 2 done (2026-11-25) | merged 4 staging files into data/facts.csv: 3,995 rows (adidas 1,604, puma 1,208, on 1,173, MKT 10), validator 0 errors, CRLF line endings normalised; Codex STATUS files copied into STATE; D-010–D-012 accepted | Phase 3: run the verifier on facts (trace a sample to source pages, accounting identities), plus a spot-check of the market-ir notes |
+| filings-analyst | opus (adidas subagent; puma/on via claude CLI) | phase 2 done for all 3 companies (2026-11-25); see the lines below | findings/filings/download_list.md (26 required docs: 10 ARs, 5 On 20-Fs, 5 On AR PDFs, 6 interims; 8 optional extras; 0 NOT FOUND) | Respond to verifier findings |
 | market-ir-analyst | Codex gpt-6-sol | phase 2 done (2026-11-25); reviewed by orchestrator | findings/market_ir/ (guidance ×3, narrative ×3, consensus, industry incl. Porter/PESTLE/SWOT/SPACE/BCG); facts_mkt.csv (10 rows, staged); data/processed/ market snapshot, dividends, share counts; 36 sources merged into SOURCES; D-010–D-012 | Thin notes, so the verifier should spot-check. Exact valuation-date share counts are needed for the caps |
 | sentiment-analyst | Codex gpt-6.1-terra | phase 2 done (2026-11-25); reviewed by orchestrator | findings/sentiment/{adidas,puma,on}.md (5 evidence categories each, sampling labelled) | Group picks evidence; register any figure used in the report |
 | model-builder | sonnet | not started | — | — |
