@@ -48,7 +48,7 @@ def run(wb, vals, g):
                   'IFRS 16 leases are treated as debt for all three; sponsorship commitments (adidas 7.9bn, PUMA 2.7bn undiscounted) are off-balance-sheet and NOT in net debt (D-025).'))
     notes.append(('Cash-flow ratios', 'FY25 CFO / net income: ' + '; '.join(f"{LAB[co]} {xf(ratio(co,'cfo_ni',2025))}" for co in CO) + '. FCF after leases / revenue FY25: ' + '; '.join(f"{LAB[co]} {pct(ratio(co,'fcf_rev',2025))}" for co in CO),
                   'Cash conversion lags earnings in inventory-build years (adidas FY22 and FY25, On FY22); capex / D&A is well below 1x for adidas because the CF D&A line includes right-of-use depreciation and impairment.',
-                  'FCF is after lease principal (IFRS 16 moves it to financing); D&A on the CF face includes impairment for adidas/PUMA (D-022).'))
+                  'FCF is after lease principal (IFRS 16 moves it to financing); D&A on the CF face includes impairment for adidas/PUMA (D-036).'))
     notes.append(('EVA and CVA', 'EVA FY25 (native m): ' + '; '.join(f"{LAB[co]} {num(V('Ratios', 'G%d' % RR[(co,'eva')])):,.0f}" for co in CO) + '. CVA FY25: ' + '; '.join(f"{LAB[co]} {num(V('Ratios', 'G%d' % RR[(co,'cva')])):,.0f}" for co in CO),
                   'EVA is positive where ROIC > WACC (adidas FY25, On); CVA is more volatile because it uses actual cash flow, which swings with working capital.',
                   'One constant WACC per company is applied to all years (no historical WACC); CVA is a simplified cash surplus over capital charge (D-029), not the Ottosson gross-investment definition.'))

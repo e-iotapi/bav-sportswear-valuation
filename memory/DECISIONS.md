@@ -156,7 +156,7 @@ Never delete an entry. To change a decision, add a new entry that says which one
     - Split-sum tolerance: ±0.25 for sums of rounded table lines; CF subtotal checks ±0.21 (FY2025 CFO+CFI+CFF = 202.4 vs printed 202.2: rounding in the source, p.F-7/pdf163).
   - **Why:** verifier Phase 3 FAILs 2–7; one CF basis across companies; no invented zeros.
   - **Affects:** facts_on.csv, model (CF bridge, EV→equity bridge, share counts), verifier.
-- **D-022** | 2026-11-26 | model-builder
+- **D-036** | 2026-11-26 | model-builder (renumbered from a duplicate D-022 by the orchestrator)
   - **Decision:** the model reads `data/facts.csv` through an alias map (D-018 canonical name first, old name second), so it builds before and after the Phase 3 re-merge. Basis priority: restated > reported > non-IFRS. Expense and outflow lines use ABS(); only On's tax uses a sign flip (a 2023 benefit). D&A is the CF line (includes impairment for adidas and PUMA). Net debt is derived by formula per D-019. Intermediate-year BS for PUMA FY24 stays unrestated (D-016).
   - **Why:** the ledger still had mixed names and signs when I started. **Affects:** Inputs, Recast.
 - **D-023** | 2026-11-26 | model-builder

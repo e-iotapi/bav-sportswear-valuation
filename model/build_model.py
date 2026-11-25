@@ -1,4 +1,4 @@
-"""Regenerates model/BAV_Sportswear_Model.xlsx from data/facts.csv + data/processed/ (D-022..D-035).
+"""Regenerates model/BAV_Sportswear_Model.xlsx from data/facts.csv + data/processed/ (D-023..D-036).
 
 Run:  .venv/bin/python model/prep_market_data.py   (only if raw market files change)
       .venv/bin/python model/build_model.py
@@ -50,7 +50,7 @@ def title(ws, text, sub=None):
     ws['A1'] = text; ws['A1'].font = Font(bold=True, size=14)
     if sub: ws['A2'] = sub; ws['A2'].font = Font(italic=True, color='595959')
 
-# ================================================================ 1. LEDGER ACCESS (alias map, D-022)
+# ================================================================ 1. LEDGER ACCESS (alias map, D-036)
 ALIAS = {  # D-018 canonical name -> ledger names (new first, old second) so the build works before/after the re-merge
     'cash_and_equivalents': ['cash_and_equivalents', 'cash'],
     'depreciation_amortization': ['depreciation_amortization', 'da_and_impairment'],
@@ -220,7 +220,7 @@ S['Summary'] = wsSum
 def build_inputs():
     ws = S['Inputs']
     title(ws, 'Inputs - fact ledger pivoted by company and year (native currency, millions unless stated)',
-          'Values are copied unchanged from data/facts.csv (restated basis preferred, D-022). Blank = not in ledger. H = latest 2026 balance sheet (Q3/9M) or 9M-26 flow. Signs as printed.')
+          'Values are copied unchanged from data/facts.csv (restated basis preferred, D-036). Blank = not in ledger. H = latest 2026 balance sheet (Q3/9M) or 9M-26 flow. Signs as printed.')
     header(ws, 4, ['key', 'ledger metric used', 'FY2021', 'FY2022', 'FY2023', 'FY2024', 'FY2025', 'Latest 2026 (BS 30-Sep / 9M)', 'currency/unit',
                    'cite FY2021', 'cite FY2022', 'cite FY2023', 'cite FY2024', 'cite FY2025', 'cite latest'])
     for co in CO:
@@ -261,7 +261,7 @@ STD = [  # key, label, kind ('in' / 'calc'), fmt, section
     ('rev', 'Revenue (IS, never a segment sum)', 'in', NUM1), ('cogs', 'Cost of sales (positive)', 'in', NUM1), ('gp', 'Gross profit (rev - COGS)', 'calc', NUM1),
     ('gp_rep', 'Gross profit as reported (tie-out)', 'in', NUM1), ('ebit', 'EBIT as reported (operating profit)', 'in', NUM1),
     ('oneoff', 'One-off add-back to EBIT (+ cost added back / - gain removed)', 'in', NUM1), ('ebit_adj', 'Adjusted EBIT (recast)', 'calc', NUM1),
-    ('da', 'D&A (CF; includes impairment where ledger combines, D-022)', 'in', NUM1), ('ebitda_adj', 'Adjusted EBITDA (IFRS 16 basis)', 'calc', NUM1),
+    ('da', 'D&A (CF; includes impairment where ledger combines, D-036)', 'in', NUM1), ('ebitda_adj', 'Adjusted EBITDA (IFRS 16 basis)', 'calc', NUM1),
     ('lease_pay', 'Lease principal paid (CF financing)', 'in', NUM1), ('lease_int', 'Lease interest', 'in', NUM1),
     ('ebitda_al', 'Adjusted EBITDA after lease cash cost (pre-IFRS16-like; peer-comparable, D-024)', 'calc', NUM1),
     ('fin_inc', 'Financial income', 'in', NUM1), ('fin_exp', 'Financial expenses (positive)', 'in', NUM1), ('pretax', 'Profit before tax', 'in', NUM1),

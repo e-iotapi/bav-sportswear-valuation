@@ -35,7 +35,7 @@ Source: `model/BAV_Sportswear_Model.xlsx` sheet `Ratios` (native currency; ratio
 ## Cash-flow ratios
 - **Observation:** FY25 CFO / net income: adidas 0.54x; PUMA n/a; On 1.76x. FCF after leases / revenue FY25: adidas -1.5%; PUMA -10.6%; On 7.0%
 - **Suggestion:** Cash conversion lags earnings in inventory-build years (adidas FY22 and FY25, On FY22); capex / D&A is well below 1x for adidas because the CF D&A line includes right-of-use depreciation and impairment.
-- **Limitation:** FCF is after lease principal (IFRS 16 moves it to financing); D&A on the CF face includes impairment for adidas/PUMA (D-022).
+- **Limitation:** FCF is after lease principal (IFRS 16 moves it to financing); D&A on the CF face includes impairment for adidas/PUMA (D-036).
 
 ## EVA and CVA
 - **Observation:** EVA FY25 (native m): adidas 860; PUMA -407; On 221. CVA FY25: adidas -886; PUMA -972; On 147
