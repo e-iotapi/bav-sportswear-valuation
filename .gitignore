@@ -19,3 +19,4 @@ references/*.docx
 
 # Phase 3 Codex downloads, reviewed by the orchestrator before moving to data/raw
 data/incoming/**
+.vals.pkl

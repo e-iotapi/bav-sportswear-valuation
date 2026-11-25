@@ -12,7 +12,7 @@ The project is on phase **2 — Extraction (done)**; next is **3 — Verify fact
 | filings-analyst | opus (adidas subagent; puma/on via claude CLI) | phase 2 done for all 3 companies (2026-11-25); see the lines below | findings/filings/download_list.md (26 required docs: 10 ARs, 5 On 20-Fs, 5 On AR PDFs, 6 interims; 8 optional extras; 0 NOT FOUND) | Respond to verifier findings |
 | market-ir-analyst | Codex gpt-6-sol | phase 2 done (2026-11-25); reviewed by orchestrator | findings/market_ir/ (guidance ×3, narrative ×3, consensus, industry incl. Porter/PESTLE/SWOT/SPACE/BCG); facts_mkt.csv (10 rows, staged); data/processed/ market snapshot, dividends, share counts; 36 sources merged into SOURCES; D-010–D-012 | Thin notes, so the verifier should spot-check. Exact valuation-date share counts are needed for the caps |
 | sentiment-analyst | Codex gpt-6.1-terra | phase 2 done (2026-11-25); reviewed by orchestrator | findings/sentiment/{adidas,puma,on}.md (5 evidence categories each, sampling labelled) | Phase 3 fix done (2026-11-26, Codex Terra): no inline URLs left; 56 citations by source id; 11 review scores verified from archived copies (PUMA Deviate Nitro 3 score NOT FOUND); 16 URL-only sources merged into SOURCES. Group picks evidence; register any figure used in the report |
-| model-builder | sonnet | not started | — | — |
+| model-builder | sonnet | phase 4 done (2026-11-26): 152/152 checks TRUE on the re-merged ledger | model/build_model.py (+prep_market_data.py, notes_and_charts.py), model/BAV_Sportswear_Model.xlsx (16 sheets, live formulas), model/charts/*.png (11), findings/model/ratio_notes.md, data/processed/{prices_weekly_2y,fx_ecb_per_eur,peers,macro_inputs,guidance_consensus}.csv, SOURCES +35 rows, D-022–D-035 | Phase 5 audit. Group to review assumptions (Assumptions sheet) |
 | verifier | sonnet | phase 3 done (2026-11-25): 47 checks, 36 PASS, 11 FAIL | findings/verification/phase3_2026-11-25.md. Source integrity 28/28 sha256 OK. Every headline cell traced. Values on the cited page: 3,995/3,995 rows (MKT excepted). Seeded 15% sample (seed 20261125, 560 rows): no wrong values. | Re-run once data/incoming/ is merged and the FAILs below are fixed. Model audit (check 5) waits for model/ |
 
 - filings-analyst (adidas): phase 2 extraction done (2026-11-25). Outputs: findings/filings/facts_adidas.csv (1,604 rows, validator 0 errors; IS/BS/CF FY21-25 + H1/Q2/Q3/9M-26, segments, product, channel, shares, DPS, employees, stores, notes; 70 restated rows), adidas_FY2021..FY2025.md, adidas_2026_interim.md, adidas_accounting_summary.md; D-009.
@@ -95,6 +95,11 @@ Format: `[agent] question — blocking? (y/n)`
 - [orchestrator] The online collector says the auto-mode classifier denied one Bash batch, which it did not retry. For the user's awareness — blocking? n
 
 - [orchestrator] stockanalysis.com shows a Cloudflare bot check (not bypassed). The prices are instead confirmed via the Yahoo chart data. The PUMA 147.21m share count and the YCharts On cap are still web-only; the model-builder must compute caps from exact filing share counts (D-011) — blocking? n
+
+- [model-builder] Swiss 10y (0.54%) and Damodaran ERP are web-viewed only (no local copy); CHF rate is a cross-check, not used (D-028) — blocking? n
+- [model-builder] Consensus pre-dates Q3 and On has none; 2026E-27E anchors use guidance (D-030). Forecast years 2028-30 are analyst judgement — blocking? n
+- [model-builder] Peer data is Yahoo aggregation, trailing, mixed GAAP; only 4 peers (D-023, D-031). PUMA 2026E multiples n.m., so its final value = DCF only; PUMA WACC 6.8% is below its own impairment WACC 8.9-9.6% — group to review — blocking? n
+- [model-builder] xlsx has no cached values (no LibreOffice); open in Excel to recalc. Recalc via `formulas` in the build — blocking? n
 
 ## Blockers
 
