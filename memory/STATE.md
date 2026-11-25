@@ -8,7 +8,7 @@ The project is on phase **1 — Sourcing (done)**; next is **2 — Extraction** 
 
 | Agent | Model | Status | Last output | Next step |
 |---|---|---|---|---|
-| orchestrator | main session | phase 1 done (2026-11-25) | 26 docs downloaded with curl (user approved); data/SOURCES.md filled with sha256; D-006 | Phase 2: 3 × filings-analyst + market-ir + sentiment in parallel |
+| orchestrator | main session | phase 1 done (2026-11-25) | 26 docs downloaded with curl (user approved); data/SOURCES.md filled with sha256; D-006 | Phase 2 running (D-008): adidas = Claude subagent; puma, on = claude CLI in terminal; market-ir = Codex gpt-6-sol; sentiment = Codex gpt-6.1-terra. Then merge staging facts → data/facts.csv, fold Codex STATUS.md files into STATE |
 | filings-analyst | opus | phase 1 list done; downloads completed by orchestrator (2026-11-25) | findings/filings/download_list.md (26 required docs: 10 ARs, 5 On 20-Fs, 5 On AR PDFs, 6 interims; 8 optional extras; 0 NOT FOUND) | Phase 2 extraction, one instance per company |
 | market-ir-analyst | sonnet | not started | — | — |
 | sentiment-analyst | haiku | not started | — | — |

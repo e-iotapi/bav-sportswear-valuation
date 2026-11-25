@@ -29,3 +29,14 @@ Never delete an entry. To change a decision, add a new entry that says which one
   - **Decision:** On's EDGAR filings are stored as `.htm`. On's IR-site annual-report PDFs (on-AR-FY2021…FY2025) are the page-cited reading copy, with the 20-F .htm as the SEC-filed cross-check. Only R1–R26 were downloaded; extras X1–X8 wait until needed.
   - **Why:** EDGAR serves iXBRL HTML, which has no printed page numbers. The PDF bundles the 20-F and gives citable pages.
   - **Affects:** filings (citation pages for On), verifier.
+- **D-007** | 2026-11-25 | orchestrator
+  - **Decision:** the valuation date is 2026-11-25. Market data uses the last close on or before that date. On's market data is in USD (NYSE: ONON) and its financials are in CHF.
+  - **Why:** this is the date the analysis runs, and it comes after the Q3-2026 releases (adidas, PUMA and On all reported Q3 by 2026-11-10).
+  - **Affects:** market-ir (prices and market caps), model (WACC, DCF, multiples).
+- **D-008** | 2026-11-25 | orchestrator
+  - **Decision:** Phase 2 runs agents in parallel, so each one writes facts to its own staging file instead of `data/facts.csv`:
+    - filings: `findings/filings/facts_<company>.csv`
+    - market-ir: `findings/market_ir/facts_mkt.csv`
+  - The orchestrator merges the staging files into `data/facts.csv` and runs the validator. Codex agents report their status in `findings/<lane>/STATUS.md`, and the orchestrator copies it into STATE.
+  - **Why:** five writers working at once would clobber the shared files. This also follows the user's instruction to put Codex CLI (gpt-6-sol and gpt-6.1-terra) on the non-critical tasks.
+  - **Affects:** Phase 2 workflow only.
