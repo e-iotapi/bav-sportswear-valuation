@@ -20,7 +20,10 @@ OUT.mkdir(parents=True, exist_ok=True)
 V = pickle.load(open(ROOT / 'model' / '.vals.pkl', 'rb'))
 
 CO = ['adidas', 'PUMA', 'On']
-COL = {'adidas': '#1f3b73', 'PUMA': '#b03a2e', 'On': '#2e7d5b'}
+# Palette shared with the slide template (deliverables/slides/slide_charts.py)
+INK, ORANGE, AMBER, PINK = '#16120F', '#EE4B1F', '#FFA62A', '#E45AA9'
+MUTED, LINE, GREY = '#5E554E', '#E4DED7', '#BDB4AB'
+COL = {'adidas': INK, 'PUMA': ORANGE, 'On': AMBER}
 YRS = ['FY21', 'FY22', 'FY23', 'FY24', 'FY25']
 OFF = {'adidas': 0, 'PUMA': 51, 'On': 102}          # Ratios sheet block offsets
 ROFF = {'adidas': 0, 'PUMA': 73, 'On': 146}         # Recast sheet block offsets
@@ -29,7 +32,8 @@ plt.rcParams.update({
     'font.family': 'serif', 'font.serif': ['Liberation Serif', 'Times New Roman', 'DejaVu Serif'],
     'font.size': 9, 'axes.titlesize': 10, 'axes.labelsize': 9, 'legend.fontsize': 8,
     'axes.spines.top': False, 'axes.spines.right': False, 'axes.grid': True,
-    'grid.alpha': 0.3, 'grid.linewidth': 0.6, 'savefig.dpi': 220,
+    'grid.color': GREY, 'grid.linestyle': (0, (1, 3)), 'grid.linewidth': 0.9, 'savefig.dpi': 220,
+    'axes.edgecolor': MUTED, 'xtick.color': MUTED, 'ytick.color': MUTED, 'text.color': INK, 'axes.labelcolor': INK,
 })
 
 
@@ -65,7 +69,7 @@ for co in CO:
     axs[1].plot(YRS, [x * 100 for x in ratio_row(co, 13)], marker='o', color=COL[co], label=co)
 axs[0].set_title('Gross margin (%)')
 axs[1].set_title('Adjusted EBIT margin, recast (%)')
-axs[1].axhline(0, color='grey', lw=0.8)
+axs[1].axhline(0, color=MUTED, lw=0.8)
 axs[0].legend(frameon=False)
 save(fig, 'fig02_margins.png')
 
@@ -73,7 +77,7 @@ save(fig, 'fig02_margins.png')
 fig, axs = plt.subplots(1, 2, figsize=(6.3, 2.5), gridspec_kw={'width_ratios': [1, 1.15]})
 for co in CO:
     axs[0].plot(YRS[1:], [x * 100 for x in ratio_row(co, 22, 'DEFG')], marker='o', color=COL[co], label=co)
-axs[0].axhline(0, color='grey', lw=0.8)
+axs[0].axhline(0, color=MUTED, lw=0.8)
 axs[0].set_title('Return on equity (%)')
 axs[0].legend(frameon=False, fontsize=7)
 labels = ['Net margin\n(x10)', 'Asset\nturnover', 'Equity\nmultiplier']
@@ -82,7 +86,7 @@ for i, co in enumerate(CO):
     vals = [v('RATIOS', f'G{19 + OFF[co]}') * 10, v('RATIOS', f'G{20 + OFF[co]}'), v('RATIOS', f'G{21 + OFF[co]}')]
     axs[1].bar(x + (i - 1) * 0.26, vals, 0.26, color=COL[co], label=co)
 axs[1].set_xticks(x, labels)
-axs[1].axhline(0, color='grey', lw=0.8)
+axs[1].axhline(0, color=MUTED, lw=0.8)
 axs[1].set_title('FY25 DuPont drivers (3-step)')
 save(fig, 'fig03_dupont.png')
 
@@ -90,10 +94,10 @@ save(fig, 'fig03_dupont.png')
 fig, ax = plt.subplots(figsize=(6.3, 2.4))
 for co, wc in zip(CO, 'CDE'):
     ax.plot(YRS[1:], [x * 100 for x in ratio_row(co, 30, 'DEFG')], marker='o', color=COL[co], label=f'{co} ROIC')
-    ax.axhline(v('COSTOFCAPITAL', f'{wc}27') * 100, color=COL[co], ls='--', lw=1)
-ax.axhline(0, color='grey', lw=0.8)
+    ax.axhline(v('COSTOFCAPITAL', f'{wc}27') * 100, color=COL[co], ls=(0, (1, 2)), lw=1.2)
+ax.axhline(0, color=MUTED, lw=0.8)
 ax.set_ylabel('%')
-ax.text(3.05, v('COSTOFCAPITAL', 'C27') * 100 + 0.6, 'dashed lines = WACC', fontsize=7, color='dimgrey', ha='right')
+ax.text(3.05, v('COSTOFCAPITAL', 'C27') * 100 + 0.6, 'dotted lines = WACC', fontsize=7, color=MUTED, ha='right')
 ax.legend(frameon=False, ncol=3, loc='upper left')
 save(fig, 'fig04_roic_wacc.png')
 
@@ -104,7 +108,7 @@ for co in CO:
     axs[1].plot(YRS, ratio_row(co, 41), marker='o', color=COL[co], label=co)
 axs[0].set_title('Cash conversion cycle (days)')
 axs[1].set_title('Net debt incl. leases / adj. EBITDA (x)')
-axs[1].axhline(0, color='grey', lw=0.8)
+axs[1].axhline(0, color=MUTED, lw=0.8)
 axs[0].legend(frameon=False, fontsize=7)
 save(fig, 'fig05_wc_leverage.png')
 
@@ -112,8 +116,8 @@ save(fig, 'fig05_wc_leverage.png')
 fig, axs = plt.subplots(1, 3, figsize=(6.3, 2.3))
 for ax, co in zip(axs, CO):
     ys = [v('RECAST', f'{c}{70 + ROFF[co]}') for c in 'CDEFG']
-    ax.bar(YRS, ys, color=[COL[co] if y >= 0 else '#9e9e9e' for y in ys])
-    ax.axhline(0, color='grey', lw=0.8)
+    ax.bar(YRS, ys, color=[COL[co] if y >= 0 else GREY for y in ys])
+    ax.axhline(0, color=MUTED, lw=0.8)
     ax.set_title(f"{co} ({'CHF' if co == 'On' else 'EUR'} m)")
     ax.tick_params(axis='x', labelsize=7)
 save(fig, 'fig06_fcf.png')
@@ -125,8 +129,8 @@ rf = [v('COSTOFCAPITAL', f'{c}11') * 100 for c in 'CDE']
 eqp = [v('COSTOFCAPITAL', f'{c}10') * v('COSTOFCAPITAL', f'{c}12') * 100 for c in 'CDE']
 ke = [v('COSTOFCAPITAL', f'{c}13') * 100 for c in 'CDE']
 wacc = [v('COSTOFCAPITAL', f'{c}27') * 100 for c in 'CDE']
-ax.bar(x - 0.18, rf, 0.34, color='#bdbdbd', label='Risk-free rate')
-ax.bar(x - 0.18, eqp, 0.34, bottom=rf, color='#6d8fb3', label='Beta x ERP')
+ax.bar(x - 0.18, rf, 0.34, color=LINE, label='Risk-free rate')
+ax.bar(x - 0.18, eqp, 0.34, bottom=rf, color=GREY, label='Beta x ERP')
 ax.bar(x + 0.18, wacc, 0.34, color=[COL[c] for c in CO], label='WACC')
 for i in range(3):
     ax.text(i - 0.18, ke[i] + 0.15, f'Ke {ke[i]:.2f}%', ha='center', fontsize=7)
@@ -143,8 +147,8 @@ for ax, co, r, pc in zip(axs, CO, (5, 11, 17), 'BCD'):
     ys = [v('SCENARIOS', f'{c}{r}') for c in 'CDE']
     ax.bar(['Downside', 'Base', 'Upside'], ys, color=COL[co], alpha=0.85)
     price = v('SUMMARY', f'{pc}5')
-    ax.axhline(price, color='black', ls='--', lw=1, label=f'Price {price:.2f}')
-    ax.axhline(v('SCENARIOS', f'F{r}'), color='#e69f00', lw=1.4, label=f"Weighted {v('SCENARIOS', f'F{r}'):.2f}")
+    ax.axhline(price, color=INK, ls=(0, (1, 2)), lw=1.4, label=f'Price {price:.2f}')
+    ax.axhline(v('SCENARIOS', f'F{r}'), color=PINK, lw=1.4, label=f"Weighted {v('SCENARIOS', f'F{r}'):.2f}")
     ax.set_title(f"{co} ({'USD' if co == 'On' else 'EUR'}/share)")
     ax.legend(frameon=False, fontsize=6.5, loc='upper left')
     ax.tick_params(axis='x', labelsize=7)
@@ -181,10 +185,10 @@ peers = [V[('RELATIVE', f'A{r}')] for r in range(5, 11)]
 for ax, col, title in zip(axs, ('L', 'M'), ('EV/EBITDA (x)', 'P/E (x)')):
     names = peers + ['adidas*', 'On*']
     ys = [v('RELATIVE', f'{col}{r}') for r in range(5, 11)] + [v('RELATIVE', f'{col}16'), v('RELATIVE', f'{col}18')]
-    colors = ['#9e9e9e'] * 6 + [COL['adidas'], COL['On']]
+    colors = [GREY] * 6 + [COL['adidas'], COL['On']]
     ax.barh(names, ys, color=colors)
     med = v('RELATIVE', f'{col}11')
-    ax.axvline(med, color='black', ls='--', lw=1)
+    ax.axvline(med, color=INK, ls=(0, (1, 2)), lw=1.4)
     ax.text(med, -0.9, f' median {med:.1f}', fontsize=7)
     ax.set_title(title)
     ax.invert_yaxis()
@@ -207,8 +211,8 @@ for ax, co, start, pc in zip(axs, CO, (44, 49, 54), 'BCD'):
         ax.text(hi, i, f' {lo:.0f}–{hi:.0f}', va='center', fontsize=7,
                 bbox=dict(facecolor='white', edgecolor='none', pad=0.5, alpha=0.8))
     price, final = v('SUMMARY', f'{pc}5'), v('SUMMARY', f'{pc}33')
-    ax.axvline(price, color='black', ls='--', lw=1, label=f'Price {price:.2f}')
-    ax.axvline(final, color='#e69f00', lw=1.6, label=f'Final value {final:.2f}')
+    ax.axvline(price, color=INK, ls=(0, (1, 2)), lw=1.4, label=f'Price {price:.2f}')
+    ax.axvline(final, color=PINK, lw=1.6, label=f'Final value {final:.2f}')
     ax.set_yticks(range(5), methods, fontsize=7)
     ax.invert_yaxis()
     ax.set_title(f"{co} ({'USD' if co == 'On' else 'EUR'} per share)", fontsize=9)
@@ -224,7 +228,7 @@ space = {'adidas': (2, 1), 'PUMA': (0, -2), 'On': (2, 1)}
 fig = plt.figure(figsize=(6.3, 2.7))
 ax1 = fig.add_subplot(1, 2, 1)
 y = np.arange(len(forces))[::-1]
-ax1.barh(y, industry, color='dimgrey', height=0.55)
+ax1.barh(y, industry, color=MUTED, height=0.55)
 for yi, v in zip(y, industry):
     ax1.text(v + 0.1, yi, str(v), va='center', fontsize=7)
 ax1.set_yticks(y, forces, fontsize=7)
@@ -234,8 +238,8 @@ ax1.tick_params(axis='x', labelsize=7)
 ax1.set_title('Industry five forces (1 low, 5 high)', fontsize=9)
 ax2 = fig.add_subplot(1, 2, 2)
 fig.subplots_adjust(wspace=0.6)
-ax2.axhline(0, color='black', lw=0.8)
-ax2.axvline(0, color='black', lw=0.8)
+ax2.axhline(0, color=MUTED, lw=0.8)
+ax2.axvline(0, color=MUTED, lw=0.8)
 for co in CO:
     x0, y0 = space[co]
     ax2.scatter(x0, y0, s=60, color=COL[co], zorder=3)
@@ -244,7 +248,7 @@ ax2.text(0.25, -1.75, 'PUMA (0, −2)', fontsize=7.5, color=COL['PUMA'])
 ax2.set_xlim(-4, 4)
 ax2.set_ylim(-4, 4)
 for (x0, y0, t) in ((2, 3, 'Aggressive'), (-2, 3, 'Conservative'), (-2, -3, 'Defensive'), (2, -3, 'Competitive')):
-    ax2.text(x0, y0, t, ha='center', fontsize=7, color='dimgrey')
+    ax2.text(x0, y0, t, ha='center', fontsize=7, color=MUTED)
 ax2.set_xlabel('Industry strength + competitive advantage', fontsize=7)
 ax2.set_ylabel('Financial strength + environmental stability', fontsize=7)
 ax2.set_title('SPACE matrix position', fontsize=9)
