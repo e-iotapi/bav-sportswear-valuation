@@ -104,7 +104,7 @@ Format: `[agent] question — blocking? (y/n)`
 ## Blockers
 
 Verifier Phase 3 re-run (2026-11-26; details: findings/verification/phase3_rerun_2026-11-26.md). The 2026-11-25 FAILs on net debt, the CF bridge, split sums, NCI sign, page cites and the filings-notes format are confirmed fixed. None of the items below blocks Phase 4:
-1. **F1: duplicate ids in SOURCES.** 5 ids are registered twice (industry-MKT-idx-{CHFEUR,GDAXI,GSPC,SSMI,USDEUR}-yahoo-weekly-2y-2026-11-24). Owner: orchestrator.
+1. **F1: duplicate ids in SOURCES** — RESOLVED by orchestrator 2026-11-26 (5 identical duplicate rows removed). 5 ids are registered twice (industry-MKT-idx-{CHFEUR,GDAXI,GSPC,SSMI,USDEUR}-yahoo-weekly-2y-2026-11-24). Owner: orchestrator.
 2. **F2: net-debt `statement` code.** adidas and PUMA use KPI; On uses BS (14 rows). Owner: filings-analyst (on), or model-builder maps both.
 3. **F3: residual metric-name differences** not covered by D-018. On BS subtotals (`current_assets` vs `total_current_assets`, etc.), `_non_current_` vs `_noncurrent_`, and the product/channel/region names (adidas `revenue_*`, PUMA `sales_*`, On `revenue_shoes`). Owner: model-builder (mapping table), or filings-analyst.
 4. **F4: market caps.** PUMA 147.21m shares and the YCharts On cap have no local copy; the caps use 30 Sep counts. The model must compute caps from exact filing counts (On: 302,025,490 A + 0.1 x 324,991,680 B at 30 Sep). Owner: market-ir; model-builder.

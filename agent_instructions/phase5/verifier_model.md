@@ -27,3 +27,9 @@ OUTPUTS:
 - findings/verification/phase5_2026-11-26.md: a table with the columns check | target | result | evidence | owner, plus a list of material issues ranked by their impact on value per share.
 - memory/STATE.md (small Edits): your row, plus Blockers listing every FAIL with its owner (model-builder).
 Do NOT edit the model, facts.csv or other agents' files.
+
+ALSO, from the Phase 3 re-run (findings/verification/phase3_rerun_2026-11-26.md), confirm that the model handles:
+- F2: the net-debt statement code (KPI vs BS)
+- F3: residual name differences (`current_assets` vs `total_current_assets`, `_non_current_`, and the per-company product/channel/region names)
+- F4: market caps computed from exact filing share counts (On = 302,025,490 Class A + 0.1 × 324,991,680 Class B at 30 Sep). The PUMA count must come from a filing, not the web-only 147.21m.
+State PASS or FAIL for each.
