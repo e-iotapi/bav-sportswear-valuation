@@ -71,3 +71,5 @@ DONE WHEN
 - The xlsx opens; set up the venv from requirements.txt and add pandas/matplotlib there if you use them.
 - Every assumption cites a D-NNN, and every market input has a registered source.
 - STATE is updated, with open questions listed.
+
+NOTE (orchestrator, 2026-11-26): you are starting while the Phase 3 fixes finish. PUMA's staging file is final; the adidas and On staging files are still being fixed. The orchestrator re-merges data/facts.csv when they are done. Write the code against the D-018 canonical names. If the current data/facts.csv still has older names, read through a small alias map in build_model.py and log it, so the build works on both. Re-run the full build as your last step. The orchestrator will also re-run it after the merge.
