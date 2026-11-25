@@ -254,3 +254,12 @@ Never delete an entry. To change a decision, add a new entry that says which one
   - **Why:** the FY2021–24 window holds non-steady-state years: adidas's Yeezy write-off and turnaround in 2022–23, and On's pre-scale years with heavy IPO share-based pay. It gave anchors of 7.1% (adidas) and 8.7% (On), below the market-implied 9.6% and 9.7%, and turned all three signals to SELL as a mechanical result of the rule.
   - **Affects:** DCF, Scenarios, Summary, ReverseDCF, SYNTHESIS.
   - **Group to review:** yes.
+- **D-047** | 2026-11-26 | orchestrator (user instruction; overrides D-004 for this deliverable only)
+  - **Decision:** at the user's explicit request, the orchestrator drafts the full report as deliverables/BAV_Sportswear_Valuation_Report.docx, following the academic-writing skill (20 pages maximum, 11 references, figures from deliverables/report/make_figures.py). The figures read from model/.vals.pkl.
+  - **Why:** user instruction on 2026-11-26.
+  - **Risk flagged to the user:** the Turnitin AI-content check (above 50% is penalised). The group should revise the wording before submission.
+  - **Affects:** deliverables/.
+- **D-048** | 2026-11-26 | orchestrator
+  - **Decision:** the report uses ONLY the concepts and formulas in the course slides (../Slides, digested by Codex into references/syllabus_report.md). Model methods that go beyond the slides are either expressed in syllabus terms or disclosed as extensions. python-docx is added to requirements.txt to build the .docx.
+  - **Why:** user instruction on 2026-11-26.
+  - **Affects:** deliverables/ report.
