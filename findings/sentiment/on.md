@@ -20,3 +20,12 @@
 
 ## Sponsorship and visibility
 - 2024-06-06, [Bloomberg via Swissinfo](https://www.swissinfo.ch/eng/on-is-turning-to-younger-audiences-with-zendaya-partnership/79874108): On signed Zendaya; Federer also an owner. 2024-07-10, [On campaign video](https://www.youtube.com/watch?v=C36-bDnDDqg): campaign features both. Takeaway: entertainment and tennis visibility; partnership/campaign existence does not measure sales impact.
+
+## Phase 3 archive additions (collected 2026-11-25)
+- Archived reviews (data/incoming/on/sentiment/): RunRepeat Cloud 5 (`on-WEB-sent-runrepeat-cloud-5`), RunRepeat Cloud 6 (`on-WEB-sent-runrepeat-cloud-6`), RunRepeat Cloudmonster (`on-WEB-sent-runrepeat-cloudmonster`), Outdoor Gear Lab Cloud 6 (`on-WEB-sent-outdoorgearlab-cloud-6`, overall score 76 on the page), RTINGS Cloud 6 (`on-WEB-sent-rtings-cloud-6`, published Dec 2025). Overall RunRepeat scores not re-extracted; re-verify before use.
+- Sample for On remains thin: 5 saved review pages across 3 lines. Positioning of Cloud 6 as more suited to daily wear than running comes from search summaries of these pages, not yet checked against the archived text; re-read before quoting.
+- Brand rankings, Piper Sandler Fall 2025 infographic [industry-WEB-piper-sandler-TS-Fall25-infographic]: On is not among the top three footwear brands in the infographic. A search summary said On overtook HOKA into fourth or fifth place; that is not confirmed in the PDF and is not recorded.
+- Brand rankings, Brand Finance 2026 preview: On not in the preview text. No On ranking recorded.
+- Reddit: no On threads collected (Reddit public JSON returned HTTP 403).
+- Resale: StockX Cloud 5 page returned HTTP 403; the existing Cloudmonster StockX note stays as the only resale observation, and it remains thin.
+- Investor Day 2026 deck [on-IR-investor-day-2026] is archived as management-stated context, not sentiment evidence: 2029 targets of CHF 5.6bn+ net sales, 65%+ gross profit and 22%+ adjusted EBITDA margin, verified in the deck text.

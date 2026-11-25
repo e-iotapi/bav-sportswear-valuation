@@ -20,3 +20,12 @@
 ## Sponsorship and visibility
 - 2026-01-20, [PUMA and McLaren Racing](https://about.puma.com/en/newsroom/corporate-news/2026/20-01-2026-mclaren-racing-and-puma-unite-performance-and-style-new): multi-year team kit and apparel partnership from 2026. Takeaway: Formula 1 and wider racing visibility; company announcement, not measured return.
 - 2024, [PUMA half-year release](https://about.puma.com/sites/default/files/financial-report/2024/puma-q2-2024-release-english-final.pdf): Rosé announced as global ambassador supporting classic franchises including Speedcat. Takeaway: music and fashion visibility; company-reported association.
+
+## Phase 3 archive additions (collected 2026-11-25)
+- Archived reviews (data/incoming/puma/sentiment/): RunRepeat Speedcat OG (`puma-WEB-sent-runrepeat-speedcat-og`), Deviate Pure Nitro, Deviate Nitro, Velocity Nitro 3; RTINGS Deviate NITRO 3 (`puma-WEB-sent-rtings-deviate-nitro-3`, page converted 30 Oct 2026); Outdoor Gear Lab Deviate Nitro 3 (`puma-WEB-sent-outdoorgearlab-deviate-nitro-3`). Overall scores not re-extracted from the RunRepeat files; re-verify before use.
+- Speedcat coverage is thin in the running press: no Runner's World or Road Trail Run review found; the archived RunRepeat Speedcat OG page (`puma-WEB-sent-runrepeat-speedcat-og`) is the only Speedcat review saved; its lifestyle positioning comes from search summaries and needs re-reading before quoting.
+- Brand rankings, Piper Sandler Fall 2025 infographic [industry-WEB-piper-sandler-TS-Fall25-infographic]: PUMA is not among the top three footwear brands in the infographic (Nike 46%, Adidas 14%, New Balance 8%). A search summary said PUMA ranked 15th; that is not confirmed in the infographic and is not recorded.
+- Brand rankings, Interbrand 2025: PUMA is outside the top 100 per secondary coverage; the saved press release does not state this. Do not cite as fact until verified.
+- Brand rankings, Brand Finance Global 500 2026 preview [industry-WEB-brandfinance-global500-2026-preview]: PUMA not in the preview text. Secondary coverage gives a PUMA brand value of $4.5bn (+13%), unverified against the full report.
+- Reddit searches for PUMA lines were not attempted after the Reddit 403 response.
+- Resale: StockX Speedcat page returned HTTP 403; no new resale snapshot saved.

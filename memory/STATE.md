@@ -80,6 +80,14 @@ Format: `[agent] question — blocking? (y/n)`
 - [filings-analyst (puma)] Not disclosed: factoring amounts FY2021–22, Cobra/goodwill headroom FY2021–22, debt covenants (all years), and an auditor review report for H1-26 (none included) — blocking? n
 - [filings-analyst (puma) → model] Use the restated FY2024 (continuing ops, sales 8,398.0) as the base for FY2025 growth. The FY2024 BS still includes PUMA United; it was not restated — blocking? n
 
+- [orchestrator] The Phase 3 online collector (Haiku) left 43 files in data/incoming/. The orchestrator checked them: sha256 values all match, every PDF opens, and the HTML pages are real content. They will move to data/raw/ and SOURCES after the verifier finishes (D-017). Gaps:
+  - No broker PDFs: all are paywalled; the UBS, RBC and Wells Fargo news pages returned 403.
+  - No consensus taken after Q3; On publishes no consensus.
+  - Reddit, StockX and GOAT returned 403, so there are 0 threads and 0 resale snapshots.
+  - No capital markets day decks for adidas or PUMA (On's 2026 Investor Day deck was saved).
+  - Blocking? n for phase 3, y if the valuation uses broker targets.
+- [orchestrator] The online collector says the auto-mode classifier denied one Bash batch, which it did not retry. For the user's awareness — blocking? n
+
 ## Blockers
 
 - (none)
