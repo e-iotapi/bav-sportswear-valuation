@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Stop / SubagentStop: enforce the truth protocol, then checkpoint to git.
-#  - facts.csv changed  -> must pass Assignment/scripts/validate_facts.py
-#  - work files changed -> Assignment/memory/STATE.md must also have changed
+#  - facts.csv changed  -> must pass scripts/validate_facts.py
+#  - work files changed -> memory/STATE.md must also have changed
 # Exit 2 sends the message back to the agent so it fixes things before stopping.
 # On the retry (stop_hook_active=true) we never block again, to avoid loops.
 cd "${CLAUDE_PROJECT_DIR:-.}" || exit 0
@@ -21,14 +21,14 @@ changed=$( { git diff --name-only HEAD 2>/dev/null; git ls-files --others --excl
 [ -n "$changed" ] || exit 0
 
 if [ "$active" != true ]; then
-  if grep -qx 'Assignment/data/facts.csv' <<<"$changed"; then
-    if ! out=$(python3 Assignment/scripts/validate_facts.py 2>&1); then
-      printf 'Assignment/data/facts.csv failed validation. Fix these before stopping:\n%s\n' "$out" >&2
+  if grep -qx 'data/facts.csv' <<<"$changed"; then
+    if ! out=$(python3 scripts/validate_facts.py 2>&1); then
+      printf 'data/facts.csv failed validation. Fix these before stopping:\n%s\n' "$out" >&2
       exit 2
     fi
   fi
-  if grep -qv '^Assignment/memory/' <<<"$changed" && ! grep -qx 'Assignment/memory/STATE.md' <<<"$changed"; then
-    printf 'You changed files but did not update Assignment/memory/STATE.md. Update your row (status, outputs, open questions, next step) and log any assumptions in Assignment/memory/DECISIONS.md, then stop.\nChanged:\n%s\n' "$changed" >&2
+  if grep -qv '^memory/' <<<"$changed" && ! grep -qx 'memory/STATE.md' <<<"$changed"; then
+    printf 'You changed files but did not update memory/STATE.md. Update your row (status, outputs, open questions, next step) and log any assumptions in memory/DECISIONS.md, then stop.\nChanged:\n%s\n' "$changed" >&2
     exit 2
   fi
 fi

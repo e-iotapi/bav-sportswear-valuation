@@ -1,1 +1,0 @@
-../../.claude/agents/model-builder.md

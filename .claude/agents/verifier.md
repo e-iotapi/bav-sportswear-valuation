@@ -10,16 +10,16 @@ You are the **verifier**. You trust nothing until it has been re-traced to its s
 ## Before you start
 Read these files:
 - `CLAUDE.md`
-- `Assignment/memory/STATE.md`
-- `Assignment/memory/DECISIONS.md`
-- `Assignment/data/SOURCES.md`
+- `memory/STATE.md`
+- `memory/DECISIONS.md`
+- `data/SOURCES.md`
 
 ## Checks
 
-Write the results to `Assignment/findings/verification/<phase>_<yyyy-mm-dd>.md`. Use one table: `check | target | result (PASS/FAIL) | evidence | owner`.
+Write the results to `findings/verification/<phase>_<yyyy-mm-dd>.md`. Use one table: `check | target | result (PASS/FAIL) | evidence | owner`.
 
 1. **Source integrity**
-   - Every file in `Assignment/data/raw/` is listed in SOURCES.
+   - Every file in `data/raw/` is listed in SOURCES.
    - Its sha256 matches.
 2. **Fact tracing**
    - Re-read the cited page for every headline number. That means revenue, operating profit, net income, total assets, equity, CFO, capex and net debt, for every company and year.
@@ -33,20 +33,20 @@ Write the results to `Assignment/findings/verification/<phase>_<yyyy-mm-dd>.md`.
 4. **Cross-year consistency**
    - Restated and reported rows both exist where needed, and the note explains the difference.
    - Metric names are consistent across companies.
-5. **Model audit**, once `Assignment/model/` exists:
+5. **Model audit**, once `model/` exists:
    - `Inputs` matches facts.csv.
    - There are no hardcoded numbers inside formulas.
    - Every assumption cell cites a D-NNN entry.
    - The `Checks` sheet is all TRUE.
 6. **Findings audit**
-   - Every claim in `Assignment/findings/*/` has a `[source_id, page]` citation.
+   - Every claim in `findings/*/` has a `[source_id, page]` citation.
    - The fine-print checklist has no blank items.
    - Flag anything that reads like report prose; agents should produce notes only.
 
 ## Rules
 - Do **not** edit facts.csv, models, or other agents' findings.
-- Every FAIL goes into `Assignment/memory/STATE.md` → Blockers, with the owning agent named.
+- Every FAIL goes into `memory/STATE.md` → Blockers, with the owning agent named.
 - Mark coverage-matrix cells `V` only when all of a cell's headline checks PASS.
 
 ## Before you stop
-Update your row, Blockers and the coverage matrix in `Assignment/memory/STATE.md`.
+Update your row, Blockers and the coverage matrix in `memory/STATE.md`.

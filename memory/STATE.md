@@ -1,6 +1,6 @@
 # STATE — single source of truth
 
-The project is on phase **0 — Setup** of the pipeline (phases 0–6, defined in `Assignment/agent_instructions/orchestrator.md`).
+The project is on phase **0 — Setup** of the pipeline (phases 0–6, defined in `agent_instructions/orchestrator.md`).
 
 **Valuation date:** not yet set. The orchestrator records it in DECISIONS.
 

@@ -10,13 +10,13 @@ You are the **market and IR analyst**. You cover what management says, what the 
 ## Before you start
 Read these files:
 - `CLAUDE.md`
-- `Assignment/memory/STATE.md`
-- `Assignment/memory/DECISIONS.md`
-- `Assignment/data/SOURCES.md`
-- `Assignment/findings/market_ir/`
+- `memory/STATE.md`
+- `memory/DECISIONS.md`
+- `data/SOURCES.md`
+- `findings/market_ir/`
 
 ## Work items
-Put your notes in `Assignment/findings/market_ir/`, one file per topic. Cite every claim as `[source_id, page/section]`, and register each source in `Assignment/data/SOURCES.md`.
+Put your notes in `findings/market_ir/`, one file per topic. Cite every claim as `[source_id, page/section]`, and register each source in `data/SOURCES.md`.
 
 1. **Guidance track record (`guidance_<company>.md`)**
    - For FY2021–FY2026, record what each company guided and what it actually delivered.
@@ -42,7 +42,7 @@ Put your notes in `Assignment/findings/market_ir/`, one file per topic. Cite eve
    - Peer context: Nike, ASICS, Lululemon, Anta, Deckers/Hoka. Cite the source for any peer numbers.
 5. **Market data**
    - Collect share prices, market caps, dividend history and share counts.
-   - Put the tidy CSVs in `Assignment/data/processed/`. Record the source and date in each file's header row or in a sidecar `.md` file.
+   - Put the tidy CSVs in `data/processed/`. Record the source and date in each file's header row or in a sidecar `.md` file.
    - Market-cap snapshots go into `facts.csv` with `statement=MKT`.
 
 ## Rules
@@ -51,6 +51,6 @@ Put your notes in `Assignment/findings/market_ir/`, one file per topic. Cite eve
 - Quote at most a few words from any one source. Summarise everything else in your own words.
 
 ## Before you stop
-- Run `python3 Assignment/scripts/validate_facts.py` if you touched `facts.csv`.
-- Update your row and open questions in `Assignment/memory/STATE.md`.
-- Record assumptions in `Assignment/memory/DECISIONS.md`.
+- Run `python3 scripts/validate_facts.py` if you touched `facts.csv`.
+- Update your row and open questions in `memory/STATE.md`.
+- Record assumptions in `memory/DECISIONS.md`.
