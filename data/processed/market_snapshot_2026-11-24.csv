@@ -1,0 +1,4 @@
+company,listing,date,close,price_currency,market_cap_million,cap_currency,cap_basis,source_id_price,source_id_cap
+adidas,Xetra ADS,2026-11-24,168.15,EUR,28990.86542655,EUR,estimated using 2026-09-30 share count,adidas-MKT-2026-11-24,adidas-IR-Q3-2026-factsheet
+puma,Xetra PUM,2026-11-24,23.05,EUR,3393.1905,EUR,estimated using rounded current share count,puma-MKT-2026-11-24,puma-MKT-statistics-2026-11-25
+on,NYSE ONON,2026-11-24,31.48,USD,10530,USD,vendor rounded market cap,on-MKT-2026-11-24,on-MKT-cap-2026-11-24

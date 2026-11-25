@@ -40,3 +40,14 @@ Never delete an entry. To change a decision, add a new entry that says which one
   - The orchestrator merges the staging files into `data/facts.csv` and runs the validator. Codex agents report their status in `findings/<lane>/STATUS.md`, and the orchestrator copies it into STATE.
   - **Why:** five writers working at once would clobber the shared files. This also follows the user's instruction to put Codex CLI (gpt-6-sol and gpt-6.1-terra) on the non-critical tasks.
   - **Affects:** Phase 2 workflow only.
+- **D-009** | 2026-11-25 | filings-analyst (adidas)
+  - **Decision:** fact-ledger conventions used in `findings/filings/facts_adidas.csv`:
+    - Cash-flow items keep the sign as printed (outflows negative); IS expense lines are positive as printed.
+    - EPS and DPS: unit `units`, currency `EUR`, note "EUR per share". Non-monetary rows (%, headcount, share counts, ratios) use currency `n/a`; leverage ratios use unit `units` with note "ratio (x)".
+    - Each AR's current-year column is `reported`. A prior-year column from the next AR is added as `restated` only if it differs from the original (zero-value new lines skipped), with the reason in `note`.
+    - Interim balance sheets: 30 Jun -> period `H1`, 30 Sep -> period `Q3`; 9-month P&L -> `9M`; Q2 standalone P&L -> `Q2`. Prior-year interim comparatives are kept as `reported` from the 2026 document.
+    - Company-defined KPIs (EBITDA, operating working capital, adjusted net borrowings, "capital expenditure" KPI, Yeezy/one-off amounts, tariff refund) are `non-IFRS`; the IFRS pairs (operating_profit, capex_ppe/capex_intangibles, borrowings) are in the same file.
+    - Goodwill discount rates: FY2021-22 are after-tax, FY2023+ pre-tax (as disclosed); FY2023 AR's pre-tax 2022 rates stored as `restated`.
+    - Segment metrics: `seg_revenue_<segment>`, `seg_gross_profit_<segment>`, `seg_operating_profit_<segment>`; product: `revenue_footwear/apparel/accessories`; channel: `revenue_wholesale/revenue_dtc`.
+  - **Why:** consistent, machine-checkable rows across years and companies; restated values preferred for modelling per CLAUDE.md.
+  - **Affects:** orchestrator merge, model-builder (sign handling, which basis to pick), verifier.

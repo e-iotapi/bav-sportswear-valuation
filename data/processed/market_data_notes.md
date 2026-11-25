@@ -1,0 +1,8 @@
+# Market data provenance and limits
+
+- Valuation date: 2026-11-25; last completed common trading session used: 2026-11-24 [adidas-MKT-2026-11-24, Historical Data; puma-MKT-2026-11-24, Historical Data; on-MKT-2026-11-24, Historical Prices].
+- Market snapshot: `market_snapshot_2026-11-24.csv`; adidas and PUMA caps are price × share count estimates, with share counts from 2026-09-30 and a rounded 2026-11-25 provider page respectively. Exact 2026-11-24 counts: NOT FOUND [adidas-Q3-2026, share/buyback section; puma-MKT-statistics-2026-11-25, Share Statistics].
+- On: vendor 2026-11-24 cap USD10.53bn; Q3 share table reports 302,025,490 Class A and 324,991,680 Class B at 2026-09-30. Class B has one tenth Class A economic rights; economically equivalent A shares ≈334,524,658; 24 Nov price × this count ≈USD10.531bn, consistent with vendor rounding [on-MKT-cap-2026-11-24, historical table; on-IR-Q3-2026-MDA, Capital Management p. 16; on-AR-FY2025, Share Capital].
+- ONON price and cap are USD; On statement figures are CHF. FX conversion rate for the valuation date: NOT FOUND in this lane; model must use a dated source [on-MKT-2026-11-24, Historical Prices; on-AR-FY2025, Consolidated Financial Statements].
+- Dividend CSV records financial-year dividend, generally proposed for payment in the following calendar year. PUMA 2025 zero was a board proposal; On states it has never paid a cash dividend [puma-AR-FY2025, Dividends and Repurchase of Treasury Shares; on-AR-FY2025, Dividends and Dividend Policy].
+- Source URLs and retrieval date: `findings/market_ir/sources.md`; rows with local_path `—` are web-viewed sources, not saved/hashed copies.

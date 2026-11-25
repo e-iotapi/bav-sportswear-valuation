@@ -1,0 +1,4 @@
+- Completed notes for all five evidence categories for [adidas](/home/eiotapi/Desktop/Acads/BAV/Assignment/findings/sentiment/adidas.md), [PUMA](/home/eiotapi/Desktop/Acads/BAV/Assignment/findings/sentiment/puma.md), and [On](/home/eiotapi/Desktop/Acads/BAV/Assignment/findings/sentiment/on.md).
+- Wrote [STATUS.md](/home/eiotapi/Desktop/Acads/BAV/Assignment/findings/sentiment/STATUS.md) with open questions and the next step.
+- Key gaps: comparable Google Trends data and retailer markdown frequency were not found. Resale observations are cached and may be stale; On’s sample is particularly thin.
+- Source-reported figures need verification and fact-ledger registration before use as project facts.

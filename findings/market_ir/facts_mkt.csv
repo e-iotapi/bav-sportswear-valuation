@@ -1,0 +1,11 @@
+company,fiscal_year,period,statement,metric,value,unit,currency,basis,source_id,page,extracted_by,note
+adidas,2026,FY,MKT,share_price_close,168.15,per share,EUR,reported,adidas-MKT-2026-11-24,"Historical Data, 24 Nov 2026",market-ir,as_of=2026-11-24; Latest completed Xetra close before valuation date
+puma,2026,FY,MKT,share_price_close,23.05,per share,EUR,reported,puma-MKT-2026-11-24,"Historical Data, 24 Nov 2026",market-ir,as_of=2026-11-24; Latest completed Xetra close before valuation date
+on,2026,FY,MKT,share_price_close,31.48,per share,USD,reported,on-MKT-2026-11-24,"Historical Prices, 24 Nov 2026",market-ir,as_of=2026-11-24; Latest completed NYSE close before valuation date; On financial statements in CHF
+adidas,2026,FY,MKT,shares_outstanding,172410737,shares,EUR,reported,adidas-IR-Q3-2026-factsheet,Shares and market capitalization table,market-ir,"as_of=2026-09-30; Quarter-end count, not 24 Nov count"
+puma,2026,FY,MKT,shares_outstanding,147210000,shares,EUR,reported,puma-MKT-statistics-2026-11-25,Share Statistics,market-ir,rounded provider value; as_of=2026-11-25; Current page rounds to 147.21 million
+adidas,2026,FY,MKT,market_cap_estimated,28990.86542655,million,EUR,reported,adidas-MKT-2026-11-24,"Historical Data, 24 Nov 2026",market-ir,"derived estimate, see metric; as_of=2026-11-24; 168.15 EUR close x 172410737 shares at 2026-09-30 [adidas-IR-Q3-2026-factsheet]; later share changes NOT FOUND"
+puma,2026,FY,MKT,market_cap_estimated,3393.1905,million,EUR,reported,puma-MKT-2026-11-24,"Historical Data, 24 Nov 2026",market-ir,"derived estimate, see metric; as_of=2026-11-24; 23.05 EUR close x rounded 147.21m shares [puma-MKT-statistics-2026-11-25]"
+on,2026,FY,MKT,market_cap,10530,million,USD,reported,on-MKT-cap-2026-11-24,"Historical table, 24 Nov 2026",market-ir,"as_of=2026-11-24; YCharts rounded to 10.53bn; includes class structure per vendor, verify share basis before use"
+on,2026,FY,MKT,class_a_shares_outstanding,302025490,shares,USD,reported,on-IR-Q3-2026-MDA,Capital Management p. 16,market-ir,as_of=2026-09-30; Class A only
+on,2026,FY,MKT,class_b_shares_outstanding,324991680,shares,USD,reported,on-IR-Q3-2026-MDA,Capital Management p. 16,market-ir,as_of=2026-09-30; Class B voting shares; one tenth Class A economic rights per annual report

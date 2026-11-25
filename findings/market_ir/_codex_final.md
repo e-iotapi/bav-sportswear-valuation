@@ -1,0 +1,3 @@
+- **Status:** All five market and IR work items are staged in [findings/market_ir/STATUS.md](/home/eiotapi/Desktop/Acads/BAV/Assignment/findings/market_ir/STATUS.md). The notes, source rows and market facts are in `findings/market_ir/`; the tidy market data is in `data/processed/`.
+- **Validation:** `facts_mkt.csv` passed the fact validator against the combined existing and staged source IDs: 10 rows, 0 errors.
+- **Open:** Exact guidance revision counts remain `NOT FOUND` where the dated releases did not establish them. The adidas and PUMA market caps are labelled estimates because their share counts do not match the price date exactly.

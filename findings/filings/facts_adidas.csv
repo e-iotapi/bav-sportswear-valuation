@@ -1,0 +1,1605 @@
+company,fiscal_year,period,statement,metric,value,unit,currency,basis,source_id,page,extracted_by,note
+adidas,2021,FY,BS,cash,3828,m,EUR,reported,adidas-AR-FY2021,213,filings-analyst,
+adidas,2021,FY,BS,trade_receivables,2175,m,EUR,reported,adidas-AR-FY2021,213,filings-analyst,
+adidas,2021,FY,BS,other_current_financial_assets,745,m,EUR,reported,adidas-AR-FY2021,213,filings-analyst,
+adidas,2021,FY,BS,inventories,4009,m,EUR,reported,adidas-AR-FY2021,213,filings-analyst,
+adidas,2021,FY,BS,income_tax_receivables,91,m,EUR,reported,adidas-AR-FY2021,213,filings-analyst,
+adidas,2021,FY,BS,other_current_assets,1062,m,EUR,reported,adidas-AR-FY2021,213,filings-analyst,
+adidas,2021,FY,BS,assets_held_for_sale,2033,m,EUR,reported,adidas-AR-FY2021,213,filings-analyst,
+adidas,2021,FY,BS,total_current_assets,13944,m,EUR,reported,adidas-AR-FY2021,213,filings-analyst,
+adidas,2021,FY,BS,ppe,2256,m,EUR,reported,adidas-AR-FY2021,213,filings-analyst,
+adidas,2021,FY,BS,right_of_use_assets,2569,m,EUR,reported,adidas-AR-FY2021,213,filings-analyst,
+adidas,2021,FY,BS,goodwill,1228,m,EUR,reported,adidas-AR-FY2021,213,filings-analyst,
+adidas,2021,FY,BS,trademarks,16,m,EUR,reported,adidas-AR-FY2021,213,filings-analyst,
+adidas,2021,FY,BS,other_intangible_assets,336,m,EUR,reported,adidas-AR-FY2021,213,filings-analyst,
+adidas,2021,FY,BS,long_term_financial_assets,290,m,EUR,reported,adidas-AR-FY2021,213,filings-analyst,
+adidas,2021,FY,BS,other_noncurrent_financial_assets,160,m,EUR,reported,adidas-AR-FY2021,213,filings-analyst,
+adidas,2021,FY,BS,deferred_tax_assets,1263,m,EUR,reported,adidas-AR-FY2021,213,filings-analyst,
+adidas,2021,FY,BS,other_noncurrent_assets,74,m,EUR,reported,adidas-AR-FY2021,213,filings-analyst,
+adidas,2021,FY,BS,total_noncurrent_assets,8193,m,EUR,reported,adidas-AR-FY2021,213,filings-analyst,
+adidas,2021,FY,BS,total_assets,22137,m,EUR,reported,adidas-AR-FY2021,213,filings-analyst,
+adidas,2021,FY,BS,short_term_borrowings,29,m,EUR,reported,adidas-AR-FY2021,214,filings-analyst,
+adidas,2021,FY,BS,trade_payables,2294,m,EUR,reported,adidas-AR-FY2021,214,filings-analyst,
+adidas,2021,FY,BS,lease_liabilities_current,573,m,EUR,reported,adidas-AR-FY2021,214,filings-analyst,
+adidas,2021,FY,BS,other_current_financial_liabilities,363,m,EUR,reported,adidas-AR-FY2021,214,filings-analyst,
+adidas,2021,FY,BS,income_tax_liabilities,536,m,EUR,reported,adidas-AR-FY2021,214,filings-analyst,
+adidas,2021,FY,BS,other_current_provisions,1458,m,EUR,reported,adidas-AR-FY2021,214,filings-analyst,
+adidas,2021,FY,BS,accrued_liabilities_current,2684,m,EUR,reported,adidas-AR-FY2021,214,filings-analyst,
+adidas,2021,FY,BS,other_current_liabilities,434,m,EUR,reported,adidas-AR-FY2021,214,filings-analyst,
+adidas,2021,FY,BS,liabilities_held_for_sale,594,m,EUR,reported,adidas-AR-FY2021,214,filings-analyst,
+adidas,2021,FY,BS,total_current_liabilities,8965,m,EUR,reported,adidas-AR-FY2021,214,filings-analyst,
+adidas,2021,FY,BS,long_term_borrowings,2466,m,EUR,reported,adidas-AR-FY2021,214,filings-analyst,
+adidas,2021,FY,BS,lease_liabilities_noncurrent,2263,m,EUR,reported,adidas-AR-FY2021,214,filings-analyst,
+adidas,2021,FY,BS,other_noncurrent_financial_liabilities,51,m,EUR,reported,adidas-AR-FY2021,214,filings-analyst,
+adidas,2021,FY,BS,pension_obligations,267,m,EUR,reported,adidas-AR-FY2021,214,filings-analyst,
+adidas,2021,FY,BS,deferred_tax_liabilities,122,m,EUR,reported,adidas-AR-FY2021,214,filings-analyst,
+adidas,2021,FY,BS,other_noncurrent_provisions,149,m,EUR,reported,adidas-AR-FY2021,214,filings-analyst,
+adidas,2021,FY,BS,accrued_liabilities_noncurrent,8,m,EUR,reported,adidas-AR-FY2021,214,filings-analyst,
+adidas,2021,FY,BS,other_noncurrent_liabilities,9,m,EUR,reported,adidas-AR-FY2021,214,filings-analyst,
+adidas,2021,FY,BS,total_noncurrent_liabilities,5334,m,EUR,reported,adidas-AR-FY2021,214,filings-analyst,
+adidas,2021,FY,BS,share_capital,192,m,EUR,reported,adidas-AR-FY2021,214,filings-analyst,
+adidas,2021,FY,BS,reserves,69,m,EUR,reported,adidas-AR-FY2021,214,filings-analyst,
+adidas,2021,FY,BS,retained_earnings,7259,m,EUR,reported,adidas-AR-FY2021,214,filings-analyst,
+adidas,2021,FY,BS,equity_attrib,7519,m,EUR,reported,adidas-AR-FY2021,214,filings-analyst,
+adidas,2021,FY,BS,nci_equity,318,m,EUR,reported,adidas-AR-FY2021,214,filings-analyst,
+adidas,2021,FY,BS,total_equity,7837,m,EUR,reported,adidas-AR-FY2021,214,filings-analyst,
+adidas,2021,FY,BS,total_liabilities_and_equity,22137,m,EUR,reported,adidas-AR-FY2021,214,filings-analyst,
+adidas,2021,FY,IS,revenue,21234,m,EUR,reported,adidas-AR-FY2021,215,filings-analyst,
+adidas,2021,FY,IS,cost_of_sales,10469,m,EUR,reported,adidas-AR-FY2021,215,filings-analyst,
+adidas,2021,FY,IS,gross_profit,10765,m,EUR,reported,adidas-AR-FY2021,215,filings-analyst,
+adidas,2021,FY,IS,royalty_commission_income,86,m,EUR,reported,adidas-AR-FY2021,215,filings-analyst,
+adidas,2021,FY,IS,other_operating_income,28,m,EUR,reported,adidas-AR-FY2021,215,filings-analyst,
+adidas,2021,FY,IS,other_operating_expenses,8892,m,EUR,reported,adidas-AR-FY2021,215,filings-analyst,
+adidas,2021,FY,IS,marketing_pos_expenses,2547,m,EUR,reported,adidas-AR-FY2021,215,filings-analyst,
+adidas,2021,FY,IS,distribution_selling_expenses,4782,m,EUR,reported,adidas-AR-FY2021,215,filings-analyst,
+adidas,2021,FY,IS,ga_expenses,1481,m,EUR,reported,adidas-AR-FY2021,215,filings-analyst,
+adidas,2021,FY,IS,sundry_expenses,76,m,EUR,reported,adidas-AR-FY2021,215,filings-analyst,
+adidas,2021,FY,IS,impairment_receivables_net,6,m,EUR,reported,adidas-AR-FY2021,215,filings-analyst,
+adidas,2021,FY,IS,operating_profit,1986,m,EUR,reported,adidas-AR-FY2021,215,filings-analyst,
+adidas,2021,FY,IS,financial_income,19,m,EUR,reported,adidas-AR-FY2021,215,filings-analyst,
+adidas,2021,FY,IS,financial_expenses,153,m,EUR,reported,adidas-AR-FY2021,215,filings-analyst,
+adidas,2021,FY,IS,pretax_income,1852,m,EUR,reported,adidas-AR-FY2021,215,filings-analyst,
+adidas,2021,FY,IS,income_tax_expense,360,m,EUR,reported,adidas-AR-FY2021,215,filings-analyst,
+adidas,2021,FY,IS,net_income_continuing,1492,m,EUR,reported,adidas-AR-FY2021,215,filings-analyst,
+adidas,2021,FY,IS,net_income_discontinued,666,m,EUR,reported,adidas-AR-FY2021,215,filings-analyst,
+adidas,2021,FY,IS,net_income,2158,m,EUR,reported,adidas-AR-FY2021,215,filings-analyst,
+adidas,2021,FY,IS,net_income_attrib,2116,m,EUR,reported,adidas-AR-FY2021,215,filings-analyst,
+adidas,2021,FY,IS,net_income_nci,42,m,EUR,reported,adidas-AR-FY2021,215,filings-analyst,
+adidas,2021,FY,IS,eps_basic_continuing,7.47,units,EUR,reported,adidas-AR-FY2021,215,filings-analyst,EUR per share
+adidas,2021,FY,IS,eps_diluted_continuing,7.47,units,EUR,reported,adidas-AR-FY2021,215,filings-analyst,EUR per share
+adidas,2021,FY,IS,eps_basic,10.9,units,EUR,reported,adidas-AR-FY2021,215,filings-analyst,EUR per share
+adidas,2021,FY,IS,eps_diluted,10.9,units,EUR,reported,adidas-AR-FY2021,215,filings-analyst,EUR per share
+adidas,2021,FY,CF,cf_pretax_income,1852,m,EUR,reported,adidas-AR-FY2021,218,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,da_and_impairment,1149,m,EUR,reported,adidas-AR-FY2021,218,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,impairment_reversals,-34,m,EUR,reported,adidas-AR-FY2021,218,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,cf_interest_income_adj,-13,m,EUR,reported,adidas-AR-FY2021,218,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,cf_interest_expense_adj,111,m,EUR,reported,adidas-AR-FY2021,218,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,fx_unrealized_noncash,51,m,EUR,reported,adidas-AR-FY2021,218,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,loss_on_disposal_fixed_assets,13,m,EUR,reported,adidas-AR-FY2021,218,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,other_noncash_items,6,m,EUR,reported,adidas-AR-FY2021,218,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,cf_before_working_capital,3135,m,EUR,reported,adidas-AR-FY2021,218,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,chg_receivables_other_assets,-170,m,EUR,reported,adidas-AR-FY2021,218,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,chg_inventories,125,m,EUR,reported,adidas-AR-FY2021,218,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,chg_payables_other_liabilities,226,m,EUR,reported,adidas-AR-FY2021,218,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,cf_before_taxes,3316,m,EUR,reported,adidas-AR-FY2021,218,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,income_taxes_paid,-444,m,EUR,reported,adidas-AR-FY2021,218,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,cfo_continuing,2873,m,EUR,reported,adidas-AR-FY2021,218,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,cfo_discontinued,320,m,EUR,reported,adidas-AR-FY2021,218,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,cfo,3192,m,EUR,reported,adidas-AR-FY2021,218,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,capex_intangibles,-173,m,EUR,reported,adidas-AR-FY2021,218,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,proceeds_sale_intangibles,1,m,EUR,reported,adidas-AR-FY2021,218,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,capex_ppe,-494,m,EUR,reported,adidas-AR-FY2021,218,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,proceeds_sale_ppe,1,m,EUR,reported,adidas-AR-FY2021,218,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,proceeds_disposal_group,12,m,EUR,reported,adidas-AR-FY2021,218,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,proceeds_disposal_discontinued,177,m,EUR,reported,adidas-AR-FY2021,218,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,chg_short_term_financial_assets,0,m,EUR,reported,adidas-AR-FY2021,218,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,chg_investments_lt_assets,49,m,EUR,reported,adidas-AR-FY2021,218,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,interest_received,13,m,EUR,reported,adidas-AR-FY2021,218,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,cfi_continuing,-415,m,EUR,reported,adidas-AR-FY2021,218,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,cfi_discontinued,-9,m,EUR,reported,adidas-AR-FY2021,218,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,cfi,-424,m,EUR,reported,adidas-AR-FY2021,218,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,bond_repayments,-600,m,EUR,reported,adidas-AR-FY2021,218,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,bond_issuance,0,m,EUR,reported,adidas-AR-FY2021,218,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,bond_buyback_reversal,0,m,EUR,reported,adidas-AR-FY2021,218,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,interest_paid,-111,m,EUR,reported,adidas-AR-FY2021,218,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,lease_repayments,-572,m,EUR,reported,adidas-AR-FY2021,219,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,dividends_paid,-585,m,EUR,reported,adidas-AR-FY2021,219,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,dividends_paid_nci,0,m,EUR,reported,adidas-AR-FY2021,219,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,share_buyback,-1000,m,EUR,reported,adidas-AR-FY2021,219,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,treasury_repurchase_sbp,-32,m,EUR,reported,adidas-AR-FY2021,219,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,treasury_reissue_sbp,27,m,EUR,reported,adidas-AR-FY2021,219,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,chg_short_term_borrowings,-79,m,EUR,reported,adidas-AR-FY2021,219,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,cff_continuing,-2952,m,EUR,reported,adidas-AR-FY2021,219,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,cff_discontinued,-39,m,EUR,reported,adidas-AR-FY2021,219,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,cff,-2991,m,EUR,reported,adidas-AR-FY2021,219,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,fx_effect_on_cash,57,m,EUR,reported,adidas-AR-FY2021,219,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,net_change_cash,-165,m,EUR,reported,adidas-AR-FY2021,219,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,cash_begin,3994,m,EUR,reported,adidas-AR-FY2021,219,filings-analyst,CF: outflows negative as printed
+adidas,2021,FY,CF,cash_end,3828,m,EUR,reported,adidas-AR-FY2021,219,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,BS,cash,798,m,EUR,reported,adidas-AR-FY2022,182,filings-analyst,
+adidas,2022,FY,BS,trade_receivables,2529,m,EUR,reported,adidas-AR-FY2022,182,filings-analyst,
+adidas,2022,FY,BS,other_current_financial_assets,1014,m,EUR,reported,adidas-AR-FY2022,182,filings-analyst,
+adidas,2022,FY,BS,inventories,5973,m,EUR,reported,adidas-AR-FY2022,182,filings-analyst,
+adidas,2022,FY,BS,income_tax_receivables,102,m,EUR,reported,adidas-AR-FY2022,182,filings-analyst,
+adidas,2022,FY,BS,other_current_assets,1316,m,EUR,reported,adidas-AR-FY2022,182,filings-analyst,
+adidas,2022,FY,BS,assets_held_for_sale,0,m,EUR,reported,adidas-AR-FY2022,182,filings-analyst,
+adidas,2022,FY,BS,total_current_assets,11732,m,EUR,reported,adidas-AR-FY2022,182,filings-analyst,
+adidas,2022,FY,BS,ppe,2279,m,EUR,reported,adidas-AR-FY2022,182,filings-analyst,
+adidas,2022,FY,BS,right_of_use_assets,2665,m,EUR,reported,adidas-AR-FY2022,182,filings-analyst,
+adidas,2022,FY,BS,goodwill,1260,m,EUR,reported,adidas-AR-FY2022,182,filings-analyst,
+adidas,2022,FY,BS,other_intangible_assets,429,m,EUR,reported,adidas-AR-FY2022,182,filings-analyst,
+adidas,2021,FY,BS,other_intangible_assets,352,m,EUR,restated,adidas-AR-FY2022,182,filings-analyst,FY2022 AR merged Trademarks line (16) into other intangible assets (presentation)
+adidas,2022,FY,BS,long_term_financial_assets,301,m,EUR,reported,adidas-AR-FY2022,182,filings-analyst,
+adidas,2022,FY,BS,other_noncurrent_financial_assets,336,m,EUR,reported,adidas-AR-FY2022,182,filings-analyst,
+adidas,2022,FY,BS,deferred_tax_assets,1216,m,EUR,reported,adidas-AR-FY2022,182,filings-analyst,
+adidas,2022,FY,BS,other_noncurrent_assets,76,m,EUR,reported,adidas-AR-FY2022,182,filings-analyst,
+adidas,2022,FY,BS,total_noncurrent_assets,8563,m,EUR,reported,adidas-AR-FY2022,182,filings-analyst,
+adidas,2022,FY,BS,total_assets,20296,m,EUR,reported,adidas-AR-FY2022,182,filings-analyst,
+adidas,2022,FY,BS,short_term_borrowings,527,m,EUR,reported,adidas-AR-FY2022,183,filings-analyst,
+adidas,2022,FY,BS,trade_payables,2908,m,EUR,reported,adidas-AR-FY2022,183,filings-analyst,
+adidas,2022,FY,BS,lease_liabilities_current,643,m,EUR,reported,adidas-AR-FY2022,183,filings-analyst,
+adidas,2022,FY,BS,other_current_financial_liabilities,424,m,EUR,reported,adidas-AR-FY2022,183,filings-analyst,
+adidas,2022,FY,BS,income_tax_liabilities,302,m,EUR,reported,adidas-AR-FY2022,183,filings-analyst,
+adidas,2022,FY,BS,other_current_provisions,1589,m,EUR,reported,adidas-AR-FY2022,183,filings-analyst,
+adidas,2022,FY,BS,accrued_liabilities_current,2412,m,EUR,reported,adidas-AR-FY2022,183,filings-analyst,
+adidas,2022,FY,BS,other_current_liabilities,452,m,EUR,reported,adidas-AR-FY2022,183,filings-analyst,
+adidas,2022,FY,BS,liabilities_held_for_sale,0,m,EUR,reported,adidas-AR-FY2022,183,filings-analyst,
+adidas,2022,FY,BS,total_current_liabilities,9257,m,EUR,reported,adidas-AR-FY2022,183,filings-analyst,
+adidas,2022,FY,BS,long_term_borrowings,2946,m,EUR,reported,adidas-AR-FY2022,183,filings-analyst,
+adidas,2022,FY,BS,lease_liabilities_noncurrent,2343,m,EUR,reported,adidas-AR-FY2022,183,filings-analyst,
+adidas,2022,FY,BS,other_noncurrent_financial_liabilities,44,m,EUR,reported,adidas-AR-FY2022,183,filings-analyst,
+adidas,2022,FY,BS,pension_obligations,118,m,EUR,reported,adidas-AR-FY2022,183,filings-analyst,
+adidas,2022,FY,BS,deferred_tax_liabilities,135,m,EUR,reported,adidas-AR-FY2022,183,filings-analyst,
+adidas,2022,FY,BS,other_noncurrent_provisions,88,m,EUR,reported,adidas-AR-FY2022,183,filings-analyst,
+adidas,2022,FY,BS,accrued_liabilities_noncurrent,7,m,EUR,reported,adidas-AR-FY2022,183,filings-analyst,
+adidas,2022,FY,BS,other_noncurrent_liabilities,6,m,EUR,reported,adidas-AR-FY2022,183,filings-analyst,
+adidas,2022,FY,BS,total_noncurrent_liabilities,5688,m,EUR,reported,adidas-AR-FY2022,183,filings-analyst,
+adidas,2022,FY,BS,share_capital,179,m,EUR,reported,adidas-AR-FY2022,183,filings-analyst,
+adidas,2022,FY,BS,reserves,466,m,EUR,reported,adidas-AR-FY2022,183,filings-analyst,
+adidas,2021,FY,BS,reserves,468,m,EUR,restated,adidas-AR-FY2022,183,filings-analyst,FY2022 AR: disclosure adjustment from previous years (SoCE footnote p188)
+adidas,2022,FY,BS,retained_earnings,4347,m,EUR,reported,adidas-AR-FY2022,183,filings-analyst,
+adidas,2021,FY,BS,retained_earnings,6860,m,EUR,restated,adidas-AR-FY2022,183,filings-analyst,FY2022 AR: disclosure adjustment from previous years (SoCE footnote p188)
+adidas,2022,FY,BS,equity_attrib,4991,m,EUR,reported,adidas-AR-FY2022,183,filings-analyst,
+adidas,2022,FY,BS,nci_equity,360,m,EUR,reported,adidas-AR-FY2022,183,filings-analyst,
+adidas,2022,FY,BS,total_equity,5351,m,EUR,reported,adidas-AR-FY2022,183,filings-analyst,
+adidas,2022,FY,BS,total_liabilities_and_equity,20296,m,EUR,reported,adidas-AR-FY2022,183,filings-analyst,
+adidas,2022,FY,IS,revenue,22511,m,EUR,reported,adidas-AR-FY2022,184,filings-analyst,
+adidas,2022,FY,IS,cost_of_sales,11867,m,EUR,reported,adidas-AR-FY2022,184,filings-analyst,
+adidas,2022,FY,IS,gross_profit,10644,m,EUR,reported,adidas-AR-FY2022,184,filings-analyst,
+adidas,2022,FY,IS,royalty_commission_income,112,m,EUR,reported,adidas-AR-FY2022,184,filings-analyst,
+adidas,2022,FY,IS,other_operating_income,173,m,EUR,reported,adidas-AR-FY2022,184,filings-analyst,
+adidas,2022,FY,IS,other_operating_expenses,10260,m,EUR,reported,adidas-AR-FY2022,184,filings-analyst,
+adidas,2022,FY,IS,marketing_pos_expenses,2763,m,EUR,reported,adidas-AR-FY2022,184,filings-analyst,
+adidas,2022,FY,IS,distribution_selling_expenses,5601,m,EUR,reported,adidas-AR-FY2022,184,filings-analyst,
+adidas,2022,FY,IS,ga_expenses,1651,m,EUR,reported,adidas-AR-FY2022,184,filings-analyst,
+adidas,2022,FY,IS,sundry_expenses,182,m,EUR,reported,adidas-AR-FY2022,184,filings-analyst,
+adidas,2022,FY,IS,impairment_receivables_net,63,m,EUR,reported,adidas-AR-FY2022,184,filings-analyst,
+adidas,2022,FY,IS,operating_profit,669,m,EUR,reported,adidas-AR-FY2022,184,filings-analyst,
+adidas,2022,FY,IS,financial_income,39,m,EUR,reported,adidas-AR-FY2022,184,filings-analyst,
+adidas,2022,FY,IS,financial_expenses,320,m,EUR,reported,adidas-AR-FY2022,184,filings-analyst,
+adidas,2022,FY,IS,pretax_income,388,m,EUR,reported,adidas-AR-FY2022,184,filings-analyst,
+adidas,2022,FY,IS,income_tax_expense,134,m,EUR,reported,adidas-AR-FY2022,184,filings-analyst,
+adidas,2022,FY,IS,net_income_continuing,254,m,EUR,reported,adidas-AR-FY2022,184,filings-analyst,
+adidas,2022,FY,IS,net_income_discontinued,384,m,EUR,reported,adidas-AR-FY2022,184,filings-analyst,
+adidas,2022,FY,IS,net_income,638,m,EUR,reported,adidas-AR-FY2022,184,filings-analyst,
+adidas,2022,FY,IS,net_income_attrib,612,m,EUR,reported,adidas-AR-FY2022,184,filings-analyst,
+adidas,2022,FY,IS,net_income_nci,26,m,EUR,reported,adidas-AR-FY2022,185,filings-analyst,
+adidas,2022,FY,IS,eps_basic_continuing,1.25,units,EUR,reported,adidas-AR-FY2022,185,filings-analyst,EUR per share
+adidas,2022,FY,IS,eps_diluted_continuing,1.25,units,EUR,reported,adidas-AR-FY2022,185,filings-analyst,EUR per share
+adidas,2022,FY,IS,eps_basic,3.34,units,EUR,reported,adidas-AR-FY2022,185,filings-analyst,EUR per share
+adidas,2022,FY,IS,eps_diluted,3.34,units,EUR,reported,adidas-AR-FY2022,185,filings-analyst,EUR per share
+adidas,2022,FY,CF,cf_pretax_income,388,m,EUR,reported,adidas-AR-FY2022,189,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,da_and_impairment,1375,m,EUR,reported,adidas-AR-FY2022,189,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,impairment_reversals,-4,m,EUR,reported,adidas-AR-FY2022,189,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,cf_interest_income_adj,-23,m,EUR,reported,adidas-AR-FY2022,189,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,cf_interest_expense_adj,138,m,EUR,reported,adidas-AR-FY2022,189,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,fx_unrealized_noncash,85,m,EUR,reported,adidas-AR-FY2022,189,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,loss_on_disposal_fixed_assets,16,m,EUR,reported,adidas-AR-FY2022,189,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,other_noncash_items,-8,m,EUR,reported,adidas-AR-FY2022,189,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,cf_before_working_capital,1966,m,EUR,reported,adidas-AR-FY2022,189,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,chg_receivables_other_assets,-820,m,EUR,reported,adidas-AR-FY2022,189,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,chg_inventories,-1901,m,EUR,reported,adidas-AR-FY2022,189,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,chg_payables_other_liabilities,721,m,EUR,reported,adidas-AR-FY2022,189,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,cf_before_taxes,-34,m,EUR,reported,adidas-AR-FY2022,189,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,income_taxes_paid,-424,m,EUR,reported,adidas-AR-FY2022,189,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,cfo_continuing,-458,m,EUR,reported,adidas-AR-FY2022,189,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,cfo_discontinued,-85,m,EUR,reported,adidas-AR-FY2022,189,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,cfo,-543,m,EUR,reported,adidas-AR-FY2022,189,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,capex_intangibles,-191,m,EUR,reported,adidas-AR-FY2022,189,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,proceeds_sale_intangibles,1,m,EUR,reported,adidas-AR-FY2022,189,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,capex_ppe,-504,m,EUR,reported,adidas-AR-FY2022,189,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,proceeds_sale_ppe,1,m,EUR,reported,adidas-AR-FY2022,189,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,proceeds_disposal_group,12,m,EUR,reported,adidas-AR-FY2022,189,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,proceeds_disposal_discontinued,1165,m,EUR,reported,adidas-AR-FY2022,189,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,chg_investments_lt_assets,-13,m,EUR,reported,adidas-AR-FY2022,189,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,interest_received,23,m,EUR,reported,adidas-AR-FY2022,189,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,cfi_continuing,495,m,EUR,reported,adidas-AR-FY2022,189,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,cfi_discontinued,0,m,EUR,reported,adidas-AR-FY2022,189,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,cfi,495,m,EUR,reported,adidas-AR-FY2022,189,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,bond_repayments,0,m,EUR,reported,adidas-AR-FY2022,190,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,bond_issuance,994,m,EUR,reported,adidas-AR-FY2022,190,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,interest_paid,-140,m,EUR,reported,adidas-AR-FY2022,190,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,lease_repayments,-631,m,EUR,reported,adidas-AR-FY2022,190,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,dividends_paid,-610,m,EUR,reported,adidas-AR-FY2022,190,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,dividends_paid_nci,-22,m,EUR,reported,adidas-AR-FY2022,190,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,acquisition_nci,-27,m,EUR,reported,adidas-AR-FY2022,190,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,share_buyback,-2500,m,EUR,reported,adidas-AR-FY2022,190,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,treasury_repurchase_sbp,-30,m,EUR,reported,adidas-AR-FY2022,190,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,treasury_reissue_sbp,25,m,EUR,reported,adidas-AR-FY2022,190,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,chg_short_term_borrowings,-18,m,EUR,reported,adidas-AR-FY2022,190,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,cff_continuing,-2957,m,EUR,reported,adidas-AR-FY2022,190,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,cff_discontinued,-6,m,EUR,reported,adidas-AR-FY2022,190,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,cff,-2963,m,EUR,reported,adidas-AR-FY2022,190,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,fx_effect_on_cash,-19,m,EUR,reported,adidas-AR-FY2022,190,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,net_change_cash,-3031,m,EUR,reported,adidas-AR-FY2022,190,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,cash_begin,3828,m,EUR,reported,adidas-AR-FY2022,190,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,cash_end,798,m,EUR,reported,adidas-AR-FY2022,190,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,BS,cash,1431,m,EUR,reported,adidas-AR-FY2023,189,filings-analyst,
+adidas,2023,FY,BS,short_term_financial_assets,34,m,EUR,reported,adidas-AR-FY2023,189,filings-analyst,
+adidas,2023,FY,BS,trade_receivables,1906,m,EUR,reported,adidas-AR-FY2023,189,filings-analyst,
+adidas,2023,FY,BS,other_current_financial_assets,755,m,EUR,reported,adidas-AR-FY2023,189,filings-analyst,
+adidas,2023,FY,BS,inventories,4525,m,EUR,reported,adidas-AR-FY2023,189,filings-analyst,
+adidas,2023,FY,BS,income_tax_receivables,156,m,EUR,reported,adidas-AR-FY2023,189,filings-analyst,
+adidas,2023,FY,BS,other_current_assets,1003,m,EUR,reported,adidas-AR-FY2023,189,filings-analyst,
+adidas,2023,FY,BS,total_current_assets,9809,m,EUR,reported,adidas-AR-FY2023,189,filings-analyst,
+adidas,2023,FY,BS,ppe,2157,m,EUR,reported,adidas-AR-FY2023,189,filings-analyst,
+adidas,2023,FY,BS,right_of_use_assets,2247,m,EUR,reported,adidas-AR-FY2023,189,filings-analyst,
+adidas,2023,FY,BS,goodwill,1238,m,EUR,reported,adidas-AR-FY2023,189,filings-analyst,
+adidas,2023,FY,BS,other_intangible_assets,442,m,EUR,reported,adidas-AR-FY2023,189,filings-analyst,
+adidas,2023,FY,BS,long_term_financial_assets,301,m,EUR,reported,adidas-AR-FY2023,189,filings-analyst,
+adidas,2023,FY,BS,other_noncurrent_financial_assets,418,m,EUR,reported,adidas-AR-FY2023,189,filings-analyst,
+adidas,2023,FY,BS,deferred_tax_assets,1358,m,EUR,reported,adidas-AR-FY2023,189,filings-analyst,
+adidas,2023,FY,BS,other_noncurrent_assets,49,m,EUR,reported,adidas-AR-FY2023,189,filings-analyst,
+adidas,2023,FY,BS,total_noncurrent_assets,8211,m,EUR,reported,adidas-AR-FY2023,189,filings-analyst,
+adidas,2023,FY,BS,total_assets,18020,m,EUR,reported,adidas-AR-FY2023,189,filings-analyst,
+adidas,2023,FY,BS,short_term_borrowings,549,m,EUR,reported,adidas-AR-FY2023,190,filings-analyst,
+adidas,2023,FY,BS,trade_payables,2276,m,EUR,reported,adidas-AR-FY2023,190,filings-analyst,
+adidas,2023,FY,BS,lease_liabilities_current,545,m,EUR,reported,adidas-AR-FY2023,190,filings-analyst,
+adidas,2023,FY,BS,other_current_financial_liabilities,266,m,EUR,reported,adidas-AR-FY2023,190,filings-analyst,
+adidas,2023,FY,BS,income_tax_liabilities,323,m,EUR,reported,adidas-AR-FY2023,190,filings-analyst,
+adidas,2023,FY,BS,other_current_provisions,1323,m,EUR,reported,adidas-AR-FY2023,190,filings-analyst,
+adidas,2023,FY,BS,accrued_liabilities_current,2273,m,EUR,reported,adidas-AR-FY2023,190,filings-analyst,
+adidas,2023,FY,BS,other_current_liabilities,488,m,EUR,reported,adidas-AR-FY2023,190,filings-analyst,
+adidas,2023,FY,BS,total_current_liabilities,8043,m,EUR,reported,adidas-AR-FY2023,190,filings-analyst,
+adidas,2023,FY,BS,long_term_borrowings,2430,m,EUR,reported,adidas-AR-FY2023,190,filings-analyst,
+adidas,2023,FY,BS,lease_liabilities_noncurrent,2039,m,EUR,reported,adidas-AR-FY2023,190,filings-analyst,
+adidas,2023,FY,BS,other_noncurrent_financial_liabilities,6,m,EUR,reported,adidas-AR-FY2023,190,filings-analyst,
+adidas,2023,FY,BS,pension_obligations,139,m,EUR,reported,adidas-AR-FY2023,190,filings-analyst,
+adidas,2023,FY,BS,deferred_tax_liabilities,147,m,EUR,reported,adidas-AR-FY2023,190,filings-analyst,
+adidas,2023,FY,BS,other_noncurrent_provisions,188,m,EUR,reported,adidas-AR-FY2023,190,filings-analyst,
+adidas,2023,FY,BS,accrued_liabilities_noncurrent,0,m,EUR,reported,adidas-AR-FY2023,190,filings-analyst,
+adidas,2023,FY,BS,other_noncurrent_liabilities,103,m,EUR,reported,adidas-AR-FY2023,190,filings-analyst,
+adidas,2023,FY,BS,total_noncurrent_liabilities,5052,m,EUR,reported,adidas-AR-FY2023,190,filings-analyst,
+adidas,2023,FY,BS,share_capital,179,m,EUR,reported,adidas-AR-FY2023,190,filings-analyst,
+adidas,2023,FY,BS,reserves,257,m,EUR,reported,adidas-AR-FY2023,190,filings-analyst,
+adidas,2023,FY,BS,retained_earnings,4145,m,EUR,reported,adidas-AR-FY2023,190,filings-analyst,
+adidas,2023,FY,BS,equity_attrib,4580,m,EUR,reported,adidas-AR-FY2023,190,filings-analyst,
+adidas,2023,FY,BS,nci_equity,345,m,EUR,reported,adidas-AR-FY2023,190,filings-analyst,
+adidas,2023,FY,BS,total_equity,4925,m,EUR,reported,adidas-AR-FY2023,190,filings-analyst,
+adidas,2023,FY,BS,total_liabilities_and_equity,18020,m,EUR,reported,adidas-AR-FY2023,190,filings-analyst,
+adidas,2023,FY,IS,revenue,21427,m,EUR,reported,adidas-AR-FY2023,191,filings-analyst,
+adidas,2023,FY,IS,cost_of_sales,11244,m,EUR,reported,adidas-AR-FY2023,191,filings-analyst,
+adidas,2023,FY,IS,gross_profit,10184,m,EUR,reported,adidas-AR-FY2023,191,filings-analyst,
+adidas,2023,FY,IS,royalty_commission_income,83,m,EUR,reported,adidas-AR-FY2023,191,filings-analyst,
+adidas,2023,FY,IS,other_operating_income,71,m,EUR,reported,adidas-AR-FY2023,191,filings-analyst,
+adidas,2023,FY,IS,other_operating_expenses,10070,m,EUR,reported,adidas-AR-FY2023,191,filings-analyst,
+adidas,2023,FY,IS,marketing_pos_expenses,2528,m,EUR,reported,adidas-AR-FY2023,191,filings-analyst,
+adidas,2023,FY,IS,distribution_selling_expenses,5547,m,EUR,reported,adidas-AR-FY2023,191,filings-analyst,
+adidas,2023,FY,IS,ga_expenses,1839,m,EUR,reported,adidas-AR-FY2023,191,filings-analyst,
+adidas,2023,FY,IS,sundry_expenses,137,m,EUR,reported,adidas-AR-FY2023,191,filings-analyst,
+adidas,2023,FY,IS,impairment_receivables_net,19,m,EUR,reported,adidas-AR-FY2023,191,filings-analyst,
+adidas,2023,FY,IS,operating_profit,268,m,EUR,reported,adidas-AR-FY2023,191,filings-analyst,
+adidas,2023,FY,IS,financial_income,79,m,EUR,reported,adidas-AR-FY2023,191,filings-analyst,
+adidas,2023,FY,IS,financial_expenses,282,m,EUR,reported,adidas-AR-FY2023,191,filings-analyst,
+adidas,2023,FY,IS,pretax_income,65,m,EUR,reported,adidas-AR-FY2023,191,filings-analyst,
+adidas,2023,FY,IS,income_tax_expense,124,m,EUR,reported,adidas-AR-FY2023,191,filings-analyst,
+adidas,2023,FY,IS,net_income_continuing,-58,m,EUR,reported,adidas-AR-FY2023,191,filings-analyst,
+adidas,2023,FY,IS,net_income_discontinued,44,m,EUR,reported,adidas-AR-FY2023,191,filings-analyst,
+adidas,2023,FY,IS,net_income,-14,m,EUR,reported,adidas-AR-FY2023,191,filings-analyst,
+adidas,2023,FY,IS,net_income_attrib,-75,m,EUR,reported,adidas-AR-FY2023,191,filings-analyst,
+adidas,2023,FY,IS,net_income_nci,61,m,EUR,reported,adidas-AR-FY2023,191,filings-analyst,
+adidas,2023,FY,IS,eps_basic_continuing,-0.67,units,EUR,reported,adidas-AR-FY2023,191,filings-analyst,EUR per share
+adidas,2023,FY,IS,eps_diluted_continuing,-0.67,units,EUR,reported,adidas-AR-FY2023,191,filings-analyst,EUR per share
+adidas,2023,FY,IS,eps_basic,-0.42,units,EUR,reported,adidas-AR-FY2023,191,filings-analyst,EUR per share
+adidas,2023,FY,IS,eps_diluted,-0.42,units,EUR,reported,adidas-AR-FY2023,191,filings-analyst,EUR per share
+adidas,2023,FY,CF,cf_pretax_income,65,m,EUR,reported,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,da_and_impairment,1212,m,EUR,reported,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,impairment_reversals,-42,m,EUR,reported,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,cf_interest_income_adj,-39,m,EUR,reported,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,cf_interest_expense_adj,162,m,EUR,reported,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,fx_unrealized_noncash,144,m,EUR,reported,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,fx_unrealized_noncash,86,m,EUR,restated,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed; hyperinflation (IAS 29) presentation change in cash flow statement; prior year adjusted
+adidas,2023,FY,CF,loss_on_disposal_fixed_assets,20,m,EUR,reported,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,other_noncash_items,-8,m,EUR,reported,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,cf_before_working_capital,1514,m,EUR,reported,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,cf_before_working_capital,1967,m,EUR,restated,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed; hyperinflation (IAS 29) presentation change in cash flow statement; prior year adjusted
+adidas,2023,FY,CF,chg_receivables_other_assets,995,m,EUR,reported,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,chg_receivables_other_assets,-795,m,EUR,restated,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed; hyperinflation (IAS 29) presentation change in cash flow statement; prior year adjusted
+adidas,2023,FY,CF,chg_inventories,1297,m,EUR,reported,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,chg_inventories,-1879,m,EUR,restated,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed; hyperinflation (IAS 29) presentation change in cash flow statement; prior year adjusted
+adidas,2023,FY,CF,chg_payables_other_liabilities,-868,m,EUR,reported,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,chg_payables_other_liabilities,736,m,EUR,restated,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed; hyperinflation (IAS 29) presentation change in cash flow statement; prior year adjusted
+adidas,2023,FY,CF,cf_before_taxes,2938,m,EUR,reported,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,cf_before_taxes,30,m,EUR,restated,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed; hyperinflation (IAS 29) presentation change in cash flow statement; prior year adjusted
+adidas,2023,FY,CF,income_taxes_paid,-307,m,EUR,reported,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,cfo_continuing,2630,m,EUR,reported,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,cfo_continuing,-394,m,EUR,restated,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed; hyperinflation (IAS 29) presentation change in cash flow statement; prior year adjusted
+adidas,2023,FY,CF,cfo_discontinued,0,m,EUR,reported,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,cfo,2630,m,EUR,reported,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,cfo,-479,m,EUR,restated,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed; hyperinflation (IAS 29) presentation change in cash flow statement; prior year adjusted
+adidas,2023,FY,CF,capex_intangibles,-141,m,EUR,reported,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,proceeds_sale_intangibles,1,m,EUR,reported,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,capex_ppe,-363,m,EUR,reported,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,proceeds_sale_ppe,10,m,EUR,reported,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,proceeds_disposal_group,0,m,EUR,reported,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,proceeds_disposal_discontinued,-19,m,EUR,reported,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,chg_short_term_financial_assets,-34,m,EUR,reported,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,chg_investments_lt_assets,57,m,EUR,reported,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,interest_received,39,m,EUR,reported,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,cfi_continuing,-450,m,EUR,reported,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,cfi_discontinued,0,m,EUR,reported,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,cfi,-450,m,EUR,reported,adidas-AR-FY2023,195,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,bond_repayments,-500,m,EUR,reported,adidas-AR-FY2023,196,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,bond_issuance,0,m,EUR,reported,adidas-AR-FY2023,196,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,interest_paid,-163,m,EUR,reported,adidas-AR-FY2023,196,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,lease_repayments,-603,m,EUR,reported,adidas-AR-FY2023,196,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,dividends_paid,-125,m,EUR,reported,adidas-AR-FY2023,196,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,dividends_paid_nci,-33,m,EUR,reported,adidas-AR-FY2023,196,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,acquisition_nci,0,m,EUR,reported,adidas-AR-FY2023,196,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,share_buyback,0,m,EUR,reported,adidas-AR-FY2023,196,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,treasury_repurchase_sbp,-29,m,EUR,reported,adidas-AR-FY2023,196,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,treasury_reissue_sbp,25,m,EUR,reported,adidas-AR-FY2023,196,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,chg_short_term_borrowings,3,m,EUR,reported,adidas-AR-FY2023,196,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,cff_continuing,-1425,m,EUR,reported,adidas-AR-FY2023,196,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,cff_discontinued,0,m,EUR,reported,adidas-AR-FY2023,196,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,cff,-1425,m,EUR,reported,adidas-AR-FY2023,196,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,hyperinflation_cf_total,-82,m,EUR,reported,adidas-AR-FY2023,196,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,hyperinflation_cf_total,-64,m,EUR,restated,adidas-AR-FY2023,196,filings-analyst,CF: outflows negative as printed; line item newly presented in later report; hyperinflation (IAS 29) presentation change in cash flow statement; prior year adjusted
+adidas,2023,FY,CF,sum_of_cash_flows,673,m,EUR,reported,adidas-AR-FY2023,196,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,sum_of_cash_flows,-3011,m,EUR,restated,adidas-AR-FY2023,196,filings-analyst,CF: outflows negative as printed; line item newly presented in later report; hyperinflation (IAS 29) presentation change in cash flow statement; prior year adjusted
+adidas,2023,FY,CF,fx_effect_on_cash,-40,m,EUR,reported,adidas-AR-FY2023,196,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,fx_effect_on_cash,-39,m,EUR,restated,adidas-AR-FY2023,196,filings-analyst,CF: outflows negative as printed; hyperinflation (IAS 29) presentation change in cash flow statement; prior year adjusted
+adidas,2023,FY,CF,net_change_cash,633,m,EUR,reported,adidas-AR-FY2023,196,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,net_change_cash,-3051,m,EUR,restated,adidas-AR-FY2023,196,filings-analyst,CF: outflows negative as printed; hyperinflation (IAS 29) presentation change in cash flow statement; prior year adjusted
+adidas,2023,FY,CF,cash_begin,798,m,EUR,reported,adidas-AR-FY2023,196,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,cash_begin,3849,m,EUR,restated,adidas-AR-FY2023,196,filings-analyst,CF: outflows negative as printed; hyperinflation (IAS 29) presentation change in cash flow statement; prior year adjusted
+adidas,2023,FY,CF,hyperinflation_cash_indexing,0,m,EUR,reported,adidas-AR-FY2023,196,filings-analyst,CF: outflows negative as printed
+adidas,2022,FY,CF,hyperinflation_cash_indexing,20,m,EUR,restated,adidas-AR-FY2023,196,filings-analyst,CF: outflows negative as printed; line item newly presented in later report; hyperinflation (IAS 29) presentation change in cash flow statement; prior year adjusted
+adidas,2023,FY,CF,cash_end,1431,m,EUR,reported,adidas-AR-FY2023,196,filings-analyst,CF: outflows negative as printed
+adidas,2024,FY,BS,cash,2455,m,EUR,reported,adidas-AR-FY2024,359,filings-analyst,
+adidas,2024,FY,BS,short_term_financial_assets,0,m,EUR,reported,adidas-AR-FY2024,359,filings-analyst,
+adidas,2024,FY,BS,trade_receivables,2413,m,EUR,reported,adidas-AR-FY2024,359,filings-analyst,
+adidas,2024,FY,BS,other_current_financial_assets,950,m,EUR,reported,adidas-AR-FY2024,359,filings-analyst,
+adidas,2023,FY,BS,other_current_financial_assets,614,m,EUR,restated,adidas-AR-FY2024,359,filings-analyst,FY2024 AR: reclassification between other current financial assets and other current assets (p359 fn1)
+adidas,2024,FY,BS,inventories,4989,m,EUR,reported,adidas-AR-FY2024,359,filings-analyst,
+adidas,2024,FY,BS,income_tax_receivables,101,m,EUR,reported,adidas-AR-FY2024,359,filings-analyst,
+adidas,2024,FY,BS,other_current_assets,997,m,EUR,reported,adidas-AR-FY2024,359,filings-analyst,
+adidas,2023,FY,BS,other_current_assets,1143,m,EUR,restated,adidas-AR-FY2024,359,filings-analyst,FY2024 AR: reclassification between other current financial assets and other current assets (p359 fn1)
+adidas,2024,FY,BS,total_current_assets,11904,m,EUR,reported,adidas-AR-FY2024,359,filings-analyst,
+adidas,2024,FY,BS,ppe,2133,m,EUR,reported,adidas-AR-FY2024,359,filings-analyst,
+adidas,2024,FY,BS,right_of_use_assets,2779,m,EUR,reported,adidas-AR-FY2024,359,filings-analyst,
+adidas,2024,FY,BS,goodwill,1275,m,EUR,reported,adidas-AR-FY2024,359,filings-analyst,
+adidas,2024,FY,BS,other_intangible_assets,426,m,EUR,reported,adidas-AR-FY2024,359,filings-analyst,
+adidas,2024,FY,BS,long_term_financial_assets,340,m,EUR,reported,adidas-AR-FY2024,359,filings-analyst,
+adidas,2024,FY,BS,other_noncurrent_financial_assets,234,m,EUR,reported,adidas-AR-FY2024,359,filings-analyst,
+adidas,2024,FY,BS,deferred_tax_assets,1272,m,EUR,reported,adidas-AR-FY2024,359,filings-analyst,
+adidas,2024,FY,BS,other_noncurrent_assets,291,m,EUR,reported,adidas-AR-FY2024,359,filings-analyst,
+adidas,2024,FY,BS,total_noncurrent_assets,8751,m,EUR,reported,adidas-AR-FY2024,359,filings-analyst,
+adidas,2024,FY,BS,total_assets,20655,m,EUR,reported,adidas-AR-FY2024,359,filings-analyst,
+adidas,2024,FY,BS,short_term_borrowings,570,m,EUR,reported,adidas-AR-FY2024,360,filings-analyst,
+adidas,2024,FY,BS,trade_payables,3096,m,EUR,reported,adidas-AR-FY2024,360,filings-analyst,
+adidas,2024,FY,BS,lease_liabilities_current,607,m,EUR,reported,adidas-AR-FY2024,360,filings-analyst,
+adidas,2024,FY,BS,other_current_financial_liabilities,191,m,EUR,reported,adidas-AR-FY2024,360,filings-analyst,
+adidas,2024,FY,BS,income_tax_liabilities,334,m,EUR,reported,adidas-AR-FY2024,360,filings-analyst,
+adidas,2024,FY,BS,other_current_provisions,1538,m,EUR,reported,adidas-AR-FY2024,360,filings-analyst,
+adidas,2024,FY,BS,accrued_liabilities_current,2659,m,EUR,reported,adidas-AR-FY2024,360,filings-analyst,
+adidas,2024,FY,BS,other_current_liabilities,598,m,EUR,reported,adidas-AR-FY2024,360,filings-analyst,
+adidas,2024,FY,BS,total_current_liabilities,9593,m,EUR,reported,adidas-AR-FY2024,360,filings-analyst,
+adidas,2024,FY,BS,long_term_borrowings,1915,m,EUR,reported,adidas-AR-FY2024,360,filings-analyst,
+adidas,2024,FY,BS,lease_liabilities_noncurrent,2495,m,EUR,reported,adidas-AR-FY2024,360,filings-analyst,
+adidas,2024,FY,BS,other_noncurrent_financial_liabilities,1,m,EUR,reported,adidas-AR-FY2024,360,filings-analyst,
+adidas,2024,FY,BS,pension_obligations,144,m,EUR,reported,adidas-AR-FY2024,360,filings-analyst,
+adidas,2024,FY,BS,deferred_tax_liabilities,133,m,EUR,reported,adidas-AR-FY2024,360,filings-analyst,
+adidas,2024,FY,BS,other_noncurrent_provisions,353,m,EUR,reported,adidas-AR-FY2024,360,filings-analyst,
+adidas,2024,FY,BS,other_noncurrent_liabilities,154,m,EUR,reported,adidas-AR-FY2024,360,filings-analyst,
+adidas,2024,FY,BS,total_noncurrent_liabilities,5194,m,EUR,reported,adidas-AR-FY2024,360,filings-analyst,
+adidas,2024,FY,BS,share_capital,179,m,EUR,reported,adidas-AR-FY2024,360,filings-analyst,
+adidas,2024,FY,BS,reserves,522,m,EUR,reported,adidas-AR-FY2024,360,filings-analyst,
+adidas,2024,FY,BS,retained_earnings,4775,m,EUR,reported,adidas-AR-FY2024,360,filings-analyst,
+adidas,2024,FY,BS,equity_attrib,5476,m,EUR,reported,adidas-AR-FY2024,360,filings-analyst,
+adidas,2024,FY,BS,nci_equity,392,m,EUR,reported,adidas-AR-FY2024,360,filings-analyst,
+adidas,2024,FY,BS,total_equity,5867,m,EUR,reported,adidas-AR-FY2024,360,filings-analyst,
+adidas,2024,FY,BS,total_liabilities_and_equity,20655,m,EUR,reported,adidas-AR-FY2024,360,filings-analyst,
+adidas,2024,FY,IS,revenue,23683,m,EUR,reported,adidas-AR-FY2024,361,filings-analyst,
+adidas,2024,FY,IS,cost_of_sales,11658,m,EUR,reported,adidas-AR-FY2024,361,filings-analyst,
+adidas,2024,FY,IS,gross_profit,12026,m,EUR,reported,adidas-AR-FY2024,361,filings-analyst,
+adidas,2024,FY,IS,royalty_commission_income,81,m,EUR,reported,adidas-AR-FY2024,361,filings-analyst,
+adidas,2024,FY,IS,other_operating_income,174,m,EUR,reported,adidas-AR-FY2024,361,filings-analyst,
+adidas,2024,FY,IS,other_operating_expenses,10945,m,EUR,reported,adidas-AR-FY2024,361,filings-analyst,
+adidas,2024,FY,IS,marketing_pos_expenses,2841,m,EUR,reported,adidas-AR-FY2024,361,filings-analyst,
+adidas,2024,FY,IS,distribution_selling_expenses,5936,m,EUR,reported,adidas-AR-FY2024,361,filings-analyst,
+adidas,2024,FY,IS,ga_expenses,2138,m,EUR,reported,adidas-AR-FY2024,361,filings-analyst,
+adidas,2024,FY,IS,sundry_expenses,44,m,EUR,reported,adidas-AR-FY2024,361,filings-analyst,
+adidas,2024,FY,IS,impairment_receivables_net,-15,m,EUR,reported,adidas-AR-FY2024,361,filings-analyst,
+adidas,2024,FY,IS,operating_profit,1337,m,EUR,reported,adidas-AR-FY2024,361,filings-analyst,
+adidas,2024,FY,IS,financial_income,101,m,EUR,reported,adidas-AR-FY2024,361,filings-analyst,
+adidas,2024,FY,IS,financial_expenses,317,m,EUR,reported,adidas-AR-FY2024,361,filings-analyst,
+adidas,2024,FY,IS,pretax_income,1121,m,EUR,reported,adidas-AR-FY2024,361,filings-analyst,
+adidas,2024,FY,IS,income_tax_expense,297,m,EUR,reported,adidas-AR-FY2024,361,filings-analyst,
+adidas,2024,FY,IS,net_income_continuing,824,m,EUR,reported,adidas-AR-FY2024,361,filings-analyst,
+adidas,2024,FY,IS,net_income_discontinued,8,m,EUR,reported,adidas-AR-FY2024,361,filings-analyst,
+adidas,2024,FY,IS,net_income,832,m,EUR,reported,adidas-AR-FY2024,361,filings-analyst,
+adidas,2024,FY,IS,net_income_attrib,764,m,EUR,reported,adidas-AR-FY2024,361,filings-analyst,
+adidas,2024,FY,IS,net_income_nci,68,m,EUR,reported,adidas-AR-FY2024,361,filings-analyst,
+adidas,2024,FY,IS,eps_basic_continuing,4.24,units,EUR,reported,adidas-AR-FY2024,361,filings-analyst,EUR per share
+adidas,2024,FY,IS,eps_diluted_continuing,4.24,units,EUR,reported,adidas-AR-FY2024,361,filings-analyst,EUR per share
+adidas,2024,FY,IS,eps_basic,4.28,units,EUR,reported,adidas-AR-FY2024,361,filings-analyst,EUR per share
+adidas,2024,FY,IS,eps_diluted,4.28,units,EUR,reported,adidas-AR-FY2024,361,filings-analyst,EUR per share
+adidas,2024,FY,CF,cf_pretax_income,1121,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2024,FY,CF,da_and_impairment,1208,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2024,FY,CF,impairment_reversals,-28,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2024,FY,CF,cf_interest_income_adj,-57,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2024,FY,CF,cf_interest_expense_adj,221,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2024,FY,CF,fx_unrealized_noncash,-19,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,fx_unrealized_noncash,88,m,EUR,restated,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed; hyperinflation (IAS 29) presentation change in cash flow statement; prior year adjusted
+adidas,2024,FY,CF,loss_on_disposal_fixed_assets,17,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2024,FY,CF,other_noncash_items,-10,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2024,FY,CF,cf_before_working_capital,2453,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,cf_before_working_capital,1458,m,EUR,restated,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed; hyperinflation (IAS 29) presentation change in cash flow statement; prior year adjusted
+adidas,2024,FY,CF,chg_receivables_other_assets,-839,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,chg_receivables_other_assets,996,m,EUR,restated,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed; hyperinflation (IAS 29) presentation change in cash flow statement; prior year adjusted
+adidas,2024,FY,CF,chg_inventories,-500,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,chg_inventories,1280,m,EUR,restated,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed; hyperinflation (IAS 29) presentation change in cash flow statement; prior year adjusted
+adidas,2024,FY,CF,chg_payables_other_liabilities,2024,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,chg_payables_other_liabilities,-857,m,EUR,restated,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed; hyperinflation (IAS 29) presentation change in cash flow statement; prior year adjusted
+adidas,2024,FY,CF,cf_before_taxes,3138,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,cf_before_taxes,2876,m,EUR,restated,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed; hyperinflation (IAS 29) presentation change in cash flow statement; prior year adjusted
+adidas,2024,FY,CF,income_taxes_paid,-236,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2024,FY,CF,hyperinflation_cfo,9,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,hyperinflation_cfo,-19,m,EUR,restated,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed; line item newly presented in later report; hyperinflation (IAS 29) presentation change in cash flow statement; prior year adjusted
+adidas,2024,FY,CF,cfo,2910,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,cfo,2550,m,EUR,restated,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed; hyperinflation (IAS 29) presentation change in cash flow statement; prior year adjusted
+adidas,2024,FY,CF,capex_intangibles,-121,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2024,FY,CF,proceeds_sale_intangibles,0,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2024,FY,CF,capex_ppe,-419,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2024,FY,CF,proceeds_sale_ppe,49,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,proceeds_sale_ppe,9,m,EUR,restated,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed; hyperinflation (IAS 29) presentation change in cash flow statement; prior year adjusted
+adidas,2024,FY,CF,proceeds_disposal_group,100,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2024,FY,CF,proceeds_disposal_discontinued,0,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2024,FY,CF,chg_short_term_financial_assets,28,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2024,FY,CF,chg_investments_lt_assets,-50,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2024,FY,CF,interest_received,57,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2024,FY,CF,cfi,-356,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,cfi,-451,m,EUR,restated,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed; hyperinflation (IAS 29) presentation change in cash flow statement; prior year adjusted
+adidas,2024,FY,CF,bond_repayments,-500,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2024,FY,CF,interest_paid,-217,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2024,FY,CF,lease_repayments,-656,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2024,FY,CF,dividends_paid,-125,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2024,FY,CF,dividends_paid_nci,-40,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2024,FY,CF,treasury_repurchase_sbp,-35,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2024,FY,CF,treasury_reissue_sbp,24,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2024,FY,CF,chg_short_term_borrowings,3,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2024,FY,CF,acquisition_nci,-12,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2024,FY,CF,cff,-1559,m,EUR,reported,adidas-AR-FY2024,364,filings-analyst,CF: outflows negative as printed
+adidas,2024,FY,CF,sum_of_cash_flows,995,m,EUR,reported,adidas-AR-FY2024,365,filings-analyst,CF: outflows negative as printed
+adidas,2023,FY,CF,sum_of_cash_flows,674,m,EUR,restated,adidas-AR-FY2024,365,filings-analyst,CF: outflows negative as printed; hyperinflation (IAS 29) presentation change in cash flow statement; prior year adjusted
+adidas,2024,FY,CF,fx_effect_on_cash,29,m,EUR,reported,adidas-AR-FY2024,365,filings-analyst,CF: outflows negative as printed
+adidas,2024,FY,CF,net_change_cash,1024,m,EUR,reported,adidas-AR-FY2024,365,filings-analyst,CF: outflows negative as printed
+adidas,2024,FY,CF,cash_begin,1431,m,EUR,reported,adidas-AR-FY2024,365,filings-analyst,CF: outflows negative as printed
+adidas,2024,FY,CF,cash_end,2455,m,EUR,reported,adidas-AR-FY2024,365,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,BS,cash,1617,m,EUR,reported,adidas-AR-FY2025,309,filings-analyst,
+adidas,2025,FY,BS,trade_receivables,2634,m,EUR,reported,adidas-AR-FY2025,309,filings-analyst,
+adidas,2025,FY,BS,other_current_financial_assets,518,m,EUR,reported,adidas-AR-FY2025,309,filings-analyst,
+adidas,2025,FY,BS,inventories,5832,m,EUR,reported,adidas-AR-FY2025,309,filings-analyst,
+adidas,2025,FY,BS,income_tax_receivables,167,m,EUR,reported,adidas-AR-FY2025,309,filings-analyst,
+adidas,2025,FY,BS,other_current_assets,1208,m,EUR,reported,adidas-AR-FY2025,309,filings-analyst,
+adidas,2025,FY,BS,total_current_assets,11977,m,EUR,reported,adidas-AR-FY2025,309,filings-analyst,
+adidas,2025,FY,BS,ppe,1973,m,EUR,reported,adidas-AR-FY2025,309,filings-analyst,
+adidas,2025,FY,BS,right_of_use_assets,2605,m,EUR,reported,adidas-AR-FY2025,309,filings-analyst,
+adidas,2025,FY,BS,goodwill,1203,m,EUR,reported,adidas-AR-FY2025,309,filings-analyst,
+adidas,2025,FY,BS,other_intangible_assets,443,m,EUR,reported,adidas-AR-FY2025,309,filings-analyst,
+adidas,2025,FY,BS,long_term_financial_assets,353,m,EUR,reported,adidas-AR-FY2025,309,filings-analyst,
+adidas,2025,FY,BS,other_noncurrent_financial_assets,217,m,EUR,reported,adidas-AR-FY2025,309,filings-analyst,
+adidas,2025,FY,BS,deferred_tax_assets,1077,m,EUR,reported,adidas-AR-FY2025,309,filings-analyst,
+adidas,2025,FY,BS,other_noncurrent_assets,415,m,EUR,reported,adidas-AR-FY2025,309,filings-analyst,
+adidas,2025,FY,BS,total_noncurrent_assets,8285,m,EUR,reported,adidas-AR-FY2025,309,filings-analyst,
+adidas,2025,FY,BS,total_assets,20262,m,EUR,reported,adidas-AR-FY2025,309,filings-analyst,
+adidas,2025,FY,BS,short_term_borrowings,645,m,EUR,reported,adidas-AR-FY2025,310,filings-analyst,
+adidas,2025,FY,BS,trade_payables,2910,m,EUR,reported,adidas-AR-FY2025,310,filings-analyst,
+adidas,2025,FY,BS,lease_liabilities_current,603,m,EUR,reported,adidas-AR-FY2025,310,filings-analyst,
+adidas,2025,FY,BS,other_current_financial_liabilities,335,m,EUR,reported,adidas-AR-FY2025,310,filings-analyst,
+adidas,2025,FY,BS,income_tax_liabilities,357,m,EUR,reported,adidas-AR-FY2025,310,filings-analyst,
+adidas,2025,FY,BS,other_current_provisions,1208,m,EUR,reported,adidas-AR-FY2025,310,filings-analyst,
+adidas,2025,FY,BS,accrued_liabilities_current,2383,m,EUR,reported,adidas-AR-FY2025,310,filings-analyst,
+adidas,2025,FY,BS,other_current_liabilities,652,m,EUR,reported,adidas-AR-FY2025,310,filings-analyst,
+adidas,2025,FY,BS,total_current_liabilities,9094,m,EUR,reported,adidas-AR-FY2025,310,filings-analyst,
+adidas,2025,FY,BS,long_term_borrowings,1996,m,EUR,reported,adidas-AR-FY2025,310,filings-analyst,
+adidas,2025,FY,BS,lease_liabilities_noncurrent,2310,m,EUR,reported,adidas-AR-FY2025,310,filings-analyst,
+adidas,2025,FY,BS,other_noncurrent_financial_liabilities,7,m,EUR,reported,adidas-AR-FY2025,310,filings-analyst,
+adidas,2025,FY,BS,pension_obligations,106,m,EUR,reported,adidas-AR-FY2025,310,filings-analyst,
+adidas,2025,FY,BS,deferred_tax_liabilities,45,m,EUR,reported,adidas-AR-FY2025,310,filings-analyst,
+adidas,2025,FY,BS,other_noncurrent_provisions,436,m,EUR,reported,adidas-AR-FY2025,310,filings-analyst,
+adidas,2025,FY,BS,other_noncurrent_liabilities,143,m,EUR,reported,adidas-AR-FY2025,310,filings-analyst,
+adidas,2025,FY,BS,total_noncurrent_liabilities,5043,m,EUR,reported,adidas-AR-FY2025,310,filings-analyst,
+adidas,2025,FY,BS,share_capital,179,m,EUR,reported,adidas-AR-FY2025,310,filings-analyst,
+adidas,2025,FY,BS,reserves,-161,m,EUR,reported,adidas-AR-FY2025,310,filings-analyst,
+adidas,2025,FY,BS,retained_earnings,5758,m,EUR,reported,adidas-AR-FY2025,310,filings-analyst,
+adidas,2025,FY,BS,equity_attrib,5776,m,EUR,reported,adidas-AR-FY2025,310,filings-analyst,
+adidas,2025,FY,BS,nci_equity,349,m,EUR,reported,adidas-AR-FY2025,310,filings-analyst,
+adidas,2025,FY,BS,total_equity,6125,m,EUR,reported,adidas-AR-FY2025,310,filings-analyst,
+adidas,2025,FY,BS,total_liabilities_and_equity,20262,m,EUR,reported,adidas-AR-FY2025,310,filings-analyst,
+adidas,2025,FY,IS,revenue,24811,m,EUR,reported,adidas-AR-FY2025,311,filings-analyst,
+adidas,2025,FY,IS,cost_of_sales,12006,m,EUR,reported,adidas-AR-FY2025,311,filings-analyst,
+adidas,2025,FY,IS,gross_profit,12804,m,EUR,reported,adidas-AR-FY2025,311,filings-analyst,
+adidas,2025,FY,IS,royalty_commission_income,81,m,EUR,reported,adidas-AR-FY2025,311,filings-analyst,
+adidas,2025,FY,IS,other_operating_income,41,m,EUR,reported,adidas-AR-FY2025,311,filings-analyst,
+adidas,2025,FY,IS,other_operating_expenses,10871,m,EUR,reported,adidas-AR-FY2025,311,filings-analyst,
+adidas,2025,FY,IS,marketing_pos_expenses,3079,m,EUR,reported,adidas-AR-FY2025,311,filings-analyst,
+adidas,2025,FY,IS,distribution_selling_expenses,5877,m,EUR,reported,adidas-AR-FY2025,311,filings-analyst,
+adidas,2025,FY,IS,ga_expenses,1885,m,EUR,reported,adidas-AR-FY2025,311,filings-analyst,
+adidas,2025,FY,IS,sundry_expenses,23,m,EUR,reported,adidas-AR-FY2025,311,filings-analyst,
+adidas,2025,FY,IS,impairment_receivables_net,7,m,EUR,reported,adidas-AR-FY2025,311,filings-analyst,
+adidas,2025,FY,IS,operating_profit,2056,m,EUR,reported,adidas-AR-FY2025,311,filings-analyst,
+adidas,2025,FY,IS,financial_income,74,m,EUR,reported,adidas-AR-FY2025,311,filings-analyst,
+adidas,2025,FY,IS,financial_expenses,310,m,EUR,reported,adidas-AR-FY2025,311,filings-analyst,
+adidas,2025,FY,IS,pretax_income,1820,m,EUR,reported,adidas-AR-FY2025,311,filings-analyst,
+adidas,2025,FY,IS,income_tax_expense,443,m,EUR,reported,adidas-AR-FY2025,311,filings-analyst,
+adidas,2025,FY,IS,net_income_continuing,1377,m,EUR,reported,adidas-AR-FY2025,311,filings-analyst,
+adidas,2025,FY,IS,net_income_discontinued,8,m,EUR,reported,adidas-AR-FY2025,311,filings-analyst,
+adidas,2025,FY,IS,net_income,1385,m,EUR,reported,adidas-AR-FY2025,311,filings-analyst,
+adidas,2025,FY,IS,net_income_attrib,1340,m,EUR,reported,adidas-AR-FY2025,311,filings-analyst,
+adidas,2025,FY,IS,net_income_nci,45,m,EUR,reported,adidas-AR-FY2025,311,filings-analyst,
+adidas,2025,FY,IS,eps_basic_continuing,7.46,units,EUR,reported,adidas-AR-FY2025,311,filings-analyst,EUR per share
+adidas,2025,FY,IS,eps_diluted_continuing,7.46,units,EUR,reported,adidas-AR-FY2025,311,filings-analyst,EUR per share
+adidas,2025,FY,IS,eps_basic,7.51,units,EUR,reported,adidas-AR-FY2025,311,filings-analyst,EUR per share
+adidas,2025,FY,IS,eps_diluted,7.51,units,EUR,reported,adidas-AR-FY2025,311,filings-analyst,EUR per share
+adidas,2025,FY,CF,cf_pretax_income,1820,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,da_and_impairment,1154,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,impairment_reversals,-19,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,cf_interest_income_adj,-58,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,cf_interest_expense_adj,227,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,fx_unrealized_noncash,24,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,loss_on_disposal_fixed_assets,20,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,other_noncash_items,22,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,cf_before_working_capital,3190,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,chg_receivables_other_assets,-562,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,chg_inventories,-1104,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,chg_payables_other_liabilities,-377,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,cf_before_taxes,1147,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,income_taxes_paid,-399,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,hyperinflation_cfo,3,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,cfo,751,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,capex_intangibles,-114,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,capex_ppe,-363,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,proceeds_sale_ppe,4,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,proceeds_disposal_group,100,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,chg_short_term_financial_assets,0,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,chg_investments_lt_assets,-88,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,interest_received,58,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,cfi,-404,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,bond_repayments,-500,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,bond_issuance,498,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,interest_paid,-220,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,lease_repayments,-643,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,dividends_paid,-357,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,dividends_paid_nci,-42,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,treasury_repurchase_sbp,-43,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,treasury_reissue_sbp,39,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,chg_short_term_borrowings,166,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,acquisition_nci,0,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,cff,-1103,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,sum_of_cash_flows,-755,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,fx_effect_on_cash,-82,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,net_change_cash,-838,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,cash_begin,2455,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2025,FY,CF,cash_end,1617,m,EUR,reported,adidas-AR-FY2025,314,filings-analyst,CF: outflows negative as printed
+adidas,2026,H1,BS,cash,1159,m,EUR,reported,adidas-H1-2026,17,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,cash,768,m,EUR,reported,adidas-H1-2026,17,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,trade_receivables,3567,m,EUR,reported,adidas-H1-2026,17,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,trade_receivables,3132,m,EUR,reported,adidas-H1-2026,17,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,other_current_financial_assets,655,m,EUR,reported,adidas-H1-2026,17,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,other_current_financial_assets,761,m,EUR,reported,adidas-H1-2026,17,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,inventories,5969,m,EUR,reported,adidas-H1-2026,17,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,inventories,5261,m,EUR,reported,adidas-H1-2026,17,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,income_tax_receivables,165,m,EUR,reported,adidas-H1-2026,17,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,income_tax_receivables,149,m,EUR,reported,adidas-H1-2026,17,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,other_current_assets,1312,m,EUR,reported,adidas-H1-2026,17,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,other_current_assets,1164,m,EUR,reported,adidas-H1-2026,17,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,total_current_assets,12826,m,EUR,reported,adidas-H1-2026,17,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,total_current_assets,11234,m,EUR,reported,adidas-H1-2026,17,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,ppe,1938,m,EUR,reported,adidas-H1-2026,17,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,ppe,1940,m,EUR,reported,adidas-H1-2026,17,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,right_of_use_assets,2635,m,EUR,reported,adidas-H1-2026,17,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,right_of_use_assets,2578,m,EUR,reported,adidas-H1-2026,17,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,goodwill,1221,m,EUR,reported,adidas-H1-2026,17,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,goodwill,1204,m,EUR,reported,adidas-H1-2026,17,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,other_intangible_assets,436,m,EUR,reported,adidas-H1-2026,17,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,other_intangible_assets,423,m,EUR,reported,adidas-H1-2026,17,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,long_term_financial_assets,278,m,EUR,reported,adidas-H1-2026,17,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,long_term_financial_assets,376,m,EUR,reported,adidas-H1-2026,17,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,other_noncurrent_financial_assets,194,m,EUR,reported,adidas-H1-2026,17,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,other_noncurrent_financial_assets,184,m,EUR,reported,adidas-H1-2026,17,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,deferred_tax_assets,1008,m,EUR,reported,adidas-H1-2026,17,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,deferred_tax_assets,1175,m,EUR,reported,adidas-H1-2026,17,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,other_noncurrent_assets,527,m,EUR,reported,adidas-H1-2026,17,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,other_noncurrent_assets,385,m,EUR,reported,adidas-H1-2026,17,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,total_noncurrent_assets,8238,m,EUR,reported,adidas-H1-2026,17,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,total_noncurrent_assets,8265,m,EUR,reported,adidas-H1-2026,17,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,total_assets,21064,m,EUR,reported,adidas-H1-2026,17,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,total_assets,19499,m,EUR,reported,adidas-H1-2026,17,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,short_term_borrowings,560,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,short_term_borrowings,705,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,trade_payables,2874,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,trade_payables,2742,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,lease_liabilities_current,618,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,lease_liabilities_current,569,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,other_current_financial_liabilities,211,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,other_current_financial_liabilities,419,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,income_tax_liabilities,429,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,income_tax_liabilities,382,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,other_current_provisions,1228,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,other_current_provisions,1226,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,accrued_liabilities_current,2559,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,accrued_liabilities_current,2252,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,other_current_liabilities,739,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,other_current_liabilities,666,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,total_current_liabilities,9219,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,total_current_liabilities,8961,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,long_term_borrowings,2489,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,long_term_borrowings,1907,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,lease_liabilities_noncurrent,2311,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,lease_liabilities_noncurrent,2295,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,other_noncurrent_financial_liabilities,3,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,other_noncurrent_financial_liabilities,69,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,pension_obligations,84,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,pension_obligations,105,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,deferred_tax_liabilities,39,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,deferred_tax_liabilities,98,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,other_noncurrent_provisions,437,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,other_noncurrent_provisions,365,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,other_noncurrent_liabilities,131,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,other_noncurrent_liabilities,145,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,total_noncurrent_liabilities,5494,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,total_noncurrent_liabilities,4984,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,share_capital,175,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,share_capital,179,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,reserves,227,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,reserves,-199,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,retained_earnings,5554,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,retained_earnings,5216,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,equity_attrib,5956,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,equity_attrib,5196,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,nci_equity,395,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,nci_equity,359,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,total_equity,6351,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,total_equity,5554,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,BS,total_liabilities_and_equity,21064,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2026
+adidas,2025,H1,BS,total_liabilities_and_equity,19499,m,EUR,reported,adidas-H1-2026,18,filings-analyst,at 30 Jun 2025 (comparative)
+adidas,2026,H1,IS,revenue,13335,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,H1,IS,revenue,12105,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,Q2,IS,revenue,6743,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,Q2,IS,revenue,5952,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,H1,IS,cost_of_sales,6427,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,H1,IS,cost_of_sales,5823,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,Q2,IS,cost_of_sales,3203,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,Q2,IS,cost_of_sales,2875,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,H1,IS,gross_profit,6909,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,H1,IS,gross_profit,6282,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,Q2,IS,gross_profit,3540,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,Q2,IS,gross_profit,3077,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,H1,IS,royalty_commission_income,34,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,H1,IS,royalty_commission_income,37,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,Q2,IS,royalty_commission_income,16,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,Q2,IS,royalty_commission_income,18,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,H1,IS,other_operating_income,2,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,H1,IS,other_operating_income,2,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,Q2,IS,other_operating_income,1,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,Q2,IS,other_operating_income,1,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,H1,IS,other_operating_expenses,5666,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,H1,IS,other_operating_expenses,5165,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,Q2,IS,other_operating_expenses,2983,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,Q2,IS,other_operating_expenses,2549,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,H1,IS,marketing_pos_expenses,1680,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,H1,IS,marketing_pos_expenses,1458,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,Q2,IS,marketing_pos_expenses,924,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,Q2,IS,marketing_pos_expenses,712,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,H1,IS,operating_overhead_expenses,3986,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,H1,IS,operating_overhead_expenses,3707,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,Q2,IS,operating_overhead_expenses,2059,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,Q2,IS,operating_overhead_expenses,1837,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,H1,IS,operating_profit,1279,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,H1,IS,operating_profit,1156,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,Q2,IS,operating_profit,574,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,Q2,IS,operating_profit,546,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,H1,IS,financial_income,25,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,H1,IS,financial_income,43,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,Q2,IS,financial_income,14,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,Q2,IS,financial_income,9,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,H1,IS,financial_expenses,128,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,H1,IS,financial_expenses,126,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,Q2,IS,financial_expenses,58,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,Q2,IS,financial_expenses,67,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,H1,IS,pretax_income,1176,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,H1,IS,pretax_income,1073,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,Q2,IS,pretax_income,530,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,Q2,IS,pretax_income,488,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,H1,IS,income_tax_expense,294,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,H1,IS,income_tax_expense,262,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,Q2,IS,income_tax_expense,133,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,Q2,IS,income_tax_expense,114,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,H1,IS,net_income_continuing,882,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,H1,IS,net_income_continuing,811,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,Q2,IS,net_income_continuing,398,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,Q2,IS,net_income_continuing,375,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,H1,IS,net_income_discontinued,-11,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,H1,IS,net_income_discontinued,-1,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,Q2,IS,net_income_discontinued,-14,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,Q2,IS,net_income_discontinued,6,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,H1,IS,net_income,871,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,H1,IS,net_income,810,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,Q2,IS,net_income,384,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,Q2,IS,net_income,381,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,H1,IS,net_income_attrib,837,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,H1,IS,net_income_attrib,798,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,Q2,IS,net_income_attrib,355,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,Q2,IS,net_income_attrib,369,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,H1,IS,net_income_nci,34,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,H1,IS,net_income_nci,12,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,Q2,IS,net_income_nci,29,m,EUR,reported,adidas-H1-2026,19,filings-analyst,
+adidas,2025,Q2,IS,net_income_nci,11,m,EUR,reported,adidas-H1-2026,19,filings-analyst,comparative
+adidas,2026,H1,IS,eps_basic_continuing,4.81,units,EUR,reported,adidas-H1-2026,19,filings-analyst,EUR per share
+adidas,2025,H1,IS,eps_basic_continuing,4.47,units,EUR,reported,adidas-H1-2026,19,filings-analyst,EUR per share; comparative
+adidas,2026,Q2,IS,eps_basic_continuing,2.1,units,EUR,reported,adidas-H1-2026,19,filings-analyst,EUR per share
+adidas,2025,Q2,IS,eps_basic_continuing,2.03,units,EUR,reported,adidas-H1-2026,19,filings-analyst,EUR per share; comparative
+adidas,2026,H1,IS,eps_diluted_continuing,4.81,units,EUR,reported,adidas-H1-2026,19,filings-analyst,EUR per share
+adidas,2025,H1,IS,eps_diluted_continuing,4.47,units,EUR,reported,adidas-H1-2026,19,filings-analyst,EUR per share; comparative
+adidas,2026,Q2,IS,eps_diluted_continuing,2.1,units,EUR,reported,adidas-H1-2026,19,filings-analyst,EUR per share
+adidas,2025,Q2,IS,eps_diluted_continuing,2.03,units,EUR,reported,adidas-H1-2026,19,filings-analyst,EUR per share; comparative
+adidas,2026,H1,IS,eps_basic,4.75,units,EUR,reported,adidas-H1-2026,19,filings-analyst,EUR per share
+adidas,2025,H1,IS,eps_basic,4.47,units,EUR,reported,adidas-H1-2026,19,filings-analyst,EUR per share; comparative
+adidas,2026,Q2,IS,eps_basic,2.02,units,EUR,reported,adidas-H1-2026,19,filings-analyst,EUR per share
+adidas,2025,Q2,IS,eps_basic,2.07,units,EUR,reported,adidas-H1-2026,19,filings-analyst,EUR per share; comparative
+adidas,2026,H1,IS,eps_diluted,4.75,units,EUR,reported,adidas-H1-2026,19,filings-analyst,EUR per share
+adidas,2025,H1,IS,eps_diluted,4.47,units,EUR,reported,adidas-H1-2026,19,filings-analyst,EUR per share; comparative
+adidas,2026,Q2,IS,eps_diluted,2.02,units,EUR,reported,adidas-H1-2026,19,filings-analyst,EUR per share
+adidas,2025,Q2,IS,eps_diluted,2.07,units,EUR,reported,adidas-H1-2026,19,filings-analyst,EUR per share; comparative
+adidas,2026,H1,CF,cf_pretax_income,1176,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,cf_pretax_income,1073,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,da_and_impairment,568,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,da_and_impairment,560,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,impairment_reversals,-1,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,impairment_reversals,-11,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,cf_interest_income_adj,-22,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,cf_interest_income_adj,-32,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,cf_interest_expense_adj,119,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,cf_interest_expense_adj,111,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,fx_unrealized_noncash,65,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,fx_unrealized_noncash,-31,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,loss_on_disposal_fixed_assets,2,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,loss_on_disposal_fixed_assets,14,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,other_noncash_items,-2,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,other_noncash_items,7,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,cf_before_working_capital,1905,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,cf_before_working_capital,1692,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,chg_receivables_other_assets,-1162,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,chg_receivables_other_assets,-1179,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,chg_inventories,-49,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,chg_inventories,-520,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,chg_payables_other_liabilities,80,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,chg_payables_other_liabilities,-740,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,cf_before_taxes,774,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,cf_before_taxes,-747,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,income_taxes_paid,-163,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,income_taxes_paid,-190,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,hyperinflation_cfo,33,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,hyperinflation_cfo,21,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,cfo,644,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,cfo,-916,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,capex_intangibles,-39,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,capex_intangibles,-48,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,capex_ppe,-132,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,capex_ppe,-123,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,proceeds_sale_ppe,1,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,proceeds_sale_ppe,0,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,proceeds_disposal_group,0,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,proceeds_disposal_group,100,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,chg_investments_lt_assets,74,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,chg_investments_lt_assets,-21,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,interest_received,22,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,interest_received,32,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,cfi,-74,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,cfi,-60,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,bond_issuance,498,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,bond_issuance,0,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,interest_paid,-92,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,interest_paid,-88,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,lease_repayments,-339,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,lease_repayments,-329,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,dividends_paid,-491,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,dividends_paid,-357,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,share_buyback,-525,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,share_buyback,0,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,treasury_repurchase_sbp,-14,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,treasury_repurchase_sbp,-14,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,treasury_reissue_sbp,12,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,treasury_reissue_sbp,12,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,chg_short_term_borrowings,-99,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,chg_short_term_borrowings,133,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,cff,-1049,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,cff,-643,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,sum_of_cash_flows,-480,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,sum_of_cash_flows,-1619,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,fx_effect_on_cash,22,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,fx_effect_on_cash,-68,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,net_change_cash,-458,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,net_change_cash,-1687,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,cash_begin,1617,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,cash_begin,2455,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,H1,CF,cash_end,1159,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed
+adidas,2025,H1,CF,cash_end,768,m,EUR,reported,adidas-H1-2026,22,filings-analyst,CF: outflows negative as printed; comparative
+adidas,2026,Q3,IS,revenue,7252,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,
+adidas,2025,Q3,IS,revenue,6630,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,comparative
+adidas,2026,Q3,IS,cost_of_sales,3311,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,
+adidas,2025,Q3,IS,cost_of_sales,3195,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,comparative
+adidas,2026,Q3,IS,gross_profit,3941,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,
+adidas,2025,Q3,IS,gross_profit,3435,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,comparative
+adidas,2026,Q3,IS,royalty_commission_income,18,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,
+adidas,2025,Q3,IS,royalty_commission_income,24,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,comparative
+adidas,2026,Q3,IS,other_operating_income,1,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,
+adidas,2025,Q3,IS,other_operating_income,18,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,comparative
+adidas,2026,Q3,IS,other_operating_expenses,2952,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,
+adidas,2025,Q3,IS,other_operating_expenses,2740,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,comparative
+adidas,2026,Q3,IS,marketing_pos_expenses,833,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,
+adidas,2025,Q3,IS,marketing_pos_expenses,798,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,comparative
+adidas,2026,Q3,IS,operating_overhead_expenses,2118,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,
+adidas,2025,Q3,IS,operating_overhead_expenses,1943,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,comparative
+adidas,2026,Q3,IS,operating_profit,1008,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,
+adidas,2025,Q3,IS,operating_profit,736,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,comparative
+adidas,2026,Q3,IS,financial_income,20,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,
+adidas,2025,Q3,IS,financial_income,12,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,comparative
+adidas,2026,Q3,IS,financial_expenses,80,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,
+adidas,2025,Q3,IS,financial_expenses,98,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,comparative
+adidas,2026,Q3,IS,pretax_income,948,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,
+adidas,2025,Q3,IS,pretax_income,650,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,comparative
+adidas,2026,Q3,IS,income_tax_expense,237,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,
+adidas,2025,Q3,IS,income_tax_expense,169,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,comparative
+adidas,2026,Q3,IS,net_income_continuing,711,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,
+adidas,2025,Q3,IS,net_income_continuing,482,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,comparative
+adidas,2026,Q3,IS,net_income_discontinued,4,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,
+adidas,2025,Q3,IS,net_income_discontinued,3,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,comparative
+adidas,2026,Q3,IS,net_income,715,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,
+adidas,2025,Q3,IS,net_income,485,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,comparative
+adidas,2026,Q3,IS,net_income_attrib,706,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,
+adidas,2025,Q3,IS,net_income_attrib,461,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,comparative
+adidas,2026,Q3,IS,net_income_nci,9,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,
+adidas,2025,Q3,IS,net_income_nci,23,m,EUR,reported,adidas-Q3-2026,10,filings-analyst,comparative
+adidas,2026,Q3,IS,eps_basic_continuing,4.06,units,EUR,reported,adidas-Q3-2026,10,filings-analyst,EUR per share
+adidas,2025,Q3,IS,eps_basic_continuing,2.57,units,EUR,reported,adidas-Q3-2026,10,filings-analyst,EUR per share; comparative
+adidas,2026,Q3,IS,eps_diluted_continuing,4.06,units,EUR,reported,adidas-Q3-2026,10,filings-analyst,EUR per share
+adidas,2025,Q3,IS,eps_diluted_continuing,2.57,units,EUR,reported,adidas-Q3-2026,10,filings-analyst,EUR per share; comparative
+adidas,2026,Q3,IS,eps_basic,4.08,units,EUR,reported,adidas-Q3-2026,10,filings-analyst,EUR per share
+adidas,2025,Q3,IS,eps_basic,2.58,units,EUR,reported,adidas-Q3-2026,10,filings-analyst,EUR per share; comparative
+adidas,2026,Q3,IS,eps_diluted,4.08,units,EUR,reported,adidas-Q3-2026,10,filings-analyst,EUR per share
+adidas,2025,Q3,IS,eps_diluted,2.58,units,EUR,reported,adidas-Q3-2026,10,filings-analyst,EUR per share; comparative
+adidas,2026,9M,IS,revenue,20587,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,
+adidas,2025,9M,IS,revenue,18735,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,comparative
+adidas,2026,9M,IS,cost_of_sales,9738,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,
+adidas,2025,9M,IS,cost_of_sales,9018,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,comparative
+adidas,2026,9M,IS,gross_profit,10850,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,
+adidas,2025,9M,IS,gross_profit,9717,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,comparative
+adidas,2026,9M,IS,royalty_commission_income,53,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,
+adidas,2025,9M,IS,royalty_commission_income,61,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,comparative
+adidas,2026,9M,IS,other_operating_income,3,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,
+adidas,2025,9M,IS,other_operating_income,19,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,comparative
+adidas,2026,9M,IS,other_operating_expenses,8618,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,
+adidas,2025,9M,IS,other_operating_expenses,7905,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,comparative
+adidas,2026,9M,IS,marketing_pos_expenses,2513,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,
+adidas,2025,9M,IS,marketing_pos_expenses,2255,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,comparative
+adidas,2026,9M,IS,operating_overhead_expenses,6104,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,
+adidas,2025,9M,IS,operating_overhead_expenses,5650,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,comparative
+adidas,2026,9M,IS,operating_profit,2287,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,
+adidas,2025,9M,IS,operating_profit,1892,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,comparative
+adidas,2026,9M,IS,financial_income,45,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,
+adidas,2025,9M,IS,financial_income,55,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,comparative
+adidas,2026,9M,IS,financial_expenses,209,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,
+adidas,2025,9M,IS,financial_expenses,223,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,comparative
+adidas,2026,9M,IS,pretax_income,2124,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,
+adidas,2025,9M,IS,pretax_income,1724,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,comparative
+adidas,2026,9M,IS,income_tax_expense,531,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,
+adidas,2025,9M,IS,income_tax_expense,431,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,comparative
+adidas,2026,9M,IS,net_income_continuing,1593,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,
+adidas,2025,9M,IS,net_income_continuing,1293,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,comparative
+adidas,2026,9M,IS,net_income_discontinued,-7,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,
+adidas,2025,9M,IS,net_income_discontinued,2,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,comparative
+adidas,2026,9M,IS,net_income,1586,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,
+adidas,2025,9M,IS,net_income,1295,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,comparative
+adidas,2026,9M,IS,net_income_attrib,1543,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,
+adidas,2025,9M,IS,net_income_attrib,1259,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,comparative
+adidas,2026,9M,IS,net_income_nci,43,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,
+adidas,2025,9M,IS,net_income_nci,36,m,EUR,reported,adidas-Q3-2026,12,filings-analyst,comparative
+adidas,2026,9M,IS,eps_basic_continuing,8.85,units,EUR,reported,adidas-Q3-2026,12,filings-analyst,EUR per share
+adidas,2025,9M,IS,eps_basic_continuing,7.04,units,EUR,reported,adidas-Q3-2026,12,filings-analyst,EUR per share; comparative
+adidas,2026,9M,IS,eps_diluted_continuing,8.85,units,EUR,reported,adidas-Q3-2026,12,filings-analyst,EUR per share
+adidas,2025,9M,IS,eps_diluted_continuing,7.04,units,EUR,reported,adidas-Q3-2026,12,filings-analyst,EUR per share; comparative
+adidas,2026,9M,IS,eps_basic,8.81,units,EUR,reported,adidas-Q3-2026,12,filings-analyst,EUR per share
+adidas,2025,9M,IS,eps_basic,7.05,units,EUR,reported,adidas-Q3-2026,12,filings-analyst,EUR per share; comparative
+adidas,2026,9M,IS,eps_diluted,8.81,units,EUR,reported,adidas-Q3-2026,12,filings-analyst,EUR per share
+adidas,2025,9M,IS,eps_diluted,7.05,units,EUR,reported,adidas-Q3-2026,12,filings-analyst,EUR per share; comparative
+adidas,2026,Q3,BS,cash,1651,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,cash,1030,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,trade_receivables,3661,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,trade_receivables,3428,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,other_current_financial_assets,676,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,other_current_financial_assets,669,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,inventories,5739,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,inventories,5471,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,income_tax_receivables,200,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,income_tax_receivables,213,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,other_current_assets,1264,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,other_current_assets,1155,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,total_current_assets,13190,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,total_current_assets,11967,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,ppe,1941,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,ppe,1926,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,right_of_use_assets,2679,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,right_of_use_assets,2585,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,goodwill,1223,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,goodwill,1203,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,other_intangible_assets,425,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,other_intangible_assets,430,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,long_term_financial_assets,297,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,long_term_financial_assets,360,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,other_noncurrent_financial_assets,197,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,other_noncurrent_financial_assets,185,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,deferred_tax_assets,987,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,deferred_tax_assets,1080,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,other_noncurrent_assets,507,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,other_noncurrent_assets,411,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,total_noncurrent_assets,8257,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,total_noncurrent_assets,8181,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,total_assets,21447,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,total_assets,20147,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,short_term_borrowings,590,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,short_term_borrowings,656,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,trade_payables,2717,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,trade_payables,2720,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,lease_liabilities_current,623,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,lease_liabilities_current,581,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,other_current_financial_liabilities,191,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,other_current_financial_liabilities,364,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,income_tax_liabilities,595,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,income_tax_liabilities,421,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,other_current_provisions,1191,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,other_current_provisions,1250,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,accrued_liabilities_current,2665,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,accrued_liabilities_current,2484,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,other_current_liabilities,727,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,other_current_liabilities,657,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,total_current_liabilities,9299,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,total_current_liabilities,9133,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,long_term_borrowings,2489,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,long_term_borrowings,1902,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,lease_liabilities_noncurrent,2282,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,lease_liabilities_noncurrent,2290,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,other_noncurrent_financial_liabilities,13,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,other_noncurrent_financial_liabilities,17,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,pension_obligations,68,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,pension_obligations,103,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,deferred_tax_liabilities,39,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,deferred_tax_liabilities,94,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,other_noncurrent_provisions,466,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,other_noncurrent_provisions,374,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,other_noncurrent_liabilities,132,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,other_noncurrent_liabilities,154,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,total_noncurrent_liabilities,5489,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,total_noncurrent_liabilities,4935,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,share_capital,172,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,share_capital,179,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,reserves,275,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,reserves,-157,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,retained_earnings,5807,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,retained_earnings,5677,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,equity_attrib,6255,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,equity_attrib,5699,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,nci_equity,405,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,nci_equity,381,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,total_equity,6660,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,total_equity,6079,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2026,Q3,BS,total_liabilities_and_equity,21447,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2026
+adidas,2025,Q3,BS,total_liabilities_and_equity,20147,m,EUR,reported,adidas-Q3-2026,14,filings-analyst,at 30 Sep 2025 (comparative)
+adidas,2021,FY,SEG,seg_revenue_emea,7760,m,EUR,reported,adidas-AR-FY2021,301,filings-analyst,segment structure 2021-23: EMEA/NA/GC/APAC/LatAm
+adidas,2021,FY,SEG,seg_operating_profit_emea,1658,m,EUR,reported,adidas-AR-FY2021,301,filings-analyst,
+adidas,2021,FY,SEG,seg_revenue_north_america,5105,m,EUR,reported,adidas-AR-FY2021,301,filings-analyst,segment structure 2021-23: EMEA/NA/GC/APAC/LatAm
+adidas,2021,FY,SEG,seg_operating_profit_north_america,960,m,EUR,reported,adidas-AR-FY2021,301,filings-analyst,
+adidas,2021,FY,SEG,seg_revenue_greater_china,4597,m,EUR,reported,adidas-AR-FY2021,301,filings-analyst,segment structure 2021-23: EMEA/NA/GC/APAC/LatAm
+adidas,2021,FY,SEG,seg_operating_profit_greater_china,1194,m,EUR,reported,adidas-AR-FY2021,301,filings-analyst,
+adidas,2021,FY,SEG,seg_revenue_asia_pacific,2180,m,EUR,reported,adidas-AR-FY2021,301,filings-analyst,segment structure 2021-23: EMEA/NA/GC/APAC/LatAm
+adidas,2021,FY,SEG,seg_operating_profit_asia_pacific,457,m,EUR,reported,adidas-AR-FY2021,301,filings-analyst,
+adidas,2021,FY,SEG,seg_revenue_latin_america,1446,m,EUR,reported,adidas-AR-FY2021,301,filings-analyst,segment structure 2021-23: EMEA/NA/GC/APAC/LatAm
+adidas,2021,FY,SEG,seg_operating_profit_latin_america,265,m,EUR,reported,adidas-AR-FY2021,301,filings-analyst,
+adidas,2021,FY,SEG,seg_revenue_other_businesses,145,m,EUR,reported,adidas-AR-FY2021,301,filings-analyst,segment structure 2021-23: EMEA/NA/GC/APAC/LatAm
+adidas,2021,FY,SEG,seg_operating_profit_other_businesses,28,m,EUR,reported,adidas-AR-FY2021,301,filings-analyst,
+adidas,2022,FY,SEG,seg_revenue_emea,8550,m,EUR,reported,adidas-AR-FY2022,275,filings-analyst,
+adidas,2022,FY,SEG,seg_operating_profit_emea,1678,m,EUR,reported,adidas-AR-FY2022,275,filings-analyst,
+adidas,2022,FY,SEG,seg_revenue_north_america,6398,m,EUR,reported,adidas-AR-FY2022,275,filings-analyst,
+adidas,2022,FY,SEG,seg_operating_profit_north_america,989,m,EUR,reported,adidas-AR-FY2022,275,filings-analyst,
+adidas,2022,FY,SEG,seg_revenue_greater_china,3179,m,EUR,reported,adidas-AR-FY2022,275,filings-analyst,
+adidas,2022,FY,SEG,seg_operating_profit_greater_china,322,m,EUR,reported,adidas-AR-FY2022,275,filings-analyst,
+adidas,2022,FY,SEG,seg_revenue_asia_pacific,2241,m,EUR,reported,adidas-AR-FY2022,275,filings-analyst,
+adidas,2022,FY,SEG,seg_operating_profit_asia_pacific,486,m,EUR,reported,adidas-AR-FY2022,275,filings-analyst,
+adidas,2022,FY,SEG,seg_revenue_latin_america,2110,m,EUR,reported,adidas-AR-FY2022,275,filings-analyst,
+adidas,2022,FY,SEG,seg_operating_profit_latin_america,474,m,EUR,reported,adidas-AR-FY2022,275,filings-analyst,
+adidas,2022,FY,SEG,seg_revenue_other_businesses,150,m,EUR,reported,adidas-AR-FY2022,275,filings-analyst,
+adidas,2022,FY,SEG,seg_operating_profit_other_businesses,27,m,EUR,reported,adidas-AR-FY2022,275,filings-analyst,
+adidas,2023,FY,SEG,seg_revenue_emea,8235,m,EUR,reported,adidas-AR-FY2023,274,filings-analyst,
+adidas,2023,FY,SEG,seg_operating_profit_emea,1280,m,EUR,reported,adidas-AR-FY2023,274,filings-analyst,
+adidas,2023,FY,SEG,seg_revenue_north_america,5219,m,EUR,reported,adidas-AR-FY2023,274,filings-analyst,
+adidas,2023,FY,SEG,seg_operating_profit_north_america,273,m,EUR,reported,adidas-AR-FY2023,274,filings-analyst,
+adidas,2023,FY,SEG,seg_revenue_greater_china,3190,m,EUR,reported,adidas-AR-FY2023,274,filings-analyst,
+adidas,2023,FY,SEG,seg_operating_profit_greater_china,553,m,EUR,reported,adidas-AR-FY2023,274,filings-analyst,
+adidas,2023,FY,SEG,seg_revenue_asia_pacific,2254,m,EUR,reported,adidas-AR-FY2023,274,filings-analyst,
+adidas,2023,FY,SEG,seg_operating_profit_asia_pacific,472,m,EUR,reported,adidas-AR-FY2023,274,filings-analyst,
+adidas,2023,FY,SEG,seg_revenue_latin_america,2291,m,EUR,reported,adidas-AR-FY2023,274,filings-analyst,
+adidas,2023,FY,SEG,seg_operating_profit_latin_america,482,m,EUR,reported,adidas-AR-FY2023,274,filings-analyst,
+adidas,2023,FY,SEG,seg_revenue_other_businesses,155,m,EUR,reported,adidas-AR-FY2023,274,filings-analyst,
+adidas,2023,FY,SEG,seg_operating_profit_other_businesses,36,m,EUR,reported,adidas-AR-FY2023,274,filings-analyst,
+adidas,2022,FY,SEG,seg_revenue_north_america,6404,m,EUR,restated,adidas-AR-FY2023,274,filings-analyst,"FY2023 AR comparative; differs from FY2022 AR (6,398); hyperinflation-related reallocation"
+adidas,2022,FY,SEG,seg_revenue_latin_america,2104,m,EUR,restated,adidas-AR-FY2023,274,filings-analyst,"FY2023 AR comparative; FY2022 AR showed 2,110"
+adidas,2024,FY,SEG,seg_revenue_europe,7551,m,EUR,reported,adidas-AR-FY2024,444,filings-analyst,new segment structure from 1 Jan 2024
+adidas,2024,FY,SEG,seg_gross_profit_europe,3795,m,EUR,reported,adidas-AR-FY2024,444,filings-analyst,
+adidas,2024,FY,SEG,seg_operating_profit_europe,1485,m,EUR,reported,adidas-AR-FY2024,444,filings-analyst,
+adidas,2024,FY,SEG,seg_revenue_north_america,5128,m,EUR,reported,adidas-AR-FY2024,444,filings-analyst,new segment structure from 1 Jan 2024
+adidas,2024,FY,SEG,seg_gross_profit_north_america,2210,m,EUR,reported,adidas-AR-FY2024,444,filings-analyst,
+adidas,2024,FY,SEG,seg_operating_profit_north_america,480,m,EUR,reported,adidas-AR-FY2024,444,filings-analyst,
+adidas,2024,FY,SEG,seg_revenue_greater_china,3459,m,EUR,reported,adidas-AR-FY2024,444,filings-analyst,new segment structure from 1 Jan 2024
+adidas,2024,FY,SEG,seg_gross_profit_greater_china,1717,m,EUR,reported,adidas-AR-FY2024,444,filings-analyst,
+adidas,2024,FY,SEG,seg_operating_profit_greater_china,714,m,EUR,reported,adidas-AR-FY2024,444,filings-analyst,
+adidas,2024,FY,SEG,seg_revenue_emerging_markets,3310,m,EUR,reported,adidas-AR-FY2024,444,filings-analyst,new segment structure from 1 Jan 2024
+adidas,2024,FY,SEG,seg_gross_profit_emerging_markets,1698,m,EUR,reported,adidas-AR-FY2024,444,filings-analyst,
+adidas,2024,FY,SEG,seg_operating_profit_emerging_markets,738,m,EUR,reported,adidas-AR-FY2024,444,filings-analyst,
+adidas,2024,FY,SEG,seg_revenue_latin_america,2772,m,EUR,reported,adidas-AR-FY2024,444,filings-analyst,new segment structure from 1 Jan 2024
+adidas,2024,FY,SEG,seg_gross_profit_latin_america,1329,m,EUR,reported,adidas-AR-FY2024,444,filings-analyst,
+adidas,2024,FY,SEG,seg_operating_profit_latin_america,614,m,EUR,reported,adidas-AR-FY2024,444,filings-analyst,
+adidas,2024,FY,SEG,seg_revenue_japan_south_korea,1339,m,EUR,reported,adidas-AR-FY2024,444,filings-analyst,new segment structure from 1 Jan 2024
+adidas,2024,FY,SEG,seg_gross_profit_japan_south_korea,711,m,EUR,reported,adidas-AR-FY2024,444,filings-analyst,
+adidas,2024,FY,SEG,seg_operating_profit_japan_south_korea,295,m,EUR,reported,adidas-AR-FY2024,444,filings-analyst,
+adidas,2024,FY,SEG,seg_revenue_other_businesses,104,m,EUR,reported,adidas-AR-FY2024,444,filings-analyst,new segment structure from 1 Jan 2024
+adidas,2024,FY,SEG,seg_gross_profit_other_businesses,61,m,EUR,reported,adidas-AR-FY2024,444,filings-analyst,
+adidas,2024,FY,SEG,seg_operating_profit_other_businesses,30,m,EUR,reported,adidas-AR-FY2024,444,filings-analyst,
+adidas,2023,FY,SEG,seg_revenue_europe,6302,m,EUR,restated,adidas-AR-FY2024,444,filings-analyst,FY2024 AR comparative recast to new 2024 segment structure
+adidas,2023,FY,SEG,seg_gross_profit_europe,2896,m,EUR,restated,adidas-AR-FY2024,444,filings-analyst,FY2024 AR comparative recast to new segment structure
+adidas,2023,FY,SEG,seg_operating_profit_europe,852,m,EUR,restated,adidas-AR-FY2024,444,filings-analyst,FY2024 AR comparative recast to new segment structure
+adidas,2023,FY,SEG,seg_revenue_north_america,5219,m,EUR,restated,adidas-AR-FY2024,444,filings-analyst,FY2024 AR comparative recast to new 2024 segment structure
+adidas,2023,FY,SEG,seg_gross_profit_north_america,2094,m,EUR,restated,adidas-AR-FY2024,444,filings-analyst,FY2024 AR comparative recast to new segment structure
+adidas,2023,FY,SEG,seg_operating_profit_north_america,261,m,EUR,restated,adidas-AR-FY2024,444,filings-analyst,FY2024 AR comparative recast to new segment structure
+adidas,2023,FY,SEG,seg_revenue_greater_china,3190,m,EUR,restated,adidas-AR-FY2024,444,filings-analyst,FY2024 AR comparative recast to new 2024 segment structure
+adidas,2023,FY,SEG,seg_gross_profit_greater_china,1554,m,EUR,restated,adidas-AR-FY2024,444,filings-analyst,FY2024 AR comparative recast to new segment structure
+adidas,2023,FY,SEG,seg_operating_profit_greater_china,553,m,EUR,restated,adidas-AR-FY2024,444,filings-analyst,FY2024 AR comparative recast to new segment structure
+adidas,2023,FY,SEG,seg_revenue_emerging_markets,2850,m,EUR,restated,adidas-AR-FY2024,444,filings-analyst,FY2024 AR comparative recast to new 2024 segment structure
+adidas,2023,FY,SEG,seg_gross_profit_emerging_markets,1425,m,EUR,restated,adidas-AR-FY2024,444,filings-analyst,FY2024 AR comparative recast to new segment structure
+adidas,2023,FY,SEG,seg_operating_profit_emerging_markets,626,m,EUR,restated,adidas-AR-FY2024,444,filings-analyst,FY2024 AR comparative recast to new segment structure
+adidas,2023,FY,SEG,seg_revenue_latin_america,2291,m,EUR,restated,adidas-AR-FY2024,444,filings-analyst,FY2024 AR comparative recast to new 2024 segment structure
+adidas,2023,FY,SEG,seg_gross_profit_latin_america,1046,m,EUR,restated,adidas-AR-FY2024,444,filings-analyst,FY2024 AR comparative recast to new segment structure
+adidas,2023,FY,SEG,seg_operating_profit_latin_america,482,m,EUR,restated,adidas-AR-FY2024,444,filings-analyst,FY2024 AR comparative recast to new segment structure
+adidas,2023,FY,SEG,seg_revenue_japan_south_korea,1293,m,EUR,restated,adidas-AR-FY2024,444,filings-analyst,FY2024 AR comparative recast to new 2024 segment structure
+adidas,2023,FY,SEG,seg_gross_profit_japan_south_korea,679,m,EUR,restated,adidas-AR-FY2024,444,filings-analyst,FY2024 AR comparative recast to new segment structure
+adidas,2023,FY,SEG,seg_operating_profit_japan_south_korea,268,m,EUR,restated,adidas-AR-FY2024,444,filings-analyst,FY2024 AR comparative recast to new segment structure
+adidas,2023,FY,SEG,seg_revenue_other_businesses,199,m,EUR,restated,adidas-AR-FY2024,444,filings-analyst,FY2024 AR comparative recast to new 2024 segment structure
+adidas,2023,FY,SEG,seg_gross_profit_other_businesses,93,m,EUR,restated,adidas-AR-FY2024,444,filings-analyst,FY2024 AR comparative recast to new segment structure
+adidas,2023,FY,SEG,seg_operating_profit_other_businesses,54,m,EUR,restated,adidas-AR-FY2024,444,filings-analyst,FY2024 AR comparative recast to new segment structure
+adidas,2025,FY,SEG,seg_revenue_europe,8136,m,EUR,reported,adidas-AR-FY2025,394,filings-analyst,
+adidas,2025,FY,SEG,seg_gross_profit_europe,4195,m,EUR,reported,adidas-AR-FY2025,394,filings-analyst,
+adidas,2025,FY,SEG,seg_operating_profit_europe,1692,m,EUR,reported,adidas-AR-FY2025,394,filings-analyst,
+adidas,2025,FY,SEG,seg_revenue_north_america,5087,m,EUR,reported,adidas-AR-FY2025,394,filings-analyst,
+adidas,2025,FY,SEG,seg_gross_profit_north_america,2312,m,EUR,reported,adidas-AR-FY2025,394,filings-analyst,
+adidas,2025,FY,SEG,seg_operating_profit_north_america,544,m,EUR,reported,adidas-AR-FY2025,394,filings-analyst,
+adidas,2025,FY,SEG,seg_revenue_greater_china,3623,m,EUR,reported,adidas-AR-FY2025,394,filings-analyst,
+adidas,2025,FY,SEG,seg_gross_profit_greater_china,1904,m,EUR,reported,adidas-AR-FY2025,394,filings-analyst,
+adidas,2025,FY,SEG,seg_operating_profit_greater_china,802,m,EUR,reported,adidas-AR-FY2025,394,filings-analyst,
+adidas,2025,FY,SEG,seg_revenue_emerging_markets,3510,m,EUR,reported,adidas-AR-FY2025,394,filings-analyst,
+adidas,2025,FY,SEG,seg_gross_profit_emerging_markets,1784,m,EUR,reported,adidas-AR-FY2025,394,filings-analyst,
+adidas,2025,FY,SEG,seg_operating_profit_emerging_markets,701,m,EUR,reported,adidas-AR-FY2025,394,filings-analyst,
+adidas,2025,FY,SEG,seg_revenue_latin_america,2926,m,EUR,reported,adidas-AR-FY2025,394,filings-analyst,
+adidas,2025,FY,SEG,seg_gross_profit_latin_america,1391,m,EUR,reported,adidas-AR-FY2025,394,filings-analyst,
+adidas,2025,FY,SEG,seg_operating_profit_latin_america,609,m,EUR,reported,adidas-AR-FY2025,394,filings-analyst,
+adidas,2025,FY,SEG,seg_revenue_japan_south_korea,1406,m,EUR,reported,adidas-AR-FY2025,394,filings-analyst,
+adidas,2025,FY,SEG,seg_gross_profit_japan_south_korea,740,m,EUR,reported,adidas-AR-FY2025,394,filings-analyst,
+adidas,2025,FY,SEG,seg_operating_profit_japan_south_korea,305,m,EUR,reported,adidas-AR-FY2025,394,filings-analyst,
+adidas,2025,FY,SEG,seg_revenue_other_businesses,72,m,EUR,reported,adidas-AR-FY2025,394,filings-analyst,
+adidas,2025,FY,SEG,seg_gross_profit_other_businesses,36,m,EUR,reported,adidas-AR-FY2025,394,filings-analyst,
+adidas,2025,FY,SEG,seg_operating_profit_other_businesses,16,m,EUR,reported,adidas-AR-FY2025,394,filings-analyst,
+adidas,2024,FY,SEG,seg_revenue_other_businesses,93,m,EUR,restated,adidas-AR-FY2025,394,filings-analyst,FY2025 AR comparative; reclassification to Other Businesses
+adidas,2024,FY,SEG,seg_gross_profit_other_businesses,46,m,EUR,restated,adidas-AR-FY2025,394,filings-analyst,FY2025 AR comparative; reclassification to Other Businesses
+adidas,2024,FY,SEG,seg_operating_profit_other_businesses,14,m,EUR,restated,adidas-AR-FY2025,394,filings-analyst,FY2025 AR comparative; reclassification to Other Businesses
+adidas,2021,FY,SEG,seg_hq_costs,-1716,m,EUR,reported,adidas-AR-FY2021,302,filings-analyst,unallocated HQ costs in segment reconciliation
+adidas,2021,FY,SEG,seg_central_marketing,-814,m,EUR,reported,adidas-AR-FY2021,302,filings-analyst,central expenditure for marketing (unallocated)
+adidas,2021,FY,SEG,seg_consolidation_op,-45,m,EUR,reported,adidas-AR-FY2021,302,filings-analyst,
+adidas,2022,FY,SEG,seg_hq_costs,-2169,m,EUR,reported,adidas-AR-FY2022,276,filings-analyst,unallocated HQ costs in segment reconciliation
+adidas,2022,FY,SEG,seg_central_marketing,-934,m,EUR,reported,adidas-AR-FY2022,276,filings-analyst,central expenditure for marketing (unallocated)
+adidas,2022,FY,SEG,seg_consolidation_op,-203,m,EUR,reported,adidas-AR-FY2022,276,filings-analyst,
+adidas,2022,FY,SEG,seg_revenue_hq_consolidation,-117,m,EUR,reported,adidas-AR-FY2022,276,filings-analyst,
+adidas,2023,FY,SEG,seg_hq_costs,-2015,m,EUR,reported,adidas-AR-FY2023,276,filings-analyst,unallocated HQ costs in segment reconciliation
+adidas,2023,FY,SEG,seg_central_marketing,-823,m,EUR,reported,adidas-AR-FY2023,276,filings-analyst,central expenditure for marketing (unallocated)
+adidas,2023,FY,SEG,seg_consolidation_op,9,m,EUR,reported,adidas-AR-FY2023,276,filings-analyst,
+adidas,2023,FY,SEG,seg_revenue_hq_consolidation,83,m,EUR,reported,adidas-AR-FY2023,275,filings-analyst,
+adidas,2024,FY,SEG,seg_hq_costs,-2196,m,EUR,reported,adidas-AR-FY2024,446,filings-analyst,unallocated HQ costs in segment reconciliation
+adidas,2024,FY,SEG,seg_central_marketing,-906,m,EUR,reported,adidas-AR-FY2024,446,filings-analyst,central expenditure for marketing (unallocated)
+adidas,2024,FY,SEG,seg_consolidation_op,83,m,EUR,reported,adidas-AR-FY2024,446,filings-analyst,
+adidas,2024,FY,SEG,seg_revenue_hq_consolidation,21,m,EUR,reported,adidas-AR-FY2024,446,filings-analyst,
+adidas,2025,FY,SEG,seg_hq_costs,-1512,m,EUR,reported,adidas-AR-FY2025,396,filings-analyst,unallocated HQ costs in segment reconciliation
+adidas,2025,FY,SEG,seg_central_marketing,-1065,m,EUR,reported,adidas-AR-FY2025,396,filings-analyst,central expenditure for marketing (unallocated)
+adidas,2025,FY,SEG,seg_consolidation_op,-36,m,EUR,reported,adidas-AR-FY2025,396,filings-analyst,
+adidas,2025,FY,SEG,seg_revenue_hq_consolidation,51,m,EUR,reported,adidas-AR-FY2025,396,filings-analyst,
+adidas,2024,FY,SEG,seg_hq_costs,-2180,m,EUR,restated,adidas-AR-FY2025,396,filings-analyst,FY2025 AR comparative; Other Businesses reclass
+adidas,2024,FY,SEG,seg_revenue_hq_consolidation,32,m,EUR,restated,adidas-AR-FY2025,395,filings-analyst,FY2025 AR comparative
+adidas,2021,FY,SEG,revenue_footwear,11336,m,EUR,reported,adidas-AR-FY2021,303,filings-analyst,
+adidas,2021,FY,SEG,revenue_apparel,8711,m,EUR,reported,adidas-AR-FY2021,303,filings-analyst,
+adidas,2021,FY,SEG,revenue_accessories,1187,m,EUR,reported,adidas-AR-FY2021,303,filings-analyst,Accessories and Gear (renamed Accessories in 2025)
+adidas,2022,FY,SEG,revenue_footwear,12402,m,EUR,reported,adidas-AR-FY2022,275,filings-analyst,
+adidas,2022,FY,SEG,revenue_apparel,8732,m,EUR,reported,adidas-AR-FY2022,275,filings-analyst,
+adidas,2022,FY,SEG,revenue_accessories,1493,m,EUR,reported,adidas-AR-FY2022,275,filings-analyst,Accessories and Gear (renamed Accessories in 2025)
+adidas,2023,FY,SEG,revenue_footwear,12056,m,EUR,reported,adidas-AR-FY2023,275,filings-analyst,
+adidas,2023,FY,SEG,revenue_apparel,7806,m,EUR,reported,adidas-AR-FY2023,275,filings-analyst,
+adidas,2023,FY,SEG,revenue_accessories,1483,m,EUR,reported,adidas-AR-FY2023,275,filings-analyst,Accessories and Gear (renamed Accessories in 2025)
+adidas,2024,FY,SEG,revenue_footwear,13975,m,EUR,reported,adidas-AR-FY2024,445,filings-analyst,
+adidas,2024,FY,SEG,revenue_apparel,8216,m,EUR,reported,adidas-AR-FY2024,445,filings-analyst,
+adidas,2024,FY,SEG,revenue_accessories,1499,m,EUR,reported,adidas-AR-FY2024,445,filings-analyst,Accessories and Gear (renamed Accessories in 2025)
+adidas,2025,FY,SEG,revenue_footwear,14232,m,EUR,reported,adidas-AR-FY2025,395,filings-analyst,
+adidas,2025,FY,SEG,revenue_apparel,8764,m,EUR,reported,adidas-AR-FY2025,395,filings-analyst,
+adidas,2025,FY,SEG,revenue_accessories,1815,m,EUR,reported,adidas-AR-FY2025,395,filings-analyst,Accessories and Gear (renamed Accessories in 2025)
+adidas,2023,FY,SEG,revenue_footwear,12083,m,EUR,restated,adidas-AR-FY2024,445,filings-analyst,FY2024 AR comparative; category reclassification of hyperinflation-related effects
+adidas,2023,FY,SEG,revenue_apparel,7856,m,EUR,restated,adidas-AR-FY2024,445,filings-analyst,FY2024 AR comparative; category reclassification of hyperinflation-related effects
+adidas,2023,FY,SEG,revenue_accessories,1488,m,EUR,restated,adidas-AR-FY2024,445,filings-analyst,FY2024 AR comparative; category reclassification of hyperinflation-related effects
+adidas,2024,FY,SEG,revenue_footwear,13977,m,EUR,restated,adidas-AR-FY2025,395,filings-analyst,FY2025 AR comparative; reclassification within product divisions (apparel up 279 vs FY2024 AR)
+adidas,2024,FY,SEG,revenue_apparel,7937,m,EUR,restated,adidas-AR-FY2025,395,filings-analyst,FY2025 AR comparative; reclassification within product divisions (apparel up 279 vs FY2024 AR)
+adidas,2024,FY,SEG,revenue_accessories,1779,m,EUR,restated,adidas-AR-FY2025,395,filings-analyst,FY2025 AR comparative; reclassification within product divisions (apparel up 279 vs FY2024 AR)
+adidas,2025,FY,SEG,revenue_wholesale,14833,m,EUR,reported,adidas-AR-FY2025,80,filings-analyst,
+adidas,2025,FY,SEG,revenue_dtc,9931,m,EUR,reported,adidas-AR-FY2025,80,filings-analyst,DTC = own retail + e-commerce
+adidas,2024,FY,SEG,revenue_wholesale,14172,m,EUR,reported,adidas-AR-FY2025,80,filings-analyst,first disclosed in EUR in FY2025 AR
+adidas,2024,FY,SEG,revenue_dtc,9490,m,EUR,reported,adidas-AR-FY2025,80,filings-analyst,
+adidas,2021,FY,KPI,dtc_share_of_revenue,38,%,n/a,reported,adidas-AR-FY2021,92,filings-analyst,
+adidas,2022,FY,KPI,dtc_share_of_revenue,39,%,n/a,reported,adidas-AR-FY2022,59,filings-analyst,
+adidas,2023,FY,KPI,dtc_share_of_revenue,41,%,n/a,reported,adidas-AR-FY2023,61,filings-analyst,
+adidas,2021,FY,KPI,ebitda,3066,m,EUR,non-IFRS,adidas-AR-FY2021,4,filings-analyst,op. profit + D&A + impairments net of reversals; pair with operating_profit
+adidas,2021,FY,KPI,operating_working_capital,3890,m,EUR,non-IFRS,adidas-AR-FY2021,4,filings-analyst,receivables + inventories - payables
+adidas,2021,FY,KPI,adj_net_borrowings_to_ebitda,1,units,n/a,non-IFRS,adidas-AR-FY2021,4,filings-analyst,ratio (x)
+adidas,2021,FY,KPI,capex_total,667,m,EUR,non-IFRS,adidas-AR-FY2021,4,filings-analyst,company-defined capital expenditure (PPE + intangibles additions)
+adidas,2022,FY,KPI,ebitda,1874,m,EUR,non-IFRS,adidas-AR-FY2022,4,filings-analyst,op. profit + D&A + impairments net of reversals; pair with operating_profit
+adidas,2022,FY,KPI,operating_working_capital,5594,m,EUR,non-IFRS,adidas-AR-FY2022,4,filings-analyst,receivables + inventories - payables
+adidas,2022,FY,KPI,adj_net_borrowings_to_ebitda,3.2,units,n/a,non-IFRS,adidas-AR-FY2022,4,filings-analyst,ratio (x)
+adidas,2022,FY,KPI,capex_total,695,m,EUR,non-IFRS,adidas-AR-FY2022,4,filings-analyst,company-defined capital expenditure (PPE + intangibles additions)
+adidas,2023,FY,KPI,ebitda,1358,m,EUR,non-IFRS,adidas-AR-FY2023,5,filings-analyst,op. profit + D&A + impairments net of reversals; pair with operating_profit
+adidas,2023,FY,KPI,operating_working_capital,4154,m,EUR,non-IFRS,adidas-AR-FY2023,5,filings-analyst,receivables + inventories - payables
+adidas,2023,FY,KPI,adj_net_borrowings_to_ebitda,3.3,units,n/a,non-IFRS,adidas-AR-FY2023,5,filings-analyst,ratio (x)
+adidas,2023,FY,KPI,capex_total,504,m,EUR,non-IFRS,adidas-AR-FY2023,5,filings-analyst,company-defined capital expenditure (PPE + intangibles additions)
+adidas,2024,FY,KPI,ebitda,2465,m,EUR,non-IFRS,adidas-AR-FY2024,5,filings-analyst,op. profit + D&A + impairments net of reversals; pair with operating_profit
+adidas,2024,FY,KPI,operating_working_capital,4306,m,EUR,non-IFRS,adidas-AR-FY2024,5,filings-analyst,receivables + inventories - payables
+adidas,2024,FY,KPI,adj_net_borrowings_to_ebitda,1.5,units,n/a,non-IFRS,adidas-AR-FY2024,5,filings-analyst,ratio (x)
+adidas,2024,FY,KPI,capex_total,540,m,EUR,non-IFRS,adidas-AR-FY2024,5,filings-analyst,company-defined capital expenditure (PPE + intangibles additions)
+adidas,2025,FY,KPI,ebitda,3124,m,EUR,non-IFRS,adidas-AR-FY2025,5,filings-analyst,op. profit + D&A + impairments net of reversals; pair with operating_profit
+adidas,2025,FY,KPI,operating_working_capital,5556,m,EUR,non-IFRS,adidas-AR-FY2025,5,filings-analyst,receivables + inventories - payables
+adidas,2025,FY,KPI,adj_net_borrowings_to_ebitda,1.4,units,n/a,non-IFRS,adidas-AR-FY2025,5,filings-analyst,ratio (x)
+adidas,2025,FY,KPI,capex_total,477,m,EUR,non-IFRS,adidas-AR-FY2025,5,filings-analyst,company-defined capital expenditure (PPE + intangibles additions)
+adidas,2021,FY,KPI,adj_net_borrowings_to_ebitda,0.7,units,n/a,restated,adidas-AR-FY2022,4,filings-analyst,FY2022 AR comparative shows 0.7 vs 1.0 in FY2021 AR; reason not stated (likely continuing-ops EBITDA / definition)
+adidas,2021,FY,KPI,adjusted_net_borrowings,2082,m,EUR,non-IFRS,adidas-AR-FY2022,242,filings-analyst,borrowings + leases + pensions + factoring - accessible cash (cash less trapped cash)
+adidas,2021,FY,KPI,trapped_cash,214,m,EUR,non-IFRS,adidas-AR-FY2022,242,filings-analyst,
+adidas,2022,FY,KPI,adjusted_net_borrowings,6047,m,EUR,non-IFRS,adidas-AR-FY2022,242,filings-analyst,borrowings + leases + pensions + factoring - accessible cash (cash less trapped cash)
+adidas,2022,FY,KPI,trapped_cash,155,m,EUR,non-IFRS,adidas-AR-FY2022,242,filings-analyst,
+adidas,2023,FY,KPI,adjusted_net_borrowings,4518,m,EUR,non-IFRS,adidas-AR-FY2023,242,filings-analyst,borrowings + leases + pensions + factoring - accessible cash (cash less trapped cash)
+adidas,2023,FY,KPI,trapped_cash,211,m,EUR,non-IFRS,adidas-AR-FY2023,242,filings-analyst,
+adidas,2024,FY,KPI,adjusted_net_borrowings,3622,m,EUR,non-IFRS,adidas-AR-FY2024,412,filings-analyst,borrowings + leases + pensions + factoring - accessible cash (cash less trapped cash)
+adidas,2024,FY,KPI,trapped_cash,325,m,EUR,non-IFRS,adidas-AR-FY2024,412,filings-analyst,
+adidas,2025,FY,KPI,adjusted_net_borrowings,4331,m,EUR,non-IFRS,adidas-AR-FY2025,361,filings-analyst,borrowings + leases + pensions + factoring - accessible cash (cash less trapped cash)
+adidas,2025,FY,KPI,trapped_cash,287,m,EUR,non-IFRS,adidas-AR-FY2025,361,filings-analyst,
+adidas,2021,FY,KPI,net_cash,1334,m,EUR,non-IFRS,adidas-AR-FY2021,169,filings-analyst,cash minus ST and LT borrowings (pre-2022 definition)
+adidas,2021,FY,NOTE,factoring_receivables_derecognized,99,m,EUR,reported,adidas-AR-FY2022,242,filings-analyst,receivables derecognised under factoring (Japan); added to adjusted net borrowings
+adidas,2022,FY,NOTE,factoring_receivables_derecognized,112,m,EUR,reported,adidas-AR-FY2022,242,filings-analyst,receivables derecognised under factoring (Japan); added to adjusted net borrowings
+adidas,2023,FY,NOTE,factoring_receivables_derecognized,70,m,EUR,reported,adidas-AR-FY2023,242,filings-analyst,receivables derecognised under factoring (Japan); added to adjusted net borrowings
+adidas,2024,FY,NOTE,factoring_receivables_derecognized,21,m,EUR,reported,adidas-AR-FY2024,412,filings-analyst,receivables derecognised under factoring (Japan); added to adjusted net borrowings
+adidas,2025,FY,NOTE,factoring_receivables_derecognized,0,m,EUR,reported,adidas-AR-FY2025,361,filings-analyst,receivables derecognised under factoring (Japan); added to adjusted net borrowings
+adidas,2021,FY,KPI,employees_year_end,61401,units,n/a,reported,adidas-AR-FY2021,4,filings-analyst,headcount; 2021 excl. Reebok
+adidas,2022,FY,KPI,employees_year_end,59258,units,n/a,reported,adidas-AR-FY2022,4,filings-analyst,headcount
+adidas,2023,FY,KPI,employees_year_end,59030,units,n/a,reported,adidas-AR-FY2023,5,filings-analyst,headcount
+adidas,2024,FY,KPI,employees_year_end,62035,units,n/a,reported,adidas-AR-FY2024,5,filings-analyst,headcount
+adidas,2025,FY,KPI,employees_year_end,64938,units,n/a,reported,adidas-AR-FY2025,5,filings-analyst,headcount
+adidas,2021,FY,NOTE,employees_average,58959,units,n/a,reported,adidas-AR-FY2021,308,filings-analyst,"average, continuing ops"
+adidas,2022,FY,NOTE,employees_average,59842,units,n/a,reported,adidas-AR-FY2022,282,filings-analyst,average
+adidas,2023,FY,NOTE,employees_average,57485,units,n/a,reported,adidas-AR-FY2023,283,filings-analyst,average
+adidas,2024,FY,NOTE,employees_average,59137,units,n/a,reported,adidas-AR-FY2024,453,filings-analyst,average
+adidas,2025,FY,NOTE,employees_average,61952,units,n/a,reported,adidas-AR-FY2025,403,filings-analyst,average
+adidas,2021,FY,KPI,shares_outstanding_year_end,191594855,units,n/a,reported,adidas-AR-FY2021,4,filings-analyst,
+adidas,2021,FY,NOTE,shares_outstanding_basic,194172984,units,n/a,reported,adidas-AR-FY2021,4,filings-analyst,weighted average
+adidas,2021,FY,NOTE,shares_outstanding_diluted,194178081,units,n/a,reported,adidas-AR-FY2021,299,filings-analyst,weighted average for diluted EPS
+adidas,2021,FY,KPI,dps,3.3,units,EUR,reported,adidas-AR-FY2021,4,filings-analyst,EUR per share; dividend for the year proposed to following AGM
+adidas,2022,FY,KPI,shares_outstanding_year_end,178537198,units,n/a,reported,adidas-AR-FY2022,4,filings-analyst,
+adidas,2022,FY,NOTE,shares_outstanding_basic,183263629,units,n/a,reported,adidas-AR-FY2022,4,filings-analyst,weighted average
+adidas,2022,FY,NOTE,shares_outstanding_diluted,183268087,units,n/a,reported,adidas-AR-FY2022,273,filings-analyst,weighted average for diluted EPS
+adidas,2022,FY,KPI,dps,0.7,units,EUR,reported,adidas-AR-FY2022,4,filings-analyst,EUR per share; dividend for the year proposed to following AGM
+adidas,2023,FY,KPI,shares_outstanding_year_end,178549084,units,n/a,reported,adidas-AR-FY2023,5,filings-analyst,
+adidas,2023,FY,NOTE,shares_outstanding_basic,178543596,units,n/a,reported,adidas-AR-FY2023,5,filings-analyst,weighted average
+adidas,2023,FY,NOTE,shares_outstanding_diluted,178557615,units,n/a,reported,adidas-AR-FY2023,273,filings-analyst,weighted average for diluted EPS
+adidas,2023,FY,KPI,dps,0.7,units,EUR,reported,adidas-AR-FY2023,5,filings-analyst,EUR per share; dividend for the year proposed to following AGM
+adidas,2024,FY,KPI,shares_outstanding_year_end,178549084,units,n/a,reported,adidas-AR-FY2024,5,filings-analyst,
+adidas,2024,FY,NOTE,shares_outstanding_basic,178549084,units,n/a,reported,adidas-AR-FY2024,5,filings-analyst,weighted average
+adidas,2024,FY,NOTE,shares_outstanding_diluted,178563385,units,n/a,reported,adidas-AR-FY2024,442,filings-analyst,weighted average for diluted EPS
+adidas,2024,FY,KPI,dps,2,units,EUR,reported,adidas-AR-FY2024,5,filings-analyst,EUR per share; dividend for the year proposed to following AGM
+adidas,2025,FY,KPI,shares_outstanding_year_end,178665018,units,n/a,reported,adidas-AR-FY2025,5,filings-analyst,
+adidas,2025,FY,NOTE,shares_outstanding_basic,178559220,units,n/a,reported,adidas-AR-FY2025,5,filings-analyst,weighted average
+adidas,2025,FY,NOTE,shares_outstanding_diluted,178565330,units,n/a,reported,adidas-AR-FY2025,392,filings-analyst,weighted average for diluted EPS
+adidas,2025,FY,KPI,dps,2.8,units,EUR,reported,adidas-AR-FY2025,5,filings-analyst,EUR per share; dividend for the year proposed to following AGM
+adidas,2021,FY,KPI,stores_total,2184,units,n/a,reported,adidas-AR-FY2021,95,filings-analyst,"own-retail stores; 2021 per chart, reflects Reebok divestiture"
+adidas,2022,FY,KPI,stores_total,1990,units,n/a,reported,adidas-AR-FY2023,62,filings-analyst,own-retail stores
+adidas,2023,FY,KPI,stores_total,1863,units,n/a,reported,adidas-AR-FY2023,62,filings-analyst,own-retail stores
+adidas,2024,FY,KPI,stores_total,1933,units,n/a,reported,adidas-AR-FY2024,67,filings-analyst,own-retail stores
+adidas,2025,FY,KPI,stores_total,2022,units,n/a,reported,adidas-AR-FY2025,66,filings-analyst,own-retail stores
+adidas,2021,FY,KPI,stores_concept,1098,units,n/a,reported,adidas-AR-FY2021,95,filings-analyst,2021: 987 concept + 111 concession corners
+adidas,2021,FY,KPI,stores_factory_outlet,1086,units,n/a,reported,adidas-AR-FY2021,95,filings-analyst,
+adidas,2023,FY,KPI,stores_concept,832,units,n/a,reported,adidas-AR-FY2024,67,filings-analyst,concept stores incl. concession corners
+adidas,2023,FY,KPI,stores_factory_outlet,1031,units,n/a,reported,adidas-AR-FY2024,67,filings-analyst,
+adidas,2024,FY,KPI,stores_concept,838,units,n/a,reported,adidas-AR-FY2024,67,filings-analyst,concept stores incl. concession corners
+adidas,2024,FY,KPI,stores_factory_outlet,1095,units,n/a,reported,adidas-AR-FY2024,67,filings-analyst,
+adidas,2025,FY,KPI,stores_concept,886,units,n/a,reported,adidas-AR-FY2025,66,filings-analyst,concept stores incl. concession corners
+adidas,2025,FY,KPI,stores_factory_outlet,1136,units,n/a,reported,adidas-AR-FY2025,66,filings-analyst,
+adidas,2021,FY,NOTE,inventories_gross,4159,m,EUR,reported,adidas-AR-FY2021,244,filings-analyst,
+adidas,2021,FY,NOTE,inventory_allowance,149,m,EUR,reported,adidas-AR-FY2021,244,filings-analyst,allowance for obsolescence (NRV)
+adidas,2022,FY,NOTE,inventories_gross,6198,m,EUR,reported,adidas-AR-FY2022,218,filings-analyst,
+adidas,2022,FY,NOTE,inventory_allowance,225,m,EUR,reported,adidas-AR-FY2022,218,filings-analyst,allowance for obsolescence (NRV)
+adidas,2022,FY,NOTE,inventory_writedown_expense,137,m,EUR,reported,adidas-AR-FY2022,218,filings-analyst,negative = income from reduced write-down
+adidas,2023,FY,NOTE,inventories_gross,4841,m,EUR,reported,adidas-AR-FY2023,219,filings-analyst,
+adidas,2023,FY,NOTE,inventory_allowance,317,m,EUR,reported,adidas-AR-FY2023,219,filings-analyst,allowance for obsolescence (NRV)
+adidas,2023,FY,NOTE,inventory_writedown_expense,145,m,EUR,reported,adidas-AR-FY2023,219,filings-analyst,negative = income from reduced write-down
+adidas,2024,FY,NOTE,inventories_gross,5162,m,EUR,reported,adidas-AR-FY2024,388,filings-analyst,
+adidas,2024,FY,NOTE,inventory_allowance,173,m,EUR,reported,adidas-AR-FY2024,388,filings-analyst,allowance for obsolescence (NRV)
+adidas,2024,FY,NOTE,inventory_writedown_expense,-98,m,EUR,reported,adidas-AR-FY2024,388,filings-analyst,negative = income from reduced write-down
+adidas,2025,FY,NOTE,inventories_gross,5975,m,EUR,reported,adidas-AR-FY2025,337,filings-analyst,
+adidas,2025,FY,NOTE,inventory_allowance,143,m,EUR,reported,adidas-AR-FY2025,337,filings-analyst,allowance for obsolescence (NRV)
+adidas,2025,FY,NOTE,inventory_writedown_expense,37,m,EUR,reported,adidas-AR-FY2025,337,filings-analyst,negative = income from reduced write-down
+adidas,2021,FY,NOTE,inventory_writedown_expense,32,m,EUR,reported,adidas-AR-FY2022,218,filings-analyst,from FY2022 AR comparative
+adidas,2022,FY,NOTE,yeezy_inventory,400,m,EUR,reported,adidas-AR-FY2022,218,filings-analyst,approx. EUR 0.4bn Yeezy product in inventories
+adidas,2023,FY,NOTE,yeezy_inventory,250,m,EUR,reported,adidas-AR-FY2023,219,filings-analyst,approx.
+adidas,2022,FY,KPI,yeezy_revenue,1200,m,EUR,non-IFRS,adidas-AR-FY2023,126,filings-analyst,"more than EUR 1,200m (approx.)"
+adidas,2023,FY,KPI,yeezy_revenue,750,m,EUR,non-IFRS,adidas-AR-FY2023,126,filings-analyst,approx.
+adidas,2024,FY,KPI,yeezy_revenue,650,m,EUR,non-IFRS,adidas-AR-FY2024,80,filings-analyst,approx.
+adidas,2023,FY,KPI,yeezy_operating_profit_contribution,300,m,EUR,non-IFRS,adidas-AR-FY2023,130,filings-analyst,approx.
+adidas,2024,FY,KPI,yeezy_operating_profit_contribution,200,m,EUR,non-IFRS,adidas-AR-FY2024,85,filings-analyst,approx.
+adidas,2022,FY,KPI,one_off_costs,350,m,EUR,non-IFRS,adidas-AR-FY2022,119,filings-analyst,"Russia wind-down, legal settlement, customs provisions, hyperinflation cash pooling, restructuring"
+adidas,2023,FY,KPI,one_off_costs,340,m,EUR,non-IFRS,adidas-AR-FY2023,130,filings-analyst,more than EUR 340m: strategic review (~200) + donations/accruals (>140)
+adidas,2021,FY,NOTE,provision_returns_warranty,709,m,EUR,reported,adidas-AR-FY2021,257,filings-analyst,
+adidas,2021,FY,NOTE,provision_customs,193,m,EUR,reported,adidas-AR-FY2021,257,filings-analyst,
+adidas,2021,FY,NOTE,other_provisions_total,1607,m,EUR,reported,adidas-AR-FY2021,257,filings-analyst,current + non-current
+adidas,2021,FY,NOTE,accrued_marketing_sales,1205,m,EUR,reported,adidas-AR-FY2021,258,filings-analyst,incl. customer discounts/rebates accruals
+adidas,2022,FY,NOTE,provision_returns_warranty,815,m,EUR,reported,adidas-AR-FY2022,228,filings-analyst,
+adidas,2022,FY,NOTE,provision_customs,267,m,EUR,reported,adidas-AR-FY2022,228,filings-analyst,
+adidas,2022,FY,NOTE,other_provisions_total,1677,m,EUR,reported,adidas-AR-FY2022,228,filings-analyst,current + non-current
+adidas,2022,FY,NOTE,accrued_marketing_sales,1124,m,EUR,reported,adidas-AR-FY2022,230,filings-analyst,incl. customer discounts/rebates accruals
+adidas,2023,FY,NOTE,provision_returns_warranty,646,m,EUR,reported,adidas-AR-FY2023,229,filings-analyst,
+adidas,2023,FY,NOTE,provision_customs,253,m,EUR,reported,adidas-AR-FY2023,229,filings-analyst,
+adidas,2023,FY,NOTE,other_provisions_total,1511,m,EUR,reported,adidas-AR-FY2023,229,filings-analyst,current + non-current
+adidas,2023,FY,NOTE,accrued_marketing_sales,969,m,EUR,reported,adidas-AR-FY2023,231,filings-analyst,incl. customer discounts/rebates accruals
+adidas,2024,FY,NOTE,provision_returns_warranty,691,m,EUR,reported,adidas-AR-FY2024,399,filings-analyst,
+adidas,2024,FY,NOTE,provision_customs,268,m,EUR,reported,adidas-AR-FY2024,399,filings-analyst,
+adidas,2024,FY,NOTE,other_provisions_total,1890,m,EUR,reported,adidas-AR-FY2024,399,filings-analyst,current + non-current
+adidas,2024,FY,NOTE,accrued_marketing_sales,1030,m,EUR,reported,adidas-AR-FY2024,401,filings-analyst,incl. customer discounts/rebates accruals
+adidas,2025,FY,NOTE,provision_returns_warranty,664,m,EUR,reported,adidas-AR-FY2025,348,filings-analyst,
+adidas,2025,FY,NOTE,provision_customs,228,m,EUR,reported,adidas-AR-FY2025,348,filings-analyst,
+adidas,2025,FY,NOTE,other_provisions_total,1644,m,EUR,reported,adidas-AR-FY2025,348,filings-analyst,current + non-current
+adidas,2025,FY,NOTE,accrued_marketing_sales,1034,m,EUR,reported,adidas-AR-FY2025,350,filings-analyst,incl. customer discounts/rebates accruals
+adidas,2021,FY,NOTE,lease_liabilities,2836,m,EUR,reported,adidas-AR-FY2021,258,filings-analyst,
+adidas,2021,FY,NOTE,lease_payments_within_1y,635,m,EUR,reported,adidas-AR-FY2021,258,filings-analyst,undiscounted
+adidas,2021,FY,NOTE,lease_payments_1_5y,1580,m,EUR,reported,adidas-AR-FY2021,258,filings-analyst,undiscounted
+adidas,2021,FY,NOTE,lease_payments_after_5y,842,m,EUR,reported,adidas-AR-FY2021,258,filings-analyst,undiscounted
+adidas,2021,FY,NOTE,lease_payments_total,3057,m,EUR,reported,adidas-AR-FY2021,258,filings-analyst,undiscounted
+adidas,2021,FY,NOTE,lease_interest,66,m,EUR,reported,adidas-AR-FY2021,258,filings-analyst,
+adidas,2022,FY,NOTE,lease_liabilities,2986,m,EUR,reported,adidas-AR-FY2022,229,filings-analyst,
+adidas,2022,FY,NOTE,lease_payments_within_1y,715,m,EUR,reported,adidas-AR-FY2022,229,filings-analyst,undiscounted
+adidas,2022,FY,NOTE,lease_payments_1_5y,1760,m,EUR,reported,adidas-AR-FY2022,229,filings-analyst,undiscounted
+adidas,2022,FY,NOTE,lease_payments_after_5y,901,m,EUR,reported,adidas-AR-FY2022,229,filings-analyst,undiscounted
+adidas,2022,FY,NOTE,lease_payments_total,3376,m,EUR,reported,adidas-AR-FY2022,229,filings-analyst,undiscounted
+adidas,2022,FY,NOTE,lease_interest,83,m,EUR,reported,adidas-AR-FY2022,229,filings-analyst,
+adidas,2023,FY,NOTE,lease_liabilities,2584,m,EUR,reported,adidas-AR-FY2023,230,filings-analyst,
+adidas,2023,FY,NOTE,lease_payments_within_1y,652,m,EUR,reported,adidas-AR-FY2023,230,filings-analyst,undiscounted
+adidas,2023,FY,NOTE,lease_payments_1_5y,1571,m,EUR,reported,adidas-AR-FY2023,230,filings-analyst,undiscounted
+adidas,2023,FY,NOTE,lease_payments_after_5y,765,m,EUR,reported,adidas-AR-FY2023,230,filings-analyst,undiscounted
+adidas,2023,FY,NOTE,lease_payments_total,2988,m,EUR,reported,adidas-AR-FY2023,230,filings-analyst,undiscounted
+adidas,2023,FY,NOTE,lease_interest,86,m,EUR,reported,adidas-AR-FY2023,230,filings-analyst,
+adidas,2024,FY,NOTE,lease_liabilities,3102,m,EUR,reported,adidas-AR-FY2024,400,filings-analyst,
+adidas,2024,FY,NOTE,lease_payments_within_1y,751,m,EUR,reported,adidas-AR-FY2024,400,filings-analyst,undiscounted
+adidas,2024,FY,NOTE,lease_payments_1_5y,1807,m,EUR,reported,adidas-AR-FY2024,400,filings-analyst,undiscounted
+adidas,2024,FY,NOTE,lease_payments_after_5y,1004,m,EUR,reported,adidas-AR-FY2024,400,filings-analyst,undiscounted
+adidas,2024,FY,NOTE,lease_payments_total,3562,m,EUR,reported,adidas-AR-FY2024,400,filings-analyst,undiscounted
+adidas,2024,FY,NOTE,lease_interest,99,m,EUR,reported,adidas-AR-FY2024,400,filings-analyst,
+adidas,2025,FY,NOTE,lease_liabilities,2913,m,EUR,reported,adidas-AR-FY2025,349,filings-analyst,
+adidas,2025,FY,NOTE,lease_payments_within_1y,749,m,EUR,reported,adidas-AR-FY2025,349,filings-analyst,undiscounted
+adidas,2025,FY,NOTE,lease_payments_1_5y,1815,m,EUR,reported,adidas-AR-FY2025,349,filings-analyst,undiscounted
+adidas,2025,FY,NOTE,lease_payments_after_5y,859,m,EUR,reported,adidas-AR-FY2025,349,filings-analyst,undiscounted
+adidas,2025,FY,NOTE,lease_payments_total,3423,m,EUR,reported,adidas-AR-FY2025,349,filings-analyst,undiscounted
+adidas,2025,FY,NOTE,lease_interest,109,m,EUR,reported,adidas-AR-FY2025,349,filings-analyst,
+adidas,2021,FY,NOTE,gw_terminal_growth_low,1.7,%,n/a,reported,adidas-AR-FY2021,248,filings-analyst,
+adidas,2021,FY,NOTE,gw_terminal_growth_high,1.7,%,n/a,reported,adidas-AR-FY2021,248,filings-analyst,
+adidas,2022,FY,NOTE,gw_terminal_growth_low,1.7,%,n/a,reported,adidas-AR-FY2022,222,filings-analyst,
+adidas,2022,FY,NOTE,gw_terminal_growth_high,1.7,%,n/a,reported,adidas-AR-FY2022,222,filings-analyst,
+adidas,2023,FY,NOTE,gw_terminal_growth_low,1.5,%,n/a,reported,adidas-AR-FY2023,223,filings-analyst,
+adidas,2023,FY,NOTE,gw_terminal_growth_high,2.2,%,n/a,reported,adidas-AR-FY2023,223,filings-analyst,
+adidas,2024,FY,NOTE,gw_terminal_growth_low,1.4,%,n/a,reported,adidas-AR-FY2024,392,filings-analyst,
+adidas,2024,FY,NOTE,gw_terminal_growth_high,3.0,%,n/a,reported,adidas-AR-FY2024,392,filings-analyst,
+adidas,2025,FY,NOTE,gw_terminal_growth_low,1.4,%,n/a,reported,adidas-AR-FY2025,342,filings-analyst,
+adidas,2025,FY,NOTE,gw_terminal_growth_high,3.3,%,n/a,reported,adidas-AR-FY2025,342,filings-analyst,
+adidas,2021,FY,NOTE,gw_discount_rate_emea,8.2,%,n/a,reported,adidas-AR-FY2021,250,filings-analyst,after-tax discount rate (company WACC-based)
+adidas,2021,FY,NOTE,gw_discount_rate_north_america,7.3,%,n/a,reported,adidas-AR-FY2021,250,filings-analyst,after-tax discount rate (company WACC-based)
+adidas,2021,FY,NOTE,gw_discount_rate_greater_china,7.9,%,n/a,reported,adidas-AR-FY2021,250,filings-analyst,after-tax discount rate (company WACC-based)
+adidas,2021,FY,NOTE,gw_discount_rate_asia_pacific,7.9,%,n/a,reported,adidas-AR-FY2021,250,filings-analyst,after-tax discount rate (company WACC-based)
+adidas,2022,FY,NOTE,gw_discount_rate_emea,12.0,%,n/a,reported,adidas-AR-FY2022,223,filings-analyst,after-tax discount rate (company WACC-based)
+adidas,2022,FY,NOTE,gw_discount_rate_north_america,9.8,%,n/a,reported,adidas-AR-FY2022,223,filings-analyst,after-tax discount rate (company WACC-based)
+adidas,2022,FY,NOTE,gw_discount_rate_greater_china,10.7,%,n/a,reported,adidas-AR-FY2022,223,filings-analyst,after-tax discount rate (company WACC-based)
+adidas,2022,FY,NOTE,gw_discount_rate_asia_pacific,10.8,%,n/a,reported,adidas-AR-FY2022,223,filings-analyst,after-tax discount rate (company WACC-based)
+adidas,2023,FY,NOTE,gw_discount_rate_emea,16.2,%,n/a,reported,adidas-AR-FY2023,224,filings-analyst,pre-tax discount rate (company WACC-based)
+adidas,2023,FY,NOTE,gw_discount_rate_north_america,12.9,%,n/a,reported,adidas-AR-FY2023,224,filings-analyst,pre-tax discount rate (company WACC-based)
+adidas,2023,FY,NOTE,gw_discount_rate_greater_china,14.2,%,n/a,reported,adidas-AR-FY2023,224,filings-analyst,pre-tax discount rate (company WACC-based)
+adidas,2023,FY,NOTE,gw_discount_rate_asia_pacific,14.5,%,n/a,reported,adidas-AR-FY2023,224,filings-analyst,pre-tax discount rate (company WACC-based)
+adidas,2024,FY,NOTE,gw_discount_rate_europe,13.6,%,n/a,reported,adidas-AR-FY2024,394,filings-analyst,pre-tax discount rate (company WACC-based)
+adidas,2024,FY,NOTE,gw_discount_rate_north_america,12.8,%,n/a,reported,adidas-AR-FY2024,394,filings-analyst,pre-tax discount rate (company WACC-based)
+adidas,2024,FY,NOTE,gw_discount_rate_greater_china,13.4,%,n/a,reported,adidas-AR-FY2024,394,filings-analyst,pre-tax discount rate (company WACC-based)
+adidas,2024,FY,NOTE,gw_discount_rate_emerging_markets,17.3,%,n/a,reported,adidas-AR-FY2024,394,filings-analyst,pre-tax discount rate (company WACC-based)
+adidas,2024,FY,NOTE,gw_discount_rate_japan,13.6,%,n/a,reported,adidas-AR-FY2024,394,filings-analyst,pre-tax discount rate (company WACC-based)
+adidas,2024,FY,NOTE,gw_discount_rate_south_korea,13.2,%,n/a,reported,adidas-AR-FY2024,394,filings-analyst,pre-tax discount rate (company WACC-based)
+adidas,2025,FY,NOTE,gw_discount_rate_europe,11.7,%,n/a,reported,adidas-AR-FY2025,343,filings-analyst,pre-tax discount rate (company WACC-based)
+adidas,2025,FY,NOTE,gw_discount_rate_north_america,12.0,%,n/a,reported,adidas-AR-FY2025,343,filings-analyst,pre-tax discount rate (company WACC-based)
+adidas,2025,FY,NOTE,gw_discount_rate_greater_china,12.2,%,n/a,reported,adidas-AR-FY2025,343,filings-analyst,pre-tax discount rate (company WACC-based)
+adidas,2025,FY,NOTE,gw_discount_rate_emerging_markets,16.4,%,n/a,reported,adidas-AR-FY2025,343,filings-analyst,pre-tax discount rate (company WACC-based)
+adidas,2025,FY,NOTE,gw_discount_rate_japan,13.6,%,n/a,reported,adidas-AR-FY2025,343,filings-analyst,pre-tax discount rate (company WACC-based)
+adidas,2025,FY,NOTE,gw_discount_rate_south_korea,12.3,%,n/a,reported,adidas-AR-FY2025,343,filings-analyst,pre-tax discount rate (company WACC-based)
+adidas,2022,FY,NOTE,gw_discount_rate_emea,14.5,%,n/a,restated,adidas-AR-FY2023,224,filings-analyst,FY2023 AR shows 2022 rates on pre-tax basis (FY2022 AR disclosed after-tax)
+adidas,2022,FY,NOTE,gw_discount_rate_north_america,12.4,%,n/a,restated,adidas-AR-FY2023,224,filings-analyst,FY2023 AR shows 2022 rates on pre-tax basis (FY2022 AR disclosed after-tax)
+adidas,2022,FY,NOTE,gw_discount_rate_greater_china,13.4,%,n/a,restated,adidas-AR-FY2023,224,filings-analyst,FY2023 AR shows 2022 rates on pre-tax basis (FY2022 AR disclosed after-tax)
+adidas,2022,FY,NOTE,gw_discount_rate_asia_pacific,14.1,%,n/a,restated,adidas-AR-FY2023,224,filings-analyst,FY2023 AR shows 2022 rates on pre-tax basis (FY2022 AR disclosed after-tax)
+adidas,2021,FY,NOTE,gw_headroom_discount_rate_pp,16,%,n/a,reported,adidas-AR-FY2021,250,filings-analyst,discount-rate increase (pp) before impairment; 2022-24 for tightest CGU North America
+adidas,2021,FY,NOTE,gw_headroom_fcf_reduction,76,%,n/a,reported,adidas-AR-FY2021,250,filings-analyst,reduction in planned free cash inflows before impairment
+adidas,2022,FY,NOTE,gw_headroom_discount_rate_pp,0.5,%,n/a,reported,adidas-AR-FY2022,223,filings-analyst,discount-rate increase (pp) before impairment; 2022-24 for tightest CGU North America
+adidas,2022,FY,NOTE,gw_headroom_fcf_reduction,6.5,%,n/a,reported,adidas-AR-FY2022,223,filings-analyst,reduction in planned free cash inflows before impairment
+adidas,2023,FY,NOTE,gw_headroom_discount_rate_pp,1.6,%,n/a,reported,adidas-AR-FY2023,224,filings-analyst,discount-rate increase (pp) before impairment; 2022-24 for tightest CGU North America
+adidas,2023,FY,NOTE,gw_headroom_fcf_reduction,15.2,%,n/a,reported,adidas-AR-FY2023,224,filings-analyst,reduction in planned free cash inflows before impairment
+adidas,2024,FY,NOTE,gw_headroom_discount_rate_pp,1.6,%,n/a,reported,adidas-AR-FY2024,394,filings-analyst,discount-rate increase (pp) before impairment; 2022-24 for tightest CGU North America
+adidas,2024,FY,NOTE,gw_headroom_fcf_reduction,17.9,%,n/a,reported,adidas-AR-FY2024,394,filings-analyst,reduction in planned free cash inflows before impairment
+adidas,2025,FY,NOTE,gw_headroom_discount_rate_pp,3,%,n/a,reported,adidas-AR-FY2025,343,filings-analyst,discount-rate increase (pp) before impairment; 2022-24 for tightest CGU North America
+adidas,2025,FY,NOTE,gw_headroom_fcf_reduction,34,%,n/a,reported,adidas-AR-FY2025,343,filings-analyst,reduction in planned free cash inflows before impairment
+adidas,2021,FY,NOTE,effective_tax_rate,19.4,%,n/a,reported,adidas-AR-FY2021,298,filings-analyst,continuing ops
+adidas,2021,FY,NOTE,tax_loss_carryforwards,178,m,EUR,reported,adidas-AR-FY2021,297,filings-analyst,accumulated tax loss carry-forwards (deferred tax table)
+adidas,2022,FY,NOTE,effective_tax_rate,34.5,%,n/a,reported,adidas-AR-FY2022,272,filings-analyst,continuing ops
+adidas,2022,FY,NOTE,tax_loss_carryforwards,126,m,EUR,reported,adidas-AR-FY2022,271,filings-analyst,accumulated tax loss carry-forwards (deferred tax table)
+adidas,2023,FY,NOTE,effective_tax_rate,189.2,%,n/a,reported,adidas-AR-FY2023,271,filings-analyst,continuing ops
+adidas,2023,FY,NOTE,tax_loss_carryforwards,260,m,EUR,reported,adidas-AR-FY2023,270,filings-analyst,accumulated tax loss carry-forwards (deferred tax table)
+adidas,2024,FY,NOTE,effective_tax_rate,26.5,%,n/a,reported,adidas-AR-FY2024,441,filings-analyst,continuing ops
+adidas,2024,FY,NOTE,tax_loss_carryforwards,195,m,EUR,reported,adidas-AR-FY2024,440,filings-analyst,accumulated tax loss carry-forwards (deferred tax table)
+adidas,2025,FY,NOTE,effective_tax_rate,24.3,%,n/a,reported,adidas-AR-FY2025,390,filings-analyst,continuing ops
+adidas,2025,FY,NOTE,tax_loss_carryforwards,94,m,EUR,reported,adidas-AR-FY2025,389,filings-analyst,accumulated tax loss carry-forwards (deferred tax table)
+adidas,2021,FY,NOTE,tax_effect_unrecognized_losses_valuation_allowance,-38,m,EUR,reported,adidas-AR-FY2021,298,filings-analyst,ETR reconciliation line
+adidas,2022,FY,NOTE,tax_effect_unrecognized_losses_valuation_allowance,251,m,EUR,reported,adidas-AR-FY2022,272,filings-analyst,ETR reconciliation line
+adidas,2023,FY,NOTE,tax_effect_unrecognized_losses_valuation_allowance,-1,m,EUR,reported,adidas-AR-FY2023,271,filings-analyst,ETR reconciliation line
+adidas,2024,FY,NOTE,tax_effect_unrecognized_losses_valuation_allowance,-5,m,EUR,reported,adidas-AR-FY2024,441,filings-analyst,ETR reconciliation line
+adidas,2025,FY,NOTE,tax_effect_unrecognized_losses_valuation_allowance,-22,m,EUR,reported,adidas-AR-FY2025,390,filings-analyst,ETR reconciliation line
+adidas,2024,FY,NOTE,pillar2_current_tax,4,m,EUR,reported,adidas-AR-FY2024,442,filings-analyst,
+adidas,2025,FY,NOTE,pillar2_current_tax,10,m,EUR,reported,adidas-AR-FY2025,391,filings-analyst,
+adidas,2021,FY,NOTE,sbc_cash_settled_expense,53,m,EUR,reported,adidas-AR-FY2021,274,filings-analyst,cash-settled share-based payment with employees
+adidas,2021,FY,NOTE,sbc_cash_settled_provision,162,m,EUR,reported,adidas-AR-FY2021,274,filings-analyst,
+adidas,2022,FY,NOTE,sbc_cash_settled_expense,36,m,EUR,reported,adidas-AR-FY2022,247,filings-analyst,cash-settled share-based payment with employees
+adidas,2022,FY,NOTE,sbc_cash_settled_provision,57,m,EUR,reported,adidas-AR-FY2022,247,filings-analyst,
+adidas,2023,FY,NOTE,sbc_cash_settled_expense,59,m,EUR,reported,adidas-AR-FY2023,247,filings-analyst,cash-settled share-based payment with employees
+adidas,2023,FY,NOTE,sbc_cash_settled_provision,80,m,EUR,reported,adidas-AR-FY2023,247,filings-analyst,
+adidas,2024,FY,NOTE,sbc_cash_settled_expense,80,m,EUR,reported,adidas-AR-FY2024,418,filings-analyst,cash-settled share-based payment with employees
+adidas,2024,FY,NOTE,sbc_cash_settled_provision,163,m,EUR,reported,adidas-AR-FY2024,418,filings-analyst,
+adidas,2025,FY,NOTE,sbc_cash_settled_expense,70,m,EUR,reported,adidas-AR-FY2025,367,filings-analyst,cash-settled share-based payment with employees
+adidas,2025,FY,NOTE,sbc_cash_settled_provision,108,m,EUR,reported,adidas-AR-FY2025,367,filings-analyst,
+adidas,2021,FY,NOTE,dbo_funded,711,m,EUR,reported,adidas-AR-FY2021,261,filings-analyst,
+adidas,2021,FY,NOTE,dbo_unfunded,57,m,EUR,reported,adidas-AR-FY2021,261,filings-analyst,
+adidas,2021,FY,NOTE,pension_plan_assets,502,m,EUR,reported,adidas-AR-FY2021,261,filings-analyst,
+adidas,2021,FY,NOTE,net_defined_benefit_liability,266,m,EUR,reported,adidas-AR-FY2021,261,filings-analyst,
+adidas,2021,FY,NOTE,pension_discount_rate,1.6,%,n/a,reported,adidas-AR-FY2021,261,filings-analyst,weighted average
+adidas,2022,FY,NOTE,dbo_funded,507,m,EUR,reported,adidas-AR-FY2022,233,filings-analyst,
+adidas,2022,FY,NOTE,dbo_unfunded,55,m,EUR,reported,adidas-AR-FY2022,233,filings-analyst,
+adidas,2022,FY,NOTE,pension_plan_assets,453,m,EUR,reported,adidas-AR-FY2022,233,filings-analyst,
+adidas,2022,FY,NOTE,net_defined_benefit_liability,114,m,EUR,reported,adidas-AR-FY2022,233,filings-analyst,
+adidas,2022,FY,NOTE,pension_discount_rate,4.4,%,n/a,reported,adidas-AR-FY2022,233,filings-analyst,weighted average
+adidas,2023,FY,NOTE,dbo_funded,568,m,EUR,reported,adidas-AR-FY2023,234,filings-analyst,
+adidas,2023,FY,NOTE,dbo_unfunded,57,m,EUR,reported,adidas-AR-FY2023,234,filings-analyst,
+adidas,2023,FY,NOTE,pension_plan_assets,492,m,EUR,reported,adidas-AR-FY2023,234,filings-analyst,
+adidas,2023,FY,NOTE,net_defined_benefit_liability,136,m,EUR,reported,adidas-AR-FY2023,234,filings-analyst,
+adidas,2023,FY,NOTE,pension_discount_rate,3.9,%,n/a,reported,adidas-AR-FY2023,234,filings-analyst,weighted average
+adidas,2024,FY,NOTE,dbo_funded,609,m,EUR,reported,adidas-AR-FY2024,404,filings-analyst,
+adidas,2024,FY,NOTE,dbo_unfunded,54,m,EUR,reported,adidas-AR-FY2024,404,filings-analyst,
+adidas,2024,FY,NOTE,pension_plan_assets,525,m,EUR,reported,adidas-AR-FY2024,404,filings-analyst,
+adidas,2024,FY,NOTE,net_defined_benefit_liability,141,m,EUR,reported,adidas-AR-FY2024,404,filings-analyst,
+adidas,2024,FY,NOTE,pension_discount_rate,3.8,%,n/a,reported,adidas-AR-FY2024,404,filings-analyst,weighted average
+adidas,2025,FY,NOTE,dbo_funded,587,m,EUR,reported,adidas-AR-FY2025,353,filings-analyst,
+adidas,2025,FY,NOTE,dbo_unfunded,54,m,EUR,reported,adidas-AR-FY2025,353,filings-analyst,
+adidas,2025,FY,NOTE,pension_plan_assets,548,m,EUR,reported,adidas-AR-FY2025,353,filings-analyst,
+adidas,2025,FY,NOTE,net_defined_benefit_liability,101,m,EUR,reported,adidas-AR-FY2025,353,filings-analyst,
+adidas,2025,FY,NOTE,pension_discount_rate,4.3,%,n/a,reported,adidas-AR-FY2025,353,filings-analyst,weighted average
+adidas,2021,FY,NOTE,commitments_promotion_advertising,5712,m,EUR,reported,adidas-AR-FY2021,305,filings-analyst,"sponsorship/endorsement contracts, undiscounted"
+adidas,2021,FY,NOTE,commitments_service_arrangements,666,m,EUR,reported,adidas-AR-FY2021,306,filings-analyst,
+adidas,2022,FY,NOTE,commitments_promotion_advertising,4942,m,EUR,reported,adidas-AR-FY2022,279,filings-analyst,"sponsorship/endorsement contracts, undiscounted"
+adidas,2022,FY,NOTE,commitments_service_arrangements,881,m,EUR,reported,adidas-AR-FY2022,280,filings-analyst,
+adidas,2023,FY,NOTE,commitments_promotion_advertising,6418,m,EUR,reported,adidas-AR-FY2023,279,filings-analyst,"sponsorship/endorsement contracts, undiscounted"
+adidas,2023,FY,NOTE,commitments_service_arrangements,1454,m,EUR,reported,adidas-AR-FY2023,280,filings-analyst,
+adidas,2024,FY,NOTE,commitments_promotion_advertising,8122,m,EUR,reported,adidas-AR-FY2024,450,filings-analyst,"sponsorship/endorsement contracts, undiscounted"
+adidas,2024,FY,NOTE,commitments_service_arrangements,669,m,EUR,reported,adidas-AR-FY2024,450,filings-analyst,
+adidas,2025,FY,NOTE,commitments_promotion_advertising,7897,m,EUR,reported,adidas-AR-FY2025,399,filings-analyst,"sponsorship/endorsement contracts, undiscounted"
+adidas,2025,FY,NOTE,commitments_service_arrangements,839,m,EUR,reported,adidas-AR-FY2025,400,filings-analyst,
+adidas,2021,FY,NOTE,commitments_other_contracts,396,m,EUR,reported,adidas-AR-FY2021,306,filings-analyst,leasing/other rental not on balance sheet; merged into service arrangements from FY2024
+adidas,2022,FY,NOTE,commitments_other_contracts,356,m,EUR,reported,adidas-AR-FY2022,280,filings-analyst,leasing/other rental not on balance sheet; merged into service arrangements from FY2024
+adidas,2023,FY,NOTE,commitments_other_contracts,214,m,EUR,reported,adidas-AR-FY2023,280,filings-analyst,leasing/other rental not on balance sheet; merged into service arrangements from FY2024
+adidas,2023,FY,NOTE,commitments_service_arrangements,1667,m,EUR,restated,adidas-AR-FY2024,450,filings-analyst,FY2024 AR comparative combines service + other contracts
+adidas,2022,FY,NOTE,contingent_liab_lease_guarantees,73,m,EUR,reported,adidas-AR-FY2022,280,filings-analyst,mainly Reebok leases
+adidas,2023,FY,NOTE,contingent_liab_lease_guarantees,62,m,EUR,reported,adidas-AR-FY2023,280,filings-analyst,mainly Reebok leases
+adidas,2024,FY,NOTE,contingent_liab_lease_guarantees,58,m,EUR,reported,adidas-AR-FY2024,450,filings-analyst,mainly Reebok leases
+adidas,2025,FY,NOTE,contingent_liab_lease_guarantees,46,m,EUR,reported,adidas-AR-FY2025,400,filings-analyst,mainly Reebok leases
+adidas,2021,FY,NOTE,contingent_sars_customs_claim,104,m,EUR,reported,adidas-AR-FY2021,306,filings-analyst,"ZAR 1,871m claim; no provision recognised"
+adidas,2022,FY,NOTE,contingent_sars_customs_claim,103,m,EUR,reported,adidas-AR-FY2022,280,filings-analyst,"ZAR 1,871m claim; no provision recognised"
+adidas,2023,FY,NOTE,contingent_sars_customs_claim,92,m,EUR,reported,adidas-AR-FY2023,280,filings-analyst,"ZAR 1,871m claim; no provision recognised"
+adidas,2024,FY,NOTE,contingent_sars_customs_claim,95,m,EUR,reported,adidas-AR-FY2024,450,filings-analyst,"ZAR 1,871m claim; no provision recognised"
+adidas,2025,FY,NOTE,contingent_sars_customs_claim,96,m,EUR,reported,adidas-AR-FY2025,400,filings-analyst,"ZAR 1,871m claim; no provision recognised"
+adidas,2021,FY,NOTE,credit_lines_total,6.6,bn,EUR,reported,adidas-AR-FY2021,255,filings-analyst,
+adidas,2021,FY,NOTE,credit_lines_unused,4.1,bn,EUR,reported,adidas-AR-FY2021,255,filings-analyst,
+adidas,2022,FY,NOTE,credit_lines_total,7.5,bn,EUR,reported,adidas-AR-FY2022,226,filings-analyst,
+adidas,2022,FY,NOTE,credit_lines_unused,4,bn,EUR,reported,adidas-AR-FY2022,226,filings-analyst,
+adidas,2023,FY,NOTE,credit_lines_total,6.5,bn,EUR,reported,adidas-AR-FY2023,227,filings-analyst,
+adidas,2023,FY,NOTE,credit_lines_unused,3.6,bn,EUR,reported,adidas-AR-FY2023,227,filings-analyst,
+adidas,2024,FY,NOTE,credit_lines_total,6,bn,EUR,reported,adidas-AR-FY2024,397,filings-analyst,
+adidas,2024,FY,NOTE,credit_lines_unused,3.6,bn,EUR,reported,adidas-AR-FY2024,397,filings-analyst,
+adidas,2025,FY,NOTE,credit_lines_total,6,bn,EUR,reported,adidas-AR-FY2025,346,filings-analyst,
+adidas,2025,FY,NOTE,credit_lines_unused,3.3,bn,EUR,reported,adidas-AR-FY2025,346,filings-analyst,
+adidas,2021,FY,NOTE,fx_sens_eur_minus10_net_income,-5,m,EUR,reported,adidas-AR-FY2021,283,filings-analyst,"10% weaker EUR, all currencies"
+adidas,2021,FY,NOTE,fx_sens_eur_minus10_equity,440,m,EUR,reported,adidas-AR-FY2021,283,filings-analyst,
+adidas,2022,FY,NOTE,fx_sens_eur_minus10_net_income,-15,m,EUR,reported,adidas-AR-FY2022,257,filings-analyst,"10% weaker EUR, all currencies"
+adidas,2022,FY,NOTE,fx_sens_eur_minus10_equity,335,m,EUR,reported,adidas-AR-FY2022,257,filings-analyst,
+adidas,2023,FY,NOTE,fx_sens_eur_minus10_net_income,-20,m,EUR,reported,adidas-AR-FY2023,256,filings-analyst,"10% weaker EUR, all currencies"
+adidas,2023,FY,NOTE,fx_sens_eur_minus10_equity,263,m,EUR,reported,adidas-AR-FY2023,256,filings-analyst,
+adidas,2024,FY,NOTE,fx_sens_eur_minus10_net_income,10,m,EUR,reported,adidas-AR-FY2024,427,filings-analyst,"10% weaker EUR, all currencies"
+adidas,2024,FY,NOTE,fx_sens_eur_minus10_equity,355,m,EUR,reported,adidas-AR-FY2024,427,filings-analyst,
+adidas,2025,FY,NOTE,fx_sens_eur_minus10_net_income,5,m,EUR,reported,adidas-AR-FY2025,376,filings-analyst,"10% weaker EUR, all currencies"
+adidas,2025,FY,NOTE,fx_sens_eur_minus10_equity,484,m,EUR,reported,adidas-AR-FY2025,376,filings-analyst,
+adidas,2021,FY,NOTE,exec_board_compensation,27.3,m,EUR,reported,adidas-AR-FY2021,309,filings-analyst,"Executive Board total compensation (IFRS, expense-based); 2023 incl. 15.5 severance"
+adidas,2022,FY,NOTE,exec_board_compensation,22,m,EUR,reported,adidas-AR-FY2022,283,filings-analyst,"Executive Board total compensation (IFRS, expense-based); 2023 incl. 15.5 severance"
+adidas,2023,FY,NOTE,exec_board_compensation,40.3,m,EUR,reported,adidas-AR-FY2023,284,filings-analyst,"Executive Board total compensation (IFRS, expense-based); 2023 incl. 15.5 severance"
+adidas,2024,FY,NOTE,exec_board_compensation,34.5,m,EUR,reported,adidas-AR-FY2024,454,filings-analyst,"Executive Board total compensation (IFRS, expense-based); 2023 incl. 15.5 severance"
+adidas,2025,FY,NOTE,exec_board_compensation,19.4,m,EUR,reported,adidas-AR-FY2025,404,filings-analyst,"Executive Board total compensation (IFRS, expense-based); 2023 incl. 15.5 severance"
+adidas,2021,FY,NOTE,treasury_shares,505145,units,n/a,reported,adidas-AR-FY2021,265,filings-analyst,
+adidas,2022,FY,NOTE,treasury_shares,1462802,units,n/a,reported,adidas-AR-FY2022,237,filings-analyst,
+adidas,2023,FY,NOTE,treasury_shares,1450916,units,n/a,reported,adidas-AR-FY2023,238,filings-analyst,
+adidas,2024,FY,NOTE,treasury_shares,1450916,units,n/a,reported,adidas-AR-FY2024,408,filings-analyst,
+adidas,2025,FY,NOTE,treasury_shares,1334982,units,n/a,reported,adidas-AR-FY2025,357,filings-analyst,
+adidas,2022,FY,NOTE,reebok_disposal_consideration,1686,m,EUR,reported,adidas-AR-FY2022,214,filings-analyst,"1,165 cash + 247 earn-out FV + 274 deferred"
+adidas,2022,FY,NOTE,reebok_gain_on_sale,522,m,EUR,reported,adidas-AR-FY2022,212,filings-analyst,
+adidas,2021,FY,NOTE,reebok_brand_impairment_reversal,549,m,EUR,reported,adidas-AR-FY2021,317,filings-analyst,per KAM; within discontinued ops
+adidas,2021,FY,NOTE,post_bs_buyback_amount,770,m,EUR,reported,adidas-AR-FY2021,311,filings-analyst,"3,151,181 shares to 21 Feb 2022"
+adidas,2025,FY,NOTE,post_bs_buyback_amount,201,m,EUR,reported,adidas-AR-FY2025,406,filings-analyst,"1,316,082 shares to 19 Feb 2026"
+adidas,2022,FY,NOTE,yeezy_potential_writeoff,500,m,EUR,reported,adidas-AR-FY2022,285,filings-analyst,potential operating-profit hit 2023 if no Yeezy sold
+adidas,2026,H1,KPI,ebitda,1840,m,EUR,non-IFRS,adidas-H1-2026,4,filings-analyst,
+adidas,2025,H1,KPI,ebitda,1701,m,EUR,non-IFRS,adidas-H1-2026,4,filings-analyst,
+adidas,2026,H1,KPI,operating_working_capital,6661,m,EUR,non-IFRS,adidas-H1-2026,4,filings-analyst,
+adidas,2025,H1,KPI,operating_working_capital,5651,m,EUR,non-IFRS,adidas-H1-2026,4,filings-analyst,
+adidas,2026,H1,KPI,adj_net_borrowings_to_ebitda,1.6,units,n/a,non-IFRS,adidas-H1-2026,4,filings-analyst,ratio (x)
+adidas,2025,H1,KPI,adj_net_borrowings_to_ebitda,1.7,units,n/a,non-IFRS,adidas-H1-2026,4,filings-analyst,ratio (x)
+adidas,2026,H1,KPI,capex_total,172,m,EUR,non-IFRS,adidas-H1-2026,4,filings-analyst,
+adidas,2025,H1,KPI,capex_total,171,m,EUR,non-IFRS,adidas-H1-2026,4,filings-analyst,
+adidas,2026,H1,KPI,employees_period_end,64394,units,n/a,reported,adidas-H1-2026,4,filings-analyst,
+adidas,2025,H1,KPI,employees_period_end,61055,units,n/a,reported,adidas-H1-2026,4,filings-analyst,
+adidas,2026,H1,KPI,shares_outstanding_period_end,175062879,units,n/a,reported,adidas-H1-2026,4,filings-analyst,
+adidas,2025,H1,KPI,shares_outstanding_period_end,178549084,units,n/a,reported,adidas-H1-2026,4,filings-analyst,
+adidas,2026,H1,KPI,adjusted_net_borrowings,5193,m,EUR,non-IFRS,adidas-H1-2026,10,filings-analyst,
+adidas,2025,H1,KPI,adjusted_net_borrowings,5042,m,EUR,non-IFRS,adidas-H1-2026,10,filings-analyst,
+adidas,2026,H1,NOTE,shares_outstanding_basic,176263783,units,n/a,reported,adidas-H1-2026,29,filings-analyst,weighted average
+adidas,2026,H1,NOTE,shares_outstanding_diluted,176271542,units,n/a,reported,adidas-H1-2026,29,filings-analyst,weighted average
+adidas,2026,H1,NOTE,buyback_shares_repurchased,3602139,units,n/a,reported,adidas-H1-2026,25,filings-analyst,
+adidas,2026,H1,NOTE,buyback_amount,553,m,EUR,reported,adidas-H1-2026,25,filings-analyst,
+adidas,2026,H1,NOTE,treasury_shares,4937121,units,n/a,reported,adidas-H1-2026,25,filings-analyst,
+adidas,2026,H1,NOTE,dividends_paid_total,491,m,EUR,reported,adidas-H1-2026,25,filings-analyst,EUR 2.80/share paid 12 May 2026
+adidas,2026,H1,NOTE,contingent_asset_us_tariff_refund_low,250,m,USD,reported,adidas-H1-2026,24,filings-analyst,IEEPA refund claims; not recognised at 30 Jun 2026
+adidas,2026,H1,NOTE,contingent_asset_us_tariff_refund_high,300,m,USD,reported,adidas-H1-2026,24,filings-analyst,
+adidas,2026,H1,NOTE,accrued_customer_discounts,810,m,EUR,reported,adidas-H1-2026,26,filings-analyst,current accrued liabilities for customer discounts
+adidas,2025,FY,NOTE,accrued_customer_discounts,685,m,EUR,reported,adidas-H1-2026,26,filings-analyst,Dec 31 2025 comparative in H1-2026 report
+adidas,2026,H1,SEG,seg_revenue_europe,4198,m,EUR,reported,adidas-H1-2026,31,filings-analyst,
+adidas,2026,H1,SEG,seg_gross_profit_europe,2207,m,EUR,reported,adidas-H1-2026,31,filings-analyst,
+adidas,2026,H1,SEG,seg_operating_profit_europe,897,m,EUR,reported,adidas-H1-2026,31,filings-analyst,
+adidas,2025,H1,SEG,seg_revenue_europe,3983,m,EUR,reported,adidas-H1-2026,31,filings-analyst,H1-2026 report comparative; Other Businesses moved to HQ from 2026
+adidas,2025,H1,SEG,seg_gross_profit_europe,2054,m,EUR,reported,adidas-H1-2026,31,filings-analyst,H1-2026 report comparative; Other Businesses moved to HQ from 2026
+adidas,2025,H1,SEG,seg_operating_profit_europe,869,m,EUR,reported,adidas-H1-2026,31,filings-analyst,H1-2026 report comparative; Other Businesses moved to HQ from 2026
+adidas,2026,H1,SEG,seg_revenue_north_america,2722,m,EUR,reported,adidas-H1-2026,31,filings-analyst,
+adidas,2026,H1,SEG,seg_gross_profit_north_america,1207,m,EUR,reported,adidas-H1-2026,31,filings-analyst,
+adidas,2026,H1,SEG,seg_operating_profit_north_america,265,m,EUR,reported,adidas-H1-2026,31,filings-analyst,
+adidas,2025,H1,SEG,seg_revenue_north_america,2523,m,EUR,reported,adidas-H1-2026,31,filings-analyst,H1-2026 report comparative; Other Businesses moved to HQ from 2026
+adidas,2025,H1,SEG,seg_gross_profit_north_america,1116,m,EUR,reported,adidas-H1-2026,31,filings-analyst,H1-2026 report comparative; Other Businesses moved to HQ from 2026
+adidas,2025,H1,SEG,seg_operating_profit_north_america,254,m,EUR,reported,adidas-H1-2026,31,filings-analyst,H1-2026 report comparative; Other Businesses moved to HQ from 2026
+adidas,2026,H1,SEG,seg_revenue_greater_china,2088,m,EUR,reported,adidas-H1-2026,31,filings-analyst,
+adidas,2026,H1,SEG,seg_gross_profit_greater_china,1175,m,EUR,reported,adidas-H1-2026,31,filings-analyst,
+adidas,2026,H1,SEG,seg_operating_profit_greater_china,577,m,EUR,reported,adidas-H1-2026,31,filings-analyst,
+adidas,2025,H1,SEG,seg_revenue_greater_china,1827,m,EUR,reported,adidas-H1-2026,31,filings-analyst,H1-2026 report comparative; Other Businesses moved to HQ from 2026
+adidas,2025,H1,SEG,seg_gross_profit_greater_china,996,m,EUR,reported,adidas-H1-2026,31,filings-analyst,H1-2026 report comparative; Other Businesses moved to HQ from 2026
+adidas,2025,H1,SEG,seg_operating_profit_greater_china,481,m,EUR,reported,adidas-H1-2026,31,filings-analyst,H1-2026 report comparative; Other Businesses moved to HQ from 2026
+adidas,2026,H1,SEG,seg_revenue_emerging_markets,1717,m,EUR,reported,adidas-H1-2026,31,filings-analyst,
+adidas,2026,H1,SEG,seg_gross_profit_emerging_markets,878,m,EUR,reported,adidas-H1-2026,31,filings-analyst,
+adidas,2026,H1,SEG,seg_operating_profit_emerging_markets,306,m,EUR,reported,adidas-H1-2026,31,filings-analyst,
+adidas,2025,H1,SEG,seg_revenue_emerging_markets,1632,m,EUR,reported,adidas-H1-2026,31,filings-analyst,H1-2026 report comparative; Other Businesses moved to HQ from 2026
+adidas,2025,H1,SEG,seg_gross_profit_emerging_markets,825,m,EUR,reported,adidas-H1-2026,31,filings-analyst,H1-2026 report comparative; Other Businesses moved to HQ from 2026
+adidas,2025,H1,SEG,seg_operating_profit_emerging_markets,328,m,EUR,reported,adidas-H1-2026,31,filings-analyst,H1-2026 report comparative; Other Businesses moved to HQ from 2026
+adidas,2026,H1,SEG,seg_revenue_latin_america,1737,m,EUR,reported,adidas-H1-2026,31,filings-analyst,
+adidas,2026,H1,SEG,seg_gross_profit_latin_america,839,m,EUR,reported,adidas-H1-2026,31,filings-analyst,
+adidas,2026,H1,SEG,seg_operating_profit_latin_america,388,m,EUR,reported,adidas-H1-2026,31,filings-analyst,
+adidas,2025,H1,SEG,seg_revenue_latin_america,1371,m,EUR,reported,adidas-H1-2026,31,filings-analyst,H1-2026 report comparative; Other Businesses moved to HQ from 2026
+adidas,2025,H1,SEG,seg_gross_profit_latin_america,645,m,EUR,reported,adidas-H1-2026,31,filings-analyst,H1-2026 report comparative; Other Businesses moved to HQ from 2026
+adidas,2025,H1,SEG,seg_operating_profit_latin_america,289,m,EUR,reported,adidas-H1-2026,31,filings-analyst,H1-2026 report comparative; Other Businesses moved to HQ from 2026
+adidas,2026,H1,SEG,seg_revenue_japan_south_korea,781,m,EUR,reported,adidas-H1-2026,31,filings-analyst,
+adidas,2026,H1,SEG,seg_gross_profit_japan_south_korea,420,m,EUR,reported,adidas-H1-2026,31,filings-analyst,
+adidas,2026,H1,SEG,seg_operating_profit_japan_south_korea,190,m,EUR,reported,adidas-H1-2026,31,filings-analyst,
+adidas,2025,H1,SEG,seg_revenue_japan_south_korea,729,m,EUR,reported,adidas-H1-2026,31,filings-analyst,H1-2026 report comparative; Other Businesses moved to HQ from 2026
+adidas,2025,H1,SEG,seg_gross_profit_japan_south_korea,396,m,EUR,reported,adidas-H1-2026,31,filings-analyst,H1-2026 report comparative; Other Businesses moved to HQ from 2026
+adidas,2025,H1,SEG,seg_operating_profit_japan_south_korea,175,m,EUR,reported,adidas-H1-2026,31,filings-analyst,H1-2026 report comparative; Other Businesses moved to HQ from 2026
+adidas,2026,H1,SEG,seg_hq_costs,-722,m,EUR,reported,adidas-H1-2026,31,filings-analyst,
+adidas,2026,H1,SEG,seg_central_marketing,-592,m,EUR,reported,adidas-H1-2026,31,filings-analyst,
+adidas,2026,H1,SEG,seg_consolidation_op,-30,m,EUR,reported,adidas-H1-2026,31,filings-analyst,
+adidas,2025,H1,SEG,seg_hq_costs,-635,m,EUR,reported,adidas-H1-2026,31,filings-analyst,
+adidas,2025,H1,SEG,seg_central_marketing,-518,m,EUR,reported,adidas-H1-2026,31,filings-analyst,
+adidas,2025,H1,SEG,seg_consolidation_op,-87,m,EUR,reported,adidas-H1-2026,31,filings-analyst,
+adidas,2026,H1,SEG,revenue_footwear,7192,m,EUR,reported,adidas-H1-2026,31,filings-analyst,
+adidas,2026,H1,SEG,revenue_apparel,5164,m,EUR,reported,adidas-H1-2026,31,filings-analyst,
+adidas,2026,H1,SEG,revenue_accessories,980,m,EUR,reported,adidas-H1-2026,31,filings-analyst,
+adidas,2025,H1,SEG,revenue_footwear,7236,m,EUR,reported,adidas-H1-2026,31,filings-analyst,
+adidas,2025,H1,SEG,revenue_apparel,3998,m,EUR,reported,adidas-H1-2026,31,filings-analyst,
+adidas,2025,H1,SEG,revenue_accessories,872,m,EUR,reported,adidas-H1-2026,31,filings-analyst,
+adidas,2026,Q3,SEG,seg_revenue_europe,2236,m,EUR,reported,adidas-Q3-2026,11,filings-analyst,
+adidas,2025,Q3,SEG,seg_revenue_europe,2328,m,EUR,reported,adidas-Q3-2026,11,filings-analyst,Q3-2026 release comparative
+adidas,2026,Q3,SEG,seg_revenue_north_america,1474,m,EUR,reported,adidas-Q3-2026,11,filings-analyst,
+adidas,2025,Q3,SEG,seg_revenue_north_america,1298,m,EUR,reported,adidas-Q3-2026,11,filings-analyst,Q3-2026 release comparative
+adidas,2026,Q3,SEG,seg_revenue_greater_china,1138,m,EUR,reported,adidas-Q3-2026,11,filings-analyst,
+adidas,2025,Q3,SEG,seg_revenue_greater_china,947,m,EUR,reported,adidas-Q3-2026,11,filings-analyst,Q3-2026 release comparative
+adidas,2026,Q3,SEG,seg_revenue_emerging_markets,1075,m,EUR,reported,adidas-Q3-2026,11,filings-analyst,
+adidas,2025,Q3,SEG,seg_revenue_emerging_markets,935,m,EUR,reported,adidas-Q3-2026,11,filings-analyst,Q3-2026 release comparative
+adidas,2026,Q3,SEG,seg_revenue_latin_america,928,m,EUR,reported,adidas-Q3-2026,11,filings-analyst,
+adidas,2025,Q3,SEG,seg_revenue_latin_america,720,m,EUR,reported,adidas-Q3-2026,11,filings-analyst,Q3-2026 release comparative
+adidas,2026,Q3,SEG,seg_revenue_japan_south_korea,411,m,EUR,reported,adidas-Q3-2026,11,filings-analyst,
+adidas,2025,Q3,SEG,seg_revenue_japan_south_korea,358,m,EUR,reported,adidas-Q3-2026,11,filings-analyst,Q3-2026 release comparative
+adidas,2026,9M,SEG,seg_revenue_europe,6434,m,EUR,reported,adidas-Q3-2026,13,filings-analyst,
+adidas,2025,9M,SEG,seg_revenue_europe,6311,m,EUR,reported,adidas-Q3-2026,13,filings-analyst,Q3-2026 release comparative
+adidas,2026,9M,SEG,seg_revenue_north_america,4197,m,EUR,reported,adidas-Q3-2026,13,filings-analyst,
+adidas,2025,9M,SEG,seg_revenue_north_america,3821,m,EUR,reported,adidas-Q3-2026,13,filings-analyst,Q3-2026 release comparative
+adidas,2026,9M,SEG,seg_revenue_greater_china,3227,m,EUR,reported,adidas-Q3-2026,13,filings-analyst,
+adidas,2025,9M,SEG,seg_revenue_greater_china,2774,m,EUR,reported,adidas-Q3-2026,13,filings-analyst,Q3-2026 release comparative
+adidas,2026,9M,SEG,seg_revenue_emerging_markets,2792,m,EUR,reported,adidas-Q3-2026,13,filings-analyst,
+adidas,2025,9M,SEG,seg_revenue_emerging_markets,2567,m,EUR,reported,adidas-Q3-2026,13,filings-analyst,Q3-2026 release comparative
+adidas,2026,9M,SEG,seg_revenue_latin_america,2665,m,EUR,reported,adidas-Q3-2026,13,filings-analyst,
+adidas,2025,9M,SEG,seg_revenue_latin_america,2091,m,EUR,reported,adidas-Q3-2026,13,filings-analyst,Q3-2026 release comparative
+adidas,2026,9M,SEG,seg_revenue_japan_south_korea,1193,m,EUR,reported,adidas-Q3-2026,13,filings-analyst,
+adidas,2025,9M,SEG,seg_revenue_japan_south_korea,1087,m,EUR,reported,adidas-Q3-2026,13,filings-analyst,Q3-2026 release comparative
+adidas,2026,Q3,SEG,revenue_footwear,3827,m,EUR,reported,adidas-Q3-2026,11,filings-analyst,
+adidas,2025,Q3,SEG,revenue_footwear,3751,m,EUR,reported,adidas-Q3-2026,11,filings-analyst,Q3-2026 release comparative; product divisions reclassified
+adidas,2026,Q3,SEG,revenue_apparel,2898,m,EUR,reported,adidas-Q3-2026,11,filings-analyst,
+adidas,2025,Q3,SEG,revenue_apparel,2383,m,EUR,reported,adidas-Q3-2026,11,filings-analyst,Q3-2026 release comparative; product divisions reclassified
+adidas,2026,Q3,SEG,revenue_accessories,527,m,EUR,reported,adidas-Q3-2026,11,filings-analyst,
+adidas,2025,Q3,SEG,revenue_accessories,496,m,EUR,reported,adidas-Q3-2026,11,filings-analyst,Q3-2026 release comparative; product divisions reclassified
+adidas,2026,Q3,SEG,revenue_wholesale,4375,m,EUR,reported,adidas-Q3-2026,11,filings-analyst,
+adidas,2025,Q3,SEG,revenue_wholesale,4191,m,EUR,reported,adidas-Q3-2026,11,filings-analyst,Q3-2026 release comparative; product divisions reclassified
+adidas,2026,Q3,SEG,revenue_dtc,2903,m,EUR,reported,adidas-Q3-2026,11,filings-analyst,
+adidas,2025,Q3,SEG,revenue_dtc,2417,m,EUR,reported,adidas-Q3-2026,11,filings-analyst,Q3-2026 release comparative; product divisions reclassified
+adidas,2026,9M,SEG,revenue_footwear,11018,m,EUR,reported,adidas-Q3-2026,13,filings-analyst,
+adidas,2025,9M,SEG,revenue_footwear,10986,m,EUR,reported,adidas-Q3-2026,13,filings-analyst,Q3-2026 release comparative; product divisions reclassified
+adidas,2026,9M,SEG,revenue_apparel,8062,m,EUR,reported,adidas-Q3-2026,13,filings-analyst,
+adidas,2025,9M,SEG,revenue_apparel,6381,m,EUR,reported,adidas-Q3-2026,13,filings-analyst,Q3-2026 release comparative; product divisions reclassified
+adidas,2026,9M,SEG,revenue_accessories,1506,m,EUR,reported,adidas-Q3-2026,13,filings-analyst,
+adidas,2025,9M,SEG,revenue_accessories,1368,m,EUR,reported,adidas-Q3-2026,13,filings-analyst,Q3-2026 release comparative; product divisions reclassified
+adidas,2026,9M,SEG,revenue_wholesale,12285,m,EUR,reported,adidas-Q3-2026,13,filings-analyst,
+adidas,2025,9M,SEG,revenue_wholesale,11794,m,EUR,reported,adidas-Q3-2026,13,filings-analyst,Q3-2026 release comparative; product divisions reclassified
+adidas,2026,9M,SEG,revenue_dtc,8292,m,EUR,reported,adidas-Q3-2026,13,filings-analyst,
+adidas,2025,9M,SEG,revenue_dtc,6919,m,EUR,reported,adidas-Q3-2026,13,filings-analyst,Q3-2026 release comparative; product divisions reclassified
+adidas,2026,Q3,KPI,operating_working_capital,6682,m,EUR,non-IFRS,adidas-Q3-2026,15,filings-analyst,at 30 Sep
+adidas,2026,Q3,KPI,working_capital,3892,m,EUR,non-IFRS,adidas-Q3-2026,15,filings-analyst,
+adidas,2026,Q3,KPI,adjusted_net_borrowings,4646,m,EUR,non-IFRS,adidas-Q3-2026,15,filings-analyst,
+adidas,2026,Q3,KPI,financial_leverage,74.3,%,n/a,non-IFRS,adidas-Q3-2026,15,filings-analyst,
+adidas,2025,Q3,KPI,operating_working_capital,6179,m,EUR,non-IFRS,adidas-Q3-2026,15,filings-analyst,at 30 Sep
+adidas,2025,Q3,KPI,working_capital,2834,m,EUR,non-IFRS,adidas-Q3-2026,15,filings-analyst,
+adidas,2025,Q3,KPI,adjusted_net_borrowings,4787,m,EUR,non-IFRS,adidas-Q3-2026,15,filings-analyst,
+adidas,2025,Q3,KPI,financial_leverage,84.0,%,n/a,non-IFRS,adidas-Q3-2026,15,filings-analyst,
+adidas,2026,Q3,KPI,adj_net_borrowings_to_ebitda,1.3,units,n/a,non-IFRS,adidas-Q3-2026,8,filings-analyst,ratio (x)
+adidas,2025,Q3,KPI,adj_net_borrowings_to_ebitda,1.6,units,n/a,non-IFRS,adidas-Q3-2026,8,filings-analyst,ratio (x)
+adidas,2026,Q3,KPI,us_tariff_refund_gross_profit,200,m,EUR,non-IFRS,adidas-Q3-2026,5,filings-analyst,approx. EUR 200m one-off refund in cost of sales (IEEPA)
+adidas,2026,Q3,KPI,us_tariff_refund_interest_income,10,m,EUR,non-IFRS,adidas-Q3-2026,6,filings-analyst,approx.
+adidas,2026,9M,NOTE,buyback_amount,1000,m,EUR,reported,adidas-Q3-2026,1,filings-analyst,"EUR 1bn programme executed; 6.3m shares repurchased, 6.0m cancelled"
+adidas,2026,Q3,KPI,shares_outstanding_period_end,172.4,m,n/a,reported,adidas-Q3-2026,8,filings-analyst,million shares

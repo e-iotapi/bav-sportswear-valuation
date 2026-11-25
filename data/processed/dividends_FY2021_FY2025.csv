@@ -1,0 +1,16 @@
+company,fiscal_year,dividend_per_share,currency,status,source_id,source_section
+adidas,2021,3.3,EUR,proposed by following-year annual report; payment verification pending,adidas-AR-FY2021,Share/dividend section
+adidas,2022,0.7,EUR,proposed by following-year annual report; payment verification pending,adidas-AR-FY2022,Share/dividend section
+adidas,2023,0.7,EUR,proposed by following-year annual report; payment verification pending,adidas-AR-FY2023,Share/dividend section
+adidas,2024,2.0,EUR,proposed by following-year annual report; payment verification pending,adidas-AR-FY2024,Share/dividend section
+adidas,2025,2.8,EUR,proposed by following-year annual report; payment verification pending,adidas-AR-FY2025,Share/dividend section
+puma,2021,0.72,EUR,2025 no dividend proposed; earlier annual dividend values,puma-AR-FY2025,"Combined Management Report, Dividends and Repurchase of Treasury Shares, chart G.10"
+puma,2022,0.82,EUR,2025 no dividend proposed; earlier annual dividend values,puma-AR-FY2025,"Combined Management Report, Dividends and Repurchase of Treasury Shares, chart G.10"
+puma,2023,0.82,EUR,2025 no dividend proposed; earlier annual dividend values,puma-AR-FY2025,"Combined Management Report, Dividends and Repurchase of Treasury Shares, chart G.10"
+puma,2024,0.61,EUR,2025 no dividend proposed; earlier annual dividend values,puma-AR-FY2025,"Combined Management Report, Dividends and Repurchase of Treasury Shares, chart G.10"
+puma,2025,0.0,EUR,2025 no dividend proposed; earlier annual dividend values,puma-AR-FY2025,"Combined Management Report, Dividends and Repurchase of Treasury Shares, chart G.10"
+on,2021,0,CHF,no cash dividends declared per FY2025 annual report,on-AR-FY2025,Dividends and Dividend Policy
+on,2022,0,CHF,no cash dividends declared per FY2025 annual report,on-AR-FY2025,Dividends and Dividend Policy
+on,2023,0,CHF,no cash dividends declared per FY2025 annual report,on-AR-FY2025,Dividends and Dividend Policy
+on,2024,0,CHF,no cash dividends declared per FY2025 annual report,on-AR-FY2025,Dividends and Dividend Policy
+on,2025,0,CHF,no cash dividends declared per FY2025 annual report,on-AR-FY2025,Dividends and Dividend Policy
