@@ -267,3 +267,7 @@ Never delete an entry. To change a decision, add a new entry that says which one
   - **Decision:** the report includes the DuPont decomposition (3-step and 5-step), although the slides teach only its parts (margin, asset turnover, equity multiplier). Every other method stays within the syllabus as in D-048. The reverse DCF, EVA/CVA and the football-field label stay out, and the Blume beta adjustment is disclosed as an extension.
   - **Why:** user instruction on 2026-11-26.
   - **Affects:** report section 4 and figure 3.
+- **D-050** | 2026-11-26 | orchestrator (user instruction)
+  - **Decision:** the report presents Porter's five forces as ONE industry-level score per force (branded athletic footwear and apparel): rivalry 5, buyer power 3, supplier power 3, threat of entry 3, substitutes 3. Each score is the modal value of the per-company scores in findings/market_ir/industry.md (left unedited; another agent's lane). Company differences (PUMA's wholesale exposure, On's sourcing concentration) are discussed as differing exposure, not as separate force scores. SPACE stays per company.
+  - **Why:** the user pointed out that five forces is an industry framework, not a firm one.
+  - **Affects:** report section 2.1 and figure 2 (fig12_porter_space.png).

@@ -216,22 +216,22 @@ for ax, co, start, pc in zip(axs, CO, (44, 49, 54), 'BCD'):
     ax.set_xlim(right=ax.get_xlim()[1] * 1.08)
 save(fig, 'fig11_football.png')
 
-# 12. Porter radar and SPACE matrix (analyst scores, findings/market_ir/industry.md, D-012)
-porter = {'adidas': [5, 3, 3, 3, 3], 'PUMA': [5, 4, 3, 3, 3], 'On': [5, 3, 4, 4, 3]}
-forces = ['Rivalry', 'Buyer\npower', 'Supplier\npower', 'New\nentrants', 'Substitutes']
+# 12. Industry five forces and SPACE matrix (analyst scores, findings/market_ir/industry.md, D-012)
+# Industry-level scores (D-050): one score per force for branded athletic footwear and apparel
+forces = ['Rivalry', 'Buyer power', 'Supplier power', 'Threat of entry', 'Substitutes']
+industry = [5, 3, 3, 3, 3]
 space = {'adidas': (2, 1), 'PUMA': (0, -2), 'On': (2, 1)}
 fig = plt.figure(figsize=(6.3, 2.7))
-ax1 = fig.add_subplot(1, 2, 1, polar=True)
-ang = np.linspace(0, 2 * np.pi, 5, endpoint=False).tolist()
-for co in CO:
-    s = porter[co] + porter[co][:1]
-    ax1.plot(ang + ang[:1], s, color=COL[co], lw=1.5, label=co)
-    ax1.fill(ang + ang[:1], s, color=COL[co], alpha=0.08)
-ax1.set_xticks(ang, forces, fontsize=7)
-ax1.set_yticks([1, 2, 3, 4, 5], ['1', '2', '3', '4', '5'], fontsize=6)
-ax1.set_ylim(0, 5)
-ax1.set_title('Porter five forces (1 low, 5 high)', fontsize=9, pad=12)
-ax1.legend(frameon=False, fontsize=7, loc='center left', bbox_to_anchor=(1.12, 0.5))
+ax1 = fig.add_subplot(1, 2, 1)
+y = np.arange(len(forces))[::-1]
+ax1.barh(y, industry, color='dimgrey', height=0.55)
+for yi, v in zip(y, industry):
+    ax1.text(v + 0.1, yi, str(v), va='center', fontsize=7)
+ax1.set_yticks(y, forces, fontsize=7)
+ax1.set_xlim(0, 5.6)
+ax1.set_xticks([1, 2, 3, 4, 5])
+ax1.tick_params(axis='x', labelsize=7)
+ax1.set_title('Industry five forces (1 low, 5 high)', fontsize=9)
 ax2 = fig.add_subplot(1, 2, 2)
 fig.subplots_adjust(wspace=0.6)
 ax2.axhline(0, color='black', lw=0.8)

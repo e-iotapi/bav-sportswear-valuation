@@ -243,15 +243,20 @@ para("We follow the four-step framework of the course. Strategy analysis comes f
 # ------------------------------------------------------------------ 2 strategy
 h1('2. Industry and Strategy Analysis')
 h2('2.1 Five forces and generic strategy')
-para("Rivalry is the strongest force for all three firms, and we score it 5 out of 5. Nike still dominates, with "
-     "61% of its brand revenue sold through wholesale (Nike, Inc., 2026), while ASICS, HOKA, ANTA and New Balance "
-     "compete for the same running and lifestyle shelf space. Buyer power is highest for PUMA (4), whose wholesale "
-     "partners took most of its sales and which had to leave weaker retailers during 2025 (PUMA SE, 2026a). Supplier "
-     "power is moderate because production is outsourced to Asian manufacturers, but On scores higher (4) given its "
-     "smaller scale. The same score applies to new entrants for On, because On itself shows that a focused brand can "
-     "scale quickly. Figure 2 sets out the scores.")
-figure('fig12_porter_space.png', 'Porter five-forces scores (left) and SPACE matrix positions (right). Scores are the group\'s '
-       'judgement based on the filings, where 1 means weak pressure and 5 strong pressure.', width=6.0)
+para("The five forces describe the branded athletic footwear and apparel industry as a whole, so we give one "
+     "score per force rather than one per company. Rivalry is the strongest force, and we score it 5 out of 5. Nike "
+     "still dominates, with 61% of its brand revenue sold through wholesale (Nike, Inc., 2026), while ASICS, HOKA, "
+     "ANTA and New Balance compete for the same running and lifestyle shelf space. Buyer power is moderate (3). Large "
+     "retailers can refuse stock and push for discounts, but brands are building their own direct channels. Supplier "
+     "power is also moderate (3) because production is outsourced to many Asian manufacturers. The threat of entry "
+     "scores 3. Brand building and athlete deals are costly, yet On and HOKA show that a focused running brand can "
+     "still reach scale. Substitutes score 3, since spending can move to casual fashion but performance products "
+     "keep a functional edge. Figure 2 sets out the scores.")
+para("The three firms face the same forces but are exposed to them differently. PUMA is the most open to buyer "
+     "power, because wholesale partners took most of its sales and it had to leave weaker retailers during 2025 "
+     "(PUMA SE, 2026a). On, being smaller, depends more on a few sourcing partners.")
+figure('fig12_porter_space.png', 'Industry five-forces scores (left) and company SPACE matrix positions (right). '
+       'Scores are the group\'s judgement based on the filings, where 1 means weak pressure and 5 strong pressure.', width=6.0)
 para("All three firms pursue differentiation rather than cost leadership. They charge a premium for brand, design "
      "and athlete credibility, and they invest heavily in demand creation: marketing was 12.4% of sales at adidas "
      "and 12.5% at On in FY2025. In value-chain terms, the margin is earned in design, marketing and distribution, "
