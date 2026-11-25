@@ -362,6 +362,9 @@ def build_recast():
                         f = f'=IF(ISNUMBER({ref}),{ref},{prev})'
                 if f is None: continue
                 if y == 'L' and k == 'rev': f = f  # 9M revenue
+                if y == 'L' and co == 'puma' and k == 'ppe':
+                    ref = inref(co, 'ppe', LAT)
+                    f = f'=IF(ISNUMBER({ref}),{ref},"NOT FOUND")'
                 put(ws, f'{col}{r}', f, fmt)
             put(ws, f'B{r}', 'calc' if kind == 'calc' else '')
         if co == 'on':
@@ -380,7 +383,7 @@ def build_marketdata():
     fx = pd.read_csv('data/processed/fx_ecb_per_eur.csv')
     macro = pd.read_csv('data/processed/macro_inputs.csv').set_index('item')
     gd = pd.read_csv('data/processed/guidance_consensus.csv')
-    peers = pd.read_csv('data/processed/peers_2026-11-24.csv')
+    peers = pd.read_csv('data/processed/peers_2026-11-24.csv', keep_default_na=False)
     r = 4
     header(ws, r, ['Market snapshot', 'adidas', 'puma', 'on', 'source']); r += 1
     rows = [('close price (24-Nov-26)', 'close', 'price', '0.00'), ('price currency', 'price_currency', None, None)]
@@ -397,8 +400,12 @@ def build_marketdata():
     adi = float(shares[shares.company == 'adidas'].shares.iloc[0]) / 1e6
     pu = fact('puma', 'shares_outstanding_period_end', 2026, ('H1',))
     pu_v = pu[0] / 1e6 if pu else float(shares[shares.company == 'puma'].shares.iloc[0]) / 1e6
-    ona = float(shares[(shares.company == 'on') & shares.basis.str.startswith('Class A outstanding')].shares.iloc[0]) / 1e6   # exact class label (B1): 'Class A' text also appears in the Class B row
-    onb = float(shares[(shares.company == 'on') & shares.basis.str.startswith('Class B outstanding')].shares.iloc[0]) / 1e6
+    class_label = shares.basis.str.split(';').str[0].str.strip()
+    on_a_rows = shares[(shares.company == 'on') & class_label.eq('Class A outstanding only')]
+    on_b_rows = shares[(shares.company == 'on') & class_label.eq('Class B outstanding')]
+    assert len(on_a_rows) == len(on_b_rows) == 1, 'Expected exactly one snapshot row for each On share class (B1)'
+    ona = float(on_a_rows.shares.iloc[0]) / 1e6
+    onb = float(on_b_rows.shares.iloc[0]) / 1e6
     assert abs(ona - onb) > 1, 'On Class A and Class B share counts must differ (B1)'
     put(ws, f'B{r}', adi, '0.000', BLUE); put(ws, f'C{r}', pu_v, '0.000', BLUE); MD['sh']['adidas'] = f'MarketData!$B${r}'; MD['sh']['puma'] = f'MarketData!$C${r}'
     put(ws, f'E{r}', 'adidas: 172,410,737 at 30-Sep-26 (adidas-IR-Q3-2026-factsheet); PUMA: 147,208,900 at 30-Jun-26 exact filing count (puma H1-26 ledger; provider page 147.21m agrees); On: see next rows'); r += 1
@@ -467,7 +474,7 @@ def build_marketdata():
         put(ws, f'A{r}', f'{row.company}: {row["item"]}'); put(ws, f'B{r}', float(row.value), '#,##0.0', BLUE); put(ws, f'C{r}', row.unit); put(ws, f'D{r}', row.source)
         MD['g'][(row.company, row['item'])] = f'MarketData!$B${r}'; r += 1
     r += 1
-    cols = ['peer', 'ticker', 'gaap', 'currency', 'price', 'shares_m', 'debt_m', 'lease_m', 'cash_m', 'nci_m', 'ttm_revenue_m', 'ttm_ebitda_m', 'ttm_net_income_m', 'ni_first_m', 'ni_last_m', 'ni_cagr_years', 'bs_date', 'source_id', 'basis']
+    cols = ['peer', 'ticker', 'gaap', 'currency', 'price', 'shares_m', 'debt_m', 'lease_m', 'cash_m', 'nci_m', 'ttm_revenue_m', 'ttm_ebitda_m', 'ttm_net_income_m', 'ni_first_m', 'ni_last_m', 'ni_cagr_years', 'bs_date', 'source_id', 'fund_source_id', 'fx_source_id', 'basis']
     header(ws, r, ['Peer raw data (Yahoo fundamentals-timeseries, local currency m; debt excl. leases)'] + cols[1:]); r += 1
     MD['peer'] = {}
     for _, p in peers.iterrows():
@@ -521,7 +528,7 @@ def define_assumptions():
     areg('ye26', 'End of first forecast year', dt.date(2026, 12, 31), 'D-029', '', 'dd-mmm-yyyy')
     areg('stub', 'Stub fraction of 2026E FCFF counted (= years anchor -> 31-Dec-26)', lambda co: f'=({a_all("ye26")}-{a_all("anchor")})/{a_all("days")}', 'D-029', 'formula', '0.000')
     # ---- cost of capital
-    areg('rf', 'Risk-free rate (10y government, currency of cash flows)', {'adidas': '=' + MD['macro']['rf_EUR'] + '/100', 'puma': '=' + MD['macro']['rf_EUR'] + '/100', 'on': '=' + MD['macro']['rf_CHF'] + '/100'}, 'D-037 / D-042', 'Bund 3.33% / Bund 3.33% / Swiss Confederation 10y (CHF cash flows discounted at a CHF rate). Values as used: MarketData macro rows; supersedes D-023 (UST 4.84%) and D-028 (UST for On)', '0.00%')
+    areg('rf', 'Risk-free rate (10y government, currency of cash flows)', {'adidas': '=' + MD['macro']['rf_EUR'] + '/100', 'puma': '=' + MD['macro']['rf_EUR'] + '/100', 'on': '=' + MD['macro']['rf_CHF'] + '/100'}, 'D-037 / D-043', 'Bund 3.33% / Bund 3.33% / Swiss 10y 0.53% (CHF cash flows at CHF WACC). SNB October 30 cross-check 0.505%, not a valuation-date print; D-043 supersedes D-023 UST 4.84% and D-028 UST choice for On', '0.00%')
     areg('erp', 'Equity risk premium (mature market)', '=' + MD['macro']['erp_mature'] + '/100', 'D-041', 'Damodaran implied ERP (T12m), start of month Nov-2026, local copy erp-damodaran-ERPbymonth-2026-11.xlsx; supersedes the 4.23% of D-028', '0.00%')
     areg('blume_w', 'Blume weight on raw beta', 0.67, 'D-027', 'adjusted beta = w x raw + (1-w) x 1', '0.00')
     areg('use_blume', 'Use Blume-adjusted beta? (1 = yes, 0 = raw)', 1, 'D-027', '', '0')
@@ -569,8 +576,8 @@ def define_assumptions():
     areg('lease_pct', 'Lease principal % revenue = RoU reinvestment proxy (avg FY23-25)', avg3('lease_pay'), 'D-024', 'IFRS 16 as debt: lease principal proxies new RoU assets so FCFF is not inflated')
     areg('lease_cash_pct', 'Lease cash cost (principal + interest) % revenue (avg FY23-25)', lambda co: f'=AVERAGE(({rc(co,"lease_pay","E")}+{rc(co,"lease_int","E")})/{rc(co,"rev","E")},({rc(co,"lease_pay","F")}+{rc(co,"lease_int","F")})/{rc(co,"rev","F")},({rc(co,"lease_pay","G")}+{rc(co,"lease_int","G")})/{rc(co,"rev","G")})', 'D-024', 'for EBITDA after leases at exit year')
     areg('nwc_pct', 'Trade working capital % revenue (FY25 level held)', lambda co: f'={rc(co,"nwc","G")}/{rc(co,"rev","G")}', 'D-029', 'ΔNWC = % × Δrevenue')
-    areg('g_term', 'Terminal growth rate (nominal, cash-flow currency: adidas/PUMA EUR, On CHF)', {'adidas': 0.02, 'puma': 0.02, 'on': 0.01}, 'D-042 (adidas/PUMA: D-029)', 'EUR 2.0% = ECB price-stability aim, below Bund 3.33%. On CHF 1.0%: between the Swiss CPI mean of last 10y (0.61%) and last 5y (1.18%), MarketData macro rows, and just above the CHF rf 0.53%; CHF nominal growth is lower than EUR/USD', '0.0%')
-    areg('g_term_usd', 'On USD-basis sensitivity only: terminal growth (old D-028 value)', 0.02, 'D-042', 'memo for the USD-basis sensitivity row; not used in the base valuation', '0.0%')
+    areg('g_term', 'Terminal growth rate (nominal, cash-flow currency: adidas/PUMA EUR, On CHF)', {'adidas': 0.02, 'puma': 0.02, 'on': 0.01}, 'D-043 (adidas/PUMA: D-029)', 'EUR 2.0% = ECB price-stability aim, below Bund 3.33%. On CHF 1.0%: between the Swiss CPI mean of last 10y (0.61%) and last 5y (1.18%), MarketData macro rows; CHF nominal growth is lower than EUR/USD', '0.0%')
+    areg('g_term_usd', 'On USD-basis sensitivity only: terminal growth (old D-028 value)', 0.02, 'D-043', 'memo for the USD-basis sensitivity row; not used in the base valuation', '0.0%')
     areg('ronic', 'Return on new invested capital in terminal value = average ROIC FY22-25 (own history)', lambda co: f'=Ratios!$H${RR[(co, "roic")]}', 'D-044 (D-039)', 'anchor = company average ROIC FY22-25 (Ratios, NOPAT / avg invested capital); reinvestment rate = g / RONIC (value-driver formula)', '0.0%')
     areg('exit_factor', 'Exit EV/EBITDA multiple = peer median x factor', 1.0, 'D-029', 'peer median from Relative', '0.00')
     areg('exit_range', 'Exit multiple range for football field (+/-)', 0.2, 'D-029', '', '0%')
@@ -841,8 +848,8 @@ def build_coc():
     COC['usd_wacc'] = r; put(ws, f'A{r}', 'WACC, USD basis (memo)'); put(ws, f'E{r}', f'=E{COC["we"]}*E{COC["usd_ke"]}+E{COC["wd"]}*E{COC["usd_kd"]}', '0.00%'); r += 2
     put(ws, f'A{r}', 'Cross-checks (not used in valuation)', font=BOLD); r += 1
     put(ws, f'A{r}', 'Alt. beta: ONON vs S&P is primary; ONON vs SMI (weekly, SLOPE)'); put(ws, f'E{r}', '=' + PR['beta_alt']['on'], '0.00'); r += 1
-    put(ws, f'A{r}', 'Swiss 10y cross-checks: SNB cube last print (2025-07-31, stale) / OECD monthly Oct-26'); put(ws, f'C{r}', '=' + MD['macro']['rf_CHF_snb_last'] + '/100', '0.00%'); put(ws, f'D{r}', '=' + MD['macro']['rf_CHF_oecd_oct26'] + '/100', '0.00%')
-    put(ws, f'F{r}', 'SNB cube ends 2025-07-31 (D-042); OECD series republishes the Swiss long-term rate'); r += 1
+    put(ws, f'A{r}', 'Swiss 10y cross-checks: SNB latest 30-Oct-26 / OECD monthly Oct-26'); put(ws, f'C{r}', '=' + MD['macro']['rf_CHF_snb_last'] + '/100', '0.00%'); put(ws, f'D{r}', '=' + MD['macro']['rf_CHF_oecd_oct26'] + '/100', '0.00%')
+    put(ws, f'F{r}', 'SNB replacement cube rendeiduebd, latest month-end 30-Oct-26 (D-043); OECD monthly October'); r += 1
     xs = [('adidas', 'adidas goodwill-test discount rate, North America FY25 (pre-tax, reported)', 'gw_discount_rate_north_america'),
           ('adidas', 'adidas goodwill-test discount rate, Europe FY25 (pre-tax, reported)', 'gw_discount_rate_europe'),
           ('puma', 'PUMA impairment-test WACC post-tax Europe FY25', 'wacc_post_tax_europe'),
@@ -888,7 +895,7 @@ def build_relative_peers():
         put(ws, f'N{r}', f'=IF({g("ni_first_m")}<=0,"n.m.",({g("ni_last_m")}/{g("ni_first_m")})^(1/{g("ni_cagr_years")})-1)', PCT)
         put(ws, f'O{r}', f'=IF(OR(NOT(ISNUMBER(M{r})),NOT(ISNUMBER(N{r}))),"n.m.",IF(N{r}<={a_all("pe_floor")},"n.m.",M{r}/(N{r}*100)))', '0.00')
         put(ws, f'P{r}', f'=I{r}/H{r}', PCT)
-        put(ws, f'Q{r}', f'={g("basis")}&"; BS "&{g("bs_date")}&"; "&{g("source_id")}')
+        put(ws, f'Q{r}', f'={g("basis")}&"; BS "&{g("bs_date")}&"; price "&{g("source_id")}&"; fundamentals "&{g("fund_source_id")}&"; FX "&{g("fx_source_id")}')
         r += 1
     first, last = 5, r - 1
     REL['first'], REL['last'] = first, last
@@ -1253,7 +1260,7 @@ def build_summary():
     row('Relative: implied price, P/E', lambda co: f'=IF(ISNUMBER(Relative!Q{REL[co]}),Relative!Q{REL[co]}*DCF!C{BLOCK[(co,"base")]["fx"]},"n.m.")', key='rel_p')
     row('Relative value used (listing ccy; D-040 fallback order if 2026E multiples are n.m.)', lambda co: f'=IF(ISNUMBER(Relative!Y{REL[co]}),Relative!Y{REL[co]}*DCF!C{BLOCK[(co,"base")]["fx"]},"n.m.")', note='D-040: never silently dropped', key='rel_avg')
     row('  relative method used', lambda co: f'=Relative!Z{REL[co]}', None, key='rel_method')
-    row('FINAL VALUE per share = w x scenario DCF + (1-w) x relative', lambda co: f'=IF(ISNUMBER({CL(2+CO.index(co))}{SM["rel_avg"]}),{a_all("w_dcf")}*{CL(2+CO.index(co))}{SM["dcf_pw"]}+(1-{a_all("w_dcf")})*{CL(2+CO.index(co))}{SM["rel_avg"]},{CL(2+CO.index(co))}{SM["dcf_pw"]})', note='same 70/30 weights for all three (D-040); DCF only if the relative leg is flagged missing', key='final')
+    row('FINAL VALUE per share = w x scenario DCF + (1-w) x relative', lambda co: f'=IF(ISNUMBER({CL(2+CO.index(co))}{SM["rel_avg"]}),{a_all("w_dcf")}*{CL(2+CO.index(co))}{SM["dcf_pw"]}+(1-{a_all("w_dcf")})*{CL(2+CO.index(co))}{SM["rel_avg"]},"MISSING RELATIVE VALUE")', note='same 70/30 weights for all three (D-040); missing relative leg is an error', key='final')
     row('Upside / (downside) vs price', lambda co: f'={CL(2+CO.index(co))}{SM["final"]}/{CL(2+CO.index(co))}{SM["price"]}-1', PCT, key='up')
     row('SIGNAL (Buy >= +15%, Sell <= -15%, else Hold)', lambda co: f'=IF({CL(2+CO.index(co))}{SM["up"]}>={a_all("buy")},"BUY",IF({CL(2+CO.index(co))}{SM["up"]}<={a_all("sell")},"SELL","HOLD"))', None, key='signal')
     row('Reverse DCF: market-implied revenue CAGR 2025-30', lambda co: f'={RV[(co,"cagr")]}', PCT, key='rv_c')
@@ -1318,6 +1325,7 @@ def build_checks():
     # model-level
     for co in CO:
         d = BLOCK[(co, 'base')]
+        chk('Relative valuation leg is numeric (70/30 weighting required)', co, 2026, f'=IF(ISNUMBER(Summary!{CL(2+CO.index(co))}{SM["rel_avg"]}),1,0)', '=1', '0')
         chk('WACC weights sum to 1', co, 2026, f'=CostOfCapital!{ACOL[co]}{COC["we"]}+CostOfCapital!{ACOL[co]}{COC["wd"]}', '=1', '0.000001')
         chk('Scenario probabilities sum to 100%', co, 2026, f'=Scenarios!F{SC[(co,"prob")]}', '=1', '0.000001')
         chk('WACC - g exceeds floor (diff = shortfall, must be <= 0 => shown as 0)', co, 2026, f'=MAX(0,{a_all("wacc_floor")}-DCF!C{d["wchk"]})', '=0', '0')
@@ -1370,7 +1378,7 @@ if __name__ == '__main__':
     build_inputs(); build_recast(); build_ratios(); build_compare()
     build_relative_peers()
     # DCF blocks need REL median + COC; Relative subjects need BLOCK -> build DCF/Scenarios first
-    build_dcf(); build_scenarios(); build_relative_subjects()
+    build_dcf(); build_scenarios(); build_anchorsens(); build_relative_subjects()
     build_sensitivity(); build_reverse(); build_summary(); build_checks()
     write_assumptions()
     import notes_and_charts  # noqa: E402  (same folder)

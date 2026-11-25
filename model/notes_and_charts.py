@@ -24,37 +24,40 @@ def run(wb, vals, g):
     os.makedirs(OUT, exist_ok=True)
 
     # ------------------------------------------------------------ notes (observation / suggestion / limitation)
-    def span(key, f, years=YEARS):
-        return '; '.join(f"{LAB[co]} {f(ratio(co, key, years[0]))} -> {f(ratio(co, key, years[-1]))}" for co in CO)
-    notes = []
-    notes.append(('Growth', f"Revenue growth FY22 -> FY25: " + '; '.join(f"{LAB[co]} " + '/'.join(pct(ratio(co, 'rev_g', y)) for y in YEARS[1:]) for co in CO) +
-                  f". CAGR FY21-25: " + '; '.join(f"{LAB[co]} {pct(num(V('Ratios', 'H%d' % RR[(co,'rev_g')])))}" for co in CO),
-                  'Read growth with the base effects: adidas FY22-23 (Yeezy/Russia wind-down), PUMA FY25 (-13.1% reported, restated FY24 base 8,398 = continuing ops), On (currency-neutral growth 35.6% in FY25 per its release, non-IFRS).',
-                  'IS revenue only (never segment sums). FY21 revenue for adidas is continuing operations; currency-neutral growth is a non-IFRS company metric present in the ledger for PUMA only.'))
-    notes.append(('Margins', span('gm', pct) + '. Adj. EBIT margin: ' + span('ebit_adj_m', pct),
-                  'Compare gross-margin structure (On 60%+, adidas ~51%, PUMA ~45% falling) with opex discipline: marketing % sales is the swing line for adidas (~12%).',
-                  'Adjusted EBIT strips only items quantified in the ledger (adidas one-offs/Yeezy, PUMA FY25 one-time effects, On IPO costs); other restructuring is not separable. Tariff refunds appear only in 2026 (outside FY21-25).'))
-    notes.append(('DuPont (3- and 5-step)', 'FY25 ROE (3-step = 5-step): ' + '; '.join(f"{LAB[co]} {pct(ratio(co,'roe3',2025))} = margin {pct(ratio(co,'npm',2025))} x turnover {xf(ratio(co,'at',2025))} x leverage {xf(ratio(co,'em',2025))}" for co in CO),
-                  'adidas ROE is margin-recovery driven with ~3.4x leverage; On earns ROE on high margin and growth with low leverage; PUMA ROE turned negative in FY25 as margin collapsed on a 3x equity multiplier.',
-                  'Net income includes discontinued operations in some years (adidas FY21-23, PUMA FY24-25), so the tax burden can exceed 1.0; averages use only two points; equity is book value after buybacks.'))
-    notes.append(('ROIC / ROCE', 'ROIC FY25: ' + '; '.join(f"{LAB[co]} {pct(ratio(co,'roic',2025))}" for co in CO) + '. ROCE FY25: ' + '; '.join(f"{LAB[co]} {pct(ratio(co,'roce',2025))}" for co in CO),
-                  'Compare ROIC with WACC on CostOfCapital: adidas and On earn above WACC, PUMA below in FY25; the terminal RONIC assumptions (Assumptions sheet) are set below FY25 ROIC for adidas and On, i.e. a fade.',
-                  'Invested capital = equity + net debt incl. leases + pensions (financing side); NOPAT uses a normalised tax rate (Assumptions), not the reported rate.'))
-    notes.append(('Turnover and working capital (DIO, DSO, DPO, CCC)', 'FY25 CCC: ' + '; '.join(f"{LAB[co]} {dd(ratio(co,'ccc',2025))} (DIO {dd(ratio(co,'dio',2025))}, DSO {dd(ratio(co,'dso',2025))}, DPO {dd(ratio(co,'dpo',2025))})" for co in CO),
-                  'Inventory days are the key sportswear KPI: adidas peaked at ~184 days in FY22 (channel overstock, see FY22 CFO) and has not returned to the FY21 level of ~140; On has ~137 days of inventory but only ~50 days of payables, so its CCC is not structurally low.',
-                  'Year-end balances (not averages), so seasonal and FX-translation effects distort; supplier finance / factoring (PUMA, adidas) flatters payables and receivables but is not stripped here.'))
-    notes.append(('Leverage and coverage', 'Net debt incl. leases / adj. EBITDA FY25: ' + '; '.join(f"{LAB[co]} {xf(ratio(co,'ndl_ebitda',2025))}" for co in CO) + '. Interest cover FY25: ' + '; '.join(f"{LAB[co]} {xf(ratio(co,'cov',2025))}" for co in CO),
-                  'PUMA is the stretched balance sheet (current borrowings rose from 132 to 929 in FY25 while EBITDA fell); adidas is moderately geared; On is in net cash even after counting leases.',
-                  'IFRS 16 leases are treated as debt for all three; sponsorship commitments (adidas 7.9bn, PUMA 2.7bn undiscounted) are off-balance-sheet and NOT in net debt (D-025).'))
-    notes.append(('Cash-flow ratios', 'FY25 CFO / net income: ' + '; '.join(f"{LAB[co]} {xf(ratio(co,'cfo_ni',2025))}" for co in CO) + '. FCF after leases / revenue FY25: ' + '; '.join(f"{LAB[co]} {pct(ratio(co,'fcf_rev',2025))}" for co in CO),
-                  'Cash conversion lags earnings in inventory-build years (adidas FY22 and FY25, On FY22); capex / D&A is well below 1x for adidas because the CF D&A line includes right-of-use depreciation and impairment.',
-                  'FCF is after lease principal (IFRS 16 moves it to financing); D&A on the CF face includes impairment for adidas/PUMA (D-036).'))
-    notes.append(('EVA and CVA', 'EVA FY25 (native m): ' + '; '.join(f"{LAB[co]} {num(V('Ratios', 'G%d' % RR[(co,'eva')])):,.0f}" for co in CO) + '. CVA FY25: ' + '; '.join(f"{LAB[co]} {num(V('Ratios', 'G%d' % RR[(co,'cva')])):,.0f}" for co in CO),
-                  'EVA is positive where ROIC > WACC (adidas FY25, On); CVA is more volatile because it uses actual cash flow, which swings with working capital.',
-                  'One constant WACC per company is applied to all years (no historical WACC); CVA is a simplified cash surplus over capital charge (D-029), not the Ottosson gross-investment definition.'))
-    notes.append(('Sportswear KPIs', 'DTC share FY25: ' + '; '.join(f"{LAB[co]} {pct(ratio(co,'dtc_share',2025))}" for co in CO) + '. Footwear share FY25: ' + '; '.join(f"{LAB[co]} {pct(ratio(co,'fw_share',2025))}" for co in CO),
-                  'On is footwear-led and DTC-heavy (~42%); adidas DTC ~40%; PUMA DTC ~32% and wholesale-led.',
-                  'Footwear / DTC are taken from product and channel tables that carry reconciling items (D-021); marketing spend is not available for PUMA in the ledger.'))
+    def cite(co, key, col='G'):
+        return f'[model: Ratios!{col}{RR[(co, key)]}]'
+    wacc_ref = f'[model: CostOfCapital!D{COC["wacc"]}]'
+    def listed(key, fmt, col='G'):
+        return '; '.join(f'{LAB[co]} {fmt(num(V("Ratios", f"{col}{RR[(co, key)]}")))} {cite(co, key, col)}' for co in CO)
+    notes = [
+        ('Growth', 'FY25 revenue growth: ' + listed('rev_g', pct),
+         'Compare FY25 growth with FY24 revenue before interpreting the change. ' + cite('puma', 'rev_g'),
+         'Growth uses reported income-statement revenue; it does not measure currency-neutral sales. ' + cite('puma', 'rev_g')),
+        ('Margins', 'FY25 adjusted EBIT margin: ' + listed('ebit_adj_m', pct),
+         'Compare the margin with gross margin and marketing intensity. ' + cite('adidas', 'ebit_adj_m') + ' ' + cite('adidas', 'gm'),
+         'Adjusted EBIT strips the quantified one-offs in Recast; other unquantified costs remain. [model: Recast!G12]'),
+        ('DuPont (3- and 5-step)', 'FY25 three-step ROE: ' + listed('roe3', pct) + '; five-step ROE: ' + listed('roe5', pct),
+         'Compare profit margin, asset turnover and equity multiplier for each company. ' + cite('puma', 'npm') + ' ' + cite('puma', 'at') + ' ' + cite('puma', 'em'),
+         'Book-equity averaging and reported net income affect ROE. ' + cite('puma', 'roe3')),
+        ('ROIC / ROCE', 'FY25 ROIC: ' + listed('roic', pct) + '; ROCE: ' + listed('roce', pct),
+         'Compare ROIC with each company WACC. ' + cite('puma', 'roic') + ' ' + wacc_ref,
+         'NOPAT uses the Assumptions tax rate; invested capital includes net debt and pensions. ' + cite('puma', 'roic')),
+        ('Turnover and working capital', 'FY25 cash-conversion cycle: ' + listed('ccc', dd) + '; inventory days: ' + listed('dio', dd),
+         'Compare inventory, receivable and payable days before drawing a working-capital conclusion. ' + cite('on', 'dio') + ' ' + cite('on', 'dso') + ' ' + cite('on', 'dpo'),
+         'Days use year-end balances, so seasonality and translation can affect comparisons. ' + cite('on', 'ccc')),
+        ('Leverage and coverage', 'FY25 net debt including leases / EBITDA: ' + listed('ndl_ebitda', xf) + '; interest cover: ' + listed('cov', xf),
+         'Compare borrowings and EBITDA when assessing coverage. ' + cite('puma', 'ndl_ebitda') + ' ' + cite('puma', 'cov'),
+         'Lease liabilities are included in net debt under D-024. ' + cite('puma', 'ndl_ebitda')),
+        ('Cash-flow ratios', 'FY25 CFO / net income: ' + listed('cfo_ni', xf) + '; FCF after leases / revenue: ' + listed('fcf_rev', pct),
+         'Compare cash conversion with inventory and capex. ' + cite('adidas', 'cfo_ni') + ' ' + cite('adidas', 'fcf_rev'),
+         'FCF deducts lease principal; the CF D&A line can include impairment. ' + cite('adidas', 'fcf_rev')),
+        ('EVA and CVA', 'FY25 EVA (native m): ' + listed('eva', lambda x: f'{x:,.0f}') + '; CVA: ' + listed('cva', lambda x: f'{x:,.0f}'),
+         'Compare EVA and CVA with ROIC and free cash flow. ' + cite('puma', 'eva') + ' ' + cite('puma', 'cva'),
+         'A single current WACC is applied to all years; CVA is a simplified cash surplus. ' + cite('puma', 'cva') + ' ' + wacc_ref),
+        ('Sportswear KPIs', 'FY25 DTC share: ' + listed('dtc_share', pct) + '; footwear share: ' + listed('fw_share', pct),
+         'Compare channel and product mix across companies. ' + cite('on', 'dtc_share') + ' ' + cite('on', 'fw_share'),
+         'Product and channel shares use the reported segment denominators. ' + cite('on', 'dtc_share')),
+    ]
     ws = g['S']['Notes']
     ws['A1'] = 'Notes - observation / suggestion / limitation per ratio group (auto-generated at build time from model values; note form)'; ws['A1'].font = Font(bold=True, size=13)
     for i, h in enumerate(['ratio group', 'observation (numbers from the Ratios sheet)', 'suggestion', 'limitation']):
@@ -107,7 +110,7 @@ def run(wb, vals, g):
         c = ACOL[co]; rf = num(V('CostOfCapital', f'{c}{COC["rf"]}')); beta = num(V('CostOfCapital', f'{c}{COC["beta"]}')); erp = num(V('CostOfCapital', f'{c}{COC["erp"]}'))
         ys = [rf, beta * erp, num(V('CostOfCapital', f'{c}{COC["ke"]}')), num(V('CostOfCapital', f'{c}{COC["kd_at"]}')), num(V('CostOfCapital', f'{c}{COC["wacc"]}'))]
         ax.bar(np.arange(5) + (i - 1) * w, [y * 100 for y in ys], w, label=LAB[co], color=COL[co])
-    ax.set_xticks(range(5)); ax.set_xticklabels(labs); ax.set_ylabel('%'); ax.set_title('WACC build-up (own cash-flow currency; On on USD basis, D-028)'); ax.legend(); ax.grid(alpha=.3, axis='y')
+    ax.set_xticks(range(5)); ax.set_xticklabels(labs); ax.set_ylabel('%'); ax.set_title('WACC build-up (own cash-flow currency; On on CHF basis, D-037)'); ax.legend(); ax.grid(alpha=.3, axis='y')
     fig.tight_layout(); fig.savefig(f'{OUT}/05_wacc_buildup.png', dpi=160); plt.close(fig)
     # 6 football field
     for co in CO:
@@ -120,7 +123,7 @@ def run(wb, vals, g):
             ax.barh(len(used), hi - lo, left=lo, color=COL[co], alpha=.75); ax.text(hi, len(used), f' {lo:,.0f}-{hi:,.0f}', va='center', fontsize=8); used.append(m)
         price = num(V('Summary', f'{"BCD"[CO.index(co)]}{SM["price"]}')); fin = num(V('Summary', f'{"BCD"[CO.index(co)]}{SM["final"]}'))
         ax.axvline(price, color='k', ls='--', lw=1, label=f'price {price:,.2f}'); ax.axvline(fin, color='orange', lw=1.5, label=f'final value {fin:,.2f}')
-        ax.set_yticks(range(len(used))); ax.set_yticklabels([u.split(' (')[0] for u in used]); ax.invert_yaxis(); ax.legend(loc='lower right', fontsize=8)
+        ax.set_yticks(range(len(used))); ax.set_yticklabels([u.split(' (')[0] for u in used]); ax.invert_yaxis(); ax.legend(loc='upper right', fontsize=8)
         ax.set_title(f'{LAB[co]} - valuation football field ({"USD" if co == "on" else "EUR"} per share)'); ax.grid(alpha=.3, axis='x')
         fig.tight_layout(); fig.savefig(f'{OUT}/06_football_{co}.png', dpi=160); plt.close(fig)
     # 7 sensitivity heatmaps

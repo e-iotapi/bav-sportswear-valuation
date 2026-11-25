@@ -3,47 +3,47 @@
 Source: `model/BAV_Sportswear_Model.xlsx` sheet `Ratios` (native currency; ratios unit-free). Inputs trace to `data/facts.csv`.
 
 ## Growth
-- **Observation:** Revenue growth FY22 -> FY25: adidas 6.0%/-4.8%/10.5%/4.8%; PUMA 24.4%/1.6%/-2.4%/-13.1%; On 68.7%/46.6%/29.4%/30.0%. CAGR FY21-25: adidas 4.0%; PUMA 1.8%; On 42.8%
-- **Suggestion:** Read growth with the base effects: adidas FY22-23 (Yeezy/Russia wind-down), PUMA FY25 (-13.1% reported, restated FY24 base 8,398 = continuing ops), On (currency-neutral growth 35.6% in FY25 per its release, non-IFRS).
-- **Limitation:** IS revenue only (never segment sums). FY21 revenue for adidas is continuing operations; currency-neutral growth is a non-IFRS company metric present in the ledger for PUMA only.
+- **Observation:** FY25 revenue growth: adidas 4.8% [model: Ratios!G6]; PUMA -13.1% [model: Ratios!G57]; On 30.0% [model: Ratios!G108]
+- **Suggestion:** Compare FY25 growth with FY24 revenue before interpreting the change. [model: Ratios!G57]
+- **Limitation:** Growth uses reported income-statement revenue; it does not measure currency-neutral sales. [model: Ratios!G57]
 
 ## Margins
-- **Observation:** adidas 50.7% -> 51.6%; PUMA 47.9% -> 45.0%; On 59.4% -> 62.8%. Adj. EBIT margin: adidas 9.4% -> 8.3%; PUMA 8.2% -> -2.3%; On -18.5% -> 12.5%
-- **Suggestion:** Compare gross-margin structure (On 60%+, adidas ~51%, PUMA ~45% falling) with opex discipline: marketing % sales is the swing line for adidas (~12%).
-- **Limitation:** Adjusted EBIT strips only items quantified in the ledger (adidas one-offs/Yeezy, PUMA FY25 one-time effects, On IPO costs); other restructuring is not separable. Tariff refunds appear only in 2026 (outside FY21-25).
+- **Observation:** FY25 adjusted EBIT margin: adidas 8.3% [model: Ratios!G13]; PUMA -2.3% [model: Ratios!G64]; On 12.5% [model: Ratios!G115]
+- **Suggestion:** Compare the margin with gross margin and marketing intensity. [model: Ratios!G13] [model: Ratios!G10]
+- **Limitation:** Adjusted EBIT strips the quantified one-offs in Recast; other unquantified costs remain. [model: Recast!G12]
 
 ## DuPont (3- and 5-step)
-- **Observation:** FY25 ROE (3-step = 5-step): adidas 23.1% = margin 5.6% x turnover 1.21x x leverage 3.41x; PUMA -26.8% = margin -8.4% x turnover 1.07x x leverage 2.96x; On 13.5% = margin 6.8% x turnover 1.16x x leverage 1.72x
-- **Suggestion:** adidas ROE is margin-recovery driven with ~3.4x leverage; On earns ROE on high margin and growth with low leverage; PUMA ROE turned negative in FY25 as margin collapsed on a 3x equity multiplier.
-- **Limitation:** Net income includes discontinued operations in some years (adidas FY21-23, PUMA FY24-25), so the tax burden can exceed 1.0; averages use only two points; equity is book value after buybacks.
+- **Observation:** FY25 three-step ROE: adidas 23.1% [model: Ratios!G22]; PUMA -26.8% [model: Ratios!G73]; On 13.5% [model: Ratios!G124]; five-step ROE: adidas 23.1% [model: Ratios!G26]; PUMA -26.8% [model: Ratios!G77]; On 13.5% [model: Ratios!G128]
+- **Suggestion:** Compare profit margin, asset turnover and equity multiplier for each company. [model: Ratios!G70] [model: Ratios!G71] [model: Ratios!G72]
+- **Limitation:** Book-equity averaging and reported net income affect ROE. [model: Ratios!G73]
 
 ## ROIC / ROCE
-- **Observation:** ROIC FY25: adidas 16.0%; PUMA -2.9%; On 30.7%. ROCE FY25: adidas 18.4%; PUMA -11.0%; On 17.9%
-- **Suggestion:** Compare ROIC with WACC on CostOfCapital: adidas and On earn above WACC, PUMA below in FY25; the terminal RONIC assumptions (Assumptions sheet) are set below FY25 ROIC for adidas and On, i.e. a fade.
-- **Limitation:** Invested capital = equity + net debt incl. leases + pensions (financing side); NOPAT uses a normalised tax rate (Assumptions), not the reported rate.
+- **Observation:** FY25 ROIC: adidas 16.0% [model: Ratios!G30]; PUMA -2.9% [model: Ratios!G81]; On 30.7% [model: Ratios!G132]; ROCE: adidas 18.4% [model: Ratios!G31]; PUMA -11.0% [model: Ratios!G82]; On 17.9% [model: Ratios!G133]
+- **Suggestion:** Compare ROIC with each company WACC. [model: Ratios!G81] [model: CostOfCapital!D27]
+- **Limitation:** NOPAT uses the Assumptions tax rate; invested capital includes net debt and pensions. [model: Ratios!G81]
 
-## Turnover and working capital (DIO, DSO, DPO, CCC)
-- **Observation:** FY25 CCC: adidas 128d (DIO 177d, DSO 39d, DPO 88d); PUMA 117d (DIO 187d, DSO 46d, DPO 116d); On 123d (DIO 137d, DSO 37d, DPO 50d)
-- **Suggestion:** Inventory days are the key sportswear KPI: adidas peaked at ~184 days in FY22 (channel overstock, see FY22 CFO) and has not returned to the FY21 level of ~140; On has ~137 days of inventory but only ~50 days of payables, so its CCC is not structurally low.
-- **Limitation:** Year-end balances (not averages), so seasonal and FX-translation effects distort; supplier finance / factoring (PUMA, adidas) flatters payables and receivables but is not stripped here.
+## Turnover and working capital
+- **Observation:** FY25 cash-conversion cycle: adidas 128d [model: Ratios!G39]; PUMA 117d [model: Ratios!G90]; On 123d [model: Ratios!G141]; inventory days: adidas 177d [model: Ratios!G36]; PUMA 187d [model: Ratios!G87]; On 137d [model: Ratios!G138]
+- **Suggestion:** Compare inventory, receivable and payable days before drawing a working-capital conclusion. [model: Ratios!G138] [model: Ratios!G139] [model: Ratios!G140]
+- **Limitation:** Days use year-end balances, so seasonality and translation can affect comparisons. [model: Ratios!G141]
 
 ## Leverage and coverage
-- **Observation:** Net debt incl. leases / adj. EBITDA FY25: adidas 1.23x; PUMA 7.41x; On -0.99x. Interest cover FY25: adidas 6.63x; PUMA -0.69x; On 12.74x
-- **Suggestion:** PUMA is the stretched balance sheet (current borrowings rose from 132 to 929 in FY25 while EBITDA fell); adidas is moderately geared; On is in net cash even after counting leases.
-- **Limitation:** IFRS 16 leases are treated as debt for all three; sponsorship commitments (adidas 7.9bn, PUMA 2.7bn undiscounted) are off-balance-sheet and NOT in net debt (D-025).
+- **Observation:** FY25 net debt including leases / EBITDA: adidas 1.23x [model: Ratios!G41]; PUMA 7.41x [model: Ratios!G92]; On -0.99x [model: Ratios!G143]; interest cover: adidas 6.63x [model: Ratios!G44]; PUMA -0.69x [model: Ratios!G95]; On 12.74x [model: Ratios!G146]
+- **Suggestion:** Compare borrowings and EBITDA when assessing coverage. [model: Ratios!G92] [model: Ratios!G95]
+- **Limitation:** Lease liabilities are included in net debt under D-024. [model: Ratios!G92]
 
 ## Cash-flow ratios
-- **Observation:** FY25 CFO / net income: adidas 0.54x; PUMA n/a; On 1.76x. FCF after leases / revenue FY25: adidas -1.5%; PUMA -10.6%; On 7.0%
-- **Suggestion:** Cash conversion lags earnings in inventory-build years (adidas FY22 and FY25, On FY22); capex / D&A is well below 1x for adidas because the CF D&A line includes right-of-use depreciation and impairment.
-- **Limitation:** FCF is after lease principal (IFRS 16 moves it to financing); D&A on the CF face includes impairment for adidas/PUMA (D-036).
+- **Observation:** FY25 CFO / net income: adidas 0.54x [model: Ratios!G47]; PUMA n/a [model: Ratios!G98]; On 1.76x [model: Ratios!G149]; FCF after leases / revenue: adidas -1.5% [model: Ratios!G49]; PUMA -10.6% [model: Ratios!G100]; On 7.0% [model: Ratios!G151]
+- **Suggestion:** Compare cash conversion with inventory and capex. [model: Ratios!G47] [model: Ratios!G49]
+- **Limitation:** FCF deducts lease principal; the CF D&A line can include impairment. [model: Ratios!G49]
 
 ## EVA and CVA
-- **Observation:** EVA FY25 (native m): adidas 860; PUMA -407; On 221. CVA FY25: adidas -886; PUMA -972; On 147
-- **Suggestion:** EVA is positive where ROIC > WACC (adidas FY25, On); CVA is more volatile because it uses actual cash flow, which swings with working capital.
-- **Limitation:** One constant WACC per company is applied to all years (no historical WACC); CVA is a simplified cash surplus over capital charge (D-029), not the Ottosson gross-investment definition.
+- **Observation:** FY25 EVA (native m): adidas 872 [model: Ratios!G53]; PUMA -446 [model: Ratios!G104]; On 258 [model: Ratios!G155]; CVA: adidas -874 [model: Ratios!G54]; PUMA -1,011 [model: Ratios!G105]; On 184 [model: Ratios!G156]
+- **Suggestion:** Compare EVA and CVA with ROIC and free cash flow. [model: Ratios!G104] [model: Ratios!G105]
+- **Limitation:** A single current WACC is applied to all years; CVA is a simplified cash surplus. [model: Ratios!G105] [model: CostOfCapital!D27]
 
 ## Sportswear KPIs
-- **Observation:** DTC share FY25: adidas 40.0%; PUMA 32.4%; On 41.8%. Footwear share FY25: adidas 57.4%; PUMA 56.4%; On 93.0%
-- **Suggestion:** On is footwear-led and DTC-heavy (~42%); adidas DTC ~40%; PUMA DTC ~32% and wholesale-led.
-- **Limitation:** Footwear / DTC are taken from product and channel tables that carry reconciling items (D-021); marketing spend is not available for PUMA in the ledger.
+- **Observation:** FY25 DTC share: adidas 40.0% [model: Ratios!G16]; PUMA 32.4% [model: Ratios!G67]; On 41.8% [model: Ratios!G118]; footwear share: adidas 57.4% [model: Ratios!G17]; PUMA 56.4% [model: Ratios!G68]; On 93.0% [model: Ratios!G119]
+- **Suggestion:** Compare channel and product mix across companies. [model: Ratios!G118] [model: Ratios!G119]
+- **Limitation:** Product and channel shares use the reported segment denominators. [model: Ratios!G118]
 
