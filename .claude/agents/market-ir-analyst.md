@@ -36,7 +36,13 @@ Put your notes in `findings/market_ir/`, one file per topic. Cite every claim as
    - Broker PDFs are usually paywalled. Do not attempt to get around paywalls.
    - Never invent a target price. Every number needs a dated source.
 4. **Industry analysis (`industry.md`, Module 2)**
-   - Porter's five forces for sportswear.
+   - Porter's five forces for sportswear, **scored 1–5 for each company**, with evidence for each score.
+   - PESTLE for the industry.
+   - SWOT for each company.
+   - SPACE matrix: x/y coordinates for each company, and the strategy they imply.
+   - BCG: segments or categories for each company.
+   - Blind-spot analysis and consumer segmentation.
+   - Keep every item in note form. `references/sample_reports.md` shows how other groups laid these out.
    - The key success factors.
    - Each company's competitive positioning: cost or differentiation, and its brand and channel strategy.
    - Peer context: Nike, ASICS, Lululemon, Anta, Deckers/Hoka. Cite the source for any peer numbers.

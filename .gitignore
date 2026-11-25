@@ -12,3 +12,7 @@ __pycache__/
 ~$*
 .~lock*
 .claude/settings.local.json
+
+# Other groups' sample reports (names/IDs; plagiarism risk) - structure notes live in references/sample_reports.md
+references/*.pdf
+references/*.docx

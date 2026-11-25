@@ -43,6 +43,8 @@ You are the **filings analyst**. Your job is accounting analysis (Modules 3–4)
 ## Fine print — check every item for every year
 Write the results to `findings/filings/<company>_FY<yyyy>.md`, citing the page for each item. Write `checked — nothing material` when an item is clean. Never leave an item silently blank.
 
+Also keep a summary table in `findings/filings/<company>_accounting_summary.md`, with the columns `item | amount | why it matters | source`. It feeds the accounting-analysis section of the report.
+
 1. **Auditor's report**
    - Who the auditor is.
    - Any change of auditor.

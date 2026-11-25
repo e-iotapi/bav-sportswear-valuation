@@ -59,6 +59,10 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
     - Peer multiples: EV/Sales, EV/EBITDA, P/E and PEG.
     - Use peers beyond the three companies too, such as Nike, ASICS and Deckers.
   - `Sensitivity`: WACC against terminal growth, and margin scenarios.
+  - `Scenarios`: bear, base and bull cases with probability weights. Show the share of value that comes from terminal value.
+  - `ReverseDCF`: the growth and margin the current share price implies.
+  - `Ratios` also carries a DuPont analysis, both 3-step and 5-step, and ROCE.
+  - Each ratio also gets an observation, a suggestion and a limitation note, in `findings/` style. The format follows `references/sample_reports.md`.
   - `Checks`: assets equal liabilities plus equity; subtotals tie; cash flow ties to the change in cash; every check is TRUE.
 - **Currency:** keep native currencies on the company sheets. Comparison views use the EUR rates set in DECISIONS.
 - **Charts:** save PNGs to `model/charts/` for the group's slides.

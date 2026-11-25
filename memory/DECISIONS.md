@@ -21,3 +21,7 @@ Never delete an entry. To change a decision, add a new entry that says which one
   - **Decision:** agents produce evidence, numbers and notes only. The group writes all report and slide prose.
   - **Why:** the Turnitin AI-content rule in the guidelines.
   - **Affects:** all agents.
+- **D-005** | 2026-11-25 | orchestrator
+  - **Decision:** the report follows the section scope of the sample reports (see `references/sample_reports.md`), within a 20-page cap.
+  - **Why:** the samples show what this professor's past groups covered. Our edge is deeper analysis of the fine print in the notes.
+  - **Affects:** market-ir (adds PESTLE, SWOT, SPACE, BCG and Porter scores), model (adds scenarios and reverse DCF), filings (adds the accounting summary table), synthesis.

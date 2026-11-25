@@ -33,7 +33,7 @@ Status codes:
 
 Format: `[agent] question — blocking? (y/n)`
 
-- (none)
+- [orchestrator] references/ holds other groups' sample reports, not company filings. The company annual reports, 20-Fs and 2026 interims still need to be downloaded to data/raw/ — blocking? y (Phase 1)
 
 ## Blockers
 

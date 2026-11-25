@@ -50,13 +50,16 @@ DONE WHEN: <testable criteria>
 ## Synthesis (phase 6)
 `findings/SYNTHESIS.md` gathers all the findings into **bullet points** mapped to the report outline:
 
-1. Industry and strategy (Module 2)
+0. Executive summary: indexed revenue, CAGR table, the thesis in 3 lines
+1. Industry and strategy (Module 2): Porter scores, PESTLE, SWOT, SPACE, BCG
 2. Accounting analysis and fine-print red flags (Modules 3–4)
-3. Financial analysis (Module 5)
+3. Financial analysis (Module 5): ratios, DuPont, cash flow
 4. Cost of capital (Module 6)
-5. DCF (Module 7)
+5. DCF (Module 7): scenarios, sensitivity, reverse DCF
 6. Relative valuation (Module 8)
-7. Conclusion and recommendation, with risks
+7. Investment recommendation for each company, with risks
+
+The page budget is **20 pages maximum** (the guidelines). Set the outline against `references/sample_reports.md`.
 
 Each bullet cites a fact or finding. **No prose.** The group writes the report and slides themselves (D-004).
 
