@@ -20,6 +20,6 @@ To read the slides, run `pdftotext -layout "Slides/Module 5.pdf" -`.
 
 ## Methodology notes
 
-Add short notes here as `references/<topic>.md` when the group settles how to apply a concept. Examples:
+Add short notes here as `Assignment/references/<topic>.md` when the group settles how to apply a concept. Examples:
 - `lease-recasting.md`
 - `beta-method.md`

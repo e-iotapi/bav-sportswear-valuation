@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Validate data/facts.csv: required fields, citations, numeric values, no conflicting duplicates.
+"""Validate Assignment/data/facts.csv: required fields, citations, numeric values, no conflicting duplicates.
 
-Usage: python3 scripts/validate_facts.py [facts.csv] [SOURCES.md]
-       python3 scripts/validate_facts.py --selftest
+Usage: python3 Assignment/scripts/validate_facts.py [facts.csv] [SOURCES.md]
+       python3 Assignment/scripts/validate_facts.py --selftest
 Exit 0 = valid, 1 = errors (printed one per line).
 """
 import csv
@@ -47,7 +47,7 @@ def validate(rows: list[dict], header: list[str], ids: set[str]) -> list[str]:
         except ValueError:
             errors.append(f"line {n}: value {r.get('value')!r} is not numeric")
         if r.get("source_id") and r["source_id"] not in ids:
-            errors.append(f"line {n}: source_id {r['source_id']!r} not registered in data/SOURCES.md")
+            errors.append(f"line {n}: source_id {r['source_id']!r} not registered in Assignment/data/SOURCES.md")
         key = tuple(r.get(c) for c in ("company", "fiscal_year", "period", "metric", "basis", "source_id"))
         first = seen.setdefault(key, (r.get("value"), n))
         if first[0] != r.get("value"):

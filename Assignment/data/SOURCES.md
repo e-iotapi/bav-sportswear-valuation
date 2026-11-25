@@ -1,6 +1,6 @@
 # Source register
 
-Every document an agent relies on gets one row here. `data/facts.csv` → `source_id` must match an `id` in this table.
+Every document an agent relies on gets one row here. `Assignment/data/facts.csv` → `source_id` must match an `id` in this table.
 
 `id` format: `<company>-<type>-<period>`. Examples: `adidas-AR-FY2024`, `on-20F-FY2023`, `puma-Q3-2026`.
 

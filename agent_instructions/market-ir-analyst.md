@@ -1,1 +1,0 @@
-../.claude/agents/market-ir-analyst.md

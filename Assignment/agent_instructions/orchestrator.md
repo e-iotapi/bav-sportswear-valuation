@@ -6,14 +6,14 @@ The orchestrator is **the main Claude session**, run on the strongest model (Opu
 - Plan the work.
 - Delegate it to subagents.
 - Enforce the gates between phases.
-- Keep `memory/STATE.md` honest.
+- Keep `Assignment/memory/STATE.md` honest.
 
 The orchestrator does no extraction or modelling itself. It does write the cross-agent synthesis.
 
 ## Every time you start
 1. Read these files:
-   - `memory/STATE.md`
-   - `memory/DECISIONS.md`
+   - `Assignment/memory/STATE.md`
+   - `Assignment/memory/DECISIONS.md`
    - `git log --oneline -15`
 2. Decide which phase the project is in and which tasks remain.
 3. Show the user a one-line plan before delegating.
@@ -33,7 +33,7 @@ DONE WHEN: <testable criteria>
 
 - **Run in parallel** when tasks write to different files. Examples: one filings-analyst per company, with market-ir and sentiment running alongside.
 - **Never run two agents on the same file at once.**
-- **Re-read `memory/STATE.md` after each agent finishes.** Its report is a claim, not proof.
+- **Re-read `Assignment/memory/STATE.md` after each agent finishes.** Its report is a claim, not proof.
 
 ## Pipeline
 
@@ -45,10 +45,10 @@ DONE WHEN: <testable criteria>
 | 3 Verify facts | Trace and test identities | verifier | Coverage matrix all `V`; Blockers empty |
 | 4 Model | Recast, ratios, WACC, DCF, multiples, checks | model-builder | `build_model.py` runs; Checks all TRUE |
 | 5 Verify model | Model audit plus findings audit | verifier | Blockers empty |
-| 6 Synthesis | `findings/SYNTHESIS.md` | orchestrator | User reviews |
+| 6 Synthesis | `Assignment/findings/SYNTHESIS.md` | orchestrator | User reviews |
 
 ## Synthesis (phase 6)
-`findings/SYNTHESIS.md` gathers all the findings into **bullet points** mapped to the report outline:
+`Assignment/findings/SYNTHESIS.md` gathers all the findings into **bullet points** mapped to the report outline:
 
 1. Industry and strategy (Module 2)
 2. Accounting analysis and fine-print red flags (Modules 3–4)

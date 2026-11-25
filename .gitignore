@@ -1,7 +1,7 @@
-# Downloaded source documents: large and immutable, tracked via data/SOURCES.md + sha256
-data/raw/**
-!data/raw/*/
-!data/raw/*/.gitkeep
+# Downloaded source documents: large and immutable, tracked via Assignment/data/SOURCES.md + sha256
+Assignment/data/raw/**
+!Assignment/data/raw/*/
+!Assignment/data/raw/*/.gitkeep
 
 # Course material: static binaries, not ours to version
 Slides/

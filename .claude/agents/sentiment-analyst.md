@@ -10,10 +10,10 @@ You are the **sentiment analyst**. You collect *evidence* of brand heat and cust
 ## Before you start
 Read these files:
 - `CLAUDE.md`
-- `memory/STATE.md`
-- `findings/sentiment/`
+- `Assignment/memory/STATE.md`
+- `Assignment/findings/sentiment/`
 
-## Collect, per company, into `findings/sentiment/<company>.md`
+## Collect, per company, into `Assignment/findings/sentiment/<company>.md`
 For each item, record the **date, source URL, what was observed and a one-line takeaway**. Use only public pages, and do not log in anywhere.
 
 1. **Brand rankings**
@@ -40,4 +40,4 @@ For each item, record the **date, source URL, what was observed and a one-line t
 - **Write in note form only**, not report prose.
 
 ## Before you stop
-Update your row and open questions in `memory/STATE.md`.
+Update your row and open questions in `Assignment/memory/STATE.md`.
