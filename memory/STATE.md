@@ -28,6 +28,17 @@ The project is on phase **1 — Sourcing (done)**; next is **2 — Extraction** 
     - D-013 to D-015.
   - Next: the orchestrator merges into data/facts.csv; the verifier spot-checks.
 
+- filings-analyst (puma): phase 2 extraction done (2026-11-25).
+  - Outputs:
+    - findings/filings/facts_puma.csv: 1,208 rows, validator 0 errors, 83 sum checks pass.
+      - Covers IS/BS/CF FY21–25, H1/Q2-26 IS, H1 BS/CF, Q3/9M-26 IS with the 30 Sep BS, and 2025 interim comparatives.
+      - Also: segments, product (incl. GM%), channel, shares, DPS, employees, and notes data (leases, impairment WACC, factoring, supplier finance, commitments, tax, pensions).
+      - 111 restated rows; 50 non-IFRS rows.
+    - puma_FY2021..FY2025.md, puma_2026_interim.md and puma_accounting_summary.md.
+    - Extraction scripts in findings/filings/puma_extract/.
+    - D-016. No extras downloaded.
+  - Next: the orchestrator merges into data/facts.csv; the verifier spot-checks.
+
 ## Coverage matrix (filings → facts.csv)
 
 Status codes:
@@ -39,7 +50,7 @@ Status codes:
 | Company | FY21 | FY22 | FY23 | FY24 | FY25 | H1-26 | Q3-26 |
 |---|---|---|---|---|---|---|---|
 | adidas | E | E | E | E | E | E | E |
-| puma | S | S | S | S | S | S | S |
+| puma | E | E | E | E | E | E | E |
 | on | E | E | E | E | E | E | E |
 
 ## Open questions
@@ -64,6 +75,10 @@ Format: `[agent] question — blocking? (y/n)`
 - [market-ir] USD/CHF/EUR FX at the valuation date is still to be sourced (D-003, ECB) — blocking? n (phase 4)
 - [sentiment] Comparable Google Trends series and retailer markdown frequency NOT FOUND; StockX data is cached and undated, and On's sample is thin — blocking? n
 - [sentiment] Sentiment figures are not in facts.csv; register and verify any figure before the report uses it — blocking? n
+- [filings-analyst (puma)] Store count is NOT FOUND in any PUMA AR or 2026 interim. If needed, use an IR presentation, which is a new download needing approval — blocking? n
+- [filings-analyst (puma)] Q3-2026 release has no cash-flow statement or notes. Q3/9M-26 CFO, segment data and commitments are NOT FOUND; only FCF 92.0, capex 29.9 and net debt 1,078.3 are available — blocking? n
+- [filings-analyst (puma)] Not disclosed: factoring amounts FY2021–22, Cobra/goodwill headroom FY2021–22, debt covenants (all years), and an auditor review report for H1-26 (none included) — blocking? n
+- [filings-analyst (puma) → model] Use the restated FY2024 (continuing ops, sales 8,398.0) as the base for FY2025 growth. The FY2024 BS still includes PUMA United; it was not restated — blocking? n
 
 ## Blockers
 

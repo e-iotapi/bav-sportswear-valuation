@@ -93,3 +93,14 @@ Never delete an entry. To change a decision, add a new entry that says which one
     - The H1 adjusted EBITDA/NWC and the Q3 tariff/buyback detail are only in the MD&A exhibits.
     - Store counts and employee numbers are not disclosed in any 2026 interim document (NOT FOUND).
   - **Affects:** model (2026 non-IFRS, share count/buyback), report governance section.
+- **D-016** | 2026-11-25 | filings-analyst (puma)
+  - **Decision:**
+    - `facts_puma.csv` keeps signs as printed (expenses, outflows and allowances negative) and EUR m. EPS/DPS use `unit=units, currency=EUR`; weighted shares use `m, n/a`; share/employee counts use `units, n/a`; rates use `%, n/a`.
+    - Restated rows are added only where a later report shows a *different* value, or a line that did not exist before. Identical prior-year comparatives are not duplicated. Zero-valued newly shown lines are skipped.
+    - Restatements recorded: (a) FY2024 IS re-presented for the PUMA United discontinued operation (FY2025 AR); (b) the FY2022 BS borrowings carve-out (FY2023 AR); (c) the FY2021 BS typo (other non-current financial assets 64.4 → 64.6; FY2022 AR); (d) 2023 segments after Oceania moved to EEMEA (FY2024 AR); (e) 2024 segments on the new 8-segment basis (FY2025 AR).
+    - Segment metric names stay `seg_sales_<region>` / `seg_ebit_<region>` across redefinitions. New regions get new names (`mea_i`, `rest_apac`). From FY2025, `seg_ebit_*` is PUMA's segment measure "adjusted EBIT" (before one-time effects).
+    - PUMA 2025+ "adjusted EBIT", EBITDA, FCF, working capital, ROCE, currency-adjusted growth and net debt are tagged `non-IFRS`. FY2021–25 working capital, FCF and ROCE come from the FY2025 AR multi-year table (German number format), so the series is consistent.
+    - Interim 2025 comparatives (H1/Q3/9M-25) are tagged `restated` (re-presented for discontinued ops). H1 pages are cited `printed/pdfN` (printed = PDF − 1).
+    - Values are pulled from PDF text by label, or typed and machine-checked against the cited page (script: `findings/filings/puma_extract/`). 83 sum checks pass (BS totals, GP, EBT, cash bridge, segment/channel/product totals).
+  - **Why:** consistency with D-003/D-009 conventions, a reproducible audit trail, and avoiding mixing incompatible segment definitions.
+  - **Affects:** model (2024 base year = restated continuing ops; segment history breaks in 2024 and 2025; non-IFRS pairing), verifier.
