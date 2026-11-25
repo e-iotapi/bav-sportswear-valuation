@@ -213,7 +213,7 @@ def a_all(key):  # single global value (column C)
 wb = openpyxl.Workbook()
 wsSum = wb.active; wsSum.title = 'Summary'
 S = {n: wb.create_sheet(n) for n in ['Assumptions', 'Inputs', 'MarketData', 'Prices', 'Recast', 'Ratios', 'Compare_EUR', 'CostOfCapital', 'DCF',
-                                    'Relative', 'Sensitivity', 'Scenarios', 'ReverseDCF', 'Checks', 'Notes']}
+                                    'Relative', 'Sensitivity', 'AnchorSens', 'Scenarios', 'ReverseDCF', 'Checks', 'Notes']}
 S['Summary'] = wsSum
 
 # ---------------------------------------------------------------- 4.1 Inputs
@@ -397,14 +397,49 @@ def build_marketdata():
     adi = float(shares[shares.company == 'adidas'].shares.iloc[0]) / 1e6
     pu = fact('puma', 'shares_outstanding_period_end', 2026, ('H1',))
     pu_v = pu[0] / 1e6 if pu else float(shares[shares.company == 'puma'].shares.iloc[0]) / 1e6
-    ona = float(shares[(shares.company == 'on') & shares.basis.str.contains('Class A')].shares.iloc[0]) / 1e6
-    onb = float(shares[(shares.company == 'on') & shares.basis.str.contains('Class B')].shares.iloc[0]) / 1e6
+    ona = float(shares[(shares.company == 'on') & shares.basis.str.startswith('Class A outstanding')].shares.iloc[0]) / 1e6   # exact class label (B1): 'Class A' text also appears in the Class B row
+    onb = float(shares[(shares.company == 'on') & shares.basis.str.startswith('Class B outstanding')].shares.iloc[0]) / 1e6
+    assert abs(ona - onb) > 1, 'On Class A and Class B share counts must differ (B1)'
     put(ws, f'B{r}', adi, '0.000', BLUE); put(ws, f'C{r}', pu_v, '0.000', BLUE); MD['sh']['adidas'] = f'MarketData!$B${r}'; MD['sh']['puma'] = f'MarketData!$C${r}'
     put(ws, f'E{r}', 'adidas: 172,410,737 at 30-Sep-26 (adidas-IR-Q3-2026-factsheet); PUMA: 147,208,900 at 30-Jun-26 exact filing count (puma H1-26 ledger; provider page 147.21m agrees); On: see next rows'); r += 1
     put(ws, f'A{r}', 'On Class A outstanding (m, 30-Sep-26)'); put(ws, f'D{r}', ona, '0.000', BLUE); rA = r; r += 1
     put(ws, f'A{r}', 'On Class B outstanding (m, 30-Sep-26)'); put(ws, f'D{r}', onb, '0.000', BLUE); rB = r; r += 1
     put(ws, f'A{r}', 'Class B economic weight vs Class A (1/10)'); put(ws, f'D{r}', 0.1, '0.00', BLUE); put(ws, f'E{r}', 'on-IR-Q3-2026-MDA p.16 / on-AR-FY2025 Share Capital; D-011'); rW = r; r += 1
-    put(ws, f'A{r}', 'On economic share count (m) = A + B x weight'); put(ws, f'D{r}', f'=D{rA}+D{rB}*D{rW}', '0.000'); MD['sh']['on'] = f'MarketData!$D${r}'; r += 2
+    put(ws, f'A{r}', 'On economic share count (m) = A + B x weight'); put(ws, f'D{r}', f'=D{rA}+D{rB}*D{rW}', '0.000'); MD['sh']['on'] = f'MarketData!$D${r}'; MD['onA'] = f'MarketData!$D${rA}'; MD['onB'] = f'MarketData!$D${rB}'; MD['onW'] = f'MarketData!$D${rW}'; r += 2
+    # year-end closes and share counts FY2021-25 for target WACC weights (D-038)
+    ye = pd.read_csv('data/processed/prices_yearend_2021_2025.csv')
+    header(ws, r, ['Year-end close, listing ccy (D-038)', 'FY2021', 'FY2022', 'FY2023', 'FY2024', 'FY2025', 'source']); r += 1
+    MD['ye_px'] = {}
+    for co in CO:
+        put(ws, f'A{r}', f'{co} close on last trading day of year ({LIST_CCY[co]})')
+        for i, y in enumerate(YEARS):
+            q = ye[(ye.company == co) & (ye.year == y)].iloc[0]
+            put(ws, f'{CL(2+i)}{r}', float(q.close), '0.00', BLUE)
+        put(ws, f'G{r}', f'data/processed/prices_yearend_2021_2025.csv <- {q.file} (dates {ye[ye.company == co].date.min()} .. {ye[ye.company == co].date.max()})')
+        MD['ye_px'][co] = r; r += 1
+    header(ws, r, ['Year-end shares outstanding (m; On economic = A + B x weight)', 'FY2021', 'FY2022', 'FY2023', 'FY2024', 'FY2025', 'source (ledger)']); r += 1
+    MD['ye_sh'] = {}
+    for co in CO:
+        if co == 'on':
+            rows_on = {}
+            for cls in ('a', 'b'):
+                put(ws, f'A{r}', f'on Class {cls.upper()} shares outstanding at year-end (m)')
+                cites = []
+                for i, y in enumerate(YEARS):
+                    f_ = fact(co, f'shares_outstanding_period_end_class_{cls}', y)
+                    put(ws, f'{CL(2+i)}{r}', f_[0] / 1e6, '0.000', BLUE); cites.append(f'{y}: {f_[2]} p.{f_[3]}')
+                put(ws, f'G{r}', '; '.join(cites)); rows_on[cls] = r; r += 1
+            put(ws, f'A{r}', 'on economic shares at year-end (m) = A + B x weight (D-011)')
+            for i in range(5): put(ws, f'{CL(2+i)}{r}', f'={CL(2+i)}{rows_on["a"]}+{CL(2+i)}{rows_on["b"]}*{MD["onW"].split("!")[1]}', '0.000')
+            MD['ye_sh'][co] = r; r += 1
+        else:
+            put(ws, f'A{r}', f'{co} shares outstanding at year-end (m)')
+            cites = []
+            for i, y in enumerate(YEARS):
+                f_ = fact(co, 'shares_outstanding_period_end', y)
+                put(ws, f'{CL(2+i)}{r}', f_[0] / 1e6, '0.000', BLUE); cites.append(f'{y}: {f_[2]} p.{f_[3]}')
+            put(ws, f'G{r}', '; '.join(cites)); MD['ye_sh'][co] = r; r += 1
+    r += 1
     # FX
     header(ws, r, ['FX: units per 1 EUR (ECB)', 'avg 2021', 'avg 2022', 'avg 2023', 'avg 2024', 'avg 2025', 'spot 24-Nov-26', 'YE 2021', 'YE 2022', 'YE 2023', 'YE 2024', 'YE 2025']); r += 1
     MD['fx'] = {}
@@ -432,7 +467,7 @@ def build_marketdata():
         put(ws, f'A{r}', f'{row.company}: {row["item"]}'); put(ws, f'B{r}', float(row.value), '#,##0.0', BLUE); put(ws, f'C{r}', row.unit); put(ws, f'D{r}', row.source)
         MD['g'][(row.company, row['item'])] = f'MarketData!$B${r}'; r += 1
     r += 1
-    cols = ['peer', 'ticker', 'gaap', 'currency', 'price', 'shares_m', 'debt_m', 'lease_m', 'cash_m', 'nci_m', 'ttm_revenue_m', 'ttm_ebitda_m', 'ttm_net_income_m', 'ni_first_m', 'ni_last_m', 'ni_cagr_years', 'bs_date', 'source_id']
+    cols = ['peer', 'ticker', 'gaap', 'currency', 'price', 'shares_m', 'debt_m', 'lease_m', 'cash_m', 'nci_m', 'ttm_revenue_m', 'ttm_ebitda_m', 'ttm_net_income_m', 'ni_first_m', 'ni_last_m', 'ni_cagr_years', 'bs_date', 'source_id', 'basis']
     header(ws, r, ['Peer raw data (Yahoo fundamentals-timeseries, local currency m; debt excl. leases)'] + cols[1:]); r += 1
     MD['peer'] = {}
     for _, p in peers.iterrows():
@@ -486,28 +521,47 @@ def define_assumptions():
     areg('ye26', 'End of first forecast year', dt.date(2026, 12, 31), 'D-029', '', 'dd-mmm-yyyy')
     areg('stub', 'Stub fraction of 2026E FCFF counted (= years anchor -> 31-Dec-26)', lambda co: f'=({a_all("ye26")}-{a_all("anchor")})/{a_all("days")}', 'D-029', 'formula', '0.000')
     # ---- cost of capital
-    areg('rf', 'Risk-free rate (10y government, currency of cash flows)', {'adidas': '=' + MD['macro']['rf_EUR'] + '/100', 'puma': '=' + MD['macro']['rf_EUR'] + '/100', 'on': '=' + MD['macro']['rf_USD'] + '/100'}, 'D-028', 'Bund / Bund / UST. On: forecast kept at constant spot FX and discounted at USD rates (ADR priced in USD, beta vs S&P, majority of sales USD/EUR); CHF rate shown as cross-check', '0.00%')
-    areg('erp', 'Equity risk premium (mature market)', '=' + MD['macro']['erp_mature'] + '/100', 'D-028', 'Damodaran Jan-2026, Aaa countries CRP 0%', '0.00%')
+    areg('rf', 'Risk-free rate (10y government, currency of cash flows)', {'adidas': '=' + MD['macro']['rf_EUR'] + '/100', 'puma': '=' + MD['macro']['rf_EUR'] + '/100', 'on': '=' + MD['macro']['rf_CHF'] + '/100'}, 'D-037 / D-042', 'Bund 3.33% / Bund 3.33% / Swiss Confederation 10y (CHF cash flows discounted at a CHF rate). Values as used: MarketData macro rows; supersedes D-023 (UST 4.84%) and D-028 (UST for On)', '0.00%')
+    areg('erp', 'Equity risk premium (mature market)', '=' + MD['macro']['erp_mature'] + '/100', 'D-041', 'Damodaran implied ERP (T12m), start of month Nov-2026, local copy erp-damodaran-ERPbymonth-2026-11.xlsx; supersedes the 4.23% of D-028', '0.00%')
     areg('blume_w', 'Blume weight on raw beta', 0.67, 'D-027', 'adjusted beta = w x raw + (1-w) x 1', '0.00')
     areg('use_blume', 'Use Blume-adjusted beta? (1 = yes, 0 = raw)', 1, 'D-027', '', '0')
-    areg('spread', 'Credit spread over risk-free (pre-tax cost of debt)', {'adidas': 0.010, 'puma': 0.0175, 'on': 0.015}, 'D-028', 'judgement: adidas A-/BBB+ type, PUMA BBB-, On has no bank debt (lease-driven)', '0.00%')
+    areg('spread', 'Credit spread over risk-free (pre-tax cost of debt)', {'adidas': 0.010, 'puma': 0.0175, 'on': 0.015}, 'D-028', 'judgement: adidas A-/BBB+ type, PUMA BBB-, On has no bank debt (lease-driven); spread added to the Swiss rf for On', '0.00%')
     areg('tax', 'Marginal / normalised tax rate (NOPAT, tax shield)', {'adidas': 0.25, 'puma': 0.27, 'on': 0.20}, 'D-028', 'adidas FY25 ETR 24.3%; PUMA German statutory 27.2%; On between Swiss (~15-20%) and US 21%', '0.0%')
-    areg('wacc_floor', 'Minimum WACC - terminal growth spread (sanity floor)', 0.02, 'D-029', 'DCF flags if WACC - g below this', '0.0%')
+    areg('wacc_floor', 'Minimum WACC - terminal growth spread (sanity floor)', 0.02, 'D-044', 'model sanity threshold, not a value driver: Checks fail if WACC - g is below 2 pp (Gordon TV explodes as the spread -> 0); not anchored to a company figure', '0.0%')
+    areg('imp_flag', 'Impairment-test WACC cross-check: flag if gap exceeds (pp)', 0.015, 'D-038', 'flag on CostOfCapital and Summary', '0.0%')
     # ---- forecast drivers (base)
+    # D-044 (implements D-039): 2026E-27E from guidance / consensus / stated judgement; 2028E-30E are formulas that glide to explicit anchors.
     gb = {
-        'adidas': {2026: lambda co: f'={MD["g"][("adidas","cons_revenue_2026")]}/{rc("adidas","rev","G")}-1', 2027: 0.070, 2028: 0.060, 2029: 0.050, 2030: 0.040},
-        'puma': {2026: lambda co: f'={MD["g"][("puma","cons_revenue_2026")]}/{rc("puma","rev","G")}-1', 2027: lambda co: f'={MD["g"][("puma","cons_revenue_2027")]}/{MD["g"][("puma","cons_revenue_2026")]}-1', 2028: 0.050, 2029: 0.050, 2030: 0.040},
-        'on': {2026: lambda co: f'=AVERAGE({MD["g"][("on","guid_revenue_2026_low")]},{MD["g"][("on","guid_revenue_2026_high")]})/{rc("on","rev","G")}-1', 2027: 0.14, 2028: 0.12, 2029: 0.10, 2030: 0.08},
+        'adidas': {2026: lambda co: f'={MD["g"][("adidas","cons_revenue_2026")]}/{rc("adidas","rev","G")}-1', 2027: 0.070},
+        'puma': {2026: lambda co: f'={MD["g"][("puma","cons_revenue_2026")]}/{rc("puma","rev","G")}-1', 2027: lambda co: f'={MD["g"][("puma","cons_revenue_2027")]}/{MD["g"][("puma","cons_revenue_2026")]}-1'},
+        'on': {2026: lambda co: f'=AVERAGE({MD["g"][("on","guid_revenue_2026_low")]},{MD["g"][("on","guid_revenue_2026_high")]})/{rc("on","rev","G")}-1', 2027: 0.14},
     }
     mb = {
-        'adidas': {2026: lambda co: f'=({MD["g"][("adidas","guid_ebit_2026")]}-{MD["g"][("adidas","tariff_refund_Q3_26")]})/{MD["g"][("adidas","cons_revenue_2026")]}', 2027: 0.092, 2028: 0.098, 2029: 0.102, 2030: 0.105},
-        'puma': {2026: lambda co: f'=({MD["g"][("puma","guid_ebit_2026_mid")]}+{rc("puma","oneoff","H")})/{MD["g"][("puma","cons_revenue_2026")]}', 2027: lambda co: f'={MD["g"][("puma","cons_ebit_2027")]}/{MD["g"][("puma","cons_revenue_2027")]}', 2028: 0.045, 2029: 0.060, 2030: 0.070},
-        'on': {2026: lambda co: f'={rc("on","ebit_adj","H")}/{rc("on","rev","H")}', 2027: 0.150, 2028: 0.160, 2029: 0.165, 2030: 0.170},
+        'adidas': {2026: lambda co: f'=({MD["g"][("adidas","guid_ebit_2026")]}-{MD["g"][("adidas","tariff_refund_Q3_26")]})/{MD["g"][("adidas","cons_revenue_2026")]}', 2027: 0.092},
+        'puma': {2026: lambda co: f'=({MD["g"][("puma","guid_ebit_2026_mid")]}+{rc("puma","oneoff","H")})/{MD["g"][("puma","cons_revenue_2026")]}', 2027: lambda co: f'={MD["g"][("puma","cons_ebit_2027")]}/{MD["g"][("puma","cons_revenue_2027")]}'},
+        'on': {2026: lambda co: f'={rc("on","ebit_adj","H")}/{rc("on","rev","H")}', 2027: 0.150},
     }
+    for y in (2027, 2028, 2029, 2030, 2031):
+        areg(f'yr_{y}', f'Calendar year {y} (glide arithmetic)', y, 'D-044', 'structural constant for the glide weights', '0')
+    for y in (2028, 2029, 2030):
+        areg(f'glm_{y}', f'Margin glide weight {y}E = (year - 2027) / (2030 - 2027)', lambda co, y=y: f'=({a_all("yr_%d" % y)}-{a_all("yr_2027")})/({a_all("yr_2030")}-{a_all("yr_2027")})', 'D-044', 'reaches the margin anchor in 2030E', '0.000')
+        areg(f'glg_{y}', f'Growth glide weight {y}E = (year - 2027) / (2031 - 2027)', lambda co, y=y: f'=({a_all("yr_%d" % y)}-{a_all("yr_2027")})/({a_all("yr_2031")}-{a_all("yr_2027")})', 'D-044', 'reaches terminal growth in 2031 (first year after the explicit forecast)', '0.000')
+    nf = {'adidas': {2021: 1, 2022: 0, 2023: 0, 2024: 1}, 'puma': {2021: 1, 2022: 1, 2023: 1, 2024: 1}, 'on': {2021: 0, 2022: 1, 2023: 1, 2024: 1}}
+    for y in (2021, 2022, 2023, 2024):
+        areg(f'nf_{y}', f'Normal-year flag FY{y} (1 = in the normalised margin average)', {c: nf[c][y] for c in CO}, 'D-044', 'adidas FY22-23 excluded (Yeezy unwind / reset, FY22 Yeezy profit undisclosed); On FY21 excluded (IPO year, margin -18.5%, pre-scale); PUMA FY21-24 all included (D-039)', '0')
+    ycol = {2021: 'C', 2022: 'D', 2023: 'E', 2024: 'F'}
+    areg('m_anchor', 'Adjusted EBIT margin anchor (2030E) = average recast margin FY21-24 over flagged normal years', lambda co: '=(' + '+'.join(f'{a("nf_%d" % y, co)}*{rc(co,"ebit_adj",ycol[y])}/{rc(co,"rev",ycol[y])}' for y in ycol) + ')/(' + '+'.join(a("nf_%d" % y, co) for y in ycol) + ')', 'D-044 (D-039)', 'company FY21-24 normalised (recast) average; no published medium-term margin target exists in the ledger (guidance_*.md); glide from 2027E to this level by 2030E', '0.0%')
+    areg('anchor_step', 'Anchor sensitivity: +/- margin shift on the anchor (pp)', 0.01, 'D-039', 'AnchorSens sheet; value per share at anchor -1pp / +1pp', '0.0%')
     for y in FYR:
-        areg(G(y), f'Revenue growth {y}E (base)', {c: gb[c][y] for c in CO}, 'D-030', '2026E-27E anchored to guidance/consensus (formula); later years analyst judgement fading to terminal')
+        if y <= 2027:
+            areg(G(y), f'Revenue growth {y}E (base)', {c: gb[c][y] for c in CO}, 'D-044 (D-030)', '2026E guidance / consensus formula; 2027E: PUMA consensus formula, adidas 7.0% and On 14.0% = stated analyst judgement (adidas: high-single-digit 2026 guide fading, On: 2026 guide midpoint growth fading; no consensus available)')
+        else:
+            areg(G(y), f'Revenue growth {y}E (base) = glide from 2027E to terminal growth', lambda co, y=y: f'={a(G(2027), co)}+({a("g_term", co)}-{a(G(2027), co)})*{a_all("glg_%d" % y)}', 'D-044 (D-039)', 'anchor = terminal growth (reached in 2031); formula')
     for y in FYR:
-        areg(M(y), f'Adjusted EBIT margin {y}E (base)', {c: mb[c][y] for c in CO}, 'D-030', '2026E: guidance/9M run-rate ex tariff refunds & one-offs (formula); later years judgement')
+        if y <= 2027:
+            areg(M(y), f'Adjusted EBIT margin {y}E (base)', {c: mb[c][y] for c in CO}, 'D-044 (D-030)', '2026E guidance / 9M run-rate ex refunds and one-offs (formula); 2027E: PUMA consensus formula, adidas 9.2% and On 15.0% = stated analyst judgement')
+        else:
+            areg(M(y), f'Adjusted EBIT margin {y}E (base) = glide from 2027E to anchor', lambda co, y=y: f'={a(M(2027), co)}+({a("m_anchor", co)}-{a(M(2027), co)})*{a_all("glm_%d" % y)}', 'D-044 (D-039)', 'anchor = m_anchor (2030E); formula')
     def avg3(key, sgn=''):
         return lambda co: f'=AVERAGE({rc(co,key,"E")}/{rc(co,"rev","E")},{rc(co,key,"F")}/{rc(co,"rev","F")},{rc(co,key,"G")}/{rc(co,"rev","G")})'
     areg('da_pct', 'D&A % revenue (avg FY23-25 actual)', avg3('da'), 'D-029', 'formula on Recast')
@@ -515,8 +569,9 @@ def define_assumptions():
     areg('lease_pct', 'Lease principal % revenue = RoU reinvestment proxy (avg FY23-25)', avg3('lease_pay'), 'D-024', 'IFRS 16 as debt: lease principal proxies new RoU assets so FCFF is not inflated')
     areg('lease_cash_pct', 'Lease cash cost (principal + interest) % revenue (avg FY23-25)', lambda co: f'=AVERAGE(({rc(co,"lease_pay","E")}+{rc(co,"lease_int","E")})/{rc(co,"rev","E")},({rc(co,"lease_pay","F")}+{rc(co,"lease_int","F")})/{rc(co,"rev","F")},({rc(co,"lease_pay","G")}+{rc(co,"lease_int","G")})/{rc(co,"rev","G")})', 'D-024', 'for EBITDA after leases at exit year')
     areg('nwc_pct', 'Trade working capital % revenue (FY25 level held)', lambda co: f'={rc(co,"nwc","G")}/{rc(co,"rev","G")}', 'D-029', 'ΔNWC = % × Δrevenue')
-    areg('g_term', 'Terminal growth rate (nominal, native currency)', {'adidas': 0.02, 'puma': 0.02, 'on': 0.02}, 'D-029', '≈ long-run euro / Swiss inflation + modest real growth; below rf+ERP', '0.0%')
-    areg('ronic', 'Return on new invested capital in terminal value', {'adidas': 0.12, 'puma': 0.10, 'on': 0.15}, 'D-029', 'reinvestment rate = g / RONIC (value-driver formula)', '0.0%')
+    areg('g_term', 'Terminal growth rate (nominal, cash-flow currency: adidas/PUMA EUR, On CHF)', {'adidas': 0.02, 'puma': 0.02, 'on': 0.01}, 'D-042 (adidas/PUMA: D-029)', 'EUR 2.0% = ECB price-stability aim, below Bund 3.33%. On CHF 1.0%: between the Swiss CPI mean of last 10y (0.61%) and last 5y (1.18%), MarketData macro rows, and just above the CHF rf 0.53%; CHF nominal growth is lower than EUR/USD', '0.0%')
+    areg('g_term_usd', 'On USD-basis sensitivity only: terminal growth (old D-028 value)', 0.02, 'D-042', 'memo for the USD-basis sensitivity row; not used in the base valuation', '0.0%')
+    areg('ronic', 'Return on new invested capital in terminal value = average ROIC FY22-25 (own history)', lambda co: f'=Ratios!$H${RR[(co, "roic")]}', 'D-044 (D-039)', 'anchor = company average ROIC FY22-25 (Ratios, NOPAT / avg invested capital); reinvestment rate = g / RONIC (value-driver formula)', '0.0%')
     areg('exit_factor', 'Exit EV/EBITDA multiple = peer median x factor', 1.0, 'D-029', 'peer median from Relative', '0.00')
     areg('exit_range', 'Exit multiple range for football field (+/-)', 0.2, 'D-029', '', '0%')
     areg('w_gordon', 'Weight of Gordon growth TV in blended DCF (rest = exit multiple)', 0.5, 'D-029', '', '0%')
@@ -536,7 +591,7 @@ def define_assumptions():
     areg('buy', 'Buy if upside >=', 0.15, 'D-033', '', '0%')
     areg('sell', 'Sell if upside <=', -0.15, 'D-033', '', '0%')
     areg('capitalise', 'Capitalise sponsorship commitments in EV bridge? (1 = yes, 0 = no)', 0, 'D-025', 'default no: executory contracts; memo shown on Recast / Summary', '0')
-    areg('commit_pv', 'PV factor applied to undiscounted commitments if capitalised', 0.75, 'D-025', 'rough PV of back-ended commitments (only used if switch = 1)', '0.00')
+    areg('commit_pv', 'PV factor applied to undiscounted commitments if capitalised', 0.75, 'D-044', 'judgement, no maturity schedule in the ledger to derive it; only used if the switch = 1 (base: 0, so it does not affect any value); switch-on effect visible by setting the switch', '0.00')
     areg('pe_floor', 'PEG: minimum growth (%) for a meaningful PEG', 0.0, 'D-031', 'PEG shown as n.m. if growth <= this', '0.0%')
 
 def write_assumptions():
@@ -707,8 +762,8 @@ def build_compare():
 # ================================================================ 8. COST OF CAPITAL
 def build_coc():
     ws = S['CostOfCapital']
-    title(ws, 'CostOfCapital - Module 6. WACC per company in its own cash-flow currency (adidas, PUMA: EUR; On: CHF).',
-          'Beta by regression (2y weekly, Prices sheet) against DAX (German stocks) / S&P 500 (On), Blume-adjusted (D-027). Weights = current market values at 24-Nov-26 (D-028).')
+    title(ws, 'CostOfCapital - Module 6. WACC per company in its own cash-flow currency (adidas, PUMA: EUR; On: CHF, D-037).',
+          'Beta by regression (2y weekly, Prices sheet) against DAX (German stocks) / S&P 500 (On), Blume-adjusted (D-027). Weights = TARGET structure: average FY21-25 year-end market D/(D+E) (D-038). ERP: Damodaran Nov-2026 (D-041).')
     header(ws, 4, ['item', 'unit', 'adidas', 'PUMA', 'On', 'basis / source'])
     rows = [
         ('idx', 'Regression index', None, lambda co: PR['beta'][co][2], None, 'D-027'),
@@ -717,8 +772,8 @@ def build_coc():
         ('r2', 'R-squared', '', lambda co: '=' + PR['beta'][co][1], '0.00', 'Prices sheet'),
         ('beta_adj', 'Blume-adjusted beta = w x raw + (1-w)', 'x', lambda co: f'={a("blume_w",co)}*{{c}}{{beta_raw}}+(1-{a("blume_w",co)})', '0.00', 'D-027'),
         ('beta', 'Beta used', 'x', lambda co: f'=IF({a("use_blume",co)}=1,{{c}}{{beta_adj}},{{c}}{{beta_raw}})', '0.00', 'Assumptions use_blume'),
-        ('rf', 'Risk-free rate (10y govt)', '%', lambda co: f'={a("rf",co)}', '0.00%', 'Bund / Bund / Swiss Confederation'),
-        ('erp', 'Equity risk premium', '%', lambda co: f'={a("erp",co)}', '0.00%', 'Damodaran Jan-2026'),
+        ('rf', 'Risk-free rate (10y govt, currency of cash flows)', '%', lambda co: f'={a("rf",co)}', '0.00%', 'Bund (adidas, PUMA) / Swiss Confederation 10y (On, CHF basis, D-037)'),
+        ('erp', 'Equity risk premium', '%', lambda co: f'={a("erp",co)}', '0.00%', 'Damodaran implied ERP, Nov-2026 (D-041)'),
         ('ke', 'Cost of equity = rf + beta x ERP', '%', lambda co: '={c}{rf}+{c}{beta}*{c}{erp}', '0.00%', 'CAPM'),
         ('spread', 'Credit spread', '%', lambda co: f'={a("spread",co)}', '0.00%', 'D-028'),
         ('kd', 'Pre-tax cost of debt = rf + spread', '%', lambda co: '={c}{rf}+{c}{spread}', '0.00%', ''),
@@ -728,14 +783,17 @@ def build_coc():
         ('price', 'Share price, listing currency (24-Nov-26)', 'ccy', lambda co: f'={MD["price"][co]}', '0.00', 'D-010'),
         ('shares', 'Shares for market cap (m; On = A + B/10)', 'm', lambda co: f'={MD["sh"][co]}', '0.000', 'D-011'),
         ('fxlc', 'Cash-flow ccy per 1 unit of listing ccy (On: CHF per USD)', 'x', lambda co: ('=MarketData!$G$%d/MarketData!$G$%d' % (MD['fx']['CHF'], MD['fx']['USD'])) if co == 'on' else '=MarketData!$G$%d/MarketData!$G$%d' % (MD['fx']['EUR'], MD['fx']['EUR']), '0.0000', 'ECB spot 24-Nov-26'),
-        ('mcap', 'Market capitalisation (cash-flow currency m)', 'm', lambda co: '={c}{price}*{c}{shares}*{c}{fxlc}', NUM, ''),
-        ('dbt', 'Debt = financial debt + leases (30-Sep-26, book)', 'm', lambda co: f'={rc(co,"debt",LAT)}+{rc(co,"leases",LAT)}', NUM, 'Recast H'),
-        ('we', 'Weight of equity E/(D+E)', '%', lambda co: '={c}{mcap}/({c}{mcap}+{c}{dbt})', PCT, 'D-028 target = current market weights'),
-        ('wd', 'Weight of debt', '%', lambda co: '=1-{c}{we}', PCT, ''),
+        ('mcap', 'Spot market capitalisation (cash-flow currency m) - memo, not used for weights', 'm', lambda co: '={c}{price}*{c}{shares}*{c}{fxlc}', NUM, 'D-038: spot weights reflect the current (trough) price'),
+        ('dbt', 'Debt = financial debt + leases (30-Sep-26, book) - memo', 'm', lambda co: f'={rc(co,"debt",LAT)}+{rc(co,"leases",LAT)}', NUM, 'Recast H'),
+        ('wd_spot', 'Memo: spot weight of debt D/(D+E) (NOT used)', '%', lambda co: '={c}{dbt}/({c}{mcap}+{c}{dbt})', PCT, 'old D-028 basis; kept for comparison'),
+        ('we', 'Weight of equity E/(D+E) = 1 - target debt weight', '%', lambda co: '=1-{c}{wd_t}', PCT, 'D-038 target = average FY21-25 year-end market weights (block below)'),
+        ('wd', 'Weight of debt (target)', '%', lambda co: '={c}{wd_t}', PCT, 'D-038'),
         ('wacc', 'WACC = We x Ke + Wd x Kd(1-t)', '%', lambda co: '={c}{we}*{c}{ke}+{c}{wd}*{c}{kd_at}', '0.00%', ''),
     ]
     r = 5
     for key, *_ in rows: COC[key] = r; r += 1
+    tb0 = r + 1                               # target-weight block starts here; first row = the average (wd_t)
+    COC['wd_t'] = tb0 + 1
     for key, label, unit, fn, fmt, src in rows:
         row = COC[key]
         put(ws, f'A{row}', label); put(ws, f'B{row}', unit)
@@ -746,28 +804,75 @@ def build_coc():
                 v = v.format(c=c, **COC) if '{' in v else v
             put(ws, f'{c}{row}', v, fmt)
         put(ws, f'F{row}', src)
-    r = max(COC.values()) + 2
+    # ---- target capital structure block (D-038)
+    header(ws, tb0, ['Target weights (D-038): year-end market values, cash-flow currency m', 'unit', 'adidas', 'PUMA', 'On', 'basis / source'])
+    r = tb0 + 1
+    put(ws, f'A{r}', 'Target debt weight = average of the five year-end D/(D+E)', font=BOLD); put(ws, f'B{r}', '%')
+    yrow = {}
+    nxt = r + 1
+    for y in YEARS:
+        yrow[y] = dict(px=nxt, mc=nxt + 1, nd=nxt + 2, wd=nxt + 3); nxt += 4
+    for i, co in enumerate(CO):
+        c = CL(3 + i)
+        put(ws, f'{c}{r}', f'=AVERAGE({",".join(c + str(yrow[y]["wd"]) for y in YEARS)})', PCT)
+    put(ws, f'F{r}', 'D = max(0, net debt incl. leases per D-019): On is in net cash so its debt weight is floored at 0 (negative debt is not a financing weight)')
+    for k, y in enumerate(YEARS):
+        ye_col = CL(2 + k); fxcol = CL(8 + k)
+        q = yrow[y]
+        put(ws, f'A{q["px"]}', f'FY{y} year-end close in cash-flow currency'); put(ws, f'B{q["px"]}', 'ccy')
+        put(ws, f'A{q["mc"]}', f'FY{y} year-end market cap (m)'); put(ws, f'B{q["mc"]}', 'm')
+        put(ws, f'A{q["nd"]}', f'FY{y} debt = max(0, net debt incl. leases) (m)'); put(ws, f'B{q["nd"]}', 'm')
+        put(ws, f'A{q["wd"]}', f'FY{y} year-end D/(D+E)'); put(ws, f'B{q["wd"]}', '%')
+        for i, co in enumerate(CO):
+            c = CL(3 + i)
+            fxf = f'*MarketData!${fxcol}${MD["fx"]["CHF"]}/MarketData!${fxcol}${MD["fx"]["USD"]}' if co == 'on' else ''   # USD price -> CHF at the year-end ECB rates
+            put(ws, f'{c}{q["px"]}', f'=MarketData!{ye_col}{MD["ye_px"][co]}{fxf}', '0.00')
+            put(ws, f'{c}{q["mc"]}', f'={c}{q["px"]}*MarketData!{ye_col}{MD["ye_sh"][co]}', NUM)
+            put(ws, f'{c}{q["nd"]}', f'=MAX(0,{rc(co,"nd_in",YC[y])})', NUM)
+            put(ws, f'{c}{q["wd"]}', f'={c}{q["nd"]}/({c}{q["nd"]}+{c}{q["mc"]})', PCT)
+        put(ws, f'F{q["px"]}', 'MarketData year-end close (Yahoo daily chart) x year-end ECB cross rate for On'); put(ws, f'F{q["mc"]}', 'x year-end shares outstanding (ledger, MarketData)')
+        put(ws, f'F{q["nd"]}', 'Recast nd_in (D-019 net debt + leases)')
+    r = nxt + 1
+    # ---- On USD-basis sensitivity (D-037: previous result kept as a disclosed sensitivity only)
+    put(ws, f'A{r}', 'On USD-basis sensitivity (D-037): old approach = UST rf, same beta / ERP / target weights; used only on Sensitivity / Summary memo rows', font=BOLD); r += 1
+    COC['usd_rf'] = r; put(ws, f'A{r}', 'UST 10y (24-Nov-26)'); put(ws, f'E{r}', '=' + MD['macro']['rf_USD'] + '/100', '0.00%'); r += 1
+    COC['usd_ke'] = r; put(ws, f'A{r}', 'Cost of equity, USD basis'); put(ws, f'E{r}', f'=E{COC["usd_rf"]}+E{COC["beta"]}*E{COC["erp"]}', '0.00%'); r += 1
+    COC['usd_kd'] = r; put(ws, f'A{r}', 'After-tax cost of debt, USD basis'); put(ws, f'E{r}', f'=(E{COC["usd_rf"]}+E{COC["spread"]})*(1-E{COC["tax"]})', '0.00%'); r += 1
+    COC['usd_wacc'] = r; put(ws, f'A{r}', 'WACC, USD basis (memo)'); put(ws, f'E{r}', f'=E{COC["we"]}*E{COC["usd_ke"]}+E{COC["wd"]}*E{COC["usd_kd"]}', '0.00%'); r += 2
     put(ws, f'A{r}', 'Cross-checks (not used in valuation)', font=BOLD); r += 1
     put(ws, f'A{r}', 'Alt. beta: ONON vs S&P is primary; ONON vs SMI (weekly, SLOPE)'); put(ws, f'E{r}', '=' + PR['beta_alt']['on'], '0.00'); r += 1
+    put(ws, f'A{r}', 'Swiss 10y cross-checks: SNB cube last print (2025-07-31, stale) / OECD monthly Oct-26'); put(ws, f'C{r}', '=' + MD['macro']['rf_CHF_snb_last'] + '/100', '0.00%'); put(ws, f'D{r}', '=' + MD['macro']['rf_CHF_oecd_oct26'] + '/100', '0.00%')
+    put(ws, f'F{r}', 'SNB cube ends 2025-07-31 (D-042); OECD series republishes the Swiss long-term rate'); r += 1
     xs = [('adidas', 'adidas goodwill-test discount rate, North America FY25 (pre-tax, reported)', 'gw_discount_rate_north_america'),
           ('adidas', 'adidas goodwill-test discount rate, Europe FY25 (pre-tax, reported)', 'gw_discount_rate_europe'),
           ('puma', 'PUMA impairment-test WACC post-tax Europe FY25', 'wacc_post_tax_europe'),
           ('puma', 'PUMA impairment-test WACC post-tax North America FY25', 'wacc_post_tax_north_america')]
+    xr = {}
     for co, label, k in xs:
         f = fact(co, k, 2025)
         put(ws, f'A{r}', label); put(ws, f'{ACOL[co]}{r}', (f[0] / 100) if f else 'NOT FOUND', '0.00%', BLUE if f else None)
-        put(ws, f'F{r}', f'{f[2]} p.{f[3]}' if f else 'NOT FOUND in ledger'); r += 1
-    put(ws, f'A{r}', 'On: no impairment-test WACC disclosed (only 9.3% for the 2020 licence valuation, D-015 / STATE) - NOT USED'); r += 1
-    ws.column_dimensions['A'].width = 70; ws.column_dimensions['F'].width = 52
+        put(ws, f'F{r}', f'{f[2]} p.{f[3]}' if f else 'NOT FOUND in ledger'); xr.setdefault(co, []).append(r); r += 1
+    put(ws, f'A{r}', 'On: no impairment-test WACC disclosed (only 9.3% for the 2020 licence valuation, D-015 / STATE) - NOT USED'); r += 2
+    put(ws, f'A{r}', 'Impairment-test WACC cross-check (D-038): flag if gap > threshold on Assumptions', font=BOLD); r += 1
+    COC['imp_cmp'] = r; put(ws, f'A{r}', 'Company impairment-test rate (average of disclosed regions; adidas pre-tax, PUMA post-tax)')
+    put(ws, f'C{r}', f'=AVERAGE(C{xr["adidas"][0]}:C{xr["adidas"][1]})', '0.00%'); put(ws, f'D{r}', f'=AVERAGE(D{xr["puma"][0]}:D{xr["puma"][1]})', '0.00%'); put(ws, f'E{r}', 'NOT FOUND'); r += 1
+    COC['imp_mod'] = r; put(ws, f'A{r}', 'Model WACC on the same basis (adidas: WACC / (1 - tax) as pre-tax proxy; PUMA: WACC post-tax)')
+    put(ws, f'C{r}', f'=C{COC["wacc"]}/(1-C{COC["tax"]})', '0.00%'); put(ws, f'D{r}', f'=D{COC["wacc"]}', '0.00%'); put(ws, f'E{r}', 'n/a'); r += 1
+    COC['imp_gap'] = r; put(ws, f'A{r}', 'Gap: model minus impairment-test rate (pp as %)')
+    for c in 'CDE': put(ws, f'{c}{r}', f'=IF(ISNUMBER({c}{COC["imp_cmp"]}),{c}{COC["imp_mod"]}-{c}{COC["imp_cmp"]},"n/a")', '0.00%')
+    r += 1
+    COC['imp_flag'] = r; put(ws, f'A{r}', 'Flag (|gap| > threshold)')
+    for c in 'CDE': put(ws, f'{c}{r}', f'=IF(ISNUMBER({c}{COC["imp_gap"]}),IF(ABS({c}{COC["imp_gap"]})>{a_all("imp_flag")},"FLAG","ok"),"n/a (not disclosed)")')
+    ws.column_dimensions['A'].width = 78; ws.column_dimensions['F'].width = 70
     for c in 'CDE': ws.column_dimensions[c].width = 13
 
 # ================================================================ 9. RELATIVE (peers first: exit multiple feeds DCF)
 REL = {}
 def build_relative_peers():
     ws = S['Relative']
-    title(ws, 'Relative - Module 8. Peer multiples (24-Nov-26 price, latest reported balance sheet, trailing-12m P&L) vs the three companies.',
-          'EV = market cap + financial debt (excl. leases) + NCI - cash. EBITDA: US GAAP peers are after rent; ASICS (IFRS 16) is before rent -> subjects use EBITDA after lease cost (D-031). Skechers (taken private) and Anta (HKD price vs CNY financials) excluded.')
-    header(ws, 4, ['peer', 'GAAP', 'ccy', 'price', 'mkt cap (m)', 'net debt excl. leases + NCI (m)', 'EV (m)', 'TTM revenue', 'TTM EBITDA', 'TTM net income', 'EV/Sales', 'EV/EBITDA', 'P/E', 'NI CAGR (hist)', 'PEG (P/E / growth%)'])
+    title(ws, 'Relative - Module 8. Six peers (24-Nov-26 price, latest reported balance sheet, trailing-12m P&L) vs the three companies (D-040, D-045).',
+          'EV = market cap + financial debt (excl. leases) + NCI - cash. Basis per peer in column Q: trailing TTM for all six, because forward consensus is not available without an authenticated feed (NOT FOUND). US GAAP peers EBITDA is after rent; IFRS peers (ASICS, Amer Sports, Anta) before rent -> subjects use EBITDA after lease cost (D-031). Skechers (taken private) excluded; Anta price converted HKD -> CNY at Yahoo HKDCNY.')
+    header(ws, 4, ['peer', 'GAAP', 'ccy', 'price', 'mkt cap (m)', 'net debt excl. leases + NCI (m)', 'EV (m)', 'TTM revenue', 'TTM EBITDA', 'TTM net income', 'EV/Sales', 'EV/EBITDA', 'P/E', 'NI CAGR (hist)', 'PEG (P/E / growth%)', 'TTM EBITDA margin', 'multiple basis / BS date'])
     pc = MD['peer_cols']
     r = 5
     for p, mr in MD['peer'].items():
@@ -780,14 +885,16 @@ def build_relative_peers():
         put(ws, f'H{r}', f'={g("ttm_revenue_m")}', NUM); put(ws, f'I{r}', f'={g("ttm_ebitda_m")}', NUM); put(ws, f'J{r}', f'={g("ttm_net_income_m")}', NUM)
         put(ws, f'K{r}', f'=G{r}/H{r}', '0.00"x"'); put(ws, f'L{r}', f'=G{r}/I{r}', MULT)
         put(ws, f'M{r}', f'=IF(J{r}<=0,"n.m.",E{r}/J{r})', MULT)
-        put(ws, f'N{r}', f'=({g("ni_last_m")}/{g("ni_first_m")})^(1/{g("ni_cagr_years")})-1', PCT)
-        put(ws, f'O{r}', f'=IF(OR(NOT(ISNUMBER(M{r})),N{r}<={a_all("pe_floor")}),"n.m.",M{r}/(N{r}*100))', '0.00')
+        put(ws, f'N{r}', f'=IF({g("ni_first_m")}<=0,"n.m.",({g("ni_last_m")}/{g("ni_first_m")})^(1/{g("ni_cagr_years")})-1)', PCT)
+        put(ws, f'O{r}', f'=IF(OR(NOT(ISNUMBER(M{r})),NOT(ISNUMBER(N{r}))),"n.m.",IF(N{r}<={a_all("pe_floor")},"n.m.",M{r}/(N{r}*100)))', '0.00')
+        put(ws, f'P{r}', f'=I{r}/H{r}', PCT)
+        put(ws, f'Q{r}', f'={g("basis")}&"; BS "&{g("bs_date")}&"; "&{g("source_id")}')
         r += 1
     first, last = 5, r - 1
     REL['first'], REL['last'] = first, last
     put(ws, f'A{r}', 'Peer median', font=BOLD); REL['median'] = r
     put(ws, f'A{r+1}', 'Peer mean', font=BOLD); REL['mean'] = r + 1
-    for col, fmt in [('K', '0.00"x"'), ('L', MULT), ('M', MULT), ('N', PCT), ('O', '0.00')]:
+    for col, fmt in [('K', '0.00"x"'), ('L', MULT), ('M', MULT), ('N', PCT), ('O', '0.00'), ('P', PCT)]:
         put(ws, f'{col}{r}', f'=MEDIAN({col}{first}:{col}{last})', fmt); put(ws, f'{col}{r+1}', f'=AVERAGE({col}{first}:{col}{last})', fmt)
     REL['next'] = r + 4
 
@@ -797,7 +904,8 @@ def build_relative_subjects():
     r = REL['next']
     put(ws, f'A{r-1}', 'The three companies at 24-Nov-26 (2026E base-case metrics from DCF; EV excl. leases; native currency of financials; On price converted to CHF)', font=BOLD)
     header(ws, r, ['company', 'ccy', 'price (CF ccy)', 'mkt cap (m)', 'net debt excl. leases + pens + NCI (m)', 'EV (m)', '2026E revenue', '2026E EBITDA after leases', '2026E net income', 'EV/Sales', 'EV/EBITDA', 'P/E', 'NI CAGR FY22-25', 'PEG',
-                  'Implied price: EV/Sales', 'Implied price: EV/EBITDA', 'Implied price: P/E', 'Implied price: average of EV/EBITDA and P/E (EV/Sales shown for reference only, D-031)', 'low', 'high'])
+                  'Implied price: EV/Sales', 'Implied price: EV/EBITDA', 'Implied price: P/E', 'Implied price: average of EV/EBITDA and P/E (EV/Sales shown for reference only, D-031)', 'low', 'high',
+                  '2027E EBITDA after leases', 'Fallback 1 (D-040): implied price, peer EV/EBITDA x 2027E', '2027E EBITDA margin (after leases)', 'Fallback 2 (D-040): implied price, EV/Sales x margin gap, 2027E', 'RELATIVE VALUE USED (cash-flow ccy)', 'Method used'])
     r += 1
     for co in CO:
         REL[co] = r
@@ -821,15 +929,23 @@ def build_relative_subjects():
         put(ws, f'Q{r}', f'=IF(I{r}<=0,"n.m.",$M${REL["median"]}*I{r}/{sh})', '#,##0.00')
         put(ws, f'R{r}', f'=IFERROR(AVERAGE(P{r}:Q{r}),"n.m.")', '#,##0.00')
         put(ws, f'S{r}', f'=IFERROR(MIN(P{r}:Q{r}),"n.m.")', '#,##0.00'); put(ws, f'T{r}', f'=IFERROR(MAX(P{r}:Q{r}),"n.m.")', '#,##0.00')
+        # D-040 fallback order when the 2026E EV/EBITDA and P/E are not meaningful: (1) 2027E EV/EBITDA, (2) EV/Sales adjusted for the margin gap; never drop the leg silently
+        put(ws, f'U{r}', f'={b["sheet"]}!E{b["ebitda_al"]}', NUM)
+        put(ws, f'V{r}', f'=IF(U{r}<=0,"n.m.",IF($L${REL["median"]}*U{r}-E{r}<=0,"n.m.",($L${REL["median"]}*U{r}-E{r})/{sh}))', '#,##0.00')
+        put(ws, f'W{r}', f'=U{r}/{b["sheet"]}!E{b["rev"]}', PCT)
+        put(ws, f'X{r}', f'=IF(W{r}<=0,"n.m.",IF($K${REL["median"]}*{b["sheet"]}!E{b["rev"]}*W{r}/$P${REL["median"]}-E{r}<=0,"n.m.",($K${REL["median"]}*{b["sheet"]}!E{b["rev"]}*W{r}/$P${REL["median"]}-E{r})/{sh}))', '#,##0.00')
+        put(ws, f'Y{r}', f'=IF(ISNUMBER(R{r}),R{r},IF(ISNUMBER(V{r}),V{r},IF(ISNUMBER(X{r}),X{r},"n.m.")))', '#,##0.00')
+        put(ws, f'Z{r}', f'=IF(ISNUMBER(R{r}),"EV/EBITDA + P/E on 2026E (primary)",IF(ISNUMBER(V{r}),"EV/EBITDA on 2027E (fallback 1)",IF(ISNUMBER(X{r}),"EV/Sales x margin gap, 2027E (fallback 2)","NONE - relative leg missing (FLAG)")))')
         r += 1
     put(ws, f'A{r+1}', 'Implied prices are in cash-flow currency (CHF for On); Summary converts to listing currency. Implied value = peer median multiple x subject metric (EV methods: less net debt, pensions and NCI).')
-    put(ws, f'A{r+2}', 'Limitations: peer P&L is trailing, subjects 2026E; Nike/Deckers/Lululemon have non-calendar year ends; PEG for peers is backward-looking (3y net-income CAGR) and meaningless where earnings fell; four peers only.')
+    put(ws, f'A{r+2}', 'Limitations: peer P&L is trailing (forward consensus NOT FOUND), subjects 2026E / 2027E; Nike/Deckers/Lululemon have non-calendar year ends; PEG for peers is backward-looking (net-income CAGR) and n.m. where earnings fell or started negative; six peers, Yahoo aggregation (not filings); mixed GAAP.')
+    put(ws, f'A{r+3}', 'Fallbacks (D-040): when the 2026E EV/EBITDA and P/E are n.m., column Y uses 2027E EV/EBITDA (V), then EV/Sales x (subject 2027E margin / peer median margin) (X). 2027E metrics are not discounted back.')
     ws.column_dimensions['A'].width = 24
-    for c in 'BCDEFGHIJKLMNOPQRST': ws.column_dimensions[c].width = 15
+    for c in 'BCDEFGHIJKLMNOPQRSTUVWXYZ': ws.column_dimensions[c].width = 15
 
 # ================================================================ 10. DCF engine
 BLOCK = {}   # (co,scen) -> dict of row numbers (+ 'sheet')
-def dcf_block(ws, r0, co, scen, key=None):
+def dcf_block(ws, r0, co, scen, key=None, adelta=None):
     """Writes one DCF block starting at r0 and returns next free row. Columns: C=FY25A, D..H = 2026E..2030E."""
     sn = ws.title
     cur = CCY[co]
@@ -840,7 +956,7 @@ def dcf_block(ws, r0, co, scen, key=None):
           'nd', 'leases', 'pens', 'nci', 'commit', 'bridge', 'eq_g', 'eq_x', 'shares', 'fx', 'ps_g', 'ps_x', 'ps_blend', 'price', 'upside', 'ps_x_lo', 'ps_x_hi', 'wchk']
     for i, k in enumerate(sm): r[k] = x + i
     d = r
-    put(ws, f'A{r0}', f'{NAME[co]} - {scen.upper()} case DCF ({cur} m unless stated)', font=Font(bold=True, size=12), fill=SUB)
+    put(ws, f'A{r0}', f'{NAME[co]} - {scen.upper()} case DCF ({cur} m unless stated)' + (f' - margin anchor shifted by {adelta} (Assumptions anchor_step)' if adelta else ''), font=Font(bold=True, size=12), fill=SUB)
     for c in range(2, 10): ws.cell(r0, c).fill = SUB
     put(ws, f'A{d["hdr"]}', 'line'); put(ws, f'C{d["hdr"]}', 'FY2025A')
     for c, y in zip(FC, FYR): put(ws, f'{c}{d["hdr"]}', f'{y}E', font=BOLD)
@@ -855,6 +971,7 @@ def dcf_block(ws, r0, co, scen, key=None):
         later = y >= 2027
         gf = f'={a("g_%d" % y, co)}' + (f'+{a("dg_"+dsc, co)}' if later and dsc != 'base' else '')
         mf = f'={a("m_%d" % y, co)}' + (f'+{a("dm_"+dsc, co)}' if later and dsc != 'base' else '')
+        if adelta and y >= 2028: mf += f'+({adelta})*{a_all("glm_%d" % y)}'   # anchor +/- shift, phased in with the glide (D-039)
         put(ws, f'{c}{d["g"]}', gf, PCT); put(ws, f'{c}{d["rev"]}', f'={p}{d["rev"]}*(1+{c}{d["g"]})', NUM1)
         put(ws, f'{c}{d["m"]}', mf, PCT); put(ws, f'{c}{d["ebit"]}', f'={c}{d["rev"]}*{c}{d["m"]}', NUM1)
         put(ws, f'{c}{d["tax"]}', f'={a("tax", co)}', PCT); put(ws, f'{c}{d["nopat"]}', f'={c}{d["ebit"]}*(1-{c}{d["tax"]})', NUM1)
@@ -922,7 +1039,7 @@ def dcf_block(ws, r0, co, scen, key=None):
 def build_dcf():
     ws = S['DCF']
     title(ws, 'DCF - Module 7. FCFF, 2026E-2030E explicit, terminal value by Gordon (value-driver) and exit multiple; IFRS 16 leases treated as debt (D-024, D-029).',
-          'Valuation anchor 30-Sep-26 (latest balance sheet); stub = Q4-26. Base case here; bear/bull on Scenarios. Value per share in listing currency (On: CHF converted at ECB spot to USD).')
+          'Valuation anchor 30-Sep-26 (latest balance sheet); stub = Q4-26. Base case here; bear/bull on Scenarios. On: CHF cash flows at a CHF WACC (D-037); value per share converted to USD at the ECB spot. Forecast drivers: Assumptions (D-044).')
     r = 4
     for co in CO: r = dcf_block(ws, r, co, 'base')
     ws.column_dimensions['A'].width = 78
@@ -958,6 +1075,17 @@ def build_scenarios():
         r += 1
     ws.column_dimensions['A'].width = 78; ws.column_dimensions['B'].width = 44
     for c in 'CDEFGHI': ws.column_dimensions[c].width = 13
+
+def build_anchorsens():
+    ws = S['AnchorSens']
+    title(ws, 'AnchorSens - DCF base case with the margin anchor shifted by -/+ anchor_step (Assumptions, D-039). 2028E-30E margins move with the glide weights; 2026E-27E unchanged.',
+          'Each block is a full DCF (same engine as DCF sheet). Summary reads the value per share and the terminal value share from here.')
+    r = 4
+    for co in CO:
+        r = dcf_block(ws, r, co, 'base', key='A_lo', adelta='-' + a_all('anchor_step'))
+        r = dcf_block(ws, r, co, 'base', key='A_hi', adelta=a_all('anchor_step'))
+    ws.column_dimensions['A'].width = 78
+    for c in 'BCDEFGHI': ws.column_dimensions[c].width = 13
 
 SE = {}
 def build_sensitivity():
@@ -1010,6 +1138,19 @@ def build_sensitivity():
         SE[(co, 'm')] = (mrows, hm)
         SE[(co, 'm_centre')] = f'D{mrows[2]}'
         r = mrows[4] + 3
+    # On USD-basis sensitivity (D-037): same CHF cash flows, discounted at the USD-basis WACC with the old g (Gordon, value per share in USD)
+    d = BLOCK[('on', 'base')]
+    put(ws, f'A{r}', 'On - USD-basis sensitivity (D-037; the previous basis, disclosed only): CHF cash flows discounted at the USD-basis WACC, old terminal growth', font=BOLD, fill=SUB)
+    for c in range(2, 9): ws.cell(r, c).fill = SUB
+    r += 1
+    w, g = f'$B${r}', f'$B${r+1}'
+    put(ws, f'A{r}', 'WACC, USD basis (CostOfCapital memo)'); put(ws, f'B{r}', f'=CostOfCapital!E{COC["usd_wacc"]}', '0.00%')
+    put(ws, f'A{r+1}', 'Terminal growth, USD basis (Assumptions g_term_usd)'); put(ws, f'B{r+1}', f'={a("g_term_usd", "on")}', '0.00%')
+    fc, tt = f'DCF!$D${d["fc"]}:$H${d["fc"]}', f'DCF!$D${d["t"]}:$H${d["t"]}'
+    put(ws, f'A{r+2}', 'Value per share (Gordon, USD)')
+    put(ws, f'B{r+2}', f'=((SUMPRODUCT({fc},(1+{w})^(-{tt}))+DCF!$H${d["nopat"]}*(1+{g})*(1-{g}/DCF!$C${d["ronic"]})/({w}-{g})*(1+{w})^(-DCF!$H${d["t"]}))-DCF!$C${d["bridge"]})/DCF!$C${d["shares"]}*DCF!$C${d["fx"]}', '#,##0.00')
+    put(ws, f'A{r+3}', 'Base (CHF basis) value per share (Gordon, USD) for comparison'); put(ws, f'B{r+3}', f'=DCF!C{d["ps_g"]}', '#,##0.00')
+    SE['on_usd'] = f'Sensitivity!B{r+2}'
     ws.column_dimensions['A'].width = 46
     for c in 'BCDEF': ws.column_dimensions[c].width = 12
 
@@ -1090,6 +1231,9 @@ def build_summary():
     row('Market cap (EUR m)', lambda co: f'=Compare_EUR!D{CMP[("mcap",co)]}', NUM, 'shares x price; On Class B at 1/10', key='mcap')
     row('WACC', lambda co: f'=CostOfCapital!{ACOL[co]}{COC["wacc"]}', '0.00%', key='wacc')
     row('Beta used', lambda co: f'=CostOfCapital!{ACOL[co]}{COC["beta"]}', '0.00', key='beta')
+    row('Target debt weight D/(D+E) (avg FY21-25 year-end market, D-038)', lambda co: f'=CostOfCapital!{ACOL[co]}{COC["wd"]}', PCT, key='wd')
+    row('Impairment-test WACC cross-check: model minus company rate (adidas pre-tax proxy, PUMA post-tax)', lambda co: f'=CostOfCapital!{ACOL[co]}{COC["imp_gap"]}', '0.00%', 'On: not disclosed (NOT FOUND)', key='imp_gap')
+    row('  flag (|gap| > 1.5 pp)', lambda co: f'=CostOfCapital!{ACOL[co]}{COC["imp_flag"]}', None, 'D-038', key='imp_flag')
     row('DCF (Gordon, base)', lambda co: f'=DCF!C{BLOCK[(co,"base")]["ps_g"]}', key='dcf_g')
     row('DCF (exit multiple, base)', lambda co: f'=DCF!C{BLOCK[(co,"base")]["ps_x"]}', key='dcf_x')
     row('DCF (blended, base)', lambda co: f'=DCF!C{BLOCK[(co,"base")]["ps_blend"]}', key='dcf_b')
@@ -1097,11 +1241,19 @@ def build_summary():
     row('  bear', lambda co: f'=Scenarios!C{SC[(co,"ps_blend")]}', key='bear')
     row('  bull', lambda co: f'=Scenarios!E{SC[(co,"ps_blend")]}', key='bull')
     row('Terminal value % of EV (Gordon, base)', lambda co: f'=DCF!C{BLOCK[(co,"base")]["tvpct_g"]}', PCT, key='tvpct')
+    row('Terminal value % of EV (exit multiple, base)', lambda co: f'=DCF!C{BLOCK[(co,"base")]["tvpct_x"]}', PCT, key='tvpct_x')
+    row('Margin anchor 2030E (normalised FY21-24 recast average, D-044)', lambda co: f'={a("m_anchor", co)}', PCT, key='m_anchor')
+    row('DCF blended, base, anchor margin -1pp', lambda co: f'=AnchorSens!C{BLOCK[(co,"A_lo")]["ps_blend"]}', note='AnchorSens sheet (D-039)', key='anc_lo')
+    row('DCF blended, base, anchor margin +1pp', lambda co: f'=AnchorSens!C{BLOCK[(co,"A_hi")]["ps_blend"]}', note='AnchorSens sheet (D-039)', key='anc_hi')
+    row('  terminal value % of EV (Gordon) at anchor -1pp', lambda co: f'=AnchorSens!C{BLOCK[(co,"A_lo")]["tvpct_g"]}', PCT, key='anc_tv_lo')
+    row('  terminal value % of EV (Gordon) at anchor +1pp', lambda co: f'=AnchorSens!C{BLOCK[(co,"A_hi")]["tvpct_g"]}', PCT, key='anc_tv_hi')
+    row('On only: DCF Gordon on the USD basis (old approach, disclosed sensitivity; base Gordon above is CHF basis)', lambda co: (f'={SE["on_usd"]}' if co == 'on' else 'n/a'), note='D-037: UST rf, old g 2.0%; Sensitivity sheet', key='on_usd')
     row('Relative: implied price, EV/Sales (cash-flow ccy -> listing)', lambda co: f'=Relative!O{REL[co]}*DCF!C{BLOCK[(co,"base")]["fx"]}', key='rel_s')
     row('Relative: implied price, EV/EBITDA', lambda co: f'=IF(ISNUMBER(Relative!P{REL[co]}),Relative!P{REL[co]}*DCF!C{BLOCK[(co,"base")]["fx"]},"n.m.")', key='rel_e')
     row('Relative: implied price, P/E', lambda co: f'=IF(ISNUMBER(Relative!Q{REL[co]}),Relative!Q{REL[co]}*DCF!C{BLOCK[(co,"base")]["fx"]},"n.m.")', key='rel_p')
-    row('Relative: average of EV/EBITDA and P/E implied prices (EV/Sales reference only)', lambda co: f'=IFERROR(AVERAGE({CL(2+CO.index(co))}{SM["rel_e"]}:{CL(2+CO.index(co))}{SM["rel_p"]}),"n.m.")', note='"n.m." -> final value falls back to DCF', key='rel_avg')
-    row('FINAL VALUE per share = w x scenario DCF + (1-w) x relative', lambda co: f'=IF(ISNUMBER({CL(2+CO.index(co))}{SM["rel_avg"]}),{a_all("w_dcf")}*{CL(2+CO.index(co))}{SM["dcf_pw"]}+(1-{a_all("w_dcf")})*{CL(2+CO.index(co))}{SM["rel_avg"]},{CL(2+CO.index(co))}{SM["dcf_pw"]})', note='weights D-033; DCF only if relative n.m.', key='final')
+    row('Relative value used (listing ccy; D-040 fallback order if 2026E multiples are n.m.)', lambda co: f'=IF(ISNUMBER(Relative!Y{REL[co]}),Relative!Y{REL[co]}*DCF!C{BLOCK[(co,"base")]["fx"]},"n.m.")', note='D-040: never silently dropped', key='rel_avg')
+    row('  relative method used', lambda co: f'=Relative!Z{REL[co]}', None, key='rel_method')
+    row('FINAL VALUE per share = w x scenario DCF + (1-w) x relative', lambda co: f'=IF(ISNUMBER({CL(2+CO.index(co))}{SM["rel_avg"]}),{a_all("w_dcf")}*{CL(2+CO.index(co))}{SM["dcf_pw"]}+(1-{a_all("w_dcf")})*{CL(2+CO.index(co))}{SM["rel_avg"]},{CL(2+CO.index(co))}{SM["dcf_pw"]})', note='same 70/30 weights for all three (D-040); DCF only if the relative leg is flagged missing', key='final')
     row('Upside / (downside) vs price', lambda co: f'={CL(2+CO.index(co))}{SM["final"]}/{CL(2+CO.index(co))}{SM["price"]}-1', PCT, key='up')
     row('SIGNAL (Buy >= +15%, Sell <= -15%, else Hold)', lambda co: f'=IF({CL(2+CO.index(co))}{SM["up"]}>={a_all("buy")},"BUY",IF({CL(2+CO.index(co))}{SM["up"]}<={a_all("sell")},"SELL","HOLD"))', None, key='signal')
     row('Reverse DCF: market-implied revenue CAGR 2025-30', lambda co: f'={RV[(co,"cagr")]}', PCT, key='rv_c')

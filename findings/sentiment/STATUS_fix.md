@@ -12,3 +12,5 @@
 - Obtain the matching RunRepeat Deviate Nitro 3 archive to verify its 85/100 score and the earlier update date. Do not substitute the archived Deviate Nitro page.
 - Recheck older review descriptions and dates against their archived versions before use. Cloud 6 comparative positioning and external secondary ranking claims still need independent verification; unsupported ranking numbers were removed from these notes.
 - Reddit and resale collection was blocked or incomplete; comparable Google Trends and retailer markdown data remain unavailable. See the earlier sentiment status notes for the collection limitations.
+
+- F5 fixed: removed the unsupported PUMA score and marked other figures lacking the archive-verification label as unverified.

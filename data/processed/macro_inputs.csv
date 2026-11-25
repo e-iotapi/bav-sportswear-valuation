@@ -1,6 +1,9 @@
 item,value,unit,description,source_id
 rf_EUR,3.33,%,"Bund 10y Svensson par yield, Bundesbank BBSIS daily, 2026-11-24",industry-MKT-rf-Bund10Y-bundesbank-2026-11-24
-rf_USD,4.904,%,"US Treasury 10y (CBOE ^TNX close), 2026-11-24",industry-MKT-rf-UST10Y-TNX-yahoo-2026-11-24
-rf_CHF,0.54,%,"Swiss Confederation 10y; Trading Economics news stream reports ""near 0.54%"" on 2026-11-23 (24 Nov print not found; web-viewed, no local copy)",industry-WEB-rf-CHF10Y-tradingeconomics-2026-11-23
-erp_mature,4.23,%,"Damodaran mature-market implied ERP, dataset updated 5 Jan 2026 (Aaa countries incl. Germany/Switzerland CRP 0%); web-viewed",industry-WEB-damodaran-ctryprem-2026-01
-erp_US,4.46,%,"Damodaran total ERP for US (4.23 mature + 0.23 CRP), Jan 2026; web-viewed",industry-WEB-damodaran-ctryprem-2026-01
+rf_USD,4.904,%,"US Treasury 10y (CBOE ^TNX close), 2026-11-24 (memo: used only for the On USD-basis sensitivity, D-037)",industry-MKT-rf-UST10Y-TNX-yahoo-2026-11-24
+rf_CHF,0.53,%,"Swiss Confederation 10y, Trading Economics page saved 2026-11-25: ""held steady at X% on November 25, 2026"" (24-Nov print = same level). SNB cube has no print after 2025-07-31 (see rf_CHF_snb_last)",industry-MKT-rf-CHF10Y-tradingeconomics-2026-11-25
+rf_CHF_snb_last,0.378,%,"SNB data portal cube rendoblid, 10y Confederation spot rate, last available print 2025-07-31 (stale: NOT the valuation date; D-042)",industry-MKT-rf-CHF10Y-snb-rendoblid-cube-to-2025-07-31
+rf_CHF_oecd_oct26,0.51,%,"OECD long-term rate Switzerland (FRED IRLTLT01CHM156N), monthly 2026-10-01; cross-check",industry-MKT-rf-CHF10Y-oecd-fred-IRLTLT01CHM156N-monthly
+erp_mature,3.7900000000000005,%,"Damodaran implied ERP (T12m cash yield, S&P 500), start-of-month 2026-11-01 = latest published at the valuation date (D-041)",industry-MKT-erp-damodaran-ERPbymonth-2026-11
+cpi_CHF_avg10y,0.6143,%,"Swiss CPI inflation, simple mean of last 10 annual prints to 2024 (FRED CPALTT01CHA659N)",industry-MKT-macro-CH-fred-CPALTT01CHA659N
+cpi_CHF_avg5y,1.1777,%,"Swiss CPI inflation, simple mean of last 5 annual prints to 2024",industry-MKT-macro-CH-fred-CPALTT01CHA659N

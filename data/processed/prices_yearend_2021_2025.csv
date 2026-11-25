@@ -1,0 +1,16 @@
+company,year,date,close,currency,ticker,file
+adidas,2021,2021-12-30,253.2,EUR,ADS.DE,adidas-MKT-yahoo-daily-2021-2026-11-24
+adidas,2022,2022-12-30,127.46,EUR,ADS.DE,adidas-MKT-yahoo-daily-2021-2026-11-24
+adidas,2023,2023-12-29,184.16,EUR,ADS.DE,adidas-MKT-yahoo-daily-2021-2026-11-24
+adidas,2024,2024-12-30,236.8,EUR,ADS.DE,adidas-MKT-yahoo-daily-2021-2026-11-24
+adidas,2025,2025-12-30,169.05,EUR,ADS.DE,adidas-MKT-yahoo-daily-2021-2026-11-24
+puma,2021,2021-12-30,107.5,EUR,PUM.DE,puma-MKT-yahoo-daily-2021-2026-11-24
+puma,2022,2022-12-30,56.7,EUR,PUM.DE,puma-MKT-yahoo-daily-2021-2026-11-24
+puma,2023,2023-12-29,50.52,EUR,PUM.DE,puma-MKT-yahoo-daily-2021-2026-11-24
+puma,2024,2024-12-30,44.36,EUR,PUM.DE,puma-MKT-yahoo-daily-2021-2026-11-24
+puma,2025,2025-12-30,22.3,EUR,PUM.DE,puma-MKT-yahoo-daily-2021-2026-11-24
+on,2021,2021-12-31,37.81,USD,ONON,on-MKT-yahoo-daily-2021-2026-11-24
+on,2022,2022-12-30,17.16,USD,ONON,on-MKT-yahoo-daily-2021-2026-11-24
+on,2023,2023-12-29,26.97,USD,ONON,on-MKT-yahoo-daily-2021-2026-11-24
+on,2024,2024-12-31,54.77,USD,ONON,on-MKT-yahoo-daily-2021-2026-11-24
+on,2025,2025-12-31,46.48,USD,ONON,on-MKT-yahoo-daily-2021-2026-11-24

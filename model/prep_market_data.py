@@ -43,14 +43,20 @@ def series(j, key):
         if r['meta']['type'][0] == key and r.get(key):
             return [x['reportedValue']['raw'] for x in r[key]]
     return []
-peers = [('Nike', 'NKE', 'US GAAP'), ('ASICS', '7936.T', 'IFRS'), ('Deckers', 'DECK', 'US GAAP'), ('Lululemon', 'LULU', 'US GAAP')]
+# D-040: 6 peers. Amer Sports reports IFRS in USD (20-F; prospectus language). Anta: HKD price x HKDCNY (Yahoo, 24-Nov) vs CNY financials.
+# Forward (NTM/2026E) multiples: Yahoo consensus needs an authenticated crumb, so they are NOT FOUND -> trailing for every peer (D-040 fallback).
+peers = [('Nike', 'NKE', 'US GAAP'), ('ASICS', '7936.T', 'IFRS'), ('Deckers', 'DECK', 'US GAAP'), ('Lululemon', 'LULU', 'US GAAP'),
+         ('Amer Sports', 'AS', 'IFRS'), ('Anta Sports', '2020.HK', 'HKFRS (IFRS-equivalent)')]
+hk, _ = chart(f'{R}/industry/fx-HKDCNY-yahoo-2026-11-24.json')
 out = []
 for name, tk, gaap in peers:
     px, ccy = chart(f'{R}/industry/peer-{"ASICS" if tk=="7936.T" else tk}-yahoo-2026-11-24.json')
     f = json.load(open(f'{R}/industry/peerfund-{tk}-yahoo-2026-11-24.json'))
+    fxp = float(hk[VAL]) if tk == '2020.HK' else 1.0   # price converted to the financial-statement currency
+    if tk == '2020.HK': ccy = 'CNY'
     ni = series(f, 'annualNetIncome')
     cagr_years = len(ni) - 1
-    out.append(dict(peer=name, ticker=tk, gaap=gaap, currency=ccy, price=px[VAL], shares_m=last(f, 'quarterlyOrdinarySharesNumber')[0] / 1e6,
+    out.append(dict(peer=name, ticker=tk, gaap=gaap, currency=ccy, price=float(px[VAL]) * fxp, shares_m=last(f, 'quarterlyOrdinarySharesNumber')[0] / 1e6,
         debt_m=(last(f, 'quarterlyLongTermDebt')[0] + last(f, 'quarterlyCurrentDebt')[0]) / 1e6,
         lease_m=last(f, 'quarterlyCapitalLeaseObligations')[0] / 1e6,
         cash_m=last(f, 'quarterlyCashCashEquivalentsAndShortTermInvestments')[0] / 1e6,
@@ -58,20 +64,44 @@ for name, tk, gaap in peers:
         ttm_revenue_m=last(f, 'trailingTotalRevenue')[0] / 1e6, ttm_ebitda_m=last(f, 'trailingEBITDA')[0] / 1e6,
         ttm_net_income_m=last(f, 'trailingNetIncome')[0] / 1e6, bs_date=last(f, 'quarterlyOrdinarySharesNumber')[1],
         ni_first_m=ni[0] / 1e6, ni_last_m=ni[-1] / 1e6, ni_cagr_years=cagr_years,
-        source_id=f'industry-MKT-peer-{tk}-yahoo-2026-11-24'))
+        source_id=f'industry-MKT-peer-{tk}-yahoo-2026-11-24', basis='trailing TTM (forward NOT FOUND: consensus needs authenticated feed)'))
 pd.DataFrame(out).round(4).to_csv(f'{P}/peers_2026-11-24.csv', index=False)
 
-# --- risk-free (latest value on or before 2026-11-24)
+# --- risk-free, ERP, CHF inflation (all parsed from the local raw copies; D-037, D-041)
+import re, openpyxl, warnings
+warnings.filterwarnings('ignore')
 bund = [l for l in open(f'{R}/industry/rf-Bund10Y-bundesbank-2026-11-24.csv', encoding='utf-8-sig') if l.startswith('2026-11-24')][0].split(';')[1].replace(',', '.')
 tnx, _ = chart(f'{R}/industry/rf-UST10Y-TNX-yahoo-2026-11-24.json')
+te = open(f'{R}/industry/rf-CHF10Y-tradingeconomics-2026-11-25.html', errors='ignore').read()
+chf = float(re.search(r'Switzerland 10Y Bond Yield held steady at ([\d.]+)% on November 25, 2026', te).group(1))
+snb = [l.split(';') for l in open(f'{R}/industry/rf-CHF10Y-snb-rendoblid-cube-to-2025-07-31.csv', encoding='utf-8-sig') if '"10J0"' in l and l.split(';')[2].strip().strip('"')]
+snb_d, snb_v = snb[-1][0].strip('"'), float(snb[-1][2].strip().strip('"'))
+fred = pd.read_csv(f'{R}/industry/rf-CHF10Y-oecd-fred-IRLTLT01CHM156N-monthly.csv').dropna()
+cpi = pd.read_csv(f'{R}/industry/macro-CH-fred-CPALTT01CHA659N.csv').dropna()
+ws_ = openpyxl.load_workbook(f'{R}/industry/erp-damodaran-ERPbymonth-2026-11.xlsx', data_only=True)['Historical ERP']
+erp_rows = [r for r in ws_.iter_rows(values_only=True) if isinstance(r[0], dt.datetime) and r[0].date().isoformat() <= VAL and r[9] is not None]
+erp_d, erp_v = erp_rows[-1][0].date().isoformat(), float(erp_rows[-1][9]) * 100
 macro = [
  ('rf_EUR', float(bund), '%', 'Bund 10y Svensson par yield, Bundesbank BBSIS daily, 2026-11-24', 'industry-MKT-rf-Bund10Y-bundesbank-2026-11-24'),
- ('rf_USD', round(float(tnx[VAL]), 3), '%', 'US Treasury 10y (CBOE ^TNX close), 2026-11-24', 'industry-MKT-rf-UST10Y-TNX-yahoo-2026-11-24'),
- ('rf_CHF', 0.54, '%', 'Swiss Confederation 10y; Trading Economics news stream reports "near 0.54%" on 2026-11-23 (24 Nov print not found; web-viewed, no local copy)', 'industry-WEB-rf-CHF10Y-tradingeconomics-2026-11-23'),
- ('erp_mature', 4.23, '%', 'Damodaran mature-market implied ERP, dataset updated 5 Jan 2026 (Aaa countries incl. Germany/Switzerland CRP 0%); web-viewed', 'industry-WEB-damodaran-ctryprem-2026-01'),
- ('erp_US', 4.46, '%', 'Damodaran total ERP for US (4.23 mature + 0.23 CRP), Jan 2026; web-viewed', 'industry-WEB-damodaran-ctryprem-2026-01'),
+ ('rf_USD', round(float(tnx[VAL]), 3), '%', 'US Treasury 10y (CBOE ^TNX close), 2026-11-24 (memo: used only for the On USD-basis sensitivity, D-037)', 'industry-MKT-rf-UST10Y-TNX-yahoo-2026-11-24'),
+ ('rf_CHF', chf, '%', 'Swiss Confederation 10y, Trading Economics page saved 2026-11-25: "held steady at X% on November 25, 2026" (24-Nov print = same level). SNB cube has no print after 2025-07-31 (see rf_CHF_snb_last)', 'industry-MKT-rf-CHF10Y-tradingeconomics-2026-11-25'),
+ ('rf_CHF_snb_last', snb_v, '%', f'SNB data portal cube rendoblid, 10y Confederation spot rate, last available print {snb_d} (stale: NOT the valuation date; D-042)', 'industry-MKT-rf-CHF10Y-snb-rendoblid-cube-to-2025-07-31'),
+ ('rf_CHF_oecd_oct26', float(fred.iloc[-1, 1]), '%', f'OECD long-term rate Switzerland (FRED IRLTLT01CHM156N), monthly {fred.iloc[-1, 0]}; cross-check', 'industry-MKT-rf-CHF10Y-oecd-fred-IRLTLT01CHM156N-monthly'),
+ ('erp_mature', erp_v, '%', f'Damodaran implied ERP (T12m cash yield, S&P 500), start-of-month {erp_d} = latest published at the valuation date (D-041)', 'industry-MKT-erp-damodaran-ERPbymonth-2026-11'),
+ ('cpi_CHF_avg10y', round(float(cpi.iloc[-10:, 1].mean()), 4), '%', f'Swiss CPI inflation, simple mean of last 10 annual prints to {cpi.iloc[-1, 0][:4]} (FRED CPALTT01CHA659N)', 'industry-MKT-macro-CH-fred-CPALTT01CHA659N'),
+ ('cpi_CHF_avg5y', round(float(cpi.iloc[-5:, 1].mean()), 4), '%', f'Swiss CPI inflation, simple mean of last 5 annual prints to {cpi.iloc[-1, 0][:4]}', 'industry-MKT-macro-CH-fred-CPALTT01CHA659N'),
 ]
 pd.DataFrame(macro, columns=['item', 'value', 'unit', 'description', 'source_id']).to_csv(f'{P}/macro_inputs.csv', index=False)
+
+# --- year-end closes FY2021-25 (target WACC weights, D-038); last trading day of each calendar year in the daily files
+ye = []
+for co, path, tk in [('adidas', f'{R}/adidas/adidas-MKT-yahoo-daily-2021-2026-11-24.json', 'ADS.DE'), ('puma', f'{R}/puma/puma-MKT-yahoo-daily-2021-2026-11-24.json', 'PUM.DE'),
+                     ('on', f'{R}/on/on-MKT-yahoo-daily-2021-2026-11-24.json', 'ONON')]:
+    s_, ccy_ = chart(path); s_ = s_.dropna(); s_.index = pd.to_datetime(s_.index)
+    for y in range(2021, 2026):
+        x = s_[s_.index.year == y]
+        ye.append((co, y, x.index[-1].date().isoformat(), float(x.iloc[-1]), ccy_, tk, os.path.basename(path).replace('.json', '')))
+pd.DataFrame(ye, columns=['company', 'year', 'date', 'close', 'currency', 'ticker', 'file']).round(4).to_csv(f'{P}/prices_yearend_2021_2025.csv', index=False)
 
 # --- guidance / consensus anchors (typed from findings/market_ir notes; cited)
 g = [
@@ -91,16 +121,24 @@ g = [
 pd.DataFrame(g, columns=['company', 'item', 'value', 'unit', 'source']).to_csv(f'{P}/guidance_consensus.csv', index=False)
 
 # --- register new raw files in SOURCES (append only)
+URLS = {'rf-CHF10Y-tradingeconomics': 'https://tradingeconomics.com/switzerland/government-bond-yield',
+        'rf-CHF10Y-snb': 'https://data.snb.ch/api/cube/rendoblid/data/csv/en?fromDate=2025-01-01',
+        'rf-CHF10Y-oecd-fred': 'https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRLTLT01CHM156N',
+        'macro-CH-fred-CPALTT01': 'https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPALTT01CHA659N',
+        'erp-damodaran': 'https://pages.stern.nyu.edu/~adamodar/pc/implprem/ERPbymonth.xlsx',
+        'fx-HKDCNY-yahoo': 'https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY=X',
+        'peer-AS-yahoo': 'https://query1.finance.yahoo.com/v8/finance/chart/AS', 'peerfund-AS-yahoo': 'https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/AS'}
 src = open('data/SOURCES.md').read()
 add = []
 for f in sorted(glob.glob(f'{R}/*/*weekly-2y*') + glob.glob(f'{R}/industry/*')):
     b = os.path.basename(f)
-    if not b.startswith(('idx-', 'peer', 'fx-', 'rf-')) and 'weekly-2y' not in b: continue
+    if not b.startswith(('idx-', 'peer', 'fx-', 'rf-', 'macro-', 'erp-')) and 'weekly-2y' not in b and 'daily-2021' not in b: continue
     if f in src: continue
     sid = {'adidas': 'adidas', 'puma': 'puma', 'on': 'on'}.get(f.split('/')[2], 'industry') + '-MKT-' + os.path.splitext(b)[0]
     sid = sid.replace('-MKT-adidas-MKT-', '-MKT-').replace('-MKT-puma-MKT-', '-MKT-').replace('-MKT-on-MKT-', '-MKT-')
     h = hashlib.sha256(open(f, 'rb').read()).hexdigest()
-    add.append(f'| {sid} | {f.split("/")[2]} | Market/rate data file {b} (Yahoo chart/fundamentals, ECB SDW or Bundesbank API; model-builder, D-023) | MKT | 2026-11-24 | see D-023 | {f} | {h} | 2026-11-26 |')
+    url = next((u for k_, u in URLS.items() if b.startswith(k_)), 'see D-023')
+    add.append(f'| {sid} | {f.split("/")[2]} | Market/rate data file {b} (Yahoo chart/fundamentals, ECB SDW, Bundesbank, SNB, FRED, Trading Economics or Damodaran; model-builder, D-023/D-042) | MKT | 2026-11-26 | {url} | {f} | {h} | 2026-11-26 |')
 for sid, t, u in [('industry-WEB-rf-CHF10Y-tradingeconomics-2026-11-23', 'Swiss 10y yield ~0.54% on 23 Nov 2026 (Trading Economics news stream)', 'https://tradingeconomics.com/switzerland/government-bond-yield/news/601568'),
                   ('industry-WEB-damodaran-ctryprem-2026-01', 'Damodaran country risk premiums / mature ERP 4.23%, updated 5 Jan 2026', 'https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html')]:
     if sid not in src: add.append(f'| {sid} | industry | {t} (web-viewed, no local copy) | WEB | 2026-11 | {u} | — | — | 2026-11-26 |')
