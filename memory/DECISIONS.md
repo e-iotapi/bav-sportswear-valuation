@@ -198,3 +198,34 @@ Never delete an entry. To change a decision, add a new entry that says which one
 - **D-035** | 2026-11-26 | model-builder
   - **Decision:** EUR comparison per D-003: P&L/CF at the ECB annual average, balance sheet at the year-end rate; market values at the 24-Nov spot.
   - **Affects:** Compare_EUR.
+- **D-037** | 2026-11-26 | orchestrator (resolves Phase 5 B2; supersedes the On rf choice in D-028)
+  - **Decision:** On is valued on a CHF basis throughout:
+    - CHF cash flows.
+    - CHF WACC: Swiss Confederation 10y rf with a local copy from the SNB, the same mature-market ERP as the others, and the regression beta.
+    - Terminal growth in CHF must sit at or below long-run CHF nominal growth, as an Assumptions cell with its reasoning.
+    - CHF value per share is converted to USD at the 24-Nov spot (ECB cross rate) and compared with the ONON price.
+  - The previous USD-basis result stays as a disclosed sensitivity only.
+  - **Why:** the currency of the cash flows and of the discount rate must match (Module 6/7). The audit showed the mismatch moves On's value by +25% to +64%. The model-builder's objection (a CHF WACC of about 5.5% sits close to g = 2%) is answered by also setting g on a CHF basis.
+  - **Affects:** CostOfCapital, DCF, Summary, Sensitivity, ReverseDCF for On; SYNTHESIS §4–7.
+  - **Group to review:** yes.
+- **D-038** | 2026-11-26 | orchestrator (resolves B3)
+  - **Decision:** WACC weights for all three companies use a target capital structure: the average market-value D/(D+E) over the FY2021–FY2025 year-ends, with net debt per D-019 incl. leases and the year-end market cap. They no longer use the spot weights on 24 Nov 2026. The company's own impairment-test WACC is shown next to it as a cross-check; any gap above 1.5 pp is flagged on the Summary.
+  - **Why:** PUMA's spot weights reflect a trough share price (Wd 43.5%), which pulls WACC down to 6.8%, below PUMA's own 8.9–9.6%. Target weights are the Module 6 convention and treat all three companies the same way.
+  - **Affects:** CostOfCapital, DCF, Summary.
+  - **Group to review:** yes.
+- **D-039** | 2026-11-26 | orchestrator (resolves B4, B5)
+  - **Decision:** every forecast driver after 2027E (growth, EBIT margin, reinvestment/RONIC, wacc_floor, the PV factor) is an Assumptions cell with its own D-entry. Each one must anchor to an explicit reference: published medium-term targets, otherwise the company's own FY2021–24 normalised (recast) average, with a linear glide from 2027E to 2030E.
+  - PUMA's recovery margin must cite its anchor; if no published target exists, use its FY21–24 recast EBIT margin average.
+  - Report terminal value as % of EV, and the value at the anchor margin ±1 pp.
+  - **Why:** the audit found the 2028E–30E paths (PUMA 4.5/6/7%) undocumented, and PUMA's terminal value is 93% of EV.
+  - **Affects:** DCF, Scenarios, Assumptions, DECISIONS.
+- **D-040** | 2026-11-26 | orchestrator (resolves B7)
+  - **Decision:** the relative valuation uses at least 6 peers (Nike, ASICS, Deckers, Lululemon, Skechers or Amer Sports, Anta), with forward (NTM/2026E) multiples where public and trailing otherwise; the basis is labelled per peer. The final value weights are the same for all three companies: 70% DCF, 30% relative.
+  - Where a subject's EV/EBITDA or P/E is not meaningful (PUMA), use the next meaningful one in this order: 2027E EV/EBITDA, then EV/Sales adjusted for the margin gap. Never drop the relative leg silently.
+  - **Why:** the audit flagged a 4-peer trailing set and PUMA being DCF-only, which made the method inconsistent.
+  - **Affects:** Relative, Summary.
+  - **Group to review:** yes.
+- **D-041** | 2026-11-26 | orchestrator (resolves B6)
+  - **Decision:** the ERP comes from Damodaran's latest published implied ERP (monthly update as of Nov 2026, if published; otherwise the latest available). Download a local copy, register it with sha256 and cite its date.
+  - **Why:** the 4.23% used has no local copy and is about 10 months old.
+  - **Affects:** CostOfCapital.
