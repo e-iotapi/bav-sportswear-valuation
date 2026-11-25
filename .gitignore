@@ -1,0 +1,18 @@
+# Downloaded source documents: large and immutable, tracked via data/SOURCES.md + sha256
+data/raw/**
+!data/raw/*/
+!data/raw/*/.gitkeep
+
+# Course material: static binaries, not ours to version
+Slides/
+PYQ/
+
+# Class sign-up sheet contains classmates' phone numbers - never commit
+Assignment/BAV Assignment.xlsx
+
+.venv/
+__pycache__/
+*.pyc
+~$*
+.~lock*
+.claude/settings.local.json
