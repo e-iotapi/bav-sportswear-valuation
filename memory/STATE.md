@@ -8,7 +8,7 @@ The project is on phase **2 — Extraction (done)**; next is **3 — Verify fact
 
 | Agent | Model | Status | Last output | Next step |
 |---|---|---|---|---|
-| orchestrator | main session | phase 3 running (2026-11-25) | phase 2 merge done (facts.csv 3,995 rows, 0 errors); phase 3 cards in agent_instructions/phase3/; downloads held in data/incoming/ (gitignored, D-017) | Verifier = claude CLI (terminal); online collector (broker/IR/sentiment) = Haiku subagent. Then review data/incoming/, move it to data/raw/, merge sources_*.md into SOURCES, and send FAILs back to their owners |
+| orchestrator | main session | phase 3 first pass done (2026-11-25) | verifier: 47 checks, 36 PASS, 11 FAIL, 0 wrong values (560-row sample); adidas FY21–H1-26 = V. 43 collector files moved data/incoming → data/raw; SOURCES +27 rows, 16 web rows given local copies and sha256 (eases blocker 8) | Send blockers 1–7 to filings-analysts (puma, on, adidas), 8 to market-ir and 9 to sentiment; then re-run the verifier, then Phase 4 |
 | filings-analyst | opus (adidas subagent; puma/on via claude CLI) | phase 2 done for all 3 companies (2026-11-25); see the lines below | findings/filings/download_list.md (26 required docs: 10 ARs, 5 On 20-Fs, 5 On AR PDFs, 6 interims; 8 optional extras; 0 NOT FOUND) | Respond to verifier findings |
 | market-ir-analyst | Codex gpt-6-sol | phase 2 done (2026-11-25); reviewed by orchestrator | findings/market_ir/ (guidance ×3, narrative ×3, consensus, industry incl. Porter/PESTLE/SWOT/SPACE/BCG); facts_mkt.csv (10 rows, staged); data/processed/ market snapshot, dividends, share counts; 36 sources merged into SOURCES; D-010–D-012 | Thin notes, so the verifier should spot-check. Exact valuation-date share counts are needed for the caps |
 | sentiment-analyst | Codex gpt-6.1-terra | phase 2 done (2026-11-25); reviewed by orchestrator | findings/sentiment/{adidas,puma,on}.md (5 evidence categories each, sampling labelled) | Group picks evidence; register any figure used in the report |
@@ -80,7 +80,7 @@ Format: `[agent] question — blocking? (y/n)`
 - [filings-analyst (puma)] Not disclosed: factoring amounts FY2021–22, Cobra/goodwill headroom FY2021–22, debt covenants (all years), and an auditor review report for H1-26 (none included) — blocking? n
 - [filings-analyst (puma) → model] Use the restated FY2024 (continuing ops, sales 8,398.0) as the base for FY2025 growth. The FY2024 BS still includes PUMA United; it was not restated — blocking? n
 
-- [orchestrator] The Phase 3 online collector (Haiku) left 43 files in data/incoming/. The orchestrator checked them: sha256 values all match, every PDF opens, and the HTML pages are real content. They will move to data/raw/ and SOURCES after the verifier finishes (D-017). Gaps:
+- [orchestrator] The Phase 3 online collector (Haiku) left 43 files. The orchestrator checked them (sha256 OK, real content), and they are now MERGED into data/raw/ and SOURCES (D-017). Gaps:
   - No broker PDFs: all are paywalled; the UBS, RBC and Wells Fargo news pages returned 403.
   - No consensus taken after Q3; On publishes no consensus.
   - Reddit, StockX and GOAT returned 403, so there are 0 threads and 0 resale snapshots.
