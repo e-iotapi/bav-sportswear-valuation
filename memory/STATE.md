@@ -10,8 +10,8 @@ The project is on phase **1 — Sourcing (done)**; next is **2 — Extraction** 
 |---|---|---|---|---|
 | orchestrator | main session | phase 1 done (2026-11-25) | 26 docs downloaded with curl (user approved); data/SOURCES.md filled with sha256; D-006 | Phase 2 running (D-008): adidas = Claude subagent; puma, on = claude CLI in terminal; market-ir = Codex gpt-6-sol; sentiment = Codex gpt-6.1-terra. Then merge staging facts → data/facts.csv, fold Codex STATUS.md files into STATE |
 | filings-analyst | opus | phase 1 list done; downloads completed by orchestrator (2026-11-25) | findings/filings/download_list.md (26 required docs: 10 ARs, 5 On 20-Fs, 5 On AR PDFs, 6 interims; 8 optional extras; 0 NOT FOUND) | Phase 2 extraction, one instance per company |
-| market-ir-analyst | sonnet | not started | — | — |
-| sentiment-analyst | haiku | not started | — | — |
+| market-ir-analyst | Codex gpt-6-sol | phase 2 done (2026-11-25); reviewed by orchestrator | findings/market_ir/ (guidance ×3, narrative ×3, consensus, industry incl. Porter/PESTLE/SWOT/SPACE/BCG); facts_mkt.csv (10 rows, staged); data/processed/ market snapshot, dividends, share counts; 36 sources merged into SOURCES; D-010–D-012 | Thin notes, so the verifier should spot-check. Exact valuation-date share counts are needed for the caps |
+| sentiment-analyst | Codex gpt-6.1-terra | phase 2 done (2026-11-25); reviewed by orchestrator | findings/sentiment/{adidas,puma,on}.md (5 evidence categories each, sampling labelled) | Group picks evidence; register any figure used in the report |
 | model-builder | sonnet | not started | — | — |
 | verifier | sonnet | not started | — | — |
 
@@ -42,6 +42,12 @@ Format: `[agent] question — blocking? (y/n)`
 - [filings-analyst (adidas)] Channel split in EUR (wholesale/DTC) exists only for FY2024-25 and Q3/9M-26; FY2021-23 have DTC share % only; H1-26 only growth rates — blocking? n
 - [filings-analyst (adidas)] FY2021 adjusted net borrowings/EBITDA shown as 1.0x in AR21 but 0.7x in AR22 comparative; reason not stated — blocking? n
 - [filings-analyst] On's Q3 2026 6-K has no full interim FS (only the release and MD&A), so Q3-26 balance-sheet and cash-flow detail is limited to the condensed tables in the release — blocking? n
+
+- [market-ir] adidas and PUMA 24 Nov market caps use the 30 Sep or rounded share counts (labelled estimates, D-011). On's cap is a third-party rounded figure; cross-check Class B shares at 1/10 economic rights. Model-builder must compute caps from exact share counts (filings) before using them — blocking? n for phase 2, y for phase 4
+- [market-ir] Exact guidance-revision counts FY2021–26 NOT FOUND (at-least counts given); BCG relative market share NOT FOUND; post-Q3 company consensus snapshot NOT FOUND (On has none) — blocking? n
+- [market-ir] USD/CHF/EUR FX at the valuation date is still to be sourced (D-003, ECB) — blocking? n (phase 4)
+- [sentiment] Comparable Google Trends series and retailer markdown frequency NOT FOUND; StockX data is cached and undated, and On's sample is thin — blocking? n
+- [sentiment] Sentiment figures are not in facts.csv; register and verify any figure before the report uses it — blocking? n
 
 ## Blockers
 
