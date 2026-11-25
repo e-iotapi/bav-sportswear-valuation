@@ -229,3 +229,7 @@ Never delete an entry. To change a decision, add a new entry that says which one
   - **Decision:** the ERP comes from Damodaran's latest published implied ERP (monthly update as of Nov 2026, if published; otherwise the latest available). Download a local copy, register it with sha256 and cite its date.
   - **Why:** the 4.23% used has no local copy and is about 10 months old.
   - **Affects:** CostOfCapital.
+- **D-042** | 2026-11-26 | orchestrator
+  - **Decision:** at the user's instruction, the remaining work runs on Codex CLI gpt-6-sol as a chain in the terminal tab "codex finish chain": the Phase 5 model fixes, then the Phase 5 re-check, then the SYNTHESIS refresh.
+  - **Why:** the Claude usage limit was hit mid-way through the model fix. The paused Claude agent was closed so that it would not auto-resume at 4am and clash with Codex's edits.
+  - **Affects:** model/, findings/verification/, findings/SYNTHESIS.md.
