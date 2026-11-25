@@ -28,6 +28,10 @@ The project is on phase **2 — Extraction (done)**; next is **3 — Verify fact
     - D-013 to D-015.
   - Next: the orchestrator merges into data/facts.csv; the verifier spot-checks.
 
+- filings-analyst (puma): **phase 3 fixes done** (2026-11-26). Verifier blockers 1, 2, 4, 5, 6 and 7 for PUMA are fixed; 3 needed only the FY2024 restated set completed.
+  - facts_puma.csv: 1,244 rows (+36), validator 0 errors. 89 identity checks pass (A = E + L, CF bridge incl. FX, channel/product/region/segment + central sums, NI = attrib + NCI with NCI positive, printed vs derived net debt). Details: findings/filings/puma_fixlog.md.
+  - Added: D-019 net-debt rows for all 7 BS dates, H1 FX-on-cash, interim total net_income, and the complete FY2024 restated segment set. D-018 renames done. Q3-26 capex is now stored as −29.9. Notes carry inline [source_id, p.N]. D-020.
+  - Next: the orchestrator re-merges facts_puma.csv into data/facts.csv; the verifier re-runs. Caveat: re-running puma_extract/build.py would drop these fixes.
 - filings-analyst (puma): phase 2 extraction done (2026-11-25).
   - Outputs:
     - findings/filings/facts_puma.csv: 1,208 rows, validator 0 errors, 83 sum checks pass.

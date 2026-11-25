@@ -128,3 +128,21 @@ Never delete an entry. To change a decision, add a new entry that says which one
   - Negative means net cash. These are `basis=non-IFRS`. `page` = the balance-sheet page, and `note` = "derived per D-019: components …". Where a company prints its own net debt / net cash figure, also keep that as a reported non-IFRS row.
   - **Why:** verifier FAIL 2. PUMA's annual reports and On's filings print no consistent net-debt figure; the DCF bridge and WACC weights need one.
   - **Affects:** filings, model (EV → equity bridge).
+- **D-020** | 2026-11-26 | filings-analyst (puma)
+  - **Decision:**
+    - Exception to D-016: where a later AR redefines segments (PUMA FY2025 AR, 8 segments), the restated prior-year split set is stored **complete**, including the unchanged comparatives (FY2024: dtc, footwear, LatAm, Greater China, stichd, central). This lets the set sum to restated revenue on its own.
+    - PUMA interim total `net_income` = net_income_continuing + net_income_discontinued (derived, flagged in the note). PUMA's interim "Consolidated net income" line is the amount attributable to shareholders, and `net_income_nci` is stored as the positive NCI share.
+    - PUMA CF "depreciation, amortisation and impairment" is stored as `depreciation_amortization` with a note saying it includes impairment (no split on the CF face). "Purchase of fixed assets" is stored as `capex_total` (PPE + intangibles; no split printed).
+    - The BS equity deduction for treasury shares (EUR m) is `treasury_shares_value`; `treasury_shares` = share count (D-018).
+    - PUMA's printed net debt (H1/Q3 2025–26) equals current + non-current borrowings − cash = D-019 `net_debt_excl_leases`.
+  - **Why:** verifier Phase 3 FAILs (split sums, NCI sign, naming). Model needs one basis per period.
+  - **Affects:** facts_puma.csv, model (segment history, NI bridge, net debt), verifier.
+- **D-021** | 2026-11-26 | filings-analyst (adidas)
+  - **Decision:**
+    - Exception to D-009 for cash flow: FY2022 (AR23) and FY2023 (AR24) restated CF sets are stored **complete** (cfo, cfi, cff, fx_effect_on_cash, net_change_in_cash, cash_begin, cash_end), including unchanged lines, so CFO + CFI + CFF (+ IAS 29 line where printed) + FX = net change closes on one basis.
+    - Split reconciling rows: regional = `seg_revenue_hq_consolidation`; product = `revenue_product_reconciliation`; channel = `revenue_channel_reconciliation`. Printed value used where adidas prints it (FY22/23 HQ/Consolidation, H1 "net sales not directly attributable" 91/41). Where not printed (Q3/9M segments and channels, FY24-25 channels, FY24 product), the row is derived = IS revenue − printed parts on the same table (basis reported, note "derived"); adidas footnotes these as items not directly attributable / rounding.
+    - adidas CF line "Depreciation, amortization and impairment losses" is stored as `depreciation_amortization` (impairment not split on the CF face; reversals stay in `impairment_reversals`). `capex_total` is the printed KPI "capital expenditure" (positive sign) while capex_ppe/capex_intangibles are CF outflows (negative); model should use −capex_total or the sum of the CF parts.
+    - D-019 net debt: adidas BS has a short-term financial assets line only at FY2023 (34) and FY2024 (0); elsewhere 0. The FY2021 own "net cash" 1,334 (AR21 p169) and the adjusted net borrowings KPI are kept as non-IFRS rows alongside.
+    - Renames per D-018 plus `employees_year_end` → `employees_period_end` (one name for FY and interim).
+  - **Why:** verifier Phase 3 FAILs 3–7.
+  - **Affects:** facts_adidas.csv, model (one CF basis per year; reconciling rows in split sums; capex sign), verifier.
