@@ -1,0 +1,3 @@
+Refreshed [SYNTHESIS.md](/home/eiotapi/Desktop/Acads/BAV/Assignment/findings/SYNTHESIS.md) from `model/.vals.pkl`, updated the Phase 5 outcomes and Q&A decisions, and checked that all 11 slide-map charts exist. The current model signals are **adidas HOLD, PUMA SELL, On BUY**.
+
+Recorded the changes and remaining audit limits in [STATUS_synthesis.md](/home/eiotapi/Desktop/Acads/BAV/Assignment/findings/STATUS_synthesis.md). No refreshed model figures were untraceable; On’s reverse-DCF implied growth is reported as “outside grid.” `git diff --check` passed.

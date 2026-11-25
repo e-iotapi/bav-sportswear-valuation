@@ -1,6 +1,6 @@
 # STATE — single source of truth
 
-The project is on phase **2 — Extraction (done)**; next is **3 — Verify facts** of the pipeline (phases 0–6, defined in `agent_instructions/orchestrator.md`).
+The project is on phase **6 — Synthesis (done, 2026-11-26)**. It is handed to the group for report and slide writing (D-004).
 
 **Valuation date:** 2026-11-25, using the 2026-11-24 closes (D-007, D-010).
 
@@ -8,7 +8,7 @@ The project is on phase **2 — Extraction (done)**; next is **3 — Verify fact
 
 | Agent | Model | Status | Last output | Next step |
 |---|---|---|---|---|
-| orchestrator | main session | phase 5 fix → re-check → synthesis refresh running on Codex (D-042, 2026-11-26) | The paused Claude model-builder was closed (no 4am auto-resume). Cards: agent_instructions/phase5/codex_model_fix.md, codex_verify.md, phase6/codex_synthesis_refresh.md. Sentiment F5 fixed | Check the chain result: build TRUE, fixlog_phase5.md, phase5_recheck, refreshed SYNTHESIS → hand over to the group |
+| orchestrator | main session | ALL PHASES DONE (2026-11-26) | Final rebuild by orchestrator: 155/155 checks TRUE; facts.csv 4,133 rows, 0 errors; SYNTHESIS.md §0–11 refreshed (0 pending tags; 11 charts present). Final: adidas €144.63 HOLD (−14.0%), PUMA €19.14 SELL (−17.0%), On $38.86 BUY (+23.5%). D-046 corrects the margin-anchor rule | Group: review D-037/38/40/46 (SYNTHESIS §11), write the report and slides from SYNTHESIS.md and model/charts/. Minor opens: SNB same-day yield, ratio-note filing cites, literal 96 in Checks!D159 |
 | filings-analyst | opus (adidas subagent; puma/on via claude CLI) | phase 2 done for all 3 companies (2026-11-25); see the lines below | findings/filings/download_list.md (26 required docs: 10 ARs, 5 On 20-Fs, 5 On AR PDFs, 6 interims; 8 optional extras; 0 NOT FOUND) | Respond to verifier findings |
 | market-ir-analyst | Codex gpt-6-sol | phase 2 done (2026-11-25); reviewed by orchestrator | findings/market_ir/ (guidance ×3, narrative ×3, consensus, industry incl. Porter/PESTLE/SWOT/SPACE/BCG); facts_mkt.csv (10 rows, staged); data/processed/ market snapshot, dividends, share counts; 36 sources merged into SOURCES; D-010–D-012 | Thin notes, so the verifier should spot-check. Exact valuation-date share counts are needed for the caps |
 | sentiment-analyst | Codex gpt-6.1-terra | phase 2 done (2026-11-25); reviewed by orchestrator | findings/sentiment/{adidas,puma,on}.md (5 evidence categories each, sampling labelled) | Phase 3 fix done (2026-11-26, Codex Terra): no inline URLs left; 56 citations by source id; 11 review scores verified from archived copies (PUMA Deviate Nitro 3 score NOT FOUND); 16 URL-only sources merged into SOURCES. Group picks evidence; register any figure used in the report |

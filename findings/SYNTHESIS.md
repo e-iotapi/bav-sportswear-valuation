@@ -2,15 +2,14 @@
 
 Notes for the group only. **Not report text.** Rewrite everything in your own words (D-004; Turnitin AI limit 50%, plagiarism limit 15%).
 
-- Drafted 2026-11-26 by the orchestrator session (synthesis), from: memory/STATE.md, memory/DECISIONS.md, data/facts.csv, findings/*, model/.vals.pkl (recalculated values of model/BAV_Sportswear_Model.xlsx, build of 2026-11-26 00:35).
+- Drafted 2026-11-26 by the orchestrator session (synthesis); refreshed after the Phase 5 re-check from model/.vals.pkl and findings/verification/phase5_recheck_2026-11-26.md [D-037–D-046].
 - Valuation date 2026-11-25; prices = 2026-11-24 close [D-007, D-010].
 - Citation keys:
   - `[source_id, p.N]` = page in a registered source (data/SOURCES.md), via data/facts.csv
   - `[findings/<file>]` = agent notes
   - `[model: Sheet!cell]` = recalculated model value (model/.vals.pkl)
   - `[D-NNN]` = assumption in memory/DECISIONS.md
-- **"(pending P5 audit)"** = the number comes from CostOfCapital, DCF, Relative, Scenarios, ReverseDCF or Summary. The Phase 5 model audit (agent_instructions/phase5/verifier_model.md) had not reported when this was written (no findings/verification/phase5_*.md yet). These numbers can still change.
-- Model integrity at draft time: 153/153 Checks cells TRUE [model: Checks]. That means the identities tie. It does not mean the assumptions are right.
+- Phase 5 re-check: 155/155 Checks TRUE. B2 source timing and B8 filing-page citations remain open; a formula literal also fails the verifier scan [findings/verification/phase5_recheck_2026-11-26.md].
 - Units: EUR m (adidas, PUMA), CHF m (On) unless stated. Per-share values are in the listing currency: EUR for ADS/PUM, USD for ONON.
 
 ---
@@ -51,31 +50,31 @@ Notes for the group only. **Not report text.** Rewrite everything in your own wo
 
 - y/y = 9M-26 / 9M-25 − 1, from the ledger values shown.
 
-### 0.4 Headline valuation (all pending P5 audit)
+### 0.4 Headline valuation [model: Summary!B5:D35]
 
 | | adidas | PUMA | On | cell |
 |---|---:|---:|---:|---|
-| Price 24-Nov-26 | EUR 168.2 | EUR 23.1 | USD 31.5 | [model: Summary!B5:D5] |
-| Scenario-weighted DCF / share | 192.5 | 27.1 | 30.3 | [model: Summary!B13:D13] |
-| Relative (avg EV/EBITDA, P/E) | 131.0 | n.m. | 22.0 | [model: Summary!B20:D20] |
-| Final value (70% DCF / 30% relative) | 174.0 | 27.1 (DCF only) | 27.8 | [model: Summary!B21:D21] [D-033] |
-| Upside / (downside) | +3.5% | +17.4% | −11.6% | [model: Summary!B22:D22] |
-| Model signal | HOLD | BUY | HOLD | [model: Summary!B23:D23] |
+| Price 24-Nov-26 | EUR 168.15 | EUR 23.05 | USD 31.48 | [model: Summary!B5:D5] |
+| Scenario-weighted DCF / share | 149.38 | 22.31 | 45.99 | [model: Summary!B16:D16] |
+| Relative used | 133.53 | 11.74 (2027E EV/EBITDA) | 22.24 | [model: Summary!B31:D32] [D-040, D-045] |
+| Final value (70% DCF / 30% relative) | 144.63 | 19.14 | 38.86 | [model: Summary!B33:D33] [D-040] |
+| Upside / (downside) | −13.99% | −16.96% | +23.45% | [model: Summary!B34:D34] |
+| Model signal | HOLD | SELL | BUY | [model: Summary!B35:D35] |
 
 ### 0.5 Thesis, 3 lines per company (notes; rewrite)
 
 - **adidas**
   - Post-Yeezy recovery is in the numbers: adj. EBIT margin 1.4% (FY23) to 8.3% (FY25); 9M-26 revenue +9.9% [model: Ratios!E13, G13]; 0.3 above.
   - Cash conversion lags: CFO/NI 0.54x FY25; DIO 177 days [model: Ratios!G47, G36].
-  - Price sits near model value (+3.5%, pending P5 audit). Reverse DCF: market implies 3.7% revenue CAGR vs 6.2% base [model: Summary!B22, B24, B25].
+  - Model value is 13.99% below price. Reverse DCF: market implies 10.58% revenue CAGR vs 5.85% base [model: Summary!B34, B36:B37].
 - **PUMA**
   - In a reset: FY25 revenue −13.1%, adj. EBIT −165.6, NI −615.2 [model: Ratios!G57; Recast!G86, G96].
   - Leverage is stretched: ND incl. leases / adj. EBITDA 7.4x FY25 [model: Ratios!G92]. The new ANTA anchor shareholder (29.06%) was completed Oct 2026 [findings/market_ir/narrative_puma.md].
-  - Model BUY (+17.4%) rests on a recovery to a 7% margin by 2030, a 6.8% WACC and a TV of 93% of EV (all pending P5 audit) [model: DCF!H68, C87, C94].
+  - Model SELL (−16.96%) rests on a recovery to a 7.38% margin by 2030, a 7.73% WACC and a Gordon TV of 90.74% of EV [model: Summary!C34:C35; DCF!H68, C87, C94] [D-038, D-046].
 - **On**
   - Growth compounder: 42.8% CAGR, gross margin 62.8%, ROIC 30.7% FY25, net cash [model: Ratios!H108, G112, G132; Recast!G201].
-  - Price already implies more than the base case: 15.9% CAGR vs 12.1% base; 19.5% 2030E margin vs 17.0% (pending P5 audit) [model: Summary!D24:D27].
-  - HOLD (−11.6%). Watch the USD-vs-CHF discount-rate basis (D-028) and the share-count issue (§10).
+  - Reverse DCF revenue CAGR is outside its search grid; market-implied 2030E margin is 10.39% vs 17.77% base [model: Summary!D36:D39].
+  - BUY (+23.45%). CHF discounting and economic shares are corrected; the SNB valuation-date source gap remains open [model: Summary!D34:D35; MarketData!D10; findings/verification/phase5_recheck_2026-11-26.md] [D-037, D-043].
 
 ---
 
@@ -227,7 +226,7 @@ Scores are analyst judgement, not reported data [D-012; findings/market_ir/indus
 | Factoring | 141.7 (23) → 269.7 (24) → 59.7 (25) | FY24 CFO flattered ~+128; FY25 unwind ~−210 | [puma-AR-FY2024, p.251]; [puma-AR-FY2025, p.261] |
 | Supplier finance | 362.0 / 352.3 / 311.5 (+ local) | ~21% (FY24), ~27% (FY25) of payables; inflates DPO | [puma-AR-FY2025, p.278] |
 | Sponsorship commitments | 1,157 (21) → 2,732 (25) | 8.8x adj. EBITDA FY25 | [puma-AR-FY2025, p.329]; [model: Ratios!G69] |
-| Impairment-test WACC (post-tax) | Europe 9.6%, NA 8.9% (FY25) | **above model WACC 6.8%**, see §4 | [puma-AR-FY2025, p.273] |
+| Impairment-test WACC (post-tax) | Europe 9.6%, NA 8.9% (FY25) | above model WACC 7.73%; 1.52 pp gap to midpoint, see §4 | [puma-AR-FY2025, p.273]; [model: CostOfCapital!D27, D68:D71] |
 | Headroom | stichd 186.0 → 78.7; Cobra 15.0; Argentina 248.6 → 9.8 | thin; more impairment risk | [puma-AR-FY2025, p.272-274] |
 | Mgmt plan in impairment test | 2026 slight decline, then mid-to-high single-digit growth; EBIT margin slightly above mid-single-digit | compare with DCF path (§5) | [puma-AR-FY2025, p.271] |
 | DTA / tax | ETR −23.1%; unrecognised losses 465.2 | future tax shield upside | [puma-AR-FY2025, p.262, 318] |
@@ -340,18 +339,18 @@ Source sheet: [model: Ratios] (native currency). Row refs: adidas rows 6–54, P
 
 ### 3.4 Returns: ROIC, ROCE, vs WACC
 
-| | FY21 | FY22 | FY23 | FY24 | FY25 | WACC (pending P5 audit) |
+| | FY21 | FY22 | FY23 | FY24 | FY25 | WACC [model: CostOfCapital!C27:E27] |
 |---|---:|---:|---:|---:|---:|---:|
-| adidas ROIC | — | 7.4% | 2.3% | 9.3% | 16.0% | 7.5% |
-| PUMA ROIC | — | 14.1% | 12.1% | 9.9% | −2.9% | 6.8% |
-| On ROIC | — | 11.9% | 18.3% | 20.7% | 30.7% | 9.8% |
+| adidas ROIC | — | 7.4% | 2.3% | 9.3% | 16.0% | 7.33% |
+| PUMA ROIC | — | 14.1% | 12.1% | 9.9% | −2.9% | 7.73% |
+| On ROIC | — | 11.9% | 18.3% | 20.7% | 30.7% | 5.31% |
 | adidas ROCE | 15.1% | 6.1% | 2.7% | 12.1% | 18.4% | |
 | PUMA ROCE | 15.6% | 16.3% | 15.2% | 12.9% | −11.0% | |
 | On ROCE | −13.7% | 7.5% | 14.0% | 12.3% | 17.9% | |
 
-- Cells: [model: Ratios!D30:G31, D81:G82, D132:G133; CostOfCapital!C26:E26].
+- Cells: [model: Ratios!D30:G31, D81:G82, D132:G133; CostOfCapital!C27:E27].
 - **Observation:** FY25 ROIC > WACC for adidas and On; < WACC for PUMA.
-- **Suggestion:** terminal RONIC is set at 12% / 10% / 15%, below FY25 ROIC for adidas and On, i.e. a fade [model: DCF!C29, C89, C149] [D-029].
+- **Suggestion:** terminal RONIC is 8.73% / 8.31% / 20.40%, the average FY22–25 ROIC for adidas / PUMA / On [model: DCF!C29, C89, C149] [D-044].
 - **Limitation:** invested capital is measured from the financing side; NOPAT uses the normalised tax rate [findings/model/ratio_notes.md].
 
 ### 3.5 Working capital (year-end days)
@@ -411,13 +410,13 @@ Source sheet: [model: Ratios] (native currency). Row refs: adidas rows 6–54, P
 - **Suggestion:** explain PUMA FY24 CFO with factoring (~+128) and its FY25 unwind (~−210) [findings/filings/puma_accounting_summary.md].
 - **Limitation:** the CF D&A line includes impairment for adidas and PUMA [D-036]. Q3-26 cash flow is NOT FOUND for adidas and PUMA [STATE].
 
-### 3.8 EVA / CVA (native m; WACC-dependent, pending P5 audit)
+### 3.8 EVA / CVA (native m; refreshed WACC) [model: Ratios!D53:G54, D104:G105, D155:G156]
 
 | | FY22 | FY23 | FY24 | FY25 |
 |---|---:|---:|---:|---:|
-| adidas EVA / CVA | 47.5 / −2,416.8 | −599.4 / 734.8 | 169.2 / 1,193.2 | 859.8 / −886.2 |
-| PUMA EVA / CVA | 266.5 / −197.2 | 205.0 / −34.7 | 138.1 / 39.8 | −407.1 / −972.2 |
-| On EVA / CVA | 30.5 / −359.2 | 68.8 / 89.3 | 89.4 / 326.7 | 220.5 / 147.1 |
+| adidas EVA / CVA | 59.9 / −2,404.4 | −585.0 / 749.2 | 181.0 / 1,205.0 | 871.6 / −874.4 |
+| PUMA EVA / CVA | 239.3 / −224.4 | 171.3 / −68.4 | 102.6 / 4.2 | −445.8 / −1,011.0 |
+| On EVA / CVA | 47.8 / −341.9 | 103.5 / 124.0 | 126.2 / 363.5 | 257.9 / 184.5 |
 
 - Cells: [model: Ratios!D53:G54, D104:G105, D155:G156].
 - **Limitation:** one constant WACC for all years; CVA is simplified (FCFF proxy − capital charge) [D-029].
@@ -444,207 +443,168 @@ Source sheet: [model: Ratios] (native currency). Row refs: adidas rows 6–54, P
 | FCF after leases | −369 | −773.4 | 225.2 | Compare_EUR!G25:G27 |
 | Net debt incl. leases | 3,937 | 2,292.3 | −535.1 | Compare_EUR!G29:G31 |
 | Total equity | 6,125 | 1,760.9 | 1,752.6 | Compare_EUR!G33:G35 |
-| Market cap 24-Nov-26 | 28,990.9 | 3,393.2 | 9,539.9 | Compare_EUR!D45:D47 (pending P5 audit) |
+| Market cap 24-Nov-26 | 28,990.9 | 3,393.2 | 9,605.8 | [model: Compare_EUR!D45:D47] |
 
 ---
 
-## 4. Cost of capital (Module 6). All values pending P5 audit
+## 4. Cost of capital (Module 6) [model: CostOfCapital!C7:E71]
 
-Method: CAPM. Beta = SLOPE of 96 weekly returns vs DAX (adidas, PUMA) or S&P 500 (On), Blume-adjusted. Weights = market equity at 24-Nov-26 vs book debt + leases at 30-Sep-26 [D-027, D-028] [model: CostOfCapital].
+- CAPM: 96 weekly returns, Blume-adjusted beta; 1-Nov-2026 Damodaran implied ERP 3.79%; target debt weight = average of five FY2021–25 year-end market D/(D+E) observations. Spot weights are memo only [model: CostOfCapital!C7:E27; MarketData!B36] [D-038, D-041].
+- On base: CHF cash flows, Swiss 10-year rf 0.53%, CHF terminal growth 1.0%, USD conversion at ECB spot; the registered Swiss rate is from a 25-Nov Trading Economics page, not a valuation-date SNB print **(open: B2 source timing)** [model: Assumptions!E10, E54; MarketData!G27, B33:B34] [D-037, D-043; findings/verification/phase5_recheck_2026-11-26.md].
 
-### 4.1 adidas
-
-| assumption | value | interpretation |
-|---|---|---|
-| Raw beta / R² | 1.27 / 0.39 | best fit of the three [model: CostOfCapital!C7:C8] |
-| Blume beta | 1.18 | [model: CostOfCapital!C9] |
-| rf (Bund 10y) | 3.33% | [model: CostOfCapital!C11] [industry-MKT-rf-Bund10Y-bundesbank-2026-11-24] |
-| ERP | 4.23% | Damodaran mature market, Jan 2026 [model: CostOfCapital!C12] |
-| Ke | 8.33% | [model: CostOfCapital!C13] |
-| Kd pre-tax (rf + 1.0%) | 4.33% | cross-check: interest paid / debt 3.95% [model: CostOfCapital!C15, C18] |
-| Tax | 25% | FY25 ETR 24.3% [model: Assumptions!C15] |
-| Debt (incl. leases) / weight | 5,984.0 / 17.1% | [model: CostOfCapital!C23, C25] |
-| WACC | 7.46% | company goodwill-test rates are pre-tax 11.7–12.0% (NA/Europe): not directly comparable [model: CostOfCapital!C26, C30:C31] |
-
-### 4.2 PUMA
-
-| assumption | value | interpretation |
-|---|---|---|
-| Raw beta / R² | 1.57 / 0.24 | weak fit [model: CostOfCapital!D7:D8] |
-| Blume beta | 1.39 | [model: CostOfCapital!D9] |
-| rf / ERP | 3.33% / 4.23% | [model: CostOfCapital!D11:D12] |
-| Ke | 9.19% | [model: CostOfCapital!D13] |
-| Kd pre-tax (rf + 1.75%) | 5.08% | below the interest-paid cross-check of 5.57% [model: CostOfCapital!D15, D18] |
-| Tax | 27% | German statutory; FY25 ETR −23.1% (loss) [model: Assumptions!D15] |
-| Debt (incl. leases) / weight | 2,611.5 / 43.5% | high debt weight because market cap is depressed (3,393.2) [model: CostOfCapital!D22:D25] |
-| WACC | **6.81%** | **OPEN ISSUE:** below PUMA's own impairment-test post-tax WACC of 8.9% (NA) – 9.6% (Europe) [model: CostOfCapital!D26, D32:D33]; [puma-AR-FY2025, p.273] |
-
-### 4.3 On
-
-| assumption | value | interpretation |
-|---|---|---|
-| Raw beta / R² | 1.39 / 0.24 | vs S&P 500; alternative vs SMI 1.34 [model: CostOfCapital!E7:E8, E29] |
-| Blume beta | 1.26 | [model: CostOfCapital!E9] |
-| rf | 4.904% | UST 10y (USD basis, D-028). **OPEN ISSUE:** CHF cash flows discounted at a USD rate; the CHF 10y is 0.54% [model: CostOfCapital!E11; MarketData!B22] |
-| ERP | 4.23% | [model: CostOfCapital!E12] |
-| Ke | 10.24% | [model: CostOfCapital!E13] |
-| Kd pre-tax (rf + 1.5%) | 6.40% | no bank debt; lease-driven; interest-paid cross-check 4.95% [model: CostOfCapital!E15, E18] |
-| Tax | 20% | between Swiss and US rates [model: Assumptions!E15] |
-| Debt (leases only) / weight | 732.6 / 7.7% | [model: CostOfCapital!E23, E25] |
-| WACC | 9.84% | only On-disclosed rate: 9.3% (2020 licence valuation), not used [model: CostOfCapital!E26, A34] |
-
----
-
-## 5. DCF (Module 7). All values pending P5 audit
-
-Setup: FCFF; anchor 30-Sep-26; Q4-26 stub + 2027E–30E. TV = 50% value-driver Gordon + 50% exit EV/EBITDA-after-leases at the peer median 9.23x; g = 2% [D-029, D-030] [model: DCF].
-
-### 5.1 Base drivers
-
-| | FY25A | 2026E | 2027E | 2028E | 2029E | 2030E | cells |
-|---|---:|---:|---:|---:|---:|---:|---|
-| adidas growth | 4.8% | 8.8% | 7.0% | 6.0% | 5.0% | 4.0% | DCF!C6:H6 |
-| adidas adj. EBIT margin | 8.3% | 8.5% | 9.2% | 9.8% | 10.2% | 10.5% | DCF!C8:H8 |
-| PUMA growth | −13.1% | −5.3% | 5.3% | 5.0% | 5.0% | 4.0% | DCF!C66:H66 |
-| PUMA adj. EBIT margin | −2.3% | −1.4% | 2.6% | 4.5% | 6.0% | 7.0% | DCF!C68:H68 |
-| On growth | 30.0% | 16.6% | 14.0% | 12.0% | 10.0% | 8.0% | DCF!C126:H126 |
-| On adj. EBIT margin | 12.5% | 14.5% | 15.0% | 16.0% | 16.5% | 17.0% | DCF!C128:H128 |
-
-- Anchors:
-  - adidas 2026E revenue = consensus 27,003; EBIT = 2,300 (guide 2,500 less 200 refund).
-  - PUMA 2026E/27E = Vara consensus.
-  - On 2026E revenue 3,515.0 is the midpoint of the 3,470–3,560 guide.
-  - Sources: [model: MarketData!B27:B37] [D-030].
-- Later years are analyst judgement [D-030].
-- Cross-check for PUMA: management's impairment plan has 2026 slight decline, then mid-to-high single-digit growth and an EBIT margin "slightly above mid-single-digit". The base reaches 7.0% only by 2030 [puma-AR-FY2025, p.271].
-
-### 5.2 EV build (base)
-
-| | adidas | PUMA | On (CHF) | cells |
+| Assumption | adidas | PUMA | On | cells / decision |
 |---|---:|---:|---:|---|
-| PV explicit FCFF | 6,974.3 | 428.7 | 1,583.6 | DCF!C30, C90, C150 |
-| PV TV (Gordon) | 30,188.9 | 5,471.3 | 5,482.9 | DCF!C32, C92, C152 |
-| EV incl. leases (Gordon) | 37,163.2 | 5,899.9 | 7,066.4 | DCF!C33, C93, C153 |
-| **TV % of EV (Gordon / exit)** | 81.2% / 81.8% | **92.7% / 93.4%** | 77.6% / 81.5% | DCF!C34/C41, C94/C101, C154/C161 |
-| Gordon-implied EV/EBITDA vs exit 9.23x | 8.9x | 8.2x | 7.0x | DCF!C42, C102, C162 |
-| EV → equity deductions | 4,806.0 | 2,283.6 | −597.2 (net cash) | DCF!C49, C109, C169 |
-| Shares (m) | 172.4 | 147.2 | 332.2 (economic; see §10) | DCF!C52, C112, C172 |
-| Value/share Gordon / exit / blended | 187.7 / 194.0 / 190.8 | 24.6 / 28.4 / 26.5 | USD 27.5 / 33.0 / 30.3 | DCF!C54:C56, C114:C116, C174:C176 |
+| Raw beta / R² | 1.27 / 0.39 | 1.57 / 0.24 | 1.39 / 0.24 | [model: CostOfCapital!C7:E8] |
+| Blume beta | 1.18 | 1.38 | 1.26 | [model: CostOfCapital!C9:E9] |
+| Risk-free / ERP | 3.33% / 3.79% | 3.33% / 3.79% | 0.53% / 3.79% | [model: CostOfCapital!C11:E12] [D-041, D-043] |
+| Cost of equity | 7.81% | 8.58% | 5.31% | [model: CostOfCapital!C13:E13] |
+| Pre-tax debt cost | 4.33% | 5.08% | 2.03% | [model: CostOfCapital!C15:E15] |
+| Normalised tax rate | 25% | 27% | 20% | [model: CostOfCapital!C16:E16] |
+| Debt incl. leases, Sep-26 (m) | 5,984.0 | 2,611.5 | 732.6 | [model: CostOfCapital!C23:E23] |
+| Spot debt weight (memo) | 17.11% | 43.49% | 7.67% | [model: CostOfCapital!C24:E24] |
+| Target debt weight (used) | 10.49% | 17.51% | 0% | [model: CostOfCapital!C26:E26] [D-038] |
+| WACC | 7.33% | 7.73% | 5.31% | [model: CostOfCapital!C27:E27] |
+| Impairment-rate gap / flag | −2.07 pp / FLAG | −1.52 pp / FLAG | NOT FOUND / n.a. | [model: CostOfCapital!C68:E71] [D-038] |
 
-- PUMA: a 93% terminal share means almost all value sits beyond 2030 → **OPEN ISSUE** (flag in report).
-
-### 5.3 Scenarios (deltas from 2027E: growth −2.5 / +2.0pp, margin ∓2.0pp, g ±0.5pp; weights 25/50/25) [D-030]
-
-| Blended value/share | bear | base | bull | weighted | TV% Gordon (bear/base/bull) | cells |
-|---|---:|---:|---:|---:|---|---|
-| adidas (EUR) | 136.8 | 190.8 | 251.5 | 192.5 | 79.1 / 81.2 / 82.7% | Scenarios!C5:F5, C8:E8 |
-| PUMA (EUR) | 12.2 | 26.5 | 43.0 | 27.1 | 95.2 / 92.7 / 91.5% | Scenarios!C11:F11, C14:E14 |
-| On (USD) | 25.0 | 30.3 | 35.8 | 30.3 | 76.3 / 77.6 / 78.6% | Scenarios!C17:F17, C20:E20 |
-
-- Bear vs price: adidas −18.6% [model: Scenarios!C80]. PUMA bear 12.2 vs price 23.1; On bull 35.8 vs price 31.5 [model: Summary!C14, D15].
-
-### 5.4 Sensitivity (Gordon value per share)
-
-| | WACC ±1pp × g 1–3% | margin ±2pp × WACC ±1pp | centre | cells |
-|---|---|---|---|---|
-| adidas | 145.8 – 274.9 | 117.5 – 288.9 | 187.7 | Sensitivity!B6:F10, B14:F18 |
-| PUMA | 15.4 – 46.1 | 5.7 – 53.1 | 24.6 | Sensitivity!B23:F27, B31:F35 |
-| On (USD) | 23.8 – 33.6 | 21.7 – 35.1 | 27.5 | Sensitivity!B40:F44, B48:F52 |
-
-- PUMA at WACC 7.81% / g 2%: 16.9 (below the 23.1 price). At the impairment-test WACC level the signal would likely flip → test it [model: Sensitivity!D27].
-- adidas: −1pp margin at the base WACC gives 166.2, about the price of 168.2 [model: Sensitivity!D15].
-
-### 5.5 Reverse DCF (what the 24-Nov price implies, Gordon basis)
-
-| | implied revenue CAGR 25–30 | base CAGR | implied 2030E adj. EBIT margin | base margin | cells |
-|---|---:|---:|---:|---:|---|
-| adidas | 3.7% | 6.2% | 9.6% | 10.5% | Summary!B24:B27 |
-| PUMA | 1.7% | 2.7% | 6.8% | 7.0% | Summary!C24:C27 |
-| On | 15.9% | 12.1% | 19.5% | 17.0% | Summary!D24:D27 |
-
-- Read: the market is less optimistic than the base for adidas and PUMA, and more optimistic for On [D-032].
+- adidas's impairment comparison uses a pre-tax proxy; PUMA's is post-tax and its 1.52 pp gap merits group review. On's disclosed 2020 licence rate is not a current impairment WACC [model: CostOfCapital!C68:E71] [findings/model/fixlog_phase5.md].
 
 ---
 
-## 6. Relative valuation (Module 8). All values pending P5 audit
+## 5. DCF (Module 7) [model: DCF; D-029, D-043–D-046]
 
-### 6.1 Peer set (Yahoo aggregation, trailing 12m; EV excl. leases) [D-023, D-031]
+- FCFF from 30-Sep-26: Q4-26 stub, FY2027E–30E; TV blends Gordon value-driver and exit EV/EBITDA after leases, each 50%. CHF growth is 1% for On and 2% for adidas/PUMA [model: DCF!C28, C88, C148; Assumptions!C54:E54] [D-029, D-043].
+
+### 5.1 Base drivers [model: DCF!C6:H128]
+
+| Driver | FY25A | 2026E | 2027E | 2028E | 2029E | 2030E | cells |
+|---|---:|---:|---:|---:|---:|---:|---|
+| adidas revenue growth | 4.8% | 8.8% | 7.0% | 5.8% | 4.5% | 3.3% | [model: DCF!C6:H6] |
+| adidas adj. EBIT margin | 8.3% | 8.5% | 9.2% | 9.0% | 8.6% | 8.3% | [model: DCF!C8:H8] [D-046] |
+| PUMA revenue growth | −13.1% | −5.3% | 5.3% | 4.4% | 3.6% | 2.8% | [model: DCF!C66:H66] |
+| PUMA adj. EBIT margin | −2.3% | −1.4% | 2.6% | 4.2% | 5.8% | 7.4% | [model: DCF!C68:H68] [D-046] |
+| On revenue growth | 30.0% | 16.6% | 14.0% | 10.8% | 7.5% | 4.3% | [model: DCF!C126:H126] |
+| On adj. EBIT margin | 12.5% | 14.5% | 15.0% | 15.9% | 16.8% | 17.8% | [model: DCF!C128:H128] [D-046] |
+
+- 2026E adidas sales/EBIT use EUR 27,003m / EUR 2,300m (guide less refund); PUMA 2026E/27E use Vara consensus; On 2026E sales CHF 3,515m is guidance midpoint [model: DCF!D7, D9, D67, E67, D127] [D-030].
+- 2030E margin anchors: adidas FY25 recast 8.29%; PUMA pre-reset FY21–24 recast average 7.38%; On published 2029E adjusted EBITDA lower bound 22% less FY25 D&A/sales = 17.77%. The FY21–24 average is a downside sensitivity for adidas and On [model: Summary!B21:D22] [D-046; findings/model/fixlog_phase5.md].
+
+### 5.2 EV build (base) [model: DCF!C30:C176]
+
+| Item | adidas EUR m | PUMA EUR m | On CHF m | cells |
+|---|---:|---:|---:|---|
+| PV explicit FCFF | 6,144.3 | 438.9 | 1,808.2 | [model: DCF!C30, C90, C150] |
+| PV TV (Gordon) | 22,368.3 | 4,298.3 | 12,650.6 | [model: DCF!C32, C92, C152] |
+| EV incl. leases (Gordon) | 28,512.6 | 4,737.2 | 14,458.8 | [model: DCF!C33, C93, C153] |
+| TV / EV (Gordon / exit) | 78.45% / 80.89% | 90.74% / 93.03% | 87.49% / 81.74% | [model: DCF!C34, C41, C94, C101, C154, C161] |
+| Gordon EV / exit EBITDA | 7.78x | 6.29x | 15.14x | [model: DCF!C42, C102, C162] |
+| EV-to-equity deductions | 4,806.0 | 2,283.6 | −597.2 (net cash) | [model: DCF!C49, C109, C169] |
+| Economic shares (m) | 172.411 | 147.209 | 334.525 | [model: DCF!C52, C112, C172] [D-037] |
+| Gordon / exit / blended per share (listing ccy) | 137.50 / 158.61 / 148.05 | 16.67 / 27.28 / 21.97 | USD 53.73 / 37.46 / 45.60 | [model: DCF!C54:C56, C114:C116, C174:C176] |
+
+- PUMA Gordon TV is 90.74% of EV, an economic risk even though the Phase 5 correction passed [model: DCF!C94; findings/verification/phase5_recheck_2026-11-26.md].
+
+### 5.3 Scenarios (25% bear / 50% base / 25% bull) [model: Scenarios!C5:F21; D-030]
+
+| Blended per share | bear | base | bull | weighted | TV / EV Gordon (bear/base/bull) | cells |
+|---|---:|---:|---:|---:|---|---|
+| adidas EUR | 100.66 | 148.05 | 200.77 | 149.38 | 75.59% / 78.45% / 80.17% | [model: Scenarios!C5:F5, C8:E8] |
+| PUMA EUR | 10.01 | 21.97 | 35.30 | 22.31 | 93.72% / 90.74% / 88.96% | [model: Scenarios!C11:F11, C14:E14] |
+| On USD | 36.25 | 45.60 | 56.50 | 45.99 | 85.96% / 87.49% / 88.84% | [model: Scenarios!C17:F17, C20:E20] |
+
+### 5.4 Sensitivity (Gordon per share) [model: Sensitivity]
+
+| | WACC ±1 pp × g grid | margin ±2 pp × WACC ±1 pp | centre | cells |
+|---|---:|---:|---:|---|
+| adidas EUR | 110.07–194.40 | 77.34–224.63 | 137.50 | [model: Sensitivity!B6:F10, B14:F18] |
+| PUMA EUR | 11.22–27.25 | 2.19–37.09 | 16.67 | [model: Sensitivity!B23:F27, B31:F35] |
+| On USD | 39.25–92.80 | 38.73–77.85 | 53.73 | [model: Sensitivity!B40:F44, B48:F52] |
+
+- Anchor-margin ±1 pp changes base blended DCF per share to EUR 131.52–164.59 (adidas), EUR 17.54–26.40 (PUMA), USD 43.44–47.75 (On) [model: Summary!B23:D24] [D-039, D-046].
+
+### 5.5 Reverse DCF (24-Nov price, Gordon basis) [model: Summary!B36:D39]
+
+| | Implied FY25–30 revenue CAGR | Base CAGR | Implied 2030E margin | Base margin | cells |
+|---|---:|---:|---:|---:|---|
+| adidas | 10.58% | 5.85% | 9.79% | 8.29% | [model: Summary!B36:B39] |
+| PUMA | 7.11% | 2.10% | 8.59% | 7.38% | [model: Summary!C36:C39] |
+| On | outside grid | 10.54% | 10.39% | 17.77% | [model: Summary!D36:D39] |
+
+- On's implied-growth search does not return a number; do not interpret the boundary as an estimate [model: Summary!D36].
+
+---
+
+## 6. Relative valuation (Module 8) [model: Relative; D-040, D-045]
+
+### 6.1 Peer set (trailing TTM; EV excludes leases) [model: Relative!A5:Q11]
 
 | Peer | GAAP | EV/Sales | EV/EBITDA | P/E | PEG | cells |
 |---|---|---:|---:|---:|---:|---|
-| Nike | US GAAP | 1.15x | 11.5x | 17.1x | n.m. | Relative!K5:O5 |
-| ASICS | IFRS | 2.83x | 13.4x | 22.9x | 0.32 | Relative!K6:O6 |
-| Deckers | US GAAP | 1.80x | 6.9x | 10.6x | 0.42 | Relative!K7:O7 |
-| Lululemon | US GAAP | 0.99x | 4.4x | 8.7x | 0.38 | Relative!K8:O8 |
-| **Median** | | 1.47x | 9.23x | 13.9x | 0.38 | Relative!K9:O9 |
+| Nike | US GAAP | 1.15x | 11.53x | 17.15x | n.m. | [model: Relative!K5:Q5] |
+| ASICS | IFRS | 2.83x | 13.45x | 22.93x | 0.32 | [model: Relative!K6:Q6] |
+| Deckers | US GAAP | 1.80x | 6.93x | 10.63x | 0.42 | [model: Relative!K7:Q7] |
+| Lululemon | US GAAP | 0.99x | 4.37x | 8.74x | 0.38 | [model: Relative!K8:Q8] |
+| Amer Sports | IFRS | 2.26x | 12.23x | 27.28x | n.m. | [model: Relative!B9, K9:Q9] |
+| Anta Sports | HKFRS (IFRS-equivalent) | 2.08x | 6.90x | 11.80x | 0.55 | [model: Relative!B10, K10:Q10] |
+| Median | mixed | 1.94x | 9.23x | 14.47x | 0.40 | [model: Relative!K11:O11] |
 
-- Excluded: Skechers (taken private); ANTA (HKD price vs CNY financials) [D-023].
+- Forward peer consensus NOT FOUND in local public copies; every peer is labelled trailing. Different accounting bases and financial year ends limit comparability [model: Relative!Q5:Q10; findings/model/fixlog_phase5.md] [D-045].
 
-### 6.2 Subjects on 2026E base metrics
+### 6.2 Subjects on 2026E base metrics [model: Relative!F16:N18]
 
-| | EV (m) | EV/Sales | EV/EBITDA (after leases) | P/E | PEG | cells |
+| | EV (m) | EV/Sales | EV/EBITDA after leases | P/E | PEG | cells |
 |---|---:|---:|---:|---:|---:|---|
-| adidas | 30,891.9 | 1.14x | 10.9x | 19.3x | 0.65 | Relative!F14:N14 |
-| PUMA | 4,496.5 | 0.65x | 334.0x (n.m.) | n.m. | n.m. | Relative!F15:N15 |
-| On (CHF) | 7,430.6 | 2.11x | 13.2x | 21.4x | 0.41 | Relative!F16:N16 |
+| adidas | 30,891.9 | 1.14x | 10.89x | 19.29x | 0.65 | [model: Relative!F16:N16] |
+| PUMA | 4,496.5 | 0.65x | 334.0x (n.m.) | n.m. | n.m. | [model: Relative!F17:N17] |
+| On CHF | 7,491.2 | 2.13x | 13.26x | 21.56x | 0.41 | [model: Relative!F18:N18] |
 
-### 6.3 Implied prices (listing currency)
+### 6.3 Implied prices (listing currency) [model: Summary!B28:D32]
 
-| | EV/Sales (reference only) | EV/EBITDA | P/E | avg used | price | cells |
+| | EV/Sales (reference) | EV/EBITDA | P/E | relative used | price | cells |
 |---|---:|---:|---:|---:|---:|---|
-| adidas (EUR) | 219.9 | 140.9 | 121.1 | 131.0 | 168.2 | Summary!B17:B20 |
-| PUMA (EUR) | 61.7 | n.m. | n.m. | n.m. → DCF only | 23.1 | Summary!C17:C20 |
-| On (USD) | 23.4 | 23.5 | 20.4 | 22.0 | 31.5 | Summary!D17:D20 |
+| adidas EUR | 292.69 | 140.90 | 126.17 | 133.53 (2026E EBITDA/P-E avg) | 168.15 | [model: Summary!B5, B28:B32] |
+| PUMA EUR | 83.54 | n.m. | n.m. | 11.74 (2027E EV/EBITDA) | 23.05 | [model: Summary!C5, C28:C32] [D-040] |
+| On USD | 29.07 | 23.35 | 21.13 | 22.24 (2026E EBITDA/P-E avg) | 31.48 | [model: Summary!D5, D28:D32] |
 
-- Observation: adidas and On trade above the peer-median multiples (EV/EBITDA 10.9x and 13.2x vs 9.23x).
-- Limitations [model: Relative!A19]:
-  - peers are trailing while the subjects are 2026E
-  - Nike, Deckers and Lululemon have non-calendar year ends
-  - only 4 peers
-  - the peer median is pulled down by Lululemon (4.4x) and Deckers (6.9x)
-  - PEG is backward-looking
+- Peer multiple basis is trailing, subject metrics are 2026E; PUMA's 2027E fallback is not discounted back. The relative leg is 30% for each final value [model: Summary!B31:D33; Assumptions!C76:E76] [D-040, D-045].
 
 ---
 
-## 7. Investment recommendation per company. All values pending P5 audit
+## 7. Investment recommendation per company [model: Summary!B33:D58]
 
-| | adidas | PUMA | On |
-|---|---|---|---|
-| Model signal | HOLD | BUY | HOLD |
-| Final value vs price | 174.0 vs 168.2 (+3.5%) | 27.1 vs 23.1 (+17.4%) | USD 27.8 vs 31.5 (−11.6%) |
-| Football-field span (all methods) | 121.1 – 251.5; 2y trading 134.9 – 258.8 | 12.2 – 43.0; 2y trading 15.6 – 46.5 | 20.4 – 37.4; 2y trading 27.3 – 60.1 |
-| Market-implied vs base | market below base (3.7% vs 6.2% CAGR) | close to base (1.7% vs 2.7%) | market above base (15.9% vs 12.1%) |
-| Key risks | WC build (CFO/NI 0.54x); footwear/Europe lag; tariff refund in 2026 profit; sponsorship 7.9bn; customs/EPPO | reset fails (guidance miss FY25); 7.4x leverage, 929.3 current borrowings; thin impairment headroom; ANTA/China order pause | footwear 93%; premium valuation; tariff refund; dual-class governance; customer >10% |
-| Swing factors to test | 2030E margin ±1pp (166.2 – 209.1); WACC | WACC (6.8% vs 8.9–9.6%); terminal share 93%; 2030E margin | USD vs CHF rf; share count; growth path |
-| Cells / source | Summary!B21:B23, B32:B36; Sensitivity!D15, D17 | Summary!C21:C23, C37:C41; Sensitivity!D27 | Summary!D21:D23, D42:D46 |
+| | adidas | PUMA | On | cells / source |
+|---|---|---|---|---|
+| Model signal | HOLD | SELL | BUY | [model: Summary!B35:D35] |
+| Final value vs price | EUR 144.63 vs 168.15 (−13.99%) | EUR 19.14 vs 23.05 (−16.96%) | USD 38.86 vs 31.48 (+23.45%) | [model: Summary!B5:D5, B33:D34] |
+| Football-field span; 2y trading | 100.66–200.77; 134.9–258.8 | 10.01–35.30; 15.63–46.53 | 21.13–67.41; 27.26–60.15 | [model: Summary!C44:D58] |
+| Market-implied vs base CAGR | 10.58% vs 5.85% | 7.11% vs 2.10% | outside grid vs 10.54% | [model: Summary!B36:D37] |
+| Key risks | CFO/NI 0.54x; footwear/Europe lag; tariff refund; commitments 7,897m | 7.41x leverage; terminal concentration 90.74%; impairment gap 1.52 pp | footwear 93%; tariff refund; dual-class shares; CHF rf timing open | [model: Ratios!G47, G92, G119; Summary!B19:D19, C11, B40:D40] [findings/verification/phase5_recheck_2026-11-26.md] |
+| Swing factor | 2030E margin ±1 pp: EUR 131.52–164.59 base DCF | margin ±1 pp: EUR 17.54–26.40 base DCF | margin ±1 pp: USD 43.44–47.75 base DCF; USD rate sensitivity 28.29 Gordon | [model: Summary!B23:D24, D27] |
 
-- Group judgement needed:
-  - PUMA's BUY falls within the uncertainty band. If WACC is moved toward the impairment-test level, the signal is likely to drop to HOLD or SELL [model: Sensitivity!B23:F27].
-  - Decide whether to report PUMA as a "speculative" case.
-- Brokers for context only: UBS Sell TP EUR 156 (adidas); RBC TP EUR 28 (PUMA); WF USD 48 / UBS USD 65 (On) [findings/market_ir/consensus.md].
+- Group review: PUMA's 1.52 pp gap to its impairment rate and 90.74% Gordon TV/EV make the SELL sensitive to the recovery path; adidas's impairment gap uses a pre-tax proxy; On's CHF rate has the B2 source-timing limitation [model: Summary!B11:D12, B19:D19] [findings/verification/phase5_recheck_2026-11-26.md].
+- Brokers are context only: adidas UBS Sell TP EUR 156; PUMA RBC TP EUR 28; On WF USD 48 / UBS USD 65 [findings/market_ir/consensus.md].
 
 ---
 
-## 8. Slide map (10-minute deck, ~12 slides)
+## 8. Slide map (10-minute deck, ~12 slides) [model: Summary; model/charts/]
 
-| # | Title idea | Chart file (model/charts/) | 3 data points |
+| # | Title idea | Chart file (model/charts/) | 3 data points / source |
 |---|---|---|---|
-| 1 | Three brands, three stories | none (title + signal strip) | signals HOLD / BUY / HOLD; upside +3.5% / +17.4% / −11.6% (pending P5 audit); valuation date 25-Nov-26 |
-| 2 | Industry: crowded, promotional | none (Porter heat table) | rivalry 5/5/5; PUMA buyer power 4; HOKA +15.9% |
-| 3 | Growth divergence | 01_indexed_revenue.png | On EUR index 479.9; PUMA 107.2; CAGR 42.8% / 4.0% / 1.8% |
-| 4 | Strategy and credibility | none (SWOT/SPACE table) | SPACE PUMA (0, −2); adidas FY25 OP 2,056 vs 1.7–1.8bn guide; PUMA FY25 adj. EBIT −165.6 vs 520–600 guide |
-| 5 | Accounting red flags | none (3-column table) | PUMA supplier finance ~27% of payables; adidas CFO 751 vs NI 1,385; On FX loss −173.2 |
-| 6 | Margins | 02_margin_trends.png | GM 51.6% / 45.0% / 62.8%; adj. EBIT 8.3% / −2.3% / 12.5% |
-| 7 | Returns (DuPont) | 03_dupont.png | ROE 23.1% / −26.8% / 13.5%; equity multiplier 3.41x vs 1.72x; ROIC 16.0% / −2.9% / 30.7% |
-| 8 | Working capital and cash | 04_ccc.png | CCC 128 / 117 / 123 days; FCF after leases −369 / −773.4 / 211.0; ND/EBITDA 1.23x / 7.41x / −0.99x |
-| 9 | Cost of capital | 05_wacc_buildup.png | WACC 7.5% / 6.8% / 9.8%; beta 1.18 / 1.39 / 1.26; PUMA impairment WACC 8.9–9.6% |
-| 10 | DCF scenarios | 09_scenario_values.png | weighted 192.5 / 27.1 / 30.3; PUMA TV 93% of EV; bear–bull 136.8–251.5 (adidas) |
-| 11 | Sensitivity and reverse DCF | 07_sensitivity_heatmap.png | implied CAGR 3.7% / 1.7% / 15.9% vs base 6.2% / 2.7% / 12.1% |
-| 12 | Multiples vs peers | 08_multiples_vs_peers.png | peer EV/EBITDA median 9.23x; adidas 10.9x, On 13.2x; PUMA n.m. |
-| 13 | Football fields and verdict | 06_football_adidas.png, 06_football_puma.png, 06_football_on.png | final 174.0 / 27.1 / USD 27.8 vs price 168.2 / 23.1 / 31.5 |
+| 1 | Three brands, three stories | none | HOLD / SELL / BUY; −13.99% / −16.96% / +23.45%; 25-Nov-26 valuation [model: Summary!B34:D35] [D-007] |
+| 2 | Industry: crowded, promotional | none | rivalry 5/5/5; PUMA buyer power 4; HOKA +15.9% [findings/market_ir/industry.md] |
+| 3 | Growth divergence | 01_indexed_revenue.png | On EUR index 479.9; PUMA 107.2; CAGR 42.8% / 4.0% / 1.8% [model: Compare_EUR!G39, G38; Ratios!H108, H6, H57] |
+| 4 | Strategy and credibility | none | SPACE PUMA (0, −2); adidas FY25 OP 2,056 vs 1.7–1.8bn guide; PUMA FY25 adj. EBIT −165.6 vs 520–600 guide [findings/market_ir/industry.md; findings/market_ir/guidance_adidas.md; findings/market_ir/guidance_puma.md] |
+| 5 | Accounting red flags | none | PUMA supplier finance ~27% of payables; adidas CFO 751 vs NI 1,385; On FX loss −173.2 [puma-AR-FY2025, p.278; model: Recast!G59, G64; on-AR-FY2025, p.F-29/pdf185] |
+| 6 | Margins | 02_margin_trends.png | GM 51.6% / 45.0% / 62.8%; adj. EBIT 8.3% / −2.3% / 12.5% [model: Ratios!G10:G14, G61:G65, G112:G116] |
+| 7 | Returns (DuPont) | 03_dupont.png | ROE 23.1% / −26.8% / 13.5%; equity multiplier 3.41x vs 1.72x; ROIC 16.0% / −2.9% / 30.7% [model: Ratios!G22, G73, G124, G25, G127, G30, G81, G132] |
+| 8 | Working capital and cash | 04_ccc.png | CCC 128 / 117 / 123 days; FCF after leases −369 / −773.4 / 211.0; ND/EBITDA 1.23x / 7.41x / −0.99x [model: Ratios!G39, G90, G141, G41, G92, G143; Recast!G70, G143, G216] |
+| 9 | Cost of capital | 05_wacc_buildup.png | WACC 7.33% / 7.73% / 5.31%; beta 1.18 / 1.38 / 1.26; PUMA impairment gap −1.52 pp [model: Summary!B8:D11] |
+| 10 | DCF scenarios | 09_scenario_values.png | weighted 149.38 / 22.31 / 45.99; PUMA Gordon TV 90.74% of EV; adidas bear–bull 100.66–200.77 [model: Summary!B16:D19, B17:B18] |
+| 11 | Sensitivity and reverse DCF | 07_sensitivity_heatmap.png | implied CAGR 10.58% / 7.11% / outside grid vs base 5.85% / 2.10% / 10.54% [model: Summary!B36:D37] |
+| 12 | Multiples vs peers | 08_multiples_vs_peers.png | peer EV/EBITDA median 9.23x; adidas 10.89x, On 13.26x; PUMA n.m. on 2026E [model: Relative!L11, K16:K18] |
+| 13 | Football fields and verdict | 06_football_adidas.png, 06_football_puma.png, 06_football_on.png | final 144.63 / 19.14 / USD 38.86 vs price 168.15 / 23.05 / 31.48 [model: Summary!B5:D5, B33:D33] |
 
-- Timing: ~45 s per slide. Merge slides 2 and 4 if over time. Keep §10 caveats as Q&A backup slides.
-- Regenerate the charts after the P5 audit if any model value changes.
+- All chart files named above exist in model/charts/ (checked 2026-11-26) [model/charts/].
+- Timing: ~45 s per slide; merge slides 2 and 4 if needed [findings/SYNTHESIS.md, slide map].
 
 ---
 
@@ -669,28 +629,20 @@ Setup: FCFF; anchor 30-Sep-26; Q4-26 stub + 2027E–30E. TV = 50% value-driver G
 
 ## 10. Open issues and caveats (address or disclose)
 
-### Model issues (Phase 5 audit pending)
-1. **PUMA WACC 6.8% < own impairment-test WACC 8.9–9.6%** (post-tax). It is driven by a 43.5% debt weight (book debt + leases vs a depressed market cap). Options: target capital structure, or a higher Kd [model: CostOfCapital!D24:D26, D32:D33] [D-028].
-2. **PUMA TV = 92.7% of EV** (Gordon; 95.2% in bear). Value rests on the 2030 margin recovery to 7.0% [model: DCF!C94; Scenarios!C14].
-3. **On discounting basis (D-028):** CHF cash flows at spot FX are discounted at a USD rf (UST 4.904%). Inconsistencies found:
-   - CostOfCapital!A1 says On's WACC is in CHF.
-   - CostOfCapital!F11 labels the rf "Swiss Confederation", while the value is the UST and Assumptions!G10 says UST.
-   - D-023 says UST 4.84%, but MarketData!B21 and data/processed/macro_inputs.csv use 4.904%.
-   - Untraced difference; the model-builder or the P5 audit to reconcile.
-4. **On share count (likely bug):**
-   - MarketData!D8 "On Class B outstanding" = 302.0m, the same as Class A (MarketData!D7).
-   - data/processed/share_counts_snapshot.csv gives Class B 324,991,680 at 30-Sep-26 [on-IR-Q3-2026-MDA, p.16]. The ledger has 324,991,680 at 30 Jun [on-H1-2026, p.F-19].
-   - Probable cause: model/build_model.py line 401 filters `basis.str.contains('Class B')`. The Class A row's basis text also contains "Class B", so the Class A value is picked up.
-   - Effect: the economic share count is understated (332.2m used). On's per-share value, market cap, WACC weights and upside all change.
-   - Not recomputed here; for the P5 audit / model-builder.
-5. **Consensus snapshots pre-date Q3** (adidas 20 Oct, PUMA 15 Oct); On has none. adidas raised its FY26 OP guide to c.2.5bn after the snapshot [findings/market_ir/consensus.md] [D-030].
-6. Relative valuation:
-   - trailing peers vs 2026E subjects
-   - 4 peers, vendor data (no filings)
-   - PUMA n.m., so its final value is 100% DCF [D-031, D-033]
-7. Sponsorship commitments are not capitalised (adidas 7,897; PUMA 2,731.6). The capitalisation switch is on Assumptions [D-025].
-8. PUMA 30-Sep-26 PP&E shows 0 in [model: Recast!H107]; probably not printed in the Q3 release. Check that no ratio or DCF line uses it.
-9. The xlsx has no cached values. Open it in Excel to recalculate before taking screenshots [D-034].
+### Model issues (Phase 5 re-check) [findings/verification/phase5_recheck_2026-11-26.md]
+
+1. **B1 On economic shares — resolved.** Class A 302.025490m + 0.1 × Class B 324.991680m = 334.524658m; valuation now uses the economic count [model: MarketData!D7:D10; DCF!C172] [D-037, D-043; findings/verification/phase5_recheck_2026-11-26.md].
+2. **B2 On CHF basis — open: SNB source timing.** CHF cash flows/WACC, 1% CHF terminal growth and USD spot conversion are implemented. The base 0.53% Swiss rf is sourced from a registered 25-Nov market page; the local SNB cube's latest available print is 30-Oct 0.505%, so D-037's valuation-date SNB print is unmet [model: Assumptions!E10, E54; MarketData!B33:B34, G27] [D-037, D-043; findings/verification/phase5_recheck_2026-11-26.md].
+3. **B3 target weights — resolved; impairment gap remains a review risk.** Five FY21–25 year-end observations replace spot debt weights: 10.49% / 17.51% / 0%; PUMA's model WACC is still 1.52 pp below its impairment rate [model: CostOfCapital!C26:E27, C68:E71] [D-038; findings/verification/phase5_recheck_2026-11-26.md].
+4. **B4/B5 forecast drivers — resolved; terminal dependence remains a review risk.** Assumptions cite growth/margin glides, RONIC, floor and PV factor; PUMA's 2030E margin anchor is 7.38%, its Gordon TV/EV 90.74%, and ±1 pp anchor value is EUR 17.54–26.40 base DCF/share [model: Assumptions!C36:E56; Summary!C19, C21, C23:C24] [D-039, D-044, D-046; findings/verification/phase5_recheck_2026-11-26.md].
+5. **B6 ERP — resolved.** Registered local Damodaran 1-Nov-2026 implied ERP is 3.79% [model: CostOfCapital!C12:E12; MarketData!B36] [D-041; findings/verification/phase5_recheck_2026-11-26.md].
+6. **B7 peers and blend — resolved, with a basis limitation.** Six peers, all trailing TTM; forward consensus NOT FOUND in local public copies. PUMA uses 2027E EV/EBITDA as fallback; all three final values use 70% scenario DCF / 30% relative. Mixed accounting bases and no discounting of the PUMA fallback require disclosure [model: Relative!A5:Q11; Summary!B31:D33] [D-040, D-045; findings/verification/phase5_recheck_2026-11-26.md].
+7. **B8 ratio-note citations — open: no filing source/page on observations.** Cell citations and note form pass, but the stricter findings audit requires `[source_id, page]` on observations [findings/model/ratio_notes.md; findings/verification/phase5_recheck_2026-11-26.md].
+8. **M2 rate labels — resolved subject to B2.** USD 4.904% is labelled a memo sensitivity, while CHF 0.53% is the base rf [model: MarketData!B32:B34; CostOfCapital!E11] [D-037, D-043; findings/verification/phase5_recheck_2026-11-26.md].
+9. **M3 PUMA interim PP&E — resolved.** 30-Sep-26 is `NOT FOUND`, and fixed-asset turnover uses FY21–25 only [model: Recast!H107; findings/verification/phase5_recheck_2026-11-26.md].
+10. **Formula literal — open.** `Checks!D159` embeds the 96-observation target in a formula; verifier formula-literal check fails, while 155/155 model identity checks pass [model: Checks!D159; findings/verification/phase5_recheck_2026-11-26.md].
+11. **Consensus timing / commitments.** adidas/PUMA consensus pre-dates Q3; sponsorship commitments remain outside base net debt with the optional capitalisation switch off [findings/market_ir/consensus.md; model: Assumptions!C79:E80] [D-025, D-030].
+12. **Workbook cache.** Recalculate in Excel before taking screenshots; `.vals.pkl` contains the verified computed results [D-034; findings/verification/phase5_recheck_2026-11-26.md].
 
 ### Data and accounting caveats
 10. PUMA FY21–25 growth/CAGR mixes bases (FY24–25 continuing ops vs FY21–23 incl. PUMA United) [D-016].
@@ -709,15 +661,28 @@ Setup: FCFF; anchor 30-Sep-26; Q4-26 stub + 2027E–30E. TV = 50% value-driver G
     - Google Trends series
     - broker PDFs
     - Sources: [STATE; findings/market_ir/*; findings/filings/*_accounting_summary.md]
-17. Web sources (MKT, IR, BRK): some have no local copy (Swiss 10y, Damodaran ERP web-viewed only) [D-023; STATE].
+17. Swiss 10-year base source is locally registered but dated 25-Nov; SNB local cube has no 24-Nov observation. The Damodaran Nov-2026 ERP has a registered local copy [D-041, D-043; findings/verification/phase5_recheck_2026-11-26.md].
 18. Ledger status per the Phase 3 re-run (2026-11-26): 27/32 PASS, 5 low-severity FAILs open [findings/verification/phase3_rerun_2026-11-26.md].
     - V: FY21–25 and H1-26 for all three companies, plus On Q3-26.
     - Still E: adidas and PUMA Q3-26 (no Q3 cash flow).
     - Open FAILs: F1 duplicate SOURCES ids; F2 net-debt statement code; F3 metric-name mapping; F4 PUMA 147.21m shares and the On YCharts cap are web-only.
     - F5: the PUMA Deviate Nitro 3 "85/100" must not be used.
-    - F4 also confirms that On Class B is 324,991,680 in on-IR-Q3-2026-MDA, which supports item 4.
+    - F4 also confirms that On Class B is 324,991,680 in on-IR-Q3-2026-MDA; B1 is now resolved [findings/verification/phase5_recheck_2026-11-26.md].
 19. Sentiment figures are not in facts.csv. Register any figure before quoting it. Sample limits are in §1.8.
 
 ### Writing and process caveats
 20. Do not reuse sample-report wording, tables or charts [references/sample_reports.md].
-21. Every number in the report needs a citation back to facts.csv or the model. Re-pull every "(pending P5 audit)" number once findings/verification/phase5_*.md is out.
+21. Every number in the report needs a citation back to facts.csv or the model; the Phase 5 results above are refreshed from `model/.vals.pkl` [CLAUDE.md; findings/verification/phase5_recheck_2026-11-26.md].
+
+---
+
+## 11. Decisions the group must review and defend in Q&A [D-037–D-040; findings/model/fixlog_phase5.md]
+
+| Decision | Chosen basis and alternative | Effect on value and signal | source |
+|---|---|---|---|
+| D-037 On currency | CHF cash flows at CHF WACC, 1% CHF g, then USD spot conversion; alternative: old USD discount rate/2% growth | Current CHF-basis Gordon USD 53.73 vs old USD-basis Gordon sensitivity USD 28.29. Combined Phase 5 final USD 27.82 HOLD → USD 38.86 BUY; B2 source timing stays open. | [model: DCF!C174; Summary!D27, D33:D35] [D-037, D-043; findings/model/fixlog_phase5.md] |
+| D-038 WACC weights | Five FY21–25 year-end target debt weights; alternative: 24-Nov spot weights | PUMA debt weight 43.49% spot → 17.51% target; WACC 6.80% pre-fix → 7.73% current. Combined Phase 5 final EUR 27.07 BUY → EUR 19.14 SELL; rate change alone is not isolated. | [model: CostOfCapital!D24, D26:D27; Summary!C33:C35] [D-038; findings/model/fixlog_phase5.md] |
+| D-039 forecast anchors | Documented 2028E–30E glides; D-046 selects company target, FY25 recast, or PUMA pre-reset average; alternative: earlier undocumented margin paths or mechanical FY21–24 average | D-046 anchor change alone: adidas EUR 130.66 SELL → 144.63 HOLD; On USD 25.16 SELL → 38.86 BUY; PUMA remains EUR 19.14 SELL. PUMA TV/EV remains 90.74%. | [model: Summary!B19:D21, B33:D35] [D-039, D-044, D-046; findings/model/fixlog_phase5.md] |
+| D-040 peers and weights | Six trailing peers and 70% DCF / 30% relative for all; alternative: four peers and PUMA 100% DCF | PUMA current DCF leg EUR 22.31 and relative leg EUR 11.74 blend to EUR 19.14 SELL. Combined Phase 5 final EUR 27.07 BUY → 19.14 SELL; peer and weight effect alone is not isolated. | [model: Summary!C16, C31:C35; Relative!A5:A11] [D-040, D-045; findings/model/fixlog_phase5.md] |
+
+- Before/after figures in the fixlog combine rate, forecast, peer and share-count corrections; only the D-046 anchor table isolates its later anchor revision [findings/model/fixlog_phase5.md].
