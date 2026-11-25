@@ -263,35 +263,137 @@ para("All three firms pursue differentiation rather than cost leadership. They c
      "since manufacturing is bought in. That is why channel choices matter so much. Direct-to-consumer sales gave "
      "41.8% of On's revenue in FY2025, against 40.0% at adidas and 32.4% at PUMA.")
 
-h2('2.2 PESTLE, SWOT and SPACE')
-para("The external scan is summarised in Table 2. Two items stand out for valuation. US tariffs raised costs in "
-     "2025 and were then partly refunded in 2026, which flatters this year's margins. The Swiss franc has also "
-     "strengthened against the euro, which lifts On's growth when measured in euro.")
-table('PESTLE scan and its valuation consequence',
-      ['Factor', 'Evidence', 'Consequence for valuation'],
-      [['Political', 'US tariff refunds in 2026: adidas about EUR 200m, PUMA EUR 45.2m, On CHF 52.6m', 'Strip refunds from run-rate margins'],
-       ['Economic', 'Consumer demand cycle, and CHF per EUR fell from 1.081 (2021) to 0.937 (2025)', 'Translation effects on On'],
-       ['Social', 'Running participation and premium lifestyle trends', 'Brand heat can change quickly'],
-       ['Technological', 'Foam and material innovation (e.g. On LightSpray)', 'Launch and imitation risk'],
-       ['Legal', 'adidas German customs case (provision EUR 228m) and a South African customs claim', 'Contingent liabilities'],
-       ['Environmental', 'Material inputs and emissions', 'Cost not quantified in filings']],
-      widths=[1.0, 3.3, 1.9], note='Sources: company annual reports and 2026 interim releases cited in the text.')
-table('SWOT summary',
-      ['', 'Strengths', 'Weaknesses', 'Opportunities', 'Threats'],
-      [['adidas', 'Football and lifestyle franchises, 2026 momentum', 'Footwear and Europe lag (9M-26 footwear +1%)', 'Running and full-price DTC', 'Promotions, tariffs, end of Yeezy profit'],
-       ['PUMA', 'Football heritage, ANTA as anchor holder (29.06%)', 'Brand heat, excess stock, FY25 decline', 'Channel reset, ANTA know-how in China', 'Rival innovation, FY26 EBIT loss guided'],
-       ['On', 'Premium full-price brand, fast DTC growth', 'Footwear 93.0% of revenue', 'Apparel, stores, new sports', 'Running rivals, one-off tariff refund']],
-      widths=[0.6, 1.45, 1.45, 1.35, 1.35], size=9)
-para("For the SPACE matrix we average the factor scores on each axis, as the course prescribes:")
+h2('2.2 PESTLE analysis')
+para("The PESTLE scan in Table 2 sets each external factor against the three firms separately, because the same "
+     "factor does not hit them with the same force. The last column states what we did with the factor in the model, "
+     "so that the scan feeds the valuation rather than standing beside it.")
+table('PESTLE analysis by company and its use in the valuation',
+      ['Factor', 'adidas', 'PUMA', 'On', 'Use in the valuation'],
+      [['Political',
+        'US import tariffs raised 2025 costs. Refunds of about EUR 200m followed in 2026',
+        'Tariff refunds of EUR 45.2m in 2026 (H1 and Q3 combined)',
+        'Refund of CHF 52.6m in Q3 2026 lifted gross margin to 72.6%, or 66.9% without it',
+        'Refunds removed from run-rate margins for all three'],
+       ['Economic',
+        'Currency-neutral sales +11% in 9M 2026, but Europe only +2%',
+        'Currency-adjusted sales −8.1% in FY2025. A further low to mid-single-digit decline guided for 2026',
+        'CHF per EUR fell from 1.081 (2021) to 0.937 (2025). Functional currency of the parent moved to USD from 2026. FX loss of CHF 173.2m in FY2025',
+        'Demand cycle sets near-term growth. On valued in CHF, then converted to USD at spot'],
+       ['Social',
+        'Second favourite teen footwear brand at 14%, far behind Nike at 46%',
+        'Not in the top three of the teen survey. Brand desirability named as a problem by management',
+        'Rides running participation and premium lifestyle demand. DTC reached 41.8% of sales',
+        'Brand heat can turn quickly, so growth fades towards the terminal rate'],
+       ['Technological',
+        'Performance running and football franchises drive 2026 growth',
+        'Football and NITRO running are the main product bets',
+        'Proprietary technology and the LightSpray process support premium prices',
+        'Launch and imitation risk sits in the scenario range'],
+       ['Legal',
+        'German customs provision EUR 228m. South African customs claim of ZAR 1,871m (about EUR 96m) with no provision',
+        'No material quantified case in the filings',
+        'Dual-class shares give founders 56.1% of votes. Files a 20-F with the US SEC',
+        'adidas claims treated as a contingent risk. Governance noted for On'],
+       ['Environmental',
+        'Sustainability targets disclosed. Cost not quantified',
+        'Sustainability targets disclosed. Cost not quantified',
+        'Sustainability targets disclosed. Cost not quantified',
+        'No separate adjustment made']],
+      widths=[0.85, 1.45, 1.35, 1.5, 1.1], size=8.5,
+      note='Sources: adidas AG (2026a, 2026b), PUMA SE (2026a, 2026b), On Holding AG (2026a, 2026c) and Piper Sandler (2025).')
+para("Three points come out of the scan. First, the political factor is the most direct. All three firms booked US "
+     "tariff refunds in 2026, and if left in place they would push this year's margins above a level that can be "
+     "repeated. We strip them from every forecast. On's third-quarter gross margin shows the size of the effect, "
+     "since it falls by almost six points once the refund is removed (On Holding AG, 2026c).")
+para("Second, the economic factor works through different channels. For adidas and PUMA it is mainly demand, and the "
+     "two are moving in opposite directions. For On it is mainly currency. A weaker euro against the franc flatters "
+     "On's growth when measured in euro, while its own results took a CHF 173.2m foreign-exchange loss in FY2025 "
+     "(On Holding AG, 2026a). This is why we value On in its own currency and convert only the final value.")
+para("Third, the legal and social factors carry more risk for the incumbents. adidas holds a customs provision of "
+     "EUR 228m and an unprovided South African claim (adidas AG, 2026a). PUMA's social problem is weak brand demand, "
+     "which also explains its wholesale clean-up. The environmental row is thin for all three because none of the "
+     "filings puts a cost on it, and we did not invent one.")
+
+h2('2.3 SWOT analysis')
+para("Table 3 gives the full SWOT for each company. Internal items (strengths and weaknesses) are drawn from the "
+     "financial statements wherever possible, and external items (opportunities and threats) from guidance and the "
+     "industry scan above.")
+table('SWOT analysis by company',
+      ['', 'adidas', 'PUMA', 'On'],
+      [['Strengths',
+        '• Football, Originals and lifestyle franchises\n• Currency-neutral sales +11% and operating profit EUR 2,287m in 9M 2026\n• ROIC of 16.0% against a WACC of 7.33%\n• Beat its initial guidance in FY2023 to FY2025',
+        '• Football and performance heritage\n• ANTA holds 29.06% since October 2026, an anchor shareholder\n• Gross margin still 45.0% in FY2025',
+        '• Premium, full-price brand with the highest gross margin (62.8%)\n• Revenue growth of 42.8% a year since FY2021\n• ROIC of 30.7% and net cash\n• Beat its opening sales guidance in every year FY2022 to FY2025'],
+       ['Weaknesses',
+        '• Footwear +1% and Europe +2% in 9M 2026, behind the group\n• Operating cash flow EUR 751m against net income EUR 1,385m in FY2025\n• 177 inventory days and an equity multiplier of 3.41',
+        '• Revenue −13.1% and adjusted EBIT −EUR 165.6m in FY2025\n• Net debt 7.4 times adjusted EBITDA\n• Supplier finance about 27% of payables\n• Missed FY2025 EBIT guidance of EUR 520 to 600m',
+        '• Footwear is 93.0% of revenue\n• CHF 173.2m currency loss in FY2025\n• Founders hold 56.1% of votes through dual-class shares'],
+       ['Opportunities',
+        '• Running and full-price DTC, now 40.0% of sales\n• Management mentions a low double-digit margin for 2028\n• EUR 1bn share buyback completed in 9M 2026',
+        '• Channel reset away from low-quality wholesale\n• ANTA know-how in China, not yet proven\n• Capex cut to below EUR 150m in 2026',
+        '• Apparel sales up from CHF 101.0m to CHF 169.9m in FY2025\n• DTC sales up from CHF 942.8m to CHF 1,260.5m\n• Targets for 2029: sales above CHF 5.6bn and EBITDA margin above 22%'],
+       ['Threats',
+        '• Promotional market and US tariffs\n• No more Yeezy profit (about EUR 300m in FY2023 and EUR 200m in FY2024)\n• EUR 7,897m of sponsorship commitments\n• Customs cases in Germany and South Africa',
+        '• Rival innovation in running and football\n• EBIT loss of EUR 80 to 130m guided for 2026\n• Goodwill test rate of 8.9% to 9.6% leaves thin headroom\n• Deferred tax write-down of EUR 216.2m',
+        '• HOKA, ASICS and Nike compete for the same runner\n• Tariff refund of CHF 52.6m flatters 2026\n• Smaller scale makes it more dependent on a few suppliers'],
+       ],
+      widths=[1.0, 1.75, 1.75, 1.75], size=8.5,
+      note='Sources: adidas AG (2024, 2026a, 2026b), PUMA SE (2026a, 2026b), On Holding AG (2026a, 2026b, 2026c) and the group valuation model (Ratios sheet).')
+para("Read across the rows, the SWOT shows three different situations. adidas has the strengths of a large brand that "
+     "has recovered. Its weaknesses, though, sit in cash conversion and in its core footwear business. These are "
+     "the very areas a buyer of the shares would want to see improve. The removal of Yeezy profit and the sponsorship commitments are "
+     "threats that the reported income statement does not show (adidas AG, 2024, 2026a).")
+para("PUMA's table is weighted towards the bottom half. Its strengths are real but mostly about heritage and "
+     "ownership. Its weaknesses are measured in the accounts: falling sales, an operating loss and debt that "
+     "has risen fast (PUMA SE, 2026a). Its opportunities depend on the reset working, and the 2026 loss guidance "
+     "suggests that this will take time (PUMA SE, 2026b).")
+para("On has the strongest internal position but the narrowest one. Nearly all its revenue comes from shoes, and its "
+     "opportunities in apparel and own stores are still small in absolute terms. Apparel grew by about two thirds in "
+     "FY2025, yet it remains below 6% of sales (On Holding AG, 2026a). We therefore treat its 2029 targets as "
+     "management ambition and let the forecast reach them only in part.")
+
+h2('2.4 SPACE matrix')
+para("For the SPACE matrix we score four dimensions from the evidence above and average them on each axis, as the "
+     "course prescribes:")
 equation(mr('X') + mr('=') + mr('CA', True) + mr('+') + mr('IS', True) + mr(',   ') + mr('Y') + mr('=') + mr('ES', True) + mr('+') + mr('FS', True), 1)
 para("Here CA is competitive advantage, IS industry strength, ES environmental stability and FS financial strength. "
-     "adidas and On both land at (2, 1), an aggressive posture backed by strong brands and sound balance sheets. "
-     "PUMA lands at (0, −2) because its financial strength collapsed in 2025. A BCG portfolio plot was not possible, "
-     "since none of the firms discloses relative market share by category. We therefore describe the portfolio "
-     "in words: On's shoes earned CHF 2,804.4m in FY2025 against CHF 169.9m from apparel, so apparel is still a small "
-     "question mark next to a core star.")
+     "Each dimension is scored on a scale of 1 to 5, and CA and ES take a negative sign. Table 4 sets out each score with the evidence "
+     "behind it.")
+table('SPACE matrix scores and evidence',
+      ['Dimension', 'adidas', 'PUMA', 'On'],
+      [['Financial strength (FS)',
+        '+4. Net debt 1.2 times adjusted EBITDA, interest cover 6.6x, but free cash flow −EUR 369m in FY2025',
+        '+1. Net debt 7.4 times adjusted EBITDA, interest cover −0.7x, free cash flow −EUR 773.4m',
+        '+4. Net cash, interest cover 12.7x, free cash flow CHF 211.0m'],
+       ['Competitive advantage (CA)',
+        '−2. Strong franchises and gross margin of 51.6%, held back by soft footwear',
+        '−4. Gross margin of 45.0% and falling, weak brand desirability',
+        '−2. Gross margin of 62.8%, but a narrow product range'],
+       ['Environmental stability (ES)',
+        '−3. Tariffs, currency swings and promotions',
+        '−3. Same industry pressures',
+        '−3. Same industry pressures'],
+       ['Industry strength (IS)',
+        '+4. Branded sportswear still grows and earns premium returns',
+        '+4. Same industry',
+        '+4. Same industry'],
+       ['Position (X, Y)', '(2, 1)', '(0, −2)', '(2, 1)'],
+       ['Posture', 'Aggressive', 'Defensive', 'Aggressive'],
+       ['Strategic implication', 'Invest in performance and profitable channels', 'Repair brand and cash generation before expanding', 'Scale innovation and distribution while keeping margin discipline']],
+      widths=[1.4, 1.65, 1.6, 1.6], size=8.5,
+      note='Scores are the group\'s judgement. Evidence from the group valuation model (Ratios sheet) and the filings cited in the text.')
+para("ES and IS take the same score for all three firms because they describe the industry, which is consistent with "
+     "our single five-forces score. The difference between the firms therefore comes from CA and FS. adidas and On "
+     "land at (2, 1), an aggressive posture backed by strong brands and sound balance sheets. Their routes are "
+     "different, though. adidas earns its position through scale and leverage, while On earns it through margin and "
+     "cash. PUMA lands at (0, −2) because its financial strength collapsed in 2025. A defensive posture means "
+     "cutting costs and repairing the balance sheet first, which is exactly what its capex cut and wholesale clean-up "
+     "do (PUMA SE, 2026b).")
+para("A BCG portfolio plot was not possible, since none of the firms discloses relative market share by category. We "
+     "therefore describe the portfolio in words: On's shoes earned CHF 2,804.4m in FY2025 against CHF 169.9m from "
+     "apparel, so apparel is still a small question mark next to a core star.")
 
-h2('2.3 Management credibility and market view')
+h2('2.5 Management credibility and market view')
 para("Guidance records differ sharply. On beat its opening sales guidance in every year from FY2022 to FY2025 "
      "(On Holding AG, 2026a). adidas missed badly in FY2022, when net income came in at EUR 254m against guidance of "
      "EUR 1.8 to 1.9bn. From FY2023 onward it beat every initial guide, and in FY2025 it earned an operating profit of "
@@ -308,7 +410,7 @@ h1('3. Accounting Analysis')
 para("We worked through the six-step checklist of the course for each company. We read the auditor's report, the key "
      "audit matters, the policy notes, the provisions and the off-balance-sheet commitments. We then looked for the red "
      "flags the course lists, such as receivables or inventory growing faster than sales, or profit that does not turn "
-     "into cash. Table 4 collects the items that matter most for valuation.")
+     "into cash. Table 5 collects the items that matter most for valuation.")
 table('Accounting items that matter for valuation',
       ['Company', 'Item', 'Amount', 'Why it matters'],
       [['adidas', 'Yeezy sell-off (revenue FY22 to FY24)', 'about EUR 1,200m, 750m, 650m', 'Non-recurring profit of about EUR 300m (FY23) and 200m (FY24)'],
@@ -377,7 +479,7 @@ h2('4.3 Liquidity, activity and leverage')
 para("Working capital is where the incumbents struggle (Figure 6). adidas held 177 days of inventory at the end of "
      "FY2025, and its cash conversion cycle widened to 128 days. PUMA's cycle jumped to 117 days. On, by contrast, cut "
      "its cycle in each of the last three years, from 246 days in FY2022 to 123 days. PUMA's payable days need care, "
-     "since supplier finance props them up. Leverage confirms the split in Table 5. PUMA's net debt including leases "
+     "since supplier finance props them up. Leverage confirms the split in Table 6. PUMA's net debt including leases "
      "reached 7.4 times adjusted EBITDA, as current borrowings rose from EUR 131.6m to EUR 929.3m, while On holds net "
      "cash even after its lease liabilities.")
 figure('fig05_wc_leverage.png', 'Cash conversion cycle in days (left) and net debt including leases over adjusted EBITDA (right).')
@@ -414,7 +516,7 @@ para("Beta comes from a regression of 96 weekly returns on the DAX for adidas an
      "(Damodaran, 2026), one of the three estimation methods the course discusses. The risk-free rate is the ten-year "
      "government yield in the currency of the cash flows, 3.33% for the euro and 0.53% for the Swiss franc. Debt "
      "weights use the average market-value capital structure at the FY2021 to FY2025 year ends, which avoids letting "
-     "PUMA's depressed share price inflate its debt weight (Table 6 and Figure 8).")
+     "PUMA's depressed share price inflate its debt weight (Table 7 and Figure 8).")
 table('Cost of capital inputs',
       ['Input', 'adidas', 'PUMA', 'On'],
       [['Raw beta (R²)', '1.27 (0.39)', '1.57 (0.24)', '1.39 (0.24)'],
@@ -440,7 +542,7 @@ para("Lease payments are also deducted, since leases count as debt. The 2026 fig
      "published consensus. adidas guides to an operating profit of about EUR 2.5bn, from which we remove the tariff "
      "refund (adidas AG, 2026b). PUMA's 2026 and 2027 figures follow its published analyst consensus, and On's 2026 "
      "sales of CHF 3,515m are the midpoint of its guidance (On Holding AG, 2026c). After 2027, growth fades towards the "
-     "terminal rate and margins glide to a steady-state level (Table 7). For adidas this is its FY2025 margin of 8.29%. "
+     "terminal rate and margins glide to a steady-state level (Table 8). For adidas this is its FY2025 margin of 8.29%. "
      "For PUMA it is its pre-reset FY2021 to FY2024 average of 7.38%. For On it is the 22% adjusted EBITDA target "
      "from its Investor Day less its depreciation ratio, which gives 17.77% (On Holding AG, 2026b).")
 table('Forecast drivers (base case)',
