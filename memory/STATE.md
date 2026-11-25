@@ -13,7 +13,7 @@ The project is on phase **2 — Extraction (done)**; next is **3 — Verify fact
 | market-ir-analyst | Codex gpt-6-sol | phase 2 done (2026-11-25); reviewed by orchestrator | findings/market_ir/ (guidance ×3, narrative ×3, consensus, industry incl. Porter/PESTLE/SWOT/SPACE/BCG); facts_mkt.csv (10 rows, staged); data/processed/ market snapshot, dividends, share counts; 36 sources merged into SOURCES; D-010–D-012 | Thin notes, so the verifier should spot-check. Exact valuation-date share counts are needed for the caps |
 | sentiment-analyst | Codex gpt-6.1-terra | phase 2 done (2026-11-25); reviewed by orchestrator | findings/sentiment/{adidas,puma,on}.md (5 evidence categories each, sampling labelled) | Phase 3 fix done (2026-11-26, Codex Terra): no inline URLs left; 56 citations by source id; 11 review scores verified from archived copies (PUMA Deviate Nitro 3 score NOT FOUND); 16 URL-only sources merged into SOURCES. Group picks evidence; register any figure used in the report |
 | model-builder | sonnet | phase 4 done (2026-11-26): 152/152 checks TRUE on the re-merged ledger | model/build_model.py (+prep_market_data.py, notes_and_charts.py), model/BAV_Sportswear_Model.xlsx (16 sheets, live formulas), model/charts/*.png (11), findings/model/ratio_notes.md, data/processed/{prices_weekly_2y,fx_ecb_per_eur,peers,macro_inputs,guidance_consensus}.csv, SOURCES +35 rows, D-022–D-035 | Phase 5 audit. Group to review assumptions (Assumptions sheet) |
-| verifier | sonnet | phase 3 done (2026-11-25): 47 checks, 36 PASS, 11 FAIL | findings/verification/phase3_2026-11-25.md. Source integrity 28/28 sha256 OK. Every headline cell traced. Values on the cited page: 3,995/3,995 rows (MKT excepted). Seeded 15% sample (seed 20261125, 560 rows): no wrong values. | Re-run once data/incoming/ is merged and the FAILs below are fixed. Model audit (check 5) waits for model/ |
+| verifier | sonnet | phase 3 re-run done (2026-11-26): 32 checks, 27 PASS, 5 FAIL (low severity) | findings/verification/phase3_rerun_2026-11-26.md. 100/100 raw files in SOURCES, sha256 OK. 4,133 rows: no wrong values (3,957 on the exact page or in the document; the rest are zeros, derived sums or MKT, all explained). Net debt recomputed 46/46. Identities pass (BS 23, CF 25, splits 100). 24 Nov closes match the Yahoo JSONs. | Phase 5 audits the model (check 5). Fix F1-F5 (Blockers) |
 
 - filings-analyst (adidas): phase 2 extraction done (2026-11-25). Outputs: findings/filings/facts_adidas.csv (1,604 rows, validator 0 errors; IS/BS/CF FY21-25 + H1/Q2/Q3/9M-26, segments, product, channel, shares, DPS, employees, stores, notes; 70 restated rows), adidas_FY2021..FY2025.md, adidas_2026_interim.md, adidas_accounting_summary.md; D-009.
   - **phase 3 fixes done (2026-11-26):** facts_adidas.csv now 1,647 rows, validator 0 errors. Added D-019 net debt (9 BS dates x 2), completed restated CF sets FY22/FY23, split reconciling rows (regional HQ, product, channel), D-018 renames, 2 page fixes (HQ revenue FY24 p445, FY25 p395); notes cite `[source_id, p.N]` per row. Identity checks 142/142 pass (BS, NCI, GP, CF bridge, splits, net debt): findings/filings/adidas_fixlog.md. D-021. Next: orchestrator re-merge into data/facts.csv; verifier re-run.
@@ -56,8 +56,8 @@ Status codes:
 | Company | FY21 | FY22 | FY23 | FY24 | FY25 | H1-26 | Q3-26 |
 |---|---|---|---|---|---|---|---|
 | adidas | V | V | V | V | V | V | E |
-| puma | E | E | E | E | E | E | E |
-| on | E | E | E | E | E | E | E |
+| puma | V | V | V | V | V | V | E |
+| on | V | V | V | V | V | V | V |
 
 ## Open questions
 
@@ -103,13 +103,10 @@ Format: `[agent] question — blocking? (y/n)`
 
 ## Blockers
 
-Verifier Phase 3 FAILs (details: findings/verification/phase3_2026-11-25.md). None blocks Phase 4 outright. Items 1 and 3 hold the V cells for PUMA and On:
-1. **Net debt not in the ledger** for PUMA (FY21–H1-26; only the Q3-26 row exists) and On (all periods). The components are traced, so it is derivable. Owner: filings-analyst, to add non-IFRS rows or a D-NNN derivation rule; model-builder to derive.
-2. **Cash-flow bridge:** PUMA H1-26 and H1-25 have no `cf_fx_effect` row (source p16/pdf17: -1.7 and +45.6). Owner: filings-analyst.
-3. **Segment/product/channel sums:** adidas product split FY22 (22,627 vs 22,511) and FY23 (21,345 vs 21,427), interim segments (H1-26 13,243 vs 13,335) and Q3 channel (7,278 vs 7,252) do not sum to group revenue. The source has reconciling items, but no HQ/consolidation rows are stored. Owner: filings-analyst. The model must use IS revenue, never a segment sum.
-4. **PUMA interim `net_income_nci` sign** is stored as printed (-19.0 in H1-25), opposite to the FY rows, and there is no total `net_income` row for interims. Owner: filings-analyst.
-5. **Metric names differ across companies** (cash, D&A, FX on cash, net change in cash, borrowings, lease, equity+liabilities, capex, share counts), and share-count rows carry a currency. Owner: filings-analyst (rename) or model-builder (mapping).
-6. **Page cites off by 1–3** on 9 non-zero rows and about 20 zero-valued rows (values are right). Owner: filings-analyst.
-7. **Filings notes** give the source in a header and a page per row, not `[source_id, page]` per claim. Owner: filings-analyst.
-8. **No local copy or sha256** for the 36 web sources (IR, WEB, BRK, MKT); fetches return 403, so the MKT prices, PUMA 147.21m shares, YCharts cap and consensus cannot be re-traced. Arithmetic checks pass. Owner: market-ir.
-9. **Sentiment notes:** no sources registered in SOURCES, inline URLs only, dates and scores not re-checkable. Owner: sentiment-analyst. Do not put any figure in the report until it is registered.
+Verifier Phase 3 re-run (2026-11-26; details: findings/verification/phase3_rerun_2026-11-26.md). The 2026-11-25 FAILs on net debt, the CF bridge, split sums, NCI sign, page cites and the filings-notes format are confirmed fixed. None of the items below blocks Phase 4:
+1. **F1: duplicate ids in SOURCES.** 5 ids are registered twice (industry-MKT-idx-{CHFEUR,GDAXI,GSPC,SSMI,USDEUR}-yahoo-weekly-2y-2026-11-24). Owner: orchestrator.
+2. **F2: net-debt `statement` code.** adidas and PUMA use KPI; On uses BS (14 rows). Owner: filings-analyst (on), or model-builder maps both.
+3. **F3: residual metric-name differences** not covered by D-018. On BS subtotals (`current_assets` vs `total_current_assets`, etc.), `_non_current_` vs `_noncurrent_`, and the product/channel/region names (adidas `revenue_*`, PUMA `sales_*`, On `revenue_shoes`). Owner: model-builder (mapping table), or filings-analyst.
+4. **F4: market caps.** PUMA 147.21m shares and the YCharts On cap have no local copy; the caps use 30 Sep counts. The model must compute caps from exact filing counts (On: 302,025,490 A + 0.1 x 324,991,680 B at 30 Sep). Owner: market-ir; model-builder.
+5. **F5: sentiment.** PUMA Deviate Nitro 3 "85/100" is printed although the same line says NOT FOUND in the archive; 16 sentiment sources are URL-only. Do not use any sentiment figure in the report until registered and checked. Owner: sentiment-analyst.
+6. adidas and PUMA Q3-26 cells stay E: the CFO (and adidas capex) are NOT FOUND in the releases (source gap, not an extraction fault).
