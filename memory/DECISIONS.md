@@ -63,3 +63,33 @@ Never delete an entry. To change a decision, add a new entry that says which one
   - **Decision:** treat Porter and SPACE scores as explicit analyst judgments, and withhold formal BCG quadrant labels until relative market-share evidence exists.
   - **Why:** these frameworks are interpretation; category share data are NOT FOUND.
   - **Affects:** Module 2 strategy analysis. [industry.md, framework tables]
+- **D-013** | 2026-11-25 | filings-analyst (on)
+  - **Decision:** conventions for On in `facts_on.csv`:
+    - (a) Cite the IR annual-report PDF pages as `p.<printed>/pdf<index>`. Where the 20-F body has no printed page number, cite `pdf<index>` only.
+    - (b) For EDGAR interim exhibits, cite the printed F-page (H1) or the release table name (Q3, which has no page numbers).
+    - (c) FY2021 figures were reported in CHF thousands. They are stored in CHF m with 3 decimals and a note.
+    - (d) EPS and share counts use `unit=units`. Counts and percentages use `currency=n/a`.
+    - (e) The 30 Sep 2026 balance sheet is coded `period=9M`.
+    - (f) Prior-year interim comparatives (H1/Q2/Q3/9M-2025) are stored under `fiscal_year=2025`, citing the 2026 document.
+  - **Why:**
+    - The validator requires non-empty fields and enums.
+    - It keeps one ledger convention across a CHF-thousands year and the CHF-millions years.
+  - **Affects:** model-builder, verifier.
+- **D-014** | 2026-11-25 | filings-analyst (on)
+  - **Decision — restatement handling for On:**
+    - The FY2023 balance-sheet lease lines, re-presented in the FY2024 AR, are stored as `restated` rows. The FY2023 AR face values are kept as `reported`.
+    - FY2021–22 regional revenue on the new EMEA/Americas/APAC basis (FY2023 AR) is stored as `restated`.
+    - The old Europe/North America/RoW split is kept under separate metric names suffixed `_old`.
+    - Lease liabilities for FY2021–23, taken from note 4.3, are added as NOTE rows (`lease_liabilities_current/non_current`) so the model has a consistent lease series.
+  - **Why:**
+    - These are presentation and definition changes, not error corrections.
+    - Separate metric names avoid mixing incompatible region definitions.
+  - **Affects:** model (segment history, net debt incl. leases).
+- **D-015** | 2026-11-25 | filings-analyst (on)
+  - **Decision:**
+    - Downloaded approved extras X4 (`on-IR-H1-2026-MDA`) and X6 (`on-IR-Q3-2026-MDA`) from EDGAR and registered them in SOURCES. X5, X7 and X8 were skipped (not needed).
+    - The FY2021 "founder voting power 23.7%" figure is recorded as reported but flagged as unreliable. It conflicts with ~57–60% in FY2022–25 and with the share arithmetic.
+  - **Why:**
+    - The H1 adjusted EBITDA/NWC and the Q3 tariff/buyback detail are only in the MD&A exhibits.
+    - Store counts and employee numbers are not disclosed in any 2026 interim document (NOT FOUND).
+  - **Affects:** model (2026 non-IFRS, share count/buyback), report governance section.

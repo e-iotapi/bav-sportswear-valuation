@@ -17,6 +17,17 @@ The project is on phase **1 — Sourcing (done)**; next is **2 — Extraction** 
 
 - filings-analyst (adidas): phase 2 extraction done (2026-11-25). Outputs: findings/filings/facts_adidas.csv (1,604 rows, validator 0 errors; IS/BS/CF FY21-25 + H1/Q2/Q3/9M-26, segments, product, channel, shares, DPS, employees, stores, notes; 70 restated rows), adidas_FY2021..FY2025.md, adidas_2026_interim.md, adidas_accounting_summary.md; D-009. Next: orchestrator merge into data/facts.csv; verifier spot-check.
 
+- filings-analyst (on): phase 2 extraction done (2026-11-25).
+  - Outputs:
+    - findings/filings/facts_on.csv: 1,173 rows, validator 0 errors.
+      - Covers IS/BS/CF FY21–25, plus H1/Q2-26 (with 2025 comparatives), and Q3/9M-26 IS/CF with the 30 Sep BS.
+      - Also: channel/product/region revenue, share counts by class, dividends (nil), FTE, own stores, non-IFRS, and notes data.
+      - Restated rows cover the FY23 BS lease lines and the FY21–22 regions.
+    - on_FY2021..FY2025.md, on_2026_interim.md and on_accounting_summary.md.
+    - X4/X6 MD&A extras downloaded and registered.
+    - D-013 to D-015.
+  - Next: the orchestrator merges into data/facts.csv; the verifier spot-checks.
+
 ## Coverage matrix (filings → facts.csv)
 
 Status codes:
@@ -29,7 +40,7 @@ Status codes:
 |---|---|---|---|---|---|---|---|
 | adidas | E | E | E | E | E | E | E |
 | puma | S | S | S | S | S | S | S |
-| on | S | S | S | S | S | S | S |
+| on | E | E | E | E | E | E | E |
 
 ## Open questions
 
@@ -42,6 +53,11 @@ Format: `[agent] question — blocking? (y/n)`
 - [filings-analyst (adidas)] Channel split in EUR (wholesale/DTC) exists only for FY2024-25 and Q3/9M-26; FY2021-23 have DTC share % only; H1-26 only growth rates — blocking? n
 - [filings-analyst (adidas)] FY2021 adjusted net borrowings/EBITDA shown as 1.0x in AR21 but 0.7x in AR22 comparative; reason not stated — blocking? n
 - [filings-analyst] On's Q3 2026 6-K has no full interim FS (only the release and MD&A), so Q3-26 balance-sheet and cash-flow detail is limited to the condensed tables in the release — blocking? n
+- [filings-analyst (on)] FY2025 lease payments: note 3.4 shows 65.9 but the CF shows 69.9; 4.0 is unreconciled. Verifier to check — blocking? n
+- [filings-analyst (on)] The FY2021 20-F gives founder voting power as 23.7% (28 Feb 2022). This conflicts with 59.7% in FY2022 and with the share arithmetic; flagged and not to be used (D-015) — blocking? n
+- [filings-analyst (on)] Not disclosed in any filing: goodwill impairment WACC/growth/headroom, inventory ageing, rebate amounts, sell-through data and uncertain tax positions. Interims give no store count, FTE or founder voting %. The only On-own discount rate is 9.3% (2020 licence valuation) — blocking? n
+- [filings-analyst (on)] Q3-26 RoU/lease liabilities jumped to 701.0/732.6 from 530.7/562.5 at H1, and the release does not explain it (Beringen warehouse commencement is likely). The model should use the 30 Sep figures for net debt incl. leases — blocking? n
+- [filings-analyst (on) → market-ir] On's USD 1bn buyback authorisation (Sep 2026) is in facts_on.csv (on-IR-Q3-2026-MDA). Share counts at 30 Jun 2026: 301,715,535 Class A and 324,991,680 Class B. Class B carries 1/10 of the economic rights — blocking? n
 
 - [market-ir] adidas and PUMA 24 Nov market caps use the 30 Sep or rounded share counts (labelled estimates, D-011). On's cap is a third-party rounded figure; cross-check Class B shares at 1/10 economic rights. Model-builder must compute caps from exact share counts (filings) before using them — blocking? n for phase 2, y for phase 4
 - [market-ir] Exact guidance-revision counts FY2021–26 NOT FOUND (at-least counts given); BCG relative market share NOT FOUND; post-Q3 company consensus snapshot NOT FOUND (On has none) — blocking? n
