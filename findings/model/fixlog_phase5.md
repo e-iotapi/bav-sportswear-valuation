@@ -24,3 +24,16 @@ Baseline: the pre-fix workbook and `model/.vals.pkl` in git immediately before t
 
 - The SNB source is month-end. A same-day 24-Nov SNB yield cannot be produced from this cube; the model's 0.53% CHF rate uses the registered market page. This remains open against the strict SNB-at-valuation-date wording of D-037.
 - Peer fundamentals are Yahoo aggregation with mixed IFRS/US GAAP and varying balance-sheet dates; forward multiples remain NOT FOUND. The 2027E PUMA fallback is not discounted back. The group should review the three SELL signals alongside these limitations, the impairment flags and PUMA's terminal-value concentration.
+
+## D-046 anchor change
+
+- **Source review:** On's Investor Day sets FY2029 gross margin at 65%+ and adjusted EBITDA margin at 22%+ [on-IR-investor-day-2026, PDF p.143]. The model uses the 22% lower bound, less FY2025 D&A/sales: CHF 127.4m [on-AR-FY2025, p.F-7/pdf163] / CHF 3,014.0m sales [on-AR-FY2025, p.F-4/pdf160]. This yields a 17.77% adjusted EBIT anchor. The 22%+ is a company ambition, not a guaranteed result; the lower-bound conversion is a model choice under D-046.
+- **adidas:** numeric medium-term operating-margin target **NOT FOUND** in the reviewed FY2024/FY2025 annual reports [adidas-AR-FY2024, PDF p.392; adidas-AR-FY2025, PDF p.342] or Q3-2026 release [adidas-IR-Q3-2026-release, n.p.]. The FY2025 report says “low double-digit” by 2028, but supplies no point value. D-046 rule 2 uses FY2025 recast EBIT/sales: €2,056m / €24,811m [adidas-AR-FY2025, p.311].
+- **PUMA:** numeric medium-term EBIT-margin target **NOT FOUND** in the FY2025 annual report [puma-AR-FY2025, PDF p.271] or Q3-2026 release [puma-IR-Q3-2026-release, n.p.]. The report says “slightly above a mid-single-digit percentage range,” without a point value. The FY2025 reset distorts that year's margin, so D-046 rule 3 retains the pre-reset FY2021–24 recast average. Source rows: [puma-AR-FY2021, p.218], [puma-AR-FY2022, p.255], [puma-AR-FY2023, p.277], and restated FY2024 [puma-AR-FY2025, p.233].
+- `Assumptions` now shows the target, D&A conversion, historical average, chosen anchor and company-specific source/rule. `Summary` labels the FY2021–24 average as a downside sensitivity; PUMA's historical average is also its base anchor. Rebuilt workbook, `model/.vals.pkl`, notes and charts; **155/155 Checks TRUE**, no formula error values.
+
+| Company | Anchor margin before → after | Value/share before → after | Upside before → after | Signal before → after | Gordon terminal value / EV before → after |
+|---|---:|---:|---:|---|---:|
+| adidas | 7.08% → 8.29% | EUR 130.66 → 144.63 | −22.30% → −13.99% | SELL → HOLD | 77.05% → 78.45% |
+| PUMA | 7.38% → 7.38% | EUR 19.14 → 19.14 | −16.96% → −16.96% | SELL → SELL | 90.74% → 90.74% |
+| On | 8.72% → 17.77% | USD 25.16 → 38.86 | −20.07% → +23.45% | SELL → BUY | 83.47% → 87.49% |
