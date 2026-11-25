@@ -13,7 +13,7 @@ The project is on phase **2 — Extraction (done)**; next is **3 — Verify fact
 | market-ir-analyst | Codex gpt-6-sol | phase 2 done (2026-11-25); reviewed by orchestrator | findings/market_ir/ (guidance ×3, narrative ×3, consensus, industry incl. Porter/PESTLE/SWOT/SPACE/BCG); facts_mkt.csv (10 rows, staged); data/processed/ market snapshot, dividends, share counts; 36 sources merged into SOURCES; D-010–D-012 | Thin notes, so the verifier should spot-check. Exact valuation-date share counts are needed for the caps |
 | sentiment-analyst | Codex gpt-6.1-terra | phase 2 done (2026-11-25); reviewed by orchestrator | findings/sentiment/{adidas,puma,on}.md (5 evidence categories each, sampling labelled) | Group picks evidence; register any figure used in the report |
 | model-builder | sonnet | not started | — | — |
-| verifier | sonnet | not started | — | — |
+| verifier | sonnet | phase 3 done (2026-11-25): 47 checks, 36 PASS, 11 FAIL | findings/verification/phase3_2026-11-25.md. Source integrity 28/28 sha256 OK. Every headline cell traced. Values on the cited page: 3,995/3,995 rows (MKT excepted). Seeded 15% sample (seed 20261125, 560 rows): no wrong values. | Re-run once data/incoming/ is merged and the FAILs below are fixed. Model audit (check 5) waits for model/ |
 
 - filings-analyst (adidas): phase 2 extraction done (2026-11-25). Outputs: findings/filings/facts_adidas.csv (1,604 rows, validator 0 errors; IS/BS/CF FY21-25 + H1/Q2/Q3/9M-26, segments, product, channel, shares, DPS, employees, stores, notes; 70 restated rows), adidas_FY2021..FY2025.md, adidas_2026_interim.md, adidas_accounting_summary.md; D-009. Next: orchestrator merge into data/facts.csv; verifier spot-check.
 
@@ -49,7 +49,7 @@ Status codes:
 
 | Company | FY21 | FY22 | FY23 | FY24 | FY25 | H1-26 | Q3-26 |
 |---|---|---|---|---|---|---|---|
-| adidas | E | E | E | E | E | E | E |
+| adidas | V | V | V | V | V | V | E |
 | puma | E | E | E | E | E | E | E |
 | on | E | E | E | E | E | E | E |
 
@@ -64,7 +64,7 @@ Format: `[agent] question — blocking? (y/n)`
 - [filings-analyst (adidas)] Channel split in EUR (wholesale/DTC) exists only for FY2024-25 and Q3/9M-26; FY2021-23 have DTC share % only; H1-26 only growth rates — blocking? n
 - [filings-analyst (adidas)] FY2021 adjusted net borrowings/EBITDA shown as 1.0x in AR21 but 0.7x in AR22 comparative; reason not stated — blocking? n
 - [filings-analyst] On's Q3 2026 6-K has no full interim FS (only the release and MD&A), so Q3-26 balance-sheet and cash-flow detail is limited to the condensed tables in the release — blocking? n
-- [filings-analyst (on)] FY2025 lease payments: note 3.4 shows 65.9 but the CF shows 69.9; 4.0 is unreconciled. Verifier to check — blocking? n
+- [filings-analyst (on)] FY2025 lease payments: note 3.4 shows 65.9 but the CF shows 69.9; 4.0 is unreconciled. Verifier to check — blocking? n → CHECKED (verifier): both figures are printed in the AR (note p.F-22 "Payments (65.9)"; CF p.F-7 "(69.9)"). The ledger is right and the 4.0 gap is in the source. Use 69.9 for cash flow.
 - [filings-analyst (on)] The FY2021 20-F gives founder voting power as 23.7% (28 Feb 2022). This conflicts with 59.7% in FY2022 and with the share arithmetic; flagged and not to be used (D-015) — blocking? n
 - [filings-analyst (on)] Not disclosed in any filing: goodwill impairment WACC/growth/headroom, inventory ageing, rebate amounts, sell-through data and uncertain tax positions. Interims give no store count, FTE or founder voting %. The only On-own discount rate is 9.3% (2020 licence valuation) — blocking? n
 - [filings-analyst (on)] Q3-26 RoU/lease liabilities jumped to 701.0/732.6 from 530.7/562.5 at H1, and the release does not explain it (Beringen warehouse commencement is likely). The model should use the 30 Sep figures for net debt incl. leases — blocking? n
@@ -90,4 +90,13 @@ Format: `[agent] question — blocking? (y/n)`
 
 ## Blockers
 
-- (none)
+Verifier Phase 3 FAILs (details: findings/verification/phase3_2026-11-25.md). None blocks Phase 4 outright. Items 1 and 3 hold the V cells for PUMA and On:
+1. **Net debt not in the ledger** for PUMA (FY21–H1-26; only the Q3-26 row exists) and On (all periods). The components are traced, so it is derivable. Owner: filings-analyst, to add non-IFRS rows or a D-NNN derivation rule; model-builder to derive.
+2. **Cash-flow bridge:** PUMA H1-26 and H1-25 have no `cf_fx_effect` row (source p16/pdf17: -1.7 and +45.6). Owner: filings-analyst.
+3. **Segment/product/channel sums:** adidas product split FY22 (22,627 vs 22,511) and FY23 (21,345 vs 21,427), interim segments (H1-26 13,243 vs 13,335) and Q3 channel (7,278 vs 7,252) do not sum to group revenue. The source has reconciling items, but no HQ/consolidation rows are stored. Owner: filings-analyst. The model must use IS revenue, never a segment sum.
+4. **PUMA interim `net_income_nci` sign** is stored as printed (-19.0 in H1-25), opposite to the FY rows, and there is no total `net_income` row for interims. Owner: filings-analyst.
+5. **Metric names differ across companies** (cash, D&A, FX on cash, net change in cash, borrowings, lease, equity+liabilities, capex, share counts), and share-count rows carry a currency. Owner: filings-analyst (rename) or model-builder (mapping).
+6. **Page cites off by 1–3** on 9 non-zero rows and about 20 zero-valued rows (values are right). Owner: filings-analyst.
+7. **Filings notes** give the source in a header and a page per row, not `[source_id, page]` per claim. Owner: filings-analyst.
+8. **No local copy or sha256** for the 36 web sources (IR, WEB, BRK, MKT); fetches return 403, so the MKT prices, PUMA 147.21m shares, YCharts cap and consensus cannot be re-traced. Arithmetic checks pass. Owner: market-ir.
+9. **Sentiment notes:** no sources registered in SOURCES, inline URLs only, dates and scores not re-checkable. Owner: sentiment-analyst. Do not put any figure in the report until it is registered.
