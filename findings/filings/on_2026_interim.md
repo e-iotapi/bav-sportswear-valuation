@@ -11,8 +11,8 @@
 - Q3 balance sheet (30 Sep) coded `9M`. H1 balance sheet (30 Jun) coded `H1`.
 
 ## 1. Auditor's report
-- Interims are **unaudited**; no review report included in either exhibit → no KAMs or opinion for 2026 interims.
-- PwC remains auditor (no change announced in the documents read).
+- Interims are **unaudited**; no review report included in either exhibit → no KAMs or opinion for 2026 interims. [on-H1-2026, p.F-1–F-23] [on-Q3-2026, full release]
+- PwC remains auditor (no change announced in the documents read). [on-H1-2026, p.F-1–F-23] [on-Q3-2026, full release]
 
 ## 2. Accounting policy changes
 - **Functional currency of On Holding AG and On AG changed CHF → USD from 1 Jan 2026**, prospectively. Presentation currency stays CHF (H1 F-8). [on-H1-2026, p.F-8]
@@ -26,7 +26,7 @@
 - Q3: new non-IFRS metrics "adjusted EBITDA excluding US tariff refunds" and "gross margin excluding US tariff refunds". [on-Q3-2026, release tables]
 
 ## 3. Restatements
-- checked — nothing material. Comparatives as previously reported.
+- checked — nothing material. Comparatives as previously reported. [on-H1-2026, p.F-3–F-5] [on-Q3-2026, release IS/BS/CF]
 
 ## 4. Revenue recognition
 - Policy unchanged. [on-H1-2026, p.F-10] [on-Q3-2026, release tables]
@@ -70,7 +70,7 @@
 - Guarantees / LCs 163.2 (H1 F-20). [on-H1-2026, p.F-20]
 
 ## 9. Supplier finance
-- checked — none disclosed.
+- checked — none disclosed. [on-H1-2026, p.F-4] [on-Q3-2026, release BS]
 - Trade payables: 211.0 at 30 Jun (+36% vs Dec); 187.7 at 30 Sep. [on-H1-2026, p.F-4] [on-Q3-2026, release BS]
 
 ## 10. Off-balance-sheet commitments
@@ -86,17 +86,19 @@
 | Q3-26 | — | — | 17.1 (release) [on-Q3-2026, release tables] |
 
 ## 12. Pensions
-- Employee benefit obligation 8.1 at 30 Jun; 9.2 at 30 Sep. Immaterial.
+- Employee benefit obligation 8.1 at 30 Jun; 9.2 at 30 Sep. Immaterial. [on-H1-2026, p.F-4] [on-Q3-2026, release BS]
 
 ## 13. FX / financial instruments
 - See item 2. FX result: H1 +2.9, Q3 +14.3, 9M +17.2. [on-H1-2026, p.F-18]
 - OCI translation now carries the CHF/USD effect. [on-H1-2026, p.F-18]
 
 ## 14. Related parties
-- Interim FS have no related-party note → NOT DISCLOSED for interims.
-- Founder Class B conversions continue (item 15).
+- Interim FS have no related-party note → NOT DISCLOSED for interims. [on-H1-2026, p.F-8–F-23]
+- Founder Class B conversions continue (item 15). [on-H1-2026, p.F-19]
 
 ## 15. Capital structure
+- Net debt per D-019 (30 Jun 2026; negative = net cash): excl. leases -1,205.6; incl. leases -643.1. No borrowings line on the BS; fixed deposits sit inside cash. [on-H1-2026, p.F-4]
+- Net debt per D-019 (30 Sep 2026; negative = net cash): excl. leases -1,339.0; incl. leases -606.4. No borrowings line on the BS. [on-Q3-2026, Ex99.1 release: consolidated interim balance sheets]
 - 16,250,000 Class B converted into 1,625,000 Class A (6-K 28 May 2026). [on-H1-2026, p.F-19]
 - 30 Jun: Class A outstanding 301,715,535; Class B 324,991,680; treasury 6,756,589 (H1 F-19). [on-H1-2026, p.F-19]
   - Class B down from 345.4m at the IPO → founders' voting share drifting down. Founders' voting % for 2026 not disclosed in the interims → NOT FOUND. [on-H1-2026, p.F-19]

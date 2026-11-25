@@ -28,6 +28,7 @@ The project is on phase **2 — Extraction (done)**; next is **3 — Verify fact
     - X4/X6 MD&A extras downloaded and registered.
     - D-013 to D-015.
   - Next: the orchestrator merges into data/facts.csv; the verifier spot-checks.
+  - **phase 3 fixes done (2026-11-26):** facts_on.csv now 1,232 rows, validator 0 errors. Added D-019 net debt (7 BS dates × 2) + company-printed net cash FY21–25; interim CF bridge rows (begin/FX/end, H1+9M 2025/26) and `net_change_in_cash` incl. FX (pre-FX line → `net_change_in_cash_before_fx`); `capex_total`; old-basis APAC region FY21–22; D-018 renames (share names keep `_class_a/_b`); 3 page fixes + FY21 precision fixes; FY21 restricted_cash=0 deleted (NOT FOUND). Notes: every claim line carries `[source_id, page]`. Identity checks 149/149 pass: findings/filings/on_fixlog.md. D-022. Next: orchestrator re-merge into data/facts.csv; verifier re-run.
 
 - filings-analyst (puma): **phase 3 fixes done** (2026-11-26). Verifier blockers 1, 2, 4, 5, 6 and 7 for PUMA are fixed; 3 needed only the FY2024 restated set completed.
   - facts_puma.csv: 1,244 rows (+36), validator 0 errors. 89 identity checks pass (A = E + L, CF bridge incl. FX, channel/product/region/segment + central sums, NI = attrib + NCI with NCI positive, printed vs derived net debt). Details: findings/filings/puma_fixlog.md.

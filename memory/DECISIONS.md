@@ -146,3 +146,13 @@ Never delete an entry. To change a decision, add a new entry that says which one
     - Renames per D-018 plus `employees_year_end` → `employees_period_end` (one name for FY and interim).
   - **Why:** verifier Phase 3 FAILs 3–7.
   - **Affects:** facts_adidas.csv, model (one CF basis per year; reconciling rows in split sums; capex sign), verifier.
+
+- **D-022** | 2026-11-26 | filings-analyst (on)
+  - **Decision:** phase 3 fix conventions for `facts_on.csv`:
+    - Cash-flow basis: `net_change_in_cash` = change incl. FX (= cash_end − cash_begin, both printed; = CFO+CFI+CFF+FX), derived row, basis reported. On's printed "Change in net cash and cash equivalents" (before FX) is kept as `net_change_in_cash_before_fx`. Added `cash_begin`, `cash_end`, `fx_effect_on_cash` for H1/9M-2025 and -2026.
+    - Net debt (D-019): On has no bank borrowings and no year-end overdraft (CL/NCL line sums tie with no borrowings line, all 7 BS dates); fixed deposits (≤3 months) sit inside cash and cash equivalents (note 4.1), so short-term investments = nil. So `net_debt_excl_leases` = −cash. The company-printed note 4.1 "Net cash and cash equivalents" (cash − overdrafts) is kept as `net_cash_and_equivalents_company` (non-IFRS, positive = net cash) for FY21–25.
+    - Share-count names (D-018) carry a class suffix because On has two classes with 10:1 economic rights: `shares_outstanding_period_end_class_a/_b`, `shares_weighted_basic_class_a/_b`, `shares_weighted_diluted_class_a/_b`, `treasury_shares_class_a` (count; treasury is Class A only). The BS CHF amount is renamed `treasury_shares_equity`, so `treasury_shares*` never means CHF.
+    - The FY2021 `restricted_cash` = 0 row was deleted: the FY2021 AR has no restricted-cash disclosure (NOT FOUND).
+    - Split-sum tolerance: ±0.25 for sums of rounded table lines; CF subtotal checks ±0.21 (FY2025 CFO+CFI+CFF = 202.4 vs printed 202.2: rounding in the source, p.F-7/pdf163).
+  - **Why:** verifier Phase 3 FAILs 2–7; one CF basis across companies; no invented zeros.
+  - **Affects:** facts_on.csv, model (CF bridge, EV→equity bridge, share counts), verifier.

@@ -76,13 +76,13 @@ on,2021,FY,CF,equity_transaction_costs,-6.836,m,CHF,reported,on-AR-FY2021,p.F-6/
 on,2021,FY,CF,proceeds_treasury_share_sales,0.5,m,CHF,reported,on-AR-FY2021,p.F-6/pdf152,filings-analyst,source table in CHF thousands; converted to CHF m
 on,2021,FY,CF,interest_paid,-2.764,m,CHF,reported,on-AR-FY2021,p.F-6/pdf152,filings-analyst,source table in CHF thousands; converted to CHF m
 on,2021,FY,CF,cff,595.851,m,CHF,reported,on-AR-FY2021,p.F-6/pdf152,filings-analyst,source table in CHF thousands; converted to CHF m
-on,2021,FY,CF,net_change_in_cash_before_fx,576.354,m,CHF,reported,on-AR-FY2021,p.F-6/pdf152,filings-analyst,source table in CHF thousands; converted to CHF m; printed 'Change in net cash and cash equivalents' (before FX); renamed per D-020
+on,2021,FY,CF,net_change_in_cash_before_fx,576.354,m,CHF,reported,on-AR-FY2021,p.F-6/pdf152,filings-analyst,source table in CHF thousands; converted to CHF m; printed 'Change in net cash and cash equivalents' (before FX); renamed per D-022
 on,2021,FY,CF,fx_effect_on_cash,-13.868,m,CHF,reported,on-AR-FY2021,p.F-6/pdf152,filings-analyst,source table in CHF thousands; converted to CHF m
 on,2021,FY,CF,cash_end,653.081,m,CHF,reported,on-AR-FY2021,p.F-6/pdf152,filings-analyst,source table in CHF thousands; converted to CHF m
 on,2021,FY,CF,cf_change_in_working_capital,-74.4,m,CHF,reported,on-AR-FY2022,p.F-5/pdf164,filings-analyst,subtotal (trade receivables+inventories+trade payables) first presented in FY2022 AR; not a restatement
 on,2021,FY,CF,dividends_paid,0,m,CHF,reported,on-AR-FY2021,p.57/pdf60,filings-analyst,'never declared or paid any cash dividends'; no dividend intended
 on,2021,FY,CF,cash_begin,90.595,m,CHF,reported,on-AR-FY2021,p.F-6/pdf152,filings-analyst,"net cash and cash equivalents at 1 Jan; source in CHF thousands (90,595, net of 46 overdraft); converted to CHF m"
-on,2021,FY,CF,net_change_in_cash,562.486,m,CHF,reported,on-AR-FY2021,p.F-6/pdf152,filings-analyst,derived per D-020: cash_end 653.081 - cash_begin 90.595 (both printed on this page) = CFO+CFI+CFF+FX; On prints change before FX
+on,2021,FY,CF,net_change_in_cash,562.486,m,CHF,reported,on-AR-FY2021,p.F-6/pdf152,filings-analyst,derived per D-022: cash_end 653.081 - cash_begin 90.595 (both printed on this page) = CFO+CFI+CFF+FX; On prints change before FX
 on,2021,FY,CF,capex_total,-36.243,m,CHF,reported,on-AR-FY2021,p.F-6/pdf152,filings-analyst,derived per D-018: capex_ppe -24.639 + capex_intangibles -11.604
 on,2021,FY,SEG,revenue_wholesale,448.778,m,CHF,reported,on-AR-FY2021,p.F-12/pdf158,filings-analyst,source in CHF thousands; converted to CHF m
 on,2021,FY,SEG,revenue_dtc,275.813,m,CHF,reported,on-AR-FY2021,p.F-12/pdf158,filings-analyst,source in CHF thousands; converted to CHF m
@@ -249,12 +249,12 @@ on,2022,FY,CF,equity_transaction_costs,0,m,CHF,reported,on-AR-FY2022,p.F-5/pdf16
 on,2022,FY,CF,proceeds_treasury_share_sales,26.4,m,CHF,reported,on-AR-FY2022,p.F-5/pdf164,filings-analyst,
 on,2022,FY,CF,interest_paid,-4.7,m,CHF,reported,on-AR-FY2022,p.F-5/pdf164,filings-analyst,
 on,2022,FY,CF,cff,6.3,m,CHF,reported,on-AR-FY2022,p.F-5/pdf164,filings-analyst,
-on,2022,FY,CF,net_change_in_cash_before_fx,-303.6,m,CHF,reported,on-AR-FY2022,p.F-5/pdf164,filings-analyst,printed 'Change in net cash and cash equivalents' (before FX); renamed per D-020
+on,2022,FY,CF,net_change_in_cash_before_fx,-303.6,m,CHF,reported,on-AR-FY2022,p.F-5/pdf164,filings-analyst,printed 'Change in net cash and cash equivalents' (before FX); renamed per D-022
 on,2022,FY,CF,fx_effect_on_cash,21.5,m,CHF,reported,on-AR-FY2022,p.F-5/pdf164,filings-analyst,
 on,2022,FY,CF,cash_end,371,m,CHF,reported,on-AR-FY2022,p.F-5/pdf164,filings-analyst,
 on,2022,FY,CF,dividends_paid,0,m,CHF,reported,on-AR-FY2022,p.57/pdf60,filings-analyst,'never declared or paid any cash dividends'; no dividend intended
 on,2022,FY,CF,cash_begin,653.1,m,CHF,reported,on-AR-FY2022,p.F-5/pdf164,filings-analyst,net cash and cash equivalents at 1 Jan
-on,2022,FY,CF,net_change_in_cash,-282.1,m,CHF,reported,on-AR-FY2022,p.F-5/pdf164,filings-analyst,derived per D-020: cash_end 371 - cash_begin 653.1 (both printed on this page) = CFO+CFI+CFF+FX; On prints change before FX
+on,2022,FY,CF,net_change_in_cash,-282.1,m,CHF,reported,on-AR-FY2022,p.F-5/pdf164,filings-analyst,derived per D-022: cash_end 371 - cash_begin 653.1 (both printed on this page) = CFO+CFI+CFF+FX; On prints change before FX
 on,2022,FY,CF,capex_total,-83.0,m,CHF,reported,on-AR-FY2022,p.F-5/pdf164,filings-analyst,derived per D-018: capex_ppe -60.3 + capex_intangibles -22.7
 on,2022,FY,SEG,revenue_wholesale,777,m,CHF,reported,on-AR-FY2022,p.F-10/pdf169,filings-analyst,
 on,2022,FY,SEG,revenue_dtc,445.1,m,CHF,reported,on-AR-FY2022,p.F-10/pdf169,filings-analyst,
@@ -426,12 +426,12 @@ on,2023,FY,CF,equity_transaction_costs,0,m,CHF,reported,on-AR-FY2023,p.F-7/pdf16
 on,2023,FY,CF,proceeds_treasury_share_sales,10.1,m,CHF,reported,on-AR-FY2023,p.F-7/pdf162,filings-analyst,
 on,2023,FY,CF,interest_paid,-6.5,m,CHF,reported,on-AR-FY2023,p.F-7/pdf162,filings-analyst,
 on,2023,FY,CF,cff,-21.8,m,CHF,reported,on-AR-FY2023,p.F-7/pdf162,filings-analyst,
-on,2023,FY,CF,net_change_in_cash_before_fx,163.2,m,CHF,reported,on-AR-FY2023,p.F-7/pdf162,filings-analyst,printed 'Change in net cash and cash equivalents' (before FX); renamed per D-020
+on,2023,FY,CF,net_change_in_cash_before_fx,163.2,m,CHF,reported,on-AR-FY2023,p.F-7/pdf162,filings-analyst,printed 'Change in net cash and cash equivalents' (before FX); renamed per D-022
 on,2023,FY,CF,fx_effect_on_cash,-39.6,m,CHF,reported,on-AR-FY2023,p.F-7/pdf162,filings-analyst,
 on,2023,FY,CF,cash_end,494.6,m,CHF,reported,on-AR-FY2023,p.F-7/pdf162,filings-analyst,
 on,2023,FY,CF,dividends_paid,0,m,CHF,reported,on-AR-FY2023,pdf61,filings-analyst,'never declared or paid any cash dividends'; no dividend intended
 on,2023,FY,CF,cash_begin,371.0,m,CHF,reported,on-AR-FY2023,p.F-7/pdf162,filings-analyst,net cash and cash equivalents at 1 Jan
-on,2023,FY,CF,net_change_in_cash,123.6,m,CHF,reported,on-AR-FY2023,p.F-7/pdf162,filings-analyst,derived per D-020: cash_end 494.6 - cash_begin 371.0 (both printed on this page) = CFO+CFI+CFF+FX; On prints change before FX
+on,2023,FY,CF,net_change_in_cash,123.6,m,CHF,reported,on-AR-FY2023,p.F-7/pdf162,filings-analyst,derived per D-022: cash_end 494.6 - cash_begin 371.0 (both printed on this page) = CFO+CFI+CFF+FX; On prints change before FX
 on,2023,FY,CF,capex_total,-47.2,m,CHF,reported,on-AR-FY2023,p.F-7/pdf162,filings-analyst,derived per D-018: capex_ppe -42.8 + capex_intangibles -4.4
 on,2023,FY,SEG,revenue_wholesale,1120.3,m,CHF,reported,on-AR-FY2023,p.F-12/pdf167,filings-analyst,
 on,2023,FY,SEG,revenue_dtc,671.8,m,CHF,reported,on-AR-FY2023,p.F-12/pdf167,filings-analyst,
@@ -598,12 +598,12 @@ on,2024,FY,CF,proceeds_share_issue,0.2,m,CHF,reported,on-AR-FY2024,p.F-7/pdf162,
 on,2024,FY,CF,proceeds_treasury_share_sales,10.9,m,CHF,reported,on-AR-FY2024,p.F-7/pdf162,filings-analyst,
 on,2024,FY,CF,interest_paid,-15.3,m,CHF,reported,on-AR-FY2024,p.F-7/pdf162,filings-analyst,
 on,2024,FY,CF,cff,-55.4,m,CHF,reported,on-AR-FY2024,p.F-7/pdf162,filings-analyst,
-on,2024,FY,CF,net_change_in_cash_before_fx,390.4,m,CHF,reported,on-AR-FY2024,p.F-7/pdf162,filings-analyst,printed 'Change in net cash and cash equivalents' (before FX); renamed per D-020
+on,2024,FY,CF,net_change_in_cash_before_fx,390.4,m,CHF,reported,on-AR-FY2024,p.F-7/pdf162,filings-analyst,printed 'Change in net cash and cash equivalents' (before FX); renamed per D-022
 on,2024,FY,CF,fx_effect_on_cash,39.4,m,CHF,reported,on-AR-FY2024,p.F-7/pdf162,filings-analyst,
 on,2024,FY,CF,cash_end,924.3,m,CHF,reported,on-AR-FY2024,p.F-7/pdf162,filings-analyst,
 on,2024,FY,CF,dividends_paid,0,m,CHF,reported,on-AR-FY2024,pdf61,filings-analyst,'never declared or paid any cash dividends'; no dividend intended
 on,2024,FY,CF,cash_begin,494.6,m,CHF,reported,on-AR-FY2024,p.F-7/pdf162,filings-analyst,net cash and cash equivalents at 1 Jan
-on,2024,FY,CF,net_change_in_cash,429.7,m,CHF,reported,on-AR-FY2024,p.F-7/pdf162,filings-analyst,derived per D-020: cash_end 924.3 - cash_begin 494.6 (both printed on this page) = CFO+CFI+CFF+FX; On prints change before FX
+on,2024,FY,CF,net_change_in_cash,429.7,m,CHF,reported,on-AR-FY2024,p.F-7/pdf162,filings-analyst,derived per D-022: cash_end 924.3 - cash_begin 494.6 (both printed on this page) = CFO+CFI+CFF+FX; On prints change before FX
 on,2024,FY,CF,capex_total,-65.0,m,CHF,reported,on-AR-FY2024,p.F-7/pdf162,filings-analyst,derived per D-018: capex_ppe -60.5 + capex_intangibles -4.5
 on,2024,FY,SEG,revenue_wholesale,1375.5,m,CHF,reported,on-AR-FY2024,p.F-12/pdf167,filings-analyst,
 on,2024,FY,SEG,revenue_dtc,942.8,m,CHF,reported,on-AR-FY2024,p.F-12/pdf167,filings-analyst,
@@ -721,7 +721,7 @@ on,2025,9M,CF,net_change_in_cash_before_fx,138.1,m,CHF,reported,on-Q3-2026,Ex99.
 on,2025,9M,CF,cash_begin,924.3,m,CHF,reported,on-Q3-2026,Ex99.1 release: consolidated interim statements of cash flows,filings-analyst,net cash and cash equivalents at 1 Jan. comparative column of the 2026 document
 on,2025,9M,CF,fx_effect_on_cash,-100.5,m,CHF,reported,on-Q3-2026,Ex99.1 release: consolidated interim statements of cash flows,filings-analyst,net impact of foreign exchange rate differences. comparative column of the 2026 document
 on,2025,9M,CF,cash_end,961.8,m,CHF,reported,on-Q3-2026,Ex99.1 release: consolidated interim statements of cash flows,filings-analyst,net cash and cash equivalents at period end. comparative column of the 2026 document
-on,2025,9M,CF,net_change_in_cash,37.5,m,CHF,reported,on-Q3-2026,Ex99.1 release: consolidated interim statements of cash flows,filings-analyst,derived per D-020: cash_end 961.8 - cash_begin 924.3 (both printed on this page) = CFO+CFI+CFF+FX; On prints change before FX
+on,2025,9M,CF,net_change_in_cash,37.5,m,CHF,reported,on-Q3-2026,Ex99.1 release: consolidated interim statements of cash flows,filings-analyst,derived per D-022: cash_end 961.8 - cash_begin 924.3 (both printed on this page) = CFO+CFI+CFF+FX; On prints change before FX
 on,2025,9M,CF,capex_total,-50.0,m,CHF,reported,on-Q3-2026,Ex99.1 release: consolidated interim statements of cash flows,filings-analyst,derived per D-018: capex_ppe -46.2 + capex_intangibles -3.8
 on,2025,9M,SEG,revenue_wholesale,1370.3,m,CHF,reported,on-Q3-2026,Ex99.1 release: net sales on a constant currency basis tables,filings-analyst,
 on,2025,9M,SEG,revenue_dtc,899.9,m,CHF,reported,on-Q3-2026,Ex99.1 release: net sales on a constant currency basis tables,filings-analyst,
@@ -814,12 +814,12 @@ on,2025,FY,CF,proceeds_share_issue,4.3,m,CHF,reported,on-AR-FY2025,p.F-7/pdf163,
 on,2025,FY,CF,proceeds_treasury_share_sales,8.6,m,CHF,reported,on-AR-FY2025,p.F-7/pdf163,filings-analyst,
 on,2025,FY,CF,interest_paid,-21.5,m,CHF,reported,on-AR-FY2025,p.F-7/pdf163,filings-analyst,
 on,2025,FY,CF,cff,-78.5,m,CHF,reported,on-AR-FY2025,p.F-7/pdf163,filings-analyst,
-on,2025,FY,CF,net_change_in_cash_before_fx,202.2,m,CHF,reported,on-AR-FY2025,p.F-7/pdf163,filings-analyst,printed 'Change in net cash and cash equivalents' (before FX); renamed per D-020
+on,2025,FY,CF,net_change_in_cash_before_fx,202.2,m,CHF,reported,on-AR-FY2025,p.F-7/pdf163,filings-analyst,printed 'Change in net cash and cash equivalents' (before FX); renamed per D-022
 on,2025,FY,CF,fx_effect_on_cash,-106.7,m,CHF,reported,on-AR-FY2025,p.F-7/pdf163,filings-analyst,
 on,2025,FY,CF,cash_end,1019.9,m,CHF,reported,on-AR-FY2025,p.F-7/pdf163,filings-analyst,
 on,2025,FY,CF,dividends_paid,0,m,CHF,reported,on-AR-FY2025,pdf61,filings-analyst,'never declared or paid any cash dividends'; no dividend intended
 on,2025,FY,CF,cash_begin,924.3,m,CHF,reported,on-AR-FY2025,p.F-7/pdf163,filings-analyst,net cash and cash equivalents at 1 Jan
-on,2025,FY,CF,net_change_in_cash,95.6,m,CHF,reported,on-AR-FY2025,p.F-7/pdf163,filings-analyst,derived per D-020: cash_end 1019.9 - cash_begin 924.3 (both printed on this page) = CFO+CFI+CFF+FX; On prints change before FX
+on,2025,FY,CF,net_change_in_cash,95.6,m,CHF,reported,on-AR-FY2025,p.F-7/pdf163,filings-analyst,derived per D-022: cash_end 1019.9 - cash_begin 924.3 (both printed on this page) = CFO+CFI+CFF+FX; On prints change before FX
 on,2025,FY,CF,capex_total,-78.6,m,CHF,reported,on-AR-FY2025,p.F-7/pdf163,filings-analyst,derived per D-018: capex_ppe -72.9 + capex_intangibles -5.7
 on,2025,FY,SEG,revenue_wholesale,1753.4,m,CHF,reported,on-AR-FY2025,p.F-12/pdf168,filings-analyst,
 on,2025,FY,SEG,revenue_dtc,1260.5,m,CHF,reported,on-AR-FY2025,p.F-12/pdf168,filings-analyst,
@@ -939,7 +939,7 @@ on,2025,H1,CF,net_change_in_cash_before_fx,22.6,m,CHF,reported,on-H1-2026,p.F-5,
 on,2025,H1,CF,cash_begin,924.3,m,CHF,reported,on-H1-2026,p.F-5,filings-analyst,net cash and cash equivalents at 1 Jan. comparative column of the 2026 document
 on,2025,H1,CF,fx_effect_on_cash,-100.3,m,CHF,reported,on-H1-2026,p.F-5,filings-analyst,net impact of foreign exchange rate differences. comparative column of the 2026 document
 on,2025,H1,CF,cash_end,846.6,m,CHF,reported,on-H1-2026,p.F-5,filings-analyst,net cash and cash equivalents at period end. comparative column of the 2026 document
-on,2025,H1,CF,net_change_in_cash,-77.7,m,CHF,reported,on-H1-2026,p.F-5,filings-analyst,derived per D-020: cash_end 846.6 - cash_begin 924.3 (both printed on this page) = CFO+CFI+CFF+FX; On prints change before FX
+on,2025,H1,CF,net_change_in_cash,-77.7,m,CHF,reported,on-H1-2026,p.F-5,filings-analyst,derived per D-022: cash_end 846.6 - cash_begin 924.3 (both printed on this page) = CFO+CFI+CFF+FX; On prints change before FX
 on,2025,H1,CF,capex_total,-29.5,m,CHF,reported,on-H1-2026,p.F-5,filings-analyst,derived per D-018: capex_ppe -27.3 + capex_intangibles -2.2
 on,2025,H1,SEG,revenue_wholesale,890.6,m,CHF,reported,on-H1-2026,p.F-10,filings-analyst,
 on,2025,H1,SEG,revenue_dtc,585.2,m,CHF,reported,on-H1-2026,p.F-10,filings-analyst,
@@ -1061,7 +1061,7 @@ on,2026,9M,CF,net_change_in_cash_before_fx,253.2,m,CHF,reported,on-Q3-2026,Ex99.
 on,2026,9M,CF,cash_begin,1019.9,m,CHF,reported,on-Q3-2026,Ex99.1 release: consolidated interim statements of cash flows,filings-analyst,net cash and cash equivalents at 1 Jan.
 on,2026,9M,CF,fx_effect_on_cash,65.7,m,CHF,reported,on-Q3-2026,Ex99.1 release: consolidated interim statements of cash flows,filings-analyst,net impact of foreign exchange rate differences.
 on,2026,9M,CF,cash_end,1339.0,m,CHF,reported,on-Q3-2026,Ex99.1 release: consolidated interim statements of cash flows,filings-analyst,net cash and cash equivalents at period end.
-on,2026,9M,CF,net_change_in_cash,319.1,m,CHF,reported,on-Q3-2026,Ex99.1 release: consolidated interim statements of cash flows,filings-analyst,derived per D-020: cash_end 1339.0 - cash_begin 1019.9 (both printed on this page) = CFO+CFI+CFF+FX; On prints change before FX
+on,2026,9M,CF,net_change_in_cash,319.1,m,CHF,reported,on-Q3-2026,Ex99.1 release: consolidated interim statements of cash flows,filings-analyst,derived per D-022: cash_end 1339.0 - cash_begin 1019.9 (both printed on this page) = CFO+CFI+CFF+FX; On prints change before FX
 on,2026,9M,CF,capex_total,-84.6,m,CHF,reported,on-Q3-2026,Ex99.1 release: consolidated interim statements of cash flows,filings-analyst,derived per D-018: capex_ppe -68.5 + capex_intangibles -16.1
 on,2026,9M,SEG,revenue_wholesale,1509.9,m,CHF,reported,on-Q3-2026,Ex99.1 release: net sales on a constant currency basis tables,filings-analyst,
 on,2026,9M,SEG,revenue_dtc,1103.8,m,CHF,reported,on-Q3-2026,Ex99.1 release: net sales on a constant currency basis tables,filings-analyst,
@@ -1139,7 +1139,7 @@ on,2026,H1,CF,net_change_in_cash_before_fx,164.6,m,CHF,reported,on-H1-2026,p.F-5
 on,2026,H1,CF,cash_begin,1019.9,m,CHF,reported,on-H1-2026,p.F-5,filings-analyst,net cash and cash equivalents at 1 Jan.
 on,2026,H1,CF,fx_effect_on_cash,21.1,m,CHF,reported,on-H1-2026,p.F-5,filings-analyst,net impact of foreign exchange rate differences.
 on,2026,H1,CF,cash_end,1205.6,m,CHF,reported,on-H1-2026,p.F-5,filings-analyst,net cash and cash equivalents at period end.
-on,2026,H1,CF,net_change_in_cash,185.7,m,CHF,reported,on-H1-2026,p.F-5,filings-analyst,derived per D-020: cash_end 1205.6 - cash_begin 1019.9 (both printed on this page) = CFO+CFI+CFF+FX; On prints change before FX
+on,2026,H1,CF,net_change_in_cash,185.7,m,CHF,reported,on-H1-2026,p.F-5,filings-analyst,derived per D-022: cash_end 1205.6 - cash_begin 1019.9 (both printed on this page) = CFO+CFI+CFF+FX; On prints change before FX
 on,2026,H1,CF,capex_total,-47.2,m,CHF,reported,on-H1-2026,p.F-5,filings-analyst,derived per D-018: capex_ppe -41.9 + capex_intangibles -5.3
 on,2026,H1,SEG,revenue_wholesale,971.5,m,CHF,reported,on-H1-2026,p.F-10,filings-analyst,
 on,2026,H1,SEG,revenue_dtc,710.7,m,CHF,reported,on-H1-2026,p.F-10,filings-analyst,
