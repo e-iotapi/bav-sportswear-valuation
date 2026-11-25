@@ -504,9 +504,9 @@ def build_prices():
     PR.update(first=6, last=4 + n, n=n)
     f, l = PR['first'], PR['last']
     rng = lambda c: f'Prices!${c}${f}:${c}${l}'
-    PR['beta'] = {'adidas': (f'SLOPE({rng("H")},{rng("K")})', f'RSQ({rng("H")},{rng("K")})', 'DAX'),
-                  'puma': (f'SLOPE({rng("I")},{rng("K")})', f'RSQ({rng("I")},{rng("K")})', 'DAX'),
-                  'on': (f'SLOPE({rng("J")},{rng("L")})', f'RSQ({rng("J")},{rng("L")})', 'S&P 500')}
+    PR['beta'] = {'adidas': (f'SLOPE({rng("H")},{rng("K")})', f'CORREL({rng("H")},{rng("K")})^2', 'DAX'),
+                  'puma': (f'SLOPE({rng("I")},{rng("K")})', f'CORREL({rng("I")},{rng("K")})^2', 'DAX'),
+                  'on': (f'SLOPE({rng("J")},{rng("L")})', f'CORREL({rng("J")},{rng("L")})^2', 'S&P 500')}
     PR['beta_alt'] = {'on': f'SLOPE({rng("J")},{rng("M")})'}
     PR['rng'] = rng
     r = 6 + n
@@ -1212,7 +1212,7 @@ def build_reverse():
             put(ws, f'M{rw}', f'=(F{rw}/DCF!$C${d["rev"]})^(1/5)-1', PCT)
         gl = g0 + n - 1
         r = g0 + n + 1
-        idx = L('    grid position (MATCH of market EV in EV column)', f'=MATCH({evm},L{g0}:L{gl},1)', '0')
+        idx = L('    grid position (MATCH of market EV in EV column)', f'=IFERROR(MATCH({evm},L{g0}:L{gl},1),"outside grid")', '0')
         ish = L('(2) Implied uniform growth shift (pp)', f'=IFERROR(INDEX(A{g0}:A{gl},{idx})+({evm}-INDEX(L{g0}:L{gl},{idx}))/(INDEX(L{g0}:L{gl},{idx}+1)-INDEX(L{g0}:L{gl},{idx}))*{a_all("step_rev")},"outside grid")', '0.00%')
         icg = L('    -> implied revenue CAGR 2025-30', f'=IFERROR(INDEX(M{g0}:M{gl},{idx})+({evm}-INDEX(L{g0}:L{gl},{idx}))/(INDEX(L{g0}:L{gl},{idx}+1)-INDEX(L{g0}:L{gl},{idx}))*(INDEX(M{g0}:M{gl},{idx}+1)-INDEX(M{g0}:M{gl},{idx})),"outside grid")', '0.0%')
         bcg = L('    base-case revenue CAGR 2025-30', f'=(DCF!H{d["rev"]}/DCF!C{d["rev"]})^(1/5)-1', '0.0%')
@@ -1401,5 +1401,8 @@ if __name__ == '__main__':
     if not ok: sys.exit('Checks failed - run counts as failed')
     print('all', len(CHK) - 1, 'checks TRUE')
     notes_and_charts.run(wb, vals, globals())
+    import style_workbook  # noqa: E402  presentation only (D-054)
+    style_workbook.polish(wb, vals)
     wb.save(XLSX)
+    print('cached values embedded:', style_workbook.embed_values(XLSX, vals))
     print('done')

@@ -287,3 +287,14 @@ Never delete an entry. To change a decision, add a new entry that says which one
 - Evidence only from findings/market_ir/industry.md, narrative_*.md, SYNTHESIS §1.2–1.4, facts.csv and model Ratios sheet; within the existing 11 references (HOKA/Deckers numbers left out, since Deckers isn't a reference). Environmental cost stays "not quantified" (NOT FOUND in filings).
 - SPACE scale stated as 1–5 magnitude (industry.md convention). ES and IS equal across firms (industry-level, consistent with D-050).
 - Later tables renumbered 5–8 and in-text references updated. Affects: deliverables/report/build_report.py, the report docx.
+
+## D-054 — 2026-11-26 — orchestrator — Excel model presentation pass
+- User: workbook "completely unreadable for a human", make it neat, clean, beautiful.
+- New model/style_workbook.py, called at the end of build_model.py (cosmetic only):
+  - polish(wb, vals): Calibri 10, template palette (ink headers, paper section rows with orange rule, amber-tint blue inputs; D-051), hairline row borders, gridlines off, widths sized to displayed text (formula results included) with wrap, header heights fit wrapped labels, year rows in DCF blocks styled as sub-headers, Summary key rows (price, final value, upside, signal) highlighted, freeze panes on every sheet, landscape fit-to-width printing, tab colours by group, fullCalcOnLoad.
+  - New front sheet "Contents": hyperlinked sheet index grouped Results / Inputs / Analysis / Valuation / Control, plus a legend.
+  - embed_values(path, vals): writes the recalculated results into the formula cells, so previews and viewers that don't recalculate show numbers instead of blanks.
+- Formula changes (ONLYOFFICE compatibility, verified by rendering every sheet through ONLYOFFICE x2t):
+  - CostOfCapital R-squared: RSQ(y,x) → CORREL(y,x)^2 (mathematically identical; ONLYOFFICE returned #VALUE! for RSQ).
+  - ReverseDCF grid position: MATCH wrapped in IFERROR(…,"outside grid"). Only On's cell changes (#N/A → label); dependents already used IFERROR.
+- Verified: all 14,146 recalculated values identical to before except that one label; 155/155 checks TRUE; no error cells left in any rendered sheet.
