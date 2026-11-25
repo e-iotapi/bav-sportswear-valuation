@@ -25,3 +25,7 @@ Never delete an entry. To change a decision, add a new entry that says which one
   - **Decision:** the report follows the section scope of the sample reports (see `references/sample_reports.md`), within a 20-page cap.
   - **Why:** the samples show what this professor's past groups covered. Our edge is deeper analysis of the fine print in the notes.
   - **Affects:** market-ir (adds PESTLE, SWOT, SPACE, BCG and Porter scores), model (adds scenarios and reverse DCF), filings (adds the accounting summary table), synthesis.
+- **D-006** | 2026-11-25 | orchestrator
+  - **Decision:** On's EDGAR filings are stored as `.htm`. On's IR-site annual-report PDFs (on-AR-FY2021…FY2025) are the page-cited reading copy, with the 20-F .htm as the SEC-filed cross-check. Only R1–R26 were downloaded; extras X1–X8 wait until needed.
+  - **Why:** EDGAR serves iXBRL HTML, which has no printed page numbers. The PDF bundles the 20-F and gives citable pages.
+  - **Affects:** filings (citation pages for On), verifier.

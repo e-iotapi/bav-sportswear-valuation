@@ -1,4 +1,6 @@
-# Phase 1 download list: primary filings (LIST ONLY, nothing downloaded)
+# Phase 1 download list: primary filings
+
+- **Status 2026-11-25:** the user approved R1–R26 and all 26 were downloaded with curl by the orchestrator. Every PDF opens in pdfinfo, and sha256 checksums are in data/SOURCES.md. on-AR-FY2021 and on-AR-FY2024 hit a TLS drop and were re-fetched in full with resume. Extras X1–X8 were not downloaded.
 
 - Prepared 2026-11-25 by filings-analyst. **Downloads approved: no.**
 - Every URL was located on the company IR page or SEC EDGAR, then HEAD-checked on 2026-11-25. All returned HTTP 200, and the sizes below are the `content-length` values from those checks.
