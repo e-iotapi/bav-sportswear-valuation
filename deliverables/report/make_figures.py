@@ -32,7 +32,7 @@ plt.rcParams.update({
     'font.family': 'serif', 'font.serif': ['Liberation Serif', 'Times New Roman', 'DejaVu Serif'],
     'font.size': 9, 'axes.titlesize': 10, 'axes.labelsize': 9, 'legend.fontsize': 8,
     'axes.spines.top': False, 'axes.spines.right': False, 'axes.grid': True,
-    'grid.color': GREY, 'grid.linestyle': (0, (1, 3)), 'grid.linewidth': 0.9, 'savefig.dpi': 220,
+    'grid.color': LINE, 'grid.linestyle': (0, (0.1, 3)), 'grid.linewidth': 1.6, 'lines.dash_capstyle': 'round', 'axes.axisbelow': True, 'savefig.dpi': 220,
     'axes.edgecolor': MUTED, 'xtick.color': MUTED, 'ytick.color': MUTED, 'text.color': INK, 'axes.labelcolor': INK,
 })
 
@@ -182,15 +182,15 @@ save(fig, 'fig09_sensitivity.png')
 # 10. Peer multiples
 fig, axs = plt.subplots(1, 2, figsize=(6.3, 2.6))
 peers = [V[('RELATIVE', f'A{r}')] for r in range(5, 11)]
-for ax, col, title in zip(axs, ('L', 'M'), ('EV/EBITDA (x)', 'P/E (x)')):
+for ax, col, scol, title in zip(axs, ('L', 'M'), ('K', 'L'), ('EV/EBITDA (x)', 'P/E (x)')):  # subject rows sit one column left
     names = peers + ['adidas*', 'On*']
-    ys = [v('RELATIVE', f'{col}{r}') for r in range(5, 11)] + [v('RELATIVE', f'{col}16'), v('RELATIVE', f'{col}18')]
+    ys = [v('RELATIVE', f'{col}{r}') for r in range(5, 11)] + [v('RELATIVE', f'{scol}16'), v('RELATIVE', f'{scol}18')]
     colors = [GREY] * 6 + [COL['adidas'], COL['On']]
     ax.barh(names, ys, color=colors)
     med = v('RELATIVE', f'{col}11')
     ax.axvline(med, color=INK, ls=(0, (1, 2)), lw=1.4)
     ax.text(med, -0.9, f' median {med:.1f}', fontsize=7)
-    ax.set_title(title)
+    ax.set_title(title, pad=14)
     ax.invert_yaxis()
     ax.tick_params(axis='y', labelsize=7)
 save(fig, 'fig10_peers.png')

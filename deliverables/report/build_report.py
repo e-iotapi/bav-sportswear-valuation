@@ -371,7 +371,7 @@ para("Return on invested capital gives a cleaner test of value creation, because
      "states the rule simply: value is created when the return on investment beats the cost of capital. Figure 5 "
      "shows that adidas (16.0%) and On (30.7%) cleared their cost of capital in FY2025, while PUMA (−2.9%) destroyed "
      "value.")
-figure('fig04_roic_wacc.png', 'Return on invested capital against each company\'s WACC (dashed lines).')
+figure('fig04_roic_wacc.png', 'Return on invested capital against each company\'s WACC (dotted lines).')
 
 h2('4.3 Liquidity, activity and leverage')
 para("Working capital is where the incumbents struggle (Figure 6). adidas held 177 days of inventory at the end of "
@@ -480,7 +480,7 @@ para("We cross-check the DCF against six listed peers: Nike, ASICS, Deckers, Lul
      "firm values and price multiples for equity, leases are excluded from both sides, and the median limits the pull "
      "of outliers. Forward consensus for the peers is not freely available, so peer multiples are trailing while our "
      "subjects use 2026 estimates. That mismatch, and mixed US GAAP and IFRS bases, weaken the test.")
-figure('fig10_peers.png', 'Peer EV/EBITDA and P/E multiples against adidas and On on 2026 estimates (the dashed line marks the peer median).')
+figure('fig10_peers.png', 'Peer EV/EBITDA and P/E multiples against adidas and On on 2026 estimates (the dotted line marks the peer median).')
 para("The peer median is 9.2 times EV/EBITDA and 14.5 times earnings. adidas trades above both at 10.9 and 19.3 times, "
      "and On at 13.3 and 21.6 times, so the relative values fall below the market prices: EUR 133.53 for adidas and "
      "USD 22.24 for On. On's PEG ratio of 0.41 suggests its premium is earned by growth, although the course warns that "
@@ -491,7 +491,7 @@ para("The peer median is 9.2 times EV/EBITDA and 14.5 times earnings. adidas tra
 
 # ------------------------------------------------------------------ 8 recommendation
 h1('8. Recommendation and Risks')
-para("Figure 11 brings the methods together. Each bar shows the value range from one approach, and the final value "
+para("Figure 12 brings the methods together. Each bar shows the value range from one approach, and the final value "
      "weights the scenario DCF at 70% and the relative value at 30%.")
 figure('fig11_football.png', 'Value per share by method against the share price and the final value.', width=6.4)
 para("On is a Buy, with a final value of USD 38.86 against a price of USD 31.48. It is the only firm whose returns "
