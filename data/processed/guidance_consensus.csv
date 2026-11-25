@@ -1,0 +1,13 @@
+company,item,value,unit,source
+adidas,cons_revenue_2026,27003.0,EUR m,"adidas-IR-consensus-Q3-2026 p.1 (median, 20 Oct 2026)"
+adidas,cons_ebit_2026,2393.0,EUR m,adidas-IR-consensus-Q3-2026 p.1 (pre-Q3)
+adidas,guid_ebit_2026,2500.0,EUR m,"adidas-IR-Q3-2026-release, Full-year outlook (c.EUR2.5bn, incl. ~200 tariff refund)"
+puma,cons_revenue_2026,6910.9,EUR m,"puma-IR-consensus-Q3-2026 p.1 (Vara mean, 15 Oct 2026)"
+puma,cons_revenue_2027,7274.1,EUR m,puma-IR-consensus-Q3-2026 p.1
+puma,cons_ebit_2027,188.1,EUR m,puma-IR-consensus-Q3-2026 p.1 (reported EBIT)
+puma,guid_ebit_2026_mid,-105.0,EUR m,"puma-IR-Q3-2026-release, FY2026 outlook (EBIT loss 80-130m, midpoint)"
+on,guid_revenue_2026_low,3470.0,CHF m,"on-IR-Q3-2026-release, Outlook (implied reported sales 3.47-3.56bn)"
+on,guid_revenue_2026_high,3560.0,CHF m,"on-IR-Q3-2026-release, Outlook"
+on,guid_adj_ebitda_margin_2026,18.75,%,"on-IR-FY2025-release, Outlook (18.5-19% midpoint, 3 Mar 2026)"
+on,tariff_refund_9M26,52.6,CHF m,on-IR-Q3-2026-release (recognised in Q3-26)
+adidas,tariff_refund_Q3_26,200.0,EUR m,adidas-Q3-2026 p.5-6 (gross profit ~200 + ~10 interest)

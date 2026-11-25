@@ -1,0 +1,6 @@
+item,value,unit,description,source_id
+rf_EUR,3.33,%,"Bund 10y Svensson par yield, Bundesbank BBSIS daily, 2026-11-24",industry-MKT-rf-Bund10Y-bundesbank-2026-11-24
+rf_USD,4.904,%,"US Treasury 10y (CBOE ^TNX close), 2026-11-24",industry-MKT-rf-UST10Y-TNX-yahoo-2026-11-24
+rf_CHF,0.54,%,"Swiss Confederation 10y; Trading Economics news stream reports ""near 0.54%"" on 2026-11-23 (24 Nov print not found; web-viewed, no local copy)",industry-WEB-rf-CHF10Y-tradingeconomics-2026-11-23
+erp_mature,4.23,%,"Damodaran mature-market implied ERP, dataset updated 5 Jan 2026 (Aaa countries incl. Germany/Switzerland CRP 0%); web-viewed",industry-WEB-damodaran-ctryprem-2026-01
+erp_US,4.46,%,"Damodaran total ERP for US (4.23 mature + 0.23 CRP), Jan 2026; web-viewed",industry-WEB-damodaran-ctryprem-2026-01
