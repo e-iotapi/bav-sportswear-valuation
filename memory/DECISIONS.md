@@ -104,3 +104,7 @@ Never delete an entry. To change a decision, add a new entry that says which one
     - Values are pulled from PDF text by label, or typed and machine-checked against the cited page (script: `findings/filings/puma_extract/`). 83 sum checks pass (BS totals, GP, EBT, cash bridge, segment/channel/product totals).
   - **Why:** consistency with D-003/D-009 conventions, a reproducible audit trail, and avoiding mixing incompatible segment definitions.
   - **Affects:** model (2024 base year = restated continuing ops; segment history breaks in 2024 and 2025; non-IFRS pairing), verifier.
+- **D-017** | 2026-11-25 | orchestrator
+  - **Decision:** Phase 3 online downloads (broker/IR material, sentiment evidence) go to `data/incoming/<company>/` (gitignored), with staging source registers in `data/incoming/sources_*.md`. The orchestrator reviews them, then moves them to `data/raw/` and merges them into `data/SOURCES.md`.
+  - **Why:** the verifier checks that every file in `data/raw/` is registered, while the collector downloads at the same time. The user approved the downloads (public, free material only; no paywall bypass).
+  - **Affects:** collector, verifier, SOURCES.

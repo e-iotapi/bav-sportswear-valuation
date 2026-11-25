@@ -16,3 +16,6 @@ __pycache__/
 # Other groups' sample reports (names/IDs; plagiarism risk) - structure notes live in references/sample_reports.md
 references/*.pdf
 references/*.docx
+
+# Phase 3 Codex downloads, reviewed by the orchestrator before moving to data/raw
+data/incoming/**
