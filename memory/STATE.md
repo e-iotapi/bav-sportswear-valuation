@@ -8,7 +8,7 @@ The project is on phase **2 — Extraction (done)**; next is **3 — Verify fact
 
 | Agent | Model | Status | Last output | Next step |
 |---|---|---|---|---|
-| orchestrator | main session | phase 3 first pass done (2026-11-25) | verifier: 47 checks, 36 PASS, 11 FAIL, 0 wrong values (560-row sample); adidas FY21–H1-26 = V. 43 collector files moved data/incoming → data/raw; SOURCES +27 rows, 16 web rows given local copies and sha256 (eases blocker 8) | Send blockers 1–7 to filings-analysts (puma, on, adidas), 8 to market-ir and 9 to sentiment; then re-run the verifier, then Phase 4 |
+| orchestrator | main session | phase 3 fix round running (2026-11-26) | D-018 (canonical metric names) and D-019 (net debt) logged; fix cards in agent_instructions/phase3/fix_*.md; MKT closes for 24 Nov confirmed and archived from the Yahoo chart data (3 SOURCES rows, eases blocker 8); Phase 4 card written (agent_instructions/phase4/model_builder.md) | Fixers: adidas = subagent, puma/on = claude CLI, sentiment = Codex Terra. Then re-merge facts.csv → verifier re-run (CLI) in parallel with model-builder → Phase 5 audit → Phase 6 SYNTHESIS |
 | filings-analyst | opus (adidas subagent; puma/on via claude CLI) | phase 2 done for all 3 companies (2026-11-25); see the lines below | findings/filings/download_list.md (26 required docs: 10 ARs, 5 On 20-Fs, 5 On AR PDFs, 6 interims; 8 optional extras; 0 NOT FOUND) | Respond to verifier findings |
 | market-ir-analyst | Codex gpt-6-sol | phase 2 done (2026-11-25); reviewed by orchestrator | findings/market_ir/ (guidance ×3, narrative ×3, consensus, industry incl. Porter/PESTLE/SWOT/SPACE/BCG); facts_mkt.csv (10 rows, staged); data/processed/ market snapshot, dividends, share counts; 36 sources merged into SOURCES; D-010–D-012 | Thin notes, so the verifier should spot-check. Exact valuation-date share counts are needed for the caps |
 | sentiment-analyst | Codex gpt-6.1-terra | phase 2 done (2026-11-25); reviewed by orchestrator | findings/sentiment/{adidas,puma,on}.md (5 evidence categories each, sampling labelled) | Group picks evidence; register any figure used in the report |
@@ -87,6 +87,8 @@ Format: `[agent] question — blocking? (y/n)`
   - No capital markets day decks for adidas or PUMA (On's 2026 Investor Day deck was saved).
   - Blocking? n for phase 3, y if the valuation uses broker targets.
 - [orchestrator] The online collector says the auto-mode classifier denied one Bash batch, which it did not retry. For the user's awareness — blocking? n
+
+- [orchestrator] stockanalysis.com shows a Cloudflare bot check (not bypassed). The prices are instead confirmed via the Yahoo chart data. The PUMA 147.21m share count and the YCharts On cap are still web-only; the model-builder must compute caps from exact filing share counts (D-011) — blocking? n
 
 ## Blockers
 

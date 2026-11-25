@@ -108,3 +108,23 @@ Never delete an entry. To change a decision, add a new entry that says which one
   - **Decision:** Phase 3 online downloads (broker/IR material, sentiment evidence) go to `data/incoming/<company>/` (gitignored), with staging source registers in `data/incoming/sources_*.md`. The orchestrator reviews them, then moves them to `data/raw/` and merges them into `data/SOURCES.md`.
   - **Why:** the verifier checks that every file in `data/raw/` is registered, while the collector downloads at the same time. The user approved the downloads (public, free material only; no paywall bypass).
   - **Affects:** collector, verifier, SOURCES.
+- **D-018** | 2026-11-26 | orchestrator
+  - **Decision:** these are the canonical metric names across companies (fixes verifier FAIL 4b). Each filings-analyst renames the rows in its own staging file:
+    - `cash_and_equivalents`
+    - `depreciation_amortization`; keep `impairment` as a separate row where it is disclosed separately
+    - `fx_effect_on_cash`, `net_change_in_cash`
+    - `current_borrowings`, `noncurrent_borrowings`
+    - `lease_liabilities_current`, `lease_liabilities_noncurrent`
+    - `total_equity_and_liabilities`
+    - `capex_ppe`, `capex_intangibles`, `capex_total` (= ppe + intangibles; add a derived row where only the parts are printed)
+    - `shares_weighted_basic`, `shares_weighted_diluted`, `shares_outstanding_period_end`, `treasury_shares`
+  - Non-monetary rows (shares, employees, stores, %) take `currency=n/a`.
+  - **Why:** the model needs one name per concept, and the ledger is the single source.
+  - **Affects:** filings staging files, facts.csv, model.
+- **D-019** | 2026-11-26 | orchestrator
+  - **Decision:** net debt is recorded in the ledger as derived non-IFRS rows for every company and period. There are two rows:
+    - `net_debt_excl_leases` = current_borrowings + noncurrent_borrowings − cash_and_equivalents − short-term financial investments (where disclosed)
+    - `net_debt_incl_leases` = `net_debt_excl_leases` + lease_liabilities_current + lease_liabilities_noncurrent
+  - Negative means net cash. These are `basis=non-IFRS`. `page` = the balance-sheet page, and `note` = "derived per D-019: components …". Where a company prints its own net debt / net cash figure, also keep that as a reported non-IFRS row.
+  - **Why:** verifier FAIL 2. PUMA's annual reports and On's filings print no consistent net-debt figure; the DCF bridge and WACC weights need one.
+  - **Affects:** filings, model (EV → equity bridge).
