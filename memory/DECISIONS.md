@@ -271,3 +271,8 @@ Never delete an entry. To change a decision, add a new entry that says which one
   - **Decision:** the report presents Porter's five forces as ONE industry-level score per force (branded athletic footwear and apparel): rivalry 5, buyer power 3, supplier power 3, threat of entry 3, substitutes 3. Each score is the modal value of the per-company scores in findings/market_ir/industry.md (left unedited; another agent's lane). Company differences (PUMA's wholesale exposure, On's sourcing concentration) are discussed as differing exposure, not as separate force scores. SPACE stays per company.
   - **Why:** the user pointed out that five forces is an industry framework, not a firm one.
   - **Affects:** report section 2.1 and figure 2 (fig12_porter_space.png).
+
+- **D-051** | 2026-11-26 | orchestrator (user instruction)
+  - **Decision:** the presentation uses the "Valuing the race" slide template (orange halftone hero slides, Doto dot type only on the big hero words, Inter Tight elsewhere, white content slides). Charts use fixed company colours: adidas ink #16120F, PUMA orange #EE4B1F, On amber #FFA62A; peers grey; dotted gridlines and dotted reference lines (WACC, median, share price).
+  - **Why:** the user asked for a template in the style of a sportswear investor-day deck, with professional white content slides and charts that match.
+  - **Affects:** all slides; charts must be generated with deliverables/slides/slide_charts.py so the style stays consistent. The report's figures (make_figures.py) keep their own print style.
