@@ -263,3 +263,7 @@ Never delete an entry. To change a decision, add a new entry that says which one
   - **Decision:** the report uses ONLY the concepts and formulas in the course slides (../Slides, digested by Codex into references/syllabus_report.md). Model methods that go beyond the slides are either expressed in syllabus terms or disclosed as extensions. python-docx is added to requirements.txt to build the .docx.
   - **Why:** user instruction on 2026-11-26.
   - **Affects:** deliverables/ report.
+- **D-049** | 2026-11-26 | orchestrator (user instruction; refines D-048)
+  - **Decision:** the report includes the DuPont decomposition (3-step and 5-step), although the slides teach only its parts (margin, asset turnover, equity multiplier). Every other method stays within the syllabus as in D-048. The reverse DCF, EVA/CVA and the football-field label stay out, and the Blume beta adjustment is disclosed as an extension.
+  - **Why:** user instruction on 2026-11-26.
+  - **Affects:** report section 4 and figure 3.

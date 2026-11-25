@@ -69,7 +69,7 @@ axs[1].axhline(0, color='grey', lw=0.8)
 axs[0].legend(frameon=False)
 save(fig, 'fig02_margins.png')
 
-# 3. DuPont: ROE trend and FY25 drivers
+# 3. DuPont: ROE trend and FY25 three-step drivers (user-requested, D-049)
 fig, axs = plt.subplots(1, 2, figsize=(6.3, 2.5), gridspec_kw={'width_ratios': [1, 1.15]})
 for co in CO:
     axs[0].plot(YRS[1:], [x * 100 for x in ratio_row(co, 22, 'DEFG')], marker='o', color=COL[co], label=co)
@@ -83,7 +83,7 @@ for i, co in enumerate(CO):
     axs[1].bar(x + (i - 1) * 0.26, vals, 0.26, color=COL[co], label=co)
 axs[1].set_xticks(x, labels)
 axs[1].axhline(0, color='grey', lw=0.8)
-axs[1].set_title('FY25 three-step DuPont drivers')
+axs[1].set_title('FY25 DuPont drivers (3-step)')
 save(fig, 'fig03_dupont.png')
 
 # 4. ROIC against WACC
@@ -191,7 +191,7 @@ for ax, col, title in zip(axs, ('L', 'M'), ('EV/EBITDA (x)', 'P/E (x)')):
     ax.tick_params(axis='y', labelsize=7)
 save(fig, 'fig10_peers.png')
 
-# 11. Football fields
+# 11. Value range by method (Module 6.1: report ranges, not points)
 fig, axs = plt.subplots(3, 1, figsize=(6.6, 5.0))
 methods = ['DCF Gordon (WACC, g ±0.5pp)', 'DCF exit multiple (±20%)', 'Scenarios (downside to upside)',
            'Relative multiples', '2-year trading range']

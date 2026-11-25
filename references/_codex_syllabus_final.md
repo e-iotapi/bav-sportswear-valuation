@@ -1,0 +1,3 @@
+Completed the [syllabus report](/home/eiotapi/Desktop/Acads/BAV/Assignment/references/syllabus_report.md) and [processing status](/home/eiotapi/Desktop/Acads/BAV/Assignment/references/syllabus_STATUS.md).
+
+I checked all **174 PDF pages and 174 PPTX slides** against their file counts, including graphic-based formulas and tables. The only partially unreadable item is an overprinted numeric table on Module 4, page/slide 11; its limitation is recorded in both files.
