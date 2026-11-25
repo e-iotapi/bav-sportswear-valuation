@@ -141,7 +141,10 @@ def run(wb, vals, g):
     for k, (col, scol, t) in enumerate([('K', 'J', 'EV / Sales'), ('L', 'K', 'EV / EBITDA (after leases for the three)'), ('M', 'L', 'P / E')]):
         vals_ = [num(V('Relative', f'{col}{REL[p]}')) for p in names] + [num(V('Relative', f'{scol}{REL[co]}')) for co in CO]
         labs_ = names + [LAB[co] + ' 26E' for co in CO]; cols_ = ['#7f7f7f'] * len(names) + [COL[co] for co in CO]
-        ax[k].bar(range(len(vals_)), [0 if np.isnan(v) else v for v in vals_], color=cols_)
+        shown = [0 if (np.isnan(v) or v > 50) else v for v in vals_]
+        ax[k].bar(range(len(vals_)), shown, color=cols_)
+        for i_, v in enumerate(vals_):
+            if np.isnan(v) or v > 50: ax[k].text(i_, 0, 'n.m.', ha='center', va='bottom', fontsize=8)
         ax[k].set_xticks(range(len(vals_))); ax[k].set_xticklabels(labs_, rotation=45, ha='right', fontsize=8); ax[k].set_title(t); ax[k].grid(alpha=.3, axis='y')
         med = num(V('Relative', f'{col}{REL["median"]}')); ax[k].axhline(med, color='k', ls='--', lw=1, label=f'peer median {med:.1f}x'); ax[k].legend(fontsize=8)
     fig.tight_layout(); fig.savefig(f'{OUT}/08_multiples_vs_peers.png', dpi=160); plt.close(fig)

@@ -72,6 +72,7 @@ ALIAS = {  # D-018 canonical name -> ledger names (new first, old second) so the
     'intangibles': ['other_intangible_assets', 'intangible_assets'],
     'pension': ['pension_obligations', 'pension_provisions', 'employee_benefit_obligations'],
     'netchg': ['net_change_in_cash', 'net_change_cash', 'change_in_cash'],
+    'netchg_pre_fx': ['net_change_in_cash_before_fx', 'net_change_in_cash'],
     'marketing': ['marketing_pos_expenses', 'marketing_expenses'],
     'dtc_rev': ['revenue_dtc', 'sales_dtc'],
     'commit': ['commitments_promotion_advertising', 'commitments_promo_licence_total', 'endorsement_commitments'],
@@ -138,7 +139,7 @@ CFG['puma'] = dict(common_in, **{
     'cc': [('pos', 'cc_growth')],
 })
 CFG['on'] = dict(common_in, **{
-    'tax': [('neg', 'income_tax')], 'nci': [], 'ni_attrib_rep': [('pos', 'net_income')],
+    'tax': [('neg', 'income_tax')], 'nci': [], 'ni_attrib_rep': [('pos', 'net_income')], 'netchg': [('pos', 'netchg_pre_fx')],
     'goodwill': [('pos', 'goodwill')], 'intang': [('pos', 'intangibles')], 'cdebt': [], 'ncdebt': [], 'stfa': [], 'nci_eq': [], 'cash_end': [('pos', 'cash_end')],
     'capex': [('abs', 'capex_ppe'), ('abs', 'capex_intangibles')], 'div': [('abs', 'dividends_paid')], 'bb': [], 'cf_other': [],
     'lease_c': {2021: [('pos', 'lease_liabilities_total')], 2022: [('pos', 'lease_liabilities_total')], 'D': [('pos', 'lease_liabilities_current')]},

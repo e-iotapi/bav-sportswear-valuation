@@ -156,3 +156,45 @@ Never delete an entry. To change a decision, add a new entry that says which one
     - Split-sum tolerance: ±0.25 for sums of rounded table lines; CF subtotal checks ±0.21 (FY2025 CFO+CFI+CFF = 202.4 vs printed 202.2: rounding in the source, p.F-7/pdf163).
   - **Why:** verifier Phase 3 FAILs 2–7; one CF basis across companies; no invented zeros.
   - **Affects:** facts_on.csv, model (CF bridge, EV→equity bridge, share counts), verifier.
+- **D-022** | 2026-11-26 | model-builder
+  - **Decision:** the model reads `data/facts.csv` through an alias map (D-018 canonical name first, old name second), so it builds before and after the Phase 3 re-merge. Basis priority: restated > reported > non-IFRS. Expense and outflow lines use ABS(); only On's tax uses a sign flip (a 2023 benefit). D&A is the CF line (includes impairment for adidas and PUMA). Net debt is derived by formula per D-019. Intermediate-year BS for PUMA FY24 stays unrestated (D-016).
+  - **Why:** the ledger still had mixed names and signs when I started. **Affects:** Inputs, Recast.
+- **D-023** | 2026-11-26 | model-builder
+  - **Decision:** market inputs, all registered in SOURCES (33 hashed files plus 2 web-viewed): 2y weekly Yahoo prices (ADS.DE, PUM.DE, ONON, ^GDAXI, ^GSPC, ^SSMI); ECB FX (annual averages, year-end, 24-Nov spot); Bund 10y 3.33% (Bundesbank); UST 10y 4.84% (^TNX close); Swiss 10y 0.54% (Trading Economics, 23 Nov, web only, cross-check only); ERP 4.23% (Damodaran, Jan 2026 mature market). Peers: Nike, ASICS, Deckers, Lululemon via Yahoo fundamentals-timeseries. Skechers (private) and Anta (HKD price vs CNY financials) excluded. Peer data is a vendor aggregation, not filings.
+  - **Affects:** CostOfCapital, Relative.
+- **D-024** | 2026-11-26 | model-builder
+  - **Decision:** IFRS 16 for all three, leases treated as debt (Module 4). FCFF deducts lease principal as a proxy for new right-of-use assets, so D&A add-back is not inflated; lease liabilities go in the equity bridge. For peer comparability, EBITDA after lease cash cost (EBITDA − lease principal − lease interest) is used with EV excluding leases.
+  - **Affects:** Recast, DCF, Relative.
+- **D-025** | 2026-11-26 | model-builder
+  - **Decision:** sponsorship/endorsement commitments are NOT capitalised in the base case (executory contracts, undiscounted, back-ended). They are shown as memo (adidas 7,897; PUMA 2,731.6; On 112.7) with a switch and PV factor on Assumptions.
+  - **Affects:** Recast memo, DCF bridge, Summary.
+- **D-026** | 2026-11-26 | model-builder
+  - **Decision:** one-offs stripped from EBIT: adidas FY22 one-off costs +350, FY23 +340 and −300 Yeezy contribution, FY24 −200 Yeezy; PUMA FY25 one-time effects +191.6; On FY21 IPO costs +7.2; 2026: adidas tariff refund −200, PUMA 9M one-time effects +35.5 and refund −29.8, On refund −52.6. Yeezy profit in FY22 is not disclosed (no adjustment). Other restructuring is not separable.
+  - **Affects:** Recast, 2026E margin anchors.
+- **D-027** | 2026-11-26 | model-builder
+  - **Decision:** beta = SLOPE of 96 weekly returns (Nov 2024–Nov 2026), adidas and PUMA vs DAX, On vs S&P 500; Blume-adjusted (0.67 raw + 0.33). Raw 1.27/1.57/1.39 (R² 0.39/0.24/0.24). Switch on Assumptions. Module 6 slides.
+  - **Affects:** CostOfCapital.
+- **D-028** | 2026-11-26 | model-builder
+  - **Decision:** ERP 4.23%. rf: Bund for adidas/PUMA; for On the UST, because forecasts are kept at constant spot FX and discounted at USD rates (ADR in USD, beta vs S&P, mostly USD/EUR sales). A CHF rate would give a ~5.5% WACC, which is inconsistent with a 2% g. Spreads over rf: 1.0%, 1.75%, 1.5% (judgement; interest paid / debt cross-check shown). Tax: 25%, 27%, 20%. Weights are current market values at 24-Nov (market cap from exact share counts; On Class B at 1/10) against book debt plus leases at 30-Sep-26.
+  - **Affects:** WACC.
+- **D-029** | 2026-11-26 | model-builder
+  - **Decision:** DCF anchored at 30-Sep-26 (latest balance sheet); Q4-26 stub plus 2027E–2030E; end-period discounting; no roll-forward to 25 Nov (small). TV: value-driver Gordon (NOPAT×(1−g/RONIC)) and exit EV/EBITDA-after-leases at the peer median; blended 50/50. D&A, capex and lease % of sales are FY23–25 averages; NWC % of sales at the FY25 level. Bridge: net debt (D-019), leases, pensions, NCI at book, 30-Sep-26. EVA/CVA use constant WACC; CVA = after-tax FCFF proxy − capital charge (simplified).
+  - **Affects:** DCF, Ratios.
+- **D-030** | 2026-11-26 | model-builder
+  - **Decision:** base drivers: 2026E–27E from guidance/consensus (adidas cons. sales 27,003, EBIT guide 2.5bn less 200 refund; PUMA cons. sales and EBIT; On guidance midpoint and 9M margin ex refund), later years judgement fading toward terminal. Scenarios: growth ∓2.5/+2.0pp and margin ∓2.0pp from 2027E, g ±0.5pp, probabilities 25/50/25. Consensus snapshots pre-date Q3 (see findings/market_ir/consensus.md).
+  - **Affects:** DCF, Scenarios.
+- **D-031** | 2026-11-26 | model-builder
+  - **Decision:** peer multiples are trailing; subjects use 2026E. Implied value uses EV/EBITDA and P/E only (EV/Sales shown for reference: margins differ too much). Where multiples are not meaningful (PUMA 2026E trough), the final value falls back to the DCF. PEG uses a backward 3y net-income CAGR (n.m. if ≤0).
+  - **Affects:** Relative, Summary.
+- **D-032** | 2026-11-26 | model-builder
+  - **Decision:** sensitivity steps 0.5pp (WACC, g), 1pp (margin). Reverse DCF: implied margin is exact (EV linear in margin); implied growth by interpolation over a ±12pp uniform growth-shift grid.
+  - **Affects:** Sensitivity, ReverseDCF.
+- **D-033** | 2026-11-26 | model-builder
+  - **Decision:** final value = 70% scenario-weighted DCF + 30% relative; Buy if upside ≥ +15%, Sell if ≤ −15%, else Hold. Group may change on Assumptions.
+  - **Affects:** Summary.
+- **D-034** | 2026-11-26 | model-builder
+  - **Decision:** no LibreOffice here, so build_model.py recalculates the workbook with the `formulas` package and asserts every Checks row (152) before success. Tolerances are ledger rounding (1.5 / 0.6 / 0.35). On's printed net change in cash excludes FX, so its CF check is split in two. Added requirements: pandas, numpy, matplotlib (data and charts), formulas (recalculation). The xlsx has no cached values until opened in Excel.
+  - **Affects:** build, Checks.
+- **D-035** | 2026-11-26 | model-builder
+  - **Decision:** EUR comparison per D-003: P&L/CF at the ECB annual average, balance sheet at the year-end rate; market values at the 24-Nov spot.
+  - **Affects:** Compare_EUR.

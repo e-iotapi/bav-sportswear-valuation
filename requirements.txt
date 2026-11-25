@@ -1,1 +1,5 @@
 openpyxl
+pandas
+numpy
+matplotlib
+formulas
