@@ -298,3 +298,22 @@ Never delete an entry. To change a decision, add a new entry that says which one
   - CostOfCapital R-squared: RSQ(y,x) → CORREL(y,x)^2 (mathematically identical; ONLYOFFICE returned #VALUE! for RSQ).
   - ReverseDCF grid position: MATCH wrapped in IFERROR(…,"outside grid"). Only On's cell changes (#N/A → label); dependents already used IFERROR.
 - Verified: all 14,146 recalculated values identical to before except that one label; 155/155 checks TRUE; no error cells left in any rendered sheet.
+
+## D-055 — 2026-11-26 — orchestrator — Report deepened with six analyses (19 pages)
+- **Decision:** added to deliverables/report/build_report.py:
+  - 2.5 guidance-vs-outcome table (Table 5).
+  - Section 3: accruals and CFO/NI table (Table 7).
+  - New 4.2: revenue mix by region, channel and product (Table 8).
+  - New 4.4: EVA, with fig13_eva.png (Figure 6).
+  - 6.2: margin and WACC sensitivity table (Table 12), plus the On USD-basis result (USD 28.29, D-037).
+  - New 6.3: reverse DCF table (Table 13).
+- **Sources:**
+  - Every number comes from model/.vals.pkl (Ratios, Recast, Inputs, Sensitivity, ReverseDCF, Summary) or from FY2025 SEG rows in data/facts.csv.
+  - Guidance figures were re-read in the cited documents: adidas AR2023 and AR2025 target tables, adidas Q3-2026 release, PUMA AR2025 (pp. outlook comparison and 2026 outlook), PUMA Q3-2026 release, On Q3-2026 release.
+- **Changes to the earlier 2.5 text:**
+  - Removed the On "beat opening guidance FY2022–25" claim and the adidas FY2022 net-income guidance claim. Their sources are not among the 11 references; On AR2025 has no guidance.
+  - The SWOT bullet on On's guidance record remains, sourced to the market-IR notes.
+- **Derived measures:**
+  - Accruals = (NI − CFO) / average total assets. This is a derived measure, not a model row.
+  - Figure and table numbering is now label-driven (FIGS/TABS lists, asserted at build).
+- **Affects:** report only. The model is unchanged. ONLYOFFICE render gives 19 pages.

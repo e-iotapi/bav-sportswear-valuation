@@ -101,6 +101,16 @@ ax.text(3.05, v('COSTOFCAPITAL', 'C27') * 100 + 0.6, 'dotted lines = WACC', font
 ax.legend(frameon=False, ncol=3, loc='upper left')
 save(fig, 'fig04_roic_wacc.png')
 
+# 4b. Economic value added (native currency), Ratios EVA row
+fig, axs = plt.subplots(1, 3, figsize=(6.3, 2.3))
+for ax, co in zip(axs, CO):
+    ys = ratio_row(co, 53, 'DEFG')
+    ax.bar(YRS[1:], ys, color=[COL[co] if y >= 0 else GREY for y in ys])
+    ax.axhline(0, color=MUTED, lw=0.8)
+    ax.set_title(f"{co} ({'CHF' if co == 'On' else 'EUR'} m)")
+    ax.tick_params(axis='x', labelsize=7)
+save(fig, 'fig13_eva.png')
+
 # 5. Working capital and leverage
 fig, axs = plt.subplots(1, 2, figsize=(6.3, 2.5))
 for co in CO:
