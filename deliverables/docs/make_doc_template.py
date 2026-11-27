@@ -8,7 +8,9 @@ Writes, next to this script:
                          the page header repeats it as text bullets
 
 Google Docs rules this file follows (Docs drops or changes anything else on import):
-  * Fonts: Montserrat (headings, labels, numbers) + Lato (body). Both are in the Google Docs font list.
+  * Fonts: Doto (cover title and section headings, as on the slides), Montserrat (subheadings, labels,
+    numbers) and Lato (body). All three are Google Fonts; pick Doto once under Fonts > More fonts if a copy
+    of Docs shows it in another face.
     Only Regular/Bold/Italic are used, so no weight-specific family names are needed.
   * Every run carries its own font, size and colour: Docs drops custom paragraph styles.
   * Labels are typed in capitals: Docs has no all-caps or letter-spacing formatting.
@@ -32,7 +34,7 @@ from docx.shared import Cm, Pt, RGBColor
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-HEAD, BODY = 'Montserrat', 'Lato'
+HEAD, BODY, DOT = 'Montserrat', 'Lato', 'Doto'  # Doto: the slides' dot-matrix face, large sizes only
 INK, ORANGE, AMBER, PINK, RUST, MUTED = '16120F', 'EE4B1F', 'FFA62A', 'E45AA9', 'B8390F', '5E554E'
 LINE, CHIP, PAPER = 'E4DED7', 'F2EEEA', 'FAF8F5'
 TEXT_W = 16.4  # cm between the 2.3 cm margins on A4
@@ -160,8 +162,8 @@ def new_doc():
     fmt(st['Normal'], BODY, 10.5)
     st['Normal'].paragraph_format.space_after = Pt(8)
     st['Normal'].paragraph_format.line_spacing = 1.3
-    for name, face, size, color in (('Title', HEAD, 30, INK), ('Subtitle', BODY, 12, MUTED),
-                                    ('Heading 1', HEAD, 16, INK), ('Heading 2', HEAD, 11.5, INK),
+    for name, face, size, color in (('Title', DOT, 44, INK), ('Subtitle', BODY, 12, MUTED),
+                                    ('Heading 1', DOT, 22, INK), ('Heading 2', HEAD, 11.5, INK),
                                     ('Heading 3', HEAD, 7.5, RUST)):
         s = st[name]
         fmt(s, face, size, bold=name != 'Subtitle', color=color)
@@ -220,8 +222,8 @@ def h1(doc, num, text, new_page=False):
     spacing(lab, 18, 4, 1.0)
     p = doc.add_paragraph(style='Heading 1')
     p.paragraph_format.keep_with_next = True
-    run(p, text, face=HEAD, size=16, bold=True)
-    return spacing(p, 0, 10, 1.15)
+    run(p, text, face=DOT, size=22, bold=True)
+    return spacing(p, 0, 10, 1.05)
 
 
 def h2(doc, text):
@@ -248,8 +250,8 @@ def cover(doc, kicker, date, title_lines, subtitle, meta):
     spacing(top, 0, 150, 1.0)
     for line in title_lines:
         t = doc.add_paragraph(style='Title')
-        run(t, line, face=HEAD, size=30, bold=True)
-        spacing(t, 0, 0, 1.05)
+        run(t, line, face=DOT, size=44, bold=True)
+        spacing(t, 0, 0, 0.95)
     s = doc.add_paragraph(style='Subtitle')
     run(s, subtitle, size=12, color=MUTED)
     spacing(s, 12, 18, 1.3)
