@@ -368,3 +368,10 @@ Never delete an entry. To change a decision, add a new entry that says which one
   - **Why:** the old On amber was 2.4:1 on white. A darker amber at ≥3:1 collides with the old orange (ΔE 2.6 deutan, 13.3 normal; dataviz validator). The new pair passes 3:1 contrast and the normal-vision floor (ΔE 18.1); deutan ΔE 7.5 sits in the floor band, which is allowed because every series is direct-labelled. The validator's ink chroma/lightness flags are a deliberate brand choice, as before.
   - **Export:** `chart_book.html?export` renders charts only on a transparent page. `deliverables/charts/export_pngs.py` saves one 2x transparent PNG per chart to `deliverables/charts/png/`. Text halos are white, so the PNGs are for white or light slides.
   - **Affects:** chart book and PNG exports only. The slide template (D-051) and report figures (D-052) still use #EE4B1F / #FFA62A until the group decides to align them.
+
+## D-064 — Expanded deck, local pptx route (2026-11-28, slides)
+- Route (a): the full 23-slide deck is built locally as deliverables/slides/Valuing_the_Race.pptx (content in deliverables/slides/content.json; builder build_pptx.py). The Slides API cannot insert local images, so the deck is imported by hand into the existing Google Slides master (File > Import slides). No second Google file is created.
+- Uses all 16 chart-book PNGs, one per slide. White backgrounds; colours as approved in D-063. Wide charts (aspect ratio > 2.2) go full width with the takeaways underneath.
+- Every number on the slides was traced to model/.vals.pkl, chart_data.json, data/facts.csv or findings. One label was fixed: PUMA FY25 one-offs now read as a €150.2m cost programme plus €41.4m goodwill impairment.
+- Conclusion slide shows the DCF scenario-weighted value and the peer value against the price ("DCF value vs price; method TBD"). It has no final value and no signal.
+- Known issue: fig12a.png (five forces) is cropped at export and the Substitutes row is cut off. Fix the crop in deliverables/charts (export_pngs/chart book), then rebuild.
