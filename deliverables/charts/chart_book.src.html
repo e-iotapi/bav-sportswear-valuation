@@ -402,7 +402,7 @@ function f4(host) {
       if (a > w) E('rect', { x: xb, y: y(a), width: bw, height: y(w) - y(a), fill: C[co] }, s);
       // shortfall: dashed box from the return up to the hurdle
       if (a < w) E('rect', { x: xb + 1, y: y(w), width: bw - 2, height: y(Math.max(a, 0)) - y(w), fill: 'none', stroke: 'var(--rust)', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }, s);
-      tip(E('rect', { x: xb - 6, y: m.t, width: bw + 12, height: Hh - m.b - m.t, class: 'hit' }, s), `${co} ${yrs[i]}: ROIC ${f(a)}% vs WACC ${f(w)}% → spread ${sgn(a - w)} pp`);
+      tip(E('rect', { x: xb - 6, y: m.t, width: bw + 12, height: Hh - m.b - m.t, class: 'hit' }, s), `${co} ${yrs[i]}: ROIC ${f(a)}% vs WACC ${f(w)}%, spread ${sgn(a - w)} pp`);
       E('text', { x: cx(i), y: y(Math.max(a, w)) - 8, class: 'lab', 'text-anchor': 'middle', 'font-size': 12.5 }, s, f(a) + '%');
       E('text', { x: cx(i), y: Hh - m.b + 18, class: 'ax', 'text-anchor': 'middle' }, s, yrs[i]);
       const sp = E('text', { x: cx(i), y: Hh - m.b + 40, class: 'lab', 'text-anchor': 'middle', 'font-size': 12.5 }, s, sgn(a - w));
@@ -445,7 +445,7 @@ function grouped(host, label, series, years, unit, o = {}) {
       if (v < 0) t.style.fill = 'var(--rust)';
     });
   });
-  s._y = y;
+  s._y = y; s._lo = dom.lo;
   return s;
 }
 function f13(host) {
@@ -507,7 +507,10 @@ function f5(host) {
   H('h3', { style: 'margin-top:14px' }, host, 'Net Debt / EBITDA (incl. leases)');
   const lv = grouped(host, 'Net debt to EBITDA FY21 to FY25 for three companies, one shared scale', D.leverage, D.years, 'x', { total: false, fmt: v => f(v, 1) + 'x', tick: t => f(t, 0) + 'x' });
   lv.querySelectorAll('text').forEach(t => { if (t.textContent.startsWith('−') && t.classList.contains('lab')) t.style.fill = 'var(--muted)'; });
-  E('text', { x: 68, y: lv._y(0) + 18, class: 'lab-m', 'font-size': 11.5 }, lv, '↓ net cash');
+  // net-cash zone: a shaded band below zero, labelled, instead of an arrow
+  const vb = lv.viewBox.baseVal, y0 = lv._y(0), yb = lv._y(lv._lo);
+  lv.insertBefore(E('rect', { x: 60, y: y0, width: vb.width - 70, height: yb - y0, fill: 'var(--panel)' }), lv.firstChild);
+  E('text', { x: 68, y: yb - 8, class: 'lab-m', 'font-size': 11.5, 'font-weight': 600 }, lv, 'Net cash');
   dataTable(host, ['Company', 'Item', ...D.years], CO.flatMap(co => [[co, 'Inventory days', ...P[co].dio.map(a => f(a, 0))], [co, 'Receivable days', ...P[co].dso.map(a => f(a, 0))],
     [co, 'Payable days', ...P[co].dpo.map(a => f(a, 0))], [co, 'Cash cycle', ...D.ccc[co].map(a => f(a, 0))], [co, 'Net debt / EBITDA', ...D.leverage[co].map(a => a == null ? 'n/a' : f(a, 2) + 'x')]]));
 }
@@ -563,7 +566,7 @@ function f9(host) {
         const b = Math.min(RYG.length - 1, Math.floor((v - lo) / (hi - lo || 1) * RYG.length)), dark = b === 0 || b === RYG.length - 1;
         const td = H('td', { style: `background:${RYG[b]};color:${dark ? '#FFFFFF' : '#16120F'};padding:7px 2px` }, tr, f(v, 0));
         if (i === 2 && j === 2) td.classList.add('base');
-        tip(td, `${co}: WACC ${f(w, 2)}%, g ${f(g.g[j])}% → ${ps(co)}${f(v, 2)} (${sgn((v / p - 1) * 100, 0)}% vs price)`);
+        tip(td, `${co}: WACC ${f(w, 2)}%, g ${f(g.g[j])}%: ${ps(co)}${f(v, 2)} (${sgn((v / p - 1) * 100, 0)}% vs price)`);
       });
     });
   }
