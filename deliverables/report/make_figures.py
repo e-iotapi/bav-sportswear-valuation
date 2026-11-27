@@ -21,7 +21,7 @@ V = pickle.load(open(ROOT / 'model' / '.vals.pkl', 'rb'))
 
 CO = ['adidas', 'PUMA', 'On']
 # Palette shared with the slide template (deliverables/slides/slide_charts.py)
-INK, ORANGE, AMBER, PINK = '#16120F', '#EE4B1F', '#FFA62A', '#E45AA9'
+INK, ORANGE, AMBER, PINK = '#16120F', '#E0301E', '#C28A00', '#E45AA9'
 MUTED, LINE, GREY = '#5E554E', '#E4DED7', '#BDB4AB'
 COL = {'adidas': INK, 'PUMA': ORANGE, 'On': AMBER}
 YRS = ['FY21', 'FY22', 'FY23', 'FY24', 'FY25']

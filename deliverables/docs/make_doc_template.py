@@ -35,7 +35,7 @@ from docx.shared import Cm, Pt, RGBColor
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 HEAD, BODY, DOT = 'Montserrat', 'Lato', 'Doto'  # Doto: the slides' dot-matrix face, large sizes only
-INK, ORANGE, AMBER, PINK, RUST, MUTED = '16120F', 'EE4B1F', 'FFA62A', 'E45AA9', 'B8390F', '5E554E'
+INK, ORANGE, AMBER, PINK, RUST, MUTED = '16120F', 'E0301E', 'C28A00', 'E45AA9', 'B8390F', '5E554E'
 LINE, CHIP, PAPER = 'E4DED7', 'F2EEEA', 'FAF8F5'
 TEXT_W = 16.4  # cm between the 2.3 cm margins on A4
 
