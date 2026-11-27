@@ -328,11 +328,11 @@ function pill(g, x, y, text, o = {}) {
 
 /* ---------- Figure 3: DuPont as an equation of small multiples ---------- */
 function f3(host) {
-  H('h3', {}, host, 'FY25: where each company’s ROE comes from');
+  H('h3', {}, host, 'DuPont Analysis, FY25');
   const g = H('div', { class: 'eq' }, host), X = D.dupont_fy25;
   const max = { nm: Math.max(...CO.map(c => Math.abs(X[c].net_margin))), at: Math.max(...CO.map(c => X[c].asset_turnover)),
     em: Math.max(...CO.map(c => X[c].equity_multiplier)), roe: Math.max(...CO.map(c => Math.abs(X[c].roe))) };
-  ['', 'Net margin', '', 'Asset turnover', '', 'Equity multiplier', '', 'ROE'].forEach(h => H('div', { class: 'h' }, g, h));
+  ['', 'Net profit margin', '', 'Asset turnover', '', 'Equity multiplier', '', 'ROE'].forEach(h => H('div', { class: 'h' }, g, h));
   const cell = (val, frac, color, neg, cls = '') =>
     `<div class="cell ${cls}"><span class="v">${val}</span><span class="bar"><i style="width:${(frac * 100).toFixed(1)}%;background:${neg ? 'var(--soft)' : color}"></i></span></div>`;
   for (const co of CO) {
@@ -345,9 +345,9 @@ function f3(host) {
       cell(f(x.roe) + '%', Math.abs(x.roe) / max.roe, C[co], x.roe < 0, 'roe'));
   }
   const yrs = D.years.slice(1);
-  const parts = [['net_margin', 'Net margin', v => f(v, 1) + '%', v => f(v, 0) + '%'], ['asset_turnover', 'Asset turnover', v => f(v, 2) + 'x', v => f(v, 1) + 'x', 'fit'],
-    ['equity_multiplier', 'Equity multiplier', v => f(v, 2) + 'x', v => f(v, 1) + 'x'], ['roe', 'Return on equity', v => f(v, 1) + '%', v => f(v, 0) + '%']];
-  H('h3', { style: 'margin-top:22px' }, host, 'FY22–FY25');
+  const parts = [['net_margin', 'Net profit margin', v => f(v, 1) + '%', v => f(v, 0) + '%'], ['asset_turnover', 'Asset turnover', v => f(v, 2) + 'x', v => f(v, 1) + 'x', 'fit'],
+    ['equity_multiplier', 'Equity multiplier', v => f(v, 2) + 'x', v => f(v, 1) + 'x'], ['roe', 'ROE', v => f(v, 1) + '%', v => f(v, 0) + '%']];
+  H('h3', { style: 'margin-top:22px' }, host, 'DuPont Analysis, FY22–FY25');
   H('div', { class: 'legend-row' }, host, CO.map(co => `<span class="key"><i class="dot" style="background:${C[co]}"></i>${co}</span>`).join(''));
   const grid = H('div', { class: 'grid2' }, host);
   parts.forEach(([key, name, fmtv, fmtt, fixed]) => trend(grid, name, CO.map(co => [co, D.dupont[co][key]]), yrs, fmtv, fmtt, fixed));
@@ -379,7 +379,7 @@ function trend(host, title, series, yrs, fmtv, fmtt, fixed) {
 
 /* ---------- Figure 4: ROIC trail against each company's WACC ---------- */
 function f4(host) {
-  const yrs = D.years.slice(1), gap = 40, m = { l: 48, t: 52, b: 66 }, Hh = 400, pw = (WW - m.l - 2 * gap) / 3;
+  const yrs = D.years.slice(1), gap = 40, m = { l: 76, t: 52, b: 66 }, Hh = 400, pw = (WW - m.l - 2 * gap) / 3;
   const s = svg(host, WW, Hh, 'ROIC each year FY22 to FY25 against each company’s WACC, three panels');
   s.classList.add('wide');
   const all = CO.flatMap(co => D.roic[co].concat([D.wacc[co]])), dom = nice(Math.min(0, ...all), Math.max(...all), 5);
@@ -388,7 +388,7 @@ function f4(host) {
     if (t !== 0) E('line', { x1: m.l, x2: WW, y1: y(t), y2: y(t), class: 'grid' }, s);
     E('text', { x: m.l - 10, y: y(t) + 4, class: 'ax', 'text-anchor': 'end' }, s, t + '%');
   }
-  E('text', { x: m.l - 10, y: Hh - m.b + 40, class: 'lab-m', 'text-anchor': 'end', 'font-size': 11 }, s, 'spread');
+  E('text', { x: 0, y: Hh - m.b + 40, class: 'lab-m', 'font-size': 11 }, s, 'ROIC − WACC');
   CO.forEach((co, k) => {
     const x0 = m.l + k * (pw + gap), w = D.wacc[co], r = D.roic[co], cx = i => x0 + pw * (i + 0.5) / 4, bw = pw / 4 * 0.52;
     E('text', { x: x0, y: 16, class: 'ttl', 'font-size': 15 }, s, co);
@@ -463,15 +463,15 @@ function f6(host) {
 /* ---------- Figure 5: the cash cycle as a journey + leverage cards ---------- */
 function f5(host) {
   const P = D.ccc_parts, yrs = D.years;
-  H('h3', {}, host, 'How long cash is tied up, FY21 to FY25');
-  H('div', { class: 'legend-row ckey' }, host, `<span class="key"><i class="sw" style="background:var(--soft)"></i><b>Inventory</b> days</span><span class="key"><i class="sw" style="background:var(--soft);opacity:.42"></i><b>Collect</b> from customers</span><span class="key"><i class="sw hatch"></i><b>Suppliers</b> credit</span><span class="key"><i class="sw" style="height:4px;background:var(--fg)"></i><b>Cash cycle</b> days cash is tied up</span>`);
+  H('h3', {}, host, 'Cash Conversion Cycle (CCC), FY21–FY25');
+  H('div', { class: 'legend-row ckey' }, host, `<span class="key"><i class="sw" style="background:var(--soft)"></i><b>DIO</b> days inventory outstanding</span><span class="key"><i class="sw" style="background:var(--soft);opacity:.42"></i><b>DSO</b> days sales outstanding</span><span class="key"><i class="sw hatch"></i><b>DPO</b> days payables outstanding</span><span class="key"><i class="sw" style="height:4px;background:var(--fg)"></i><b>CCC</b> = DIO + DSO − DPO</span>`);
   const maxD = Math.max(...CO.flatMap(co => P[co].dio.map((d, i) => d + P[co].dso[i])));
   const rowH = 36, blockGap = 30, m = { l: 150, t: 40 }, barR = 720, cols = [805, 885, 965, 1040];
   const Hh = m.t + 3 * 5 * rowH + 2 * blockGap + 4, s = svg(host, WW, Hh, 'Cash conversion cycle FY21 to FY25 for each company: inventory days plus receivable days minus payable days');
   s.classList.add('wide');
   s.insertAdjacentHTML('afterbegin', '<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="none"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--bg)" stroke-width="2.2"/></pattern></defs>');
   const x = sc(0, maxD * 1.02, m.l, barR);
-  [[x(0), 'start', 'Days'], [cols[0], 'end', 'Inventory'], [cols[1], 'end', '+ Collect'], [cols[2], 'end', '− Suppliers'], [cols[3], 'end', '= Cash cycle']]
+  [[x(0), 'start', 'Days'], [cols[0], 'end', 'DIO'], [cols[1], 'end', '+ DSO'], [cols[2], 'end', '− DPO'], [cols[3], 'end', '= CCC']]
     .forEach(([xx, a, t]) => E('text', { x: xx, y: 18, class: 'ax', 'text-anchor': a, 'font-weight': 600 }, s, t));
   CO.forEach((co, k) => {
     const b0 = m.t + k * (5 * rowH + blockGap);
@@ -504,7 +504,7 @@ function f5(host) {
       E('line', { x1: cols[3] - (last ? 66 : 58), x2: cols[3], y1: ry + 22, y2: ry + 22, stroke: 'var(--fg)', 'stroke-width': 3, 'stroke-linecap': 'round' }, s);
     });
   });
-  H('h3', { style: 'margin-top:14px' }, host, 'Years of EBITDA to repay net debt (incl. leases)');
+  H('h3', { style: 'margin-top:14px' }, host, 'Net Debt / EBITDA (incl. leases)');
   const lv = grouped(host, 'Net debt to EBITDA FY21 to FY25 for three companies, one shared scale', D.leverage, D.years, 'x', { total: false, fmt: v => f(v, 1) + 'x', tick: t => f(t, 0) + 'x' });
   lv.querySelectorAll('text').forEach(t => { if (t.textContent.startsWith('−') && t.classList.contains('lab')) t.style.fill = 'var(--muted)'; });
   E('text', { x: 68, y: lv._y(0) + 18, class: 'lab-m', 'font-size': 11.5 }, lv, '↓ net cash');
@@ -679,7 +679,7 @@ const FIGS = [
     'The end of each line carries its FY25 value and yearly growth rate, so the story reads at a glance: On is growing at a different pace from the two incumbents.', 'fig01_indexed_revenue.png', f1],
   ['f2', 'Figure 2', 'Gross and operating margin', 'Switch', 'Two line charts, one per margin type', 'One panel per company, both margins together, gap shaded',
     'Splitting by margin type hides the comparison that matters: how much gross margin each company spends on operating costs. The shaded gap is that cost load, and PUMA’s FY25 EBIT margin dropping below zero stands out.', 'fig02_margins.png', f2],
-  ['f3', 'Figure 3', 'What drives return on equity', 'Switch', 'ROE lines plus FY25 bars with net margin scaled ×10', 'The FY25 identity as an equation (× and =), then one chart per factor tracing FY22–FY25',
+  ['f3', 'Figure 3', 'DuPont Analysis', 'Switch', 'ROE lines plus FY25 bars with net margin scaled ×10', 'The FY25 identity as an equation (× and =), then one chart per factor tracing FY22–FY25',
     'The equation shows where each company’s return on equity comes from today, and the four charts underneath keep the yearly history, one factor per chart. adidas’s recovery comes from margin while leverage barely moves; PUMA’s fall to a negative ROE is all margin; On runs with far less leverage than the other two.', 'fig03_dupont.png', f3],
   ['f4', 'Figure 4', 'Return on capital against its cost', 'Switch', 'ROIC lines with three dotted WACC lines', 'One panel per company: an ROIC bar for each year against that company’s WACC line, the part above the line solid, any shortfall dashed, and the spread printed under every year',
     'Each year is its own bar, so the timeline reads left to right, and the hurdle cuts every bar at the same height. The solid part above the line is the return that creates value; PUMA’s FY25 shortfall shows as an empty dashed box. The spread row turns the picture into numbers: On widens every year, adidas recovers from FY23, PUMA slides below its cost of capital.', 'fig04_roic_wacc.png', f4],
@@ -705,10 +705,10 @@ const FIGS = [
     'adidas and On score the same position, so in the current figure one company hides the other. Drawing them side by side keeps both visible.', 'fig12b_space.png', f12b],
 ];
 
-const CT = { f1: 'Revenue, indexed (FY21 = 100)', f2: 'Gross and EBIT margin, FY21–FY25', f4: 'ROIC against WACC, FY22–FY25',
-  f13: 'Economic value added, FY22–FY25 (EUR m)', f6: 'Free cash flow after leases, FY21–FY25 (EUR m)', f7: 'Cost of equity and WACC',
-  f8: 'Scenario values against the share price', f9: 'DCF value per share by WACC and terminal growth', f10: 'Peer valuation multiples',
-  f11: 'Value per share by method', f12a: 'Porter’s Five Forces', f12b: 'SPACE matrix' };
+const CT = { f1: 'Revenue, indexed (FY21 = 100)', f2: 'Gross and EBIT margin, FY21–FY25', f4: 'ROIC vs WACC, FY22–FY25',
+  f13: 'Economic Value Added (EVA), FY22–FY25 (EUR m)', f6: 'Free cash flow after leases, FY21–FY25 (EUR m)', f7: 'CAPM cost of equity and WACC',
+  f8: 'Scenario analysis vs share price', f9: 'DCF sensitivity: WACC vs terminal growth', f10: 'Relative valuation: peer multiples',
+  f11: 'Football field', f12a: 'Porter’s Five Forces', f12b: 'SPACE matrix' };
 const FULL = new Set(['f3', 'f4', 'f13', 'f5', 'f6', 'f11']);
 const sum = document.querySelector('#summary tbody'), main = document.getElementById('figs');
 for (const [id, num, title, verdict, now, next, why, img, draw] of FIGS) {
