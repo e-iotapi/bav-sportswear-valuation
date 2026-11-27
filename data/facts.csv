@@ -4132,3 +4132,4 @@ puma,2026,FY,MKT,market_cap_estimated,3393.1905,million,EUR,reported,puma-MKT-20
 on,2026,FY,MKT,market_cap,10530,million,USD,reported,on-MKT-cap-2026-11-24,"Historical table, 24 Nov 2026",market-ir,"as_of=2026-11-24; YCharts rounded to 10.53bn; includes class structure per vendor, verify share basis before use"
 on,2026,FY,MKT,class_a_shares_outstanding,302025490,shares,USD,reported,on-IR-Q3-2026-MDA,Capital Management p. 16,market-ir,as_of=2026-09-30; Class A only
 on,2026,FY,MKT,class_b_shares_outstanding,324991680,shares,USD,reported,on-IR-Q3-2026-MDA,Capital Management p. 16,market-ir,as_of=2026-09-30; Class B voting shares; one tenth Class A economic rights per annual report
+puma,2025,FY,NOTE,marketing_retail_expenses,1607.9,m,EUR,reported,puma-AR-FY2025,359,orchestrator,"ten-year overview, Expenses: Marketing/retail (marketing and own-retail costs combined; marketing not reported separately); 22.0% of FY2025 sales of 7,296.2"
