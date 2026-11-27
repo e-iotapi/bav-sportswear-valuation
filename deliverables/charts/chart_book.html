@@ -422,7 +422,7 @@ function grouped(host, label, series, years, unit, o = {}) {
   yAxis(s, dom.ticks, y, m.l, Wg - m.r, o.tick || (t => f(t, 0)));
   // a solid divider between years so each group reads as one unit
   for (let i = 1; i < (total ? n - 1 : n); i++) E('line', { x1: m.l + gw * i, x2: m.l + gw * i, y1: m.t, y2: m.t + plotH + 14, stroke: 'var(--line)', 'stroke-width': 1.5 }, s);
-  if (total) E('rect', { x: m.l + gw * (n - 1) + gw * extra * 0.5, y: m.t, width: gw * 1.05, height: plotH, fill: 'var(--panel)', rx: 6 }, s);
+  if (total) E('rect', { x: m.l + gw * (n - 1) + gw * extra * 0.5, y: m.t, width: Wg - m.r - (m.l + gw * (n - 1) + gw * extra * 0.5), height: plotH, fill: 'var(--panel)', rx: 6 }, s);
   E('line', { x1: m.l, x2: Wg - m.r, y1: y(0), y2: y(0), class: 'zero' }, s);
   groups.forEach((gname, i) => {
     E('text', { x: gx(i), y: Hh - 8, class: 'ax', 'text-anchor': 'middle', 'font-weight': total && i === n - 1 ? 700 : 400, 'font-size': 12.5 }, s, total && i === n - 1 ? `Total ${years[0]}–${years[years.length - 1]}` : gname);
