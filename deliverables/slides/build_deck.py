@@ -35,15 +35,28 @@ def v(sheet, cell):
     return x
 
 
+def row(sheet, label):
+    """Row number whose column-A label starts with `label` (cells may move; labels are stable)."""
+    hits = [k[1][1:] for k, x in V.items() if k[0] == sheet and k[1][:1] == 'A' and k[1][1:].isdigit()
+            and isinstance(x, str) and x.startswith(label)]
+    assert len(hits) == 1, (sheet, label, hits)
+    return int(hits[0])
+
+
 def ratio(co, r, cols='CDEFG'):
     return [v('RATIOS', f'{c}{r + OFF[co]}') for c in cols]
 
 
 e = sc.esc
-WACC = {co: v('COSTOFCAPITAL', f'{c}27') for co, c in zip(CO, 'CDE')}
-PRICE = {co: v('SUMMARY', f'{c}5') for co, c in zip(CO, 'BCD')}
-FINAL = {co: v('SUMMARY', f'{c}33') for co, c in zip(CO, 'BCD')}
-UP = {co: FINAL[co] / PRICE[co] - 1 for co in CO}
+WACC = {co: v('COSTOFCAPITAL', f'{c}{row("COSTOFCAPITAL", "WACC =")}') for co, c in zip(CO, 'CDE')}
+summ = lambda label: {co: v('SUMMARY', f'{c}{row("SUMMARY", label)}') for co, c in zip(CO, 'BCD')}
+PRICE = summ('Share price')
+DCFV = summ('DCF scenario-weighted')
+RELV = summ('Relative value used')
+TVPCT = summ('Terminal value % of EV (Gordon, base)')
+BEAR, BULL = summ('  bear'), summ('  bull')
+MLO, MHI = summ('DCF blended, base, anchor margin -1pp'), summ('DCF blended, base, anchor margin +1pp')
+vs = lambda co, x: ('+' if x > PRICE[co] else '') + sc.pct((x / PRICE[co] - 1) * 100, 1)
 CUR = {'adidas': '€', 'PUMA': '€', 'On': '$'}
 
 
@@ -87,7 +100,7 @@ slides = {}
 # 1 cover, 2 agenda (template slides with real text)
 slides['cover'] = tpl('cover', [
     ('<p class="ft">Business Analysis &amp; Valuation · [Group name]</p>',
-     '<p class="ft">Business Analysis &amp; Valuation · Dr. Mohit Kumar · [Group name]</p>'),
+     '<p class="ft">adidas · PUMA · On — Equity valuation · [Group name]</p>'),
     ('<p class="ft">[Presentation date]</p>', '<p class="ft">Valuation date 25 November 2026</p>'),
     ('<aside>Cover. Replace the group name and date in the footer. The title can change, but keep it to two short lines in capitals so the dot type stays bold.</aside>',
      '<aside>Introduce the group and the three companies: two German incumbents and one Swiss challenger, all on IFRS with a December year end. Prices are the 24 November 2026 closes. Fill in the group name in the footer.</aside>'),
@@ -95,21 +108,24 @@ slides['cover'] = tpl('cover', [
 slides['agenda'] = tpl('agenda', [
     ('<h3>Forecasting</h3><p class="desc">Revenue, margins, reinvestment</p>',
      '<h3>Cost of capital</h3><p class="desc">CAPM, beta, target weights</p>'),
+    ('<h3>Recommendation</h3><p class="desc">Value vs price, risks</p>',
+     '<h3>Value vs price</h3><p class="desc">DCF and peer values, risks</p>'),
     ('<h3>Valuation</h3><p class="desc">WACC, DCF, multiples</p>',
      '<h3>Valuation</h3><p class="desc">FCFF DCF, scenarios, peers</p>'),
     ('<aside>Agenda. The grid fills left column first by reading order in pairs; keep six items or drop a row of two.</aside>',
-     '<aside>We follow the course framework: strategy, accounting, financial analysis, then prospective analysis and valuation.</aside>'),
+     '<aside>Strategy first, then the quality of the accounts, then ratios, and finally the cost of capital and the two valuation methods.</aside>'),
 ])
 
-# 3 verdict up front
+# 3 answer up front: DCF and peer value side by side against the price (no blend, no signal)
 kp = ''.join(
-    f'<div class="kpi rise" style="--i:{i + 2}"><p class="big">{"+" if UP[co] > 0 else ""}{sc.pct(UP[co] * 100, 1)}</p>'
-    f'<p class="label">{e(co)}: {sig}</p><p class="note">Value {CUR[co]}{FINAL[co]:.2f} vs price {CUR[co]}{PRICE[co]:.2f}</p></div>\n'
-    for i, (co, sig) in enumerate(zip(['On', 'adidas', 'PUMA'], ['Buy', 'Hold', 'Sell'])))
+    f'<div class="kpi rise" style="--i:{i + 2}"><p class="big">{vs(co, DCFV[co])}</p>'
+    f'<p class="label">{e(co)}: DCF vs price</p><p class="note">DCF {CUR[co]}{DCFV[co]:.2f} · peers {CUR[co]}{RELV[co]:.2f} '
+    f'({vs(co, RELV[co])}) · price {CUR[co]}{PRICE[co]:.2f}</p></div>\n'
+    for i, co in enumerate(['On', 'adidas', 'PUMA']))
 slides['verdict'] = text_slide(
-    'verdict', 'The answer first', 'On is a Buy, adidas a Hold, PUMA a Sell',
-    f'<div class="kpis">\n{kp}</div>', f'{MODEL} (Summary sheet); 70% DCF, 30% peer multiples; Buy ≥ +15%, Sell ≤ −15%',
-    'Final value weights the scenario DCF at 70% and the peer-multiple value at 30%. adidas sits 14% below the price, just inside the 15% band, so Hold rather than Sell.')
+    'verdict', 'The answer first', 'Only On’s DCF value sits above its share price',
+    f'<div class="kpis">\n{kp}</div>', f'{MODEL} (Summary sheet); DCF scenario-weighted 25/50/25; peer value from EV/EBITDA and P/E; On in USD',
+    'Big number: scenario-weighted DCF value against the 24 November 2026 close. The note gives the peer-multiple value too. Both methods put adidas and PUMA below their price; for On the DCF is above and the peer value below, because its peers grow far more slowly.')
 
 # 4 industry
 slides['industry'] = text_slide(
@@ -147,7 +163,7 @@ slides['accounting'] = text_slide(
     cards([('adidas', 'Profit ahead of cash', 'FY25 net income €1,385m vs operating cash €751m; inventory +17% on sales +5%.'),
            ('PUMA', 'Working capital flattered', 'Supplier finance ~27% of payables; factoring added ~€128m to FY24 cash, then reversed.'),
            ('On', 'Clean, but adjusted', 'Unmodified PwC opinions, no borrowings. Adj. EBITDA adds back share pay and the FX loss.')],
-          'Six-step course checklist on each set of accounts, then a recast of operating profit.'),
+          'A six-step quality check on each set of accounts, then a recast of operating profit.'),
     'Source: adidas AR 2025; PUMA AR 2025; On AR 2025',
     'Recast FY25 adjusted EBIT: adidas €2,056m, PUMA −€165.6m, On CHF 377m. Leases are debt in every model.')
 
@@ -172,10 +188,9 @@ slides['dupont'] = text_slide(
     'adidas ROE of 23.1% leans on a 3.41x equity multiplier. On reaches 13.5% with little leverage; its interest burden reflects a CHF 173m FX loss, not debt. PUMA’s −26.8% comes from the loss.')
 
 # 10 cost of capital
-cc = lambda r: [v('COSTOFCAPITAL', f'{c}{r}') for c in 'CDE']
-beta, rf, ke = cc(10), cc(11), cc(13)
-assert abs(beta[0] - 1.18) < 0.01, beta  # adjusted beta row
-wrows = [['Adjusted beta'] + [f'{b:.2f}' for b in beta],
+cc = lambda label: [v('COSTOFCAPITAL', f'{c}{row("COSTOFCAPITAL", label)}') for c in 'CDE']
+beta, rf, ke = cc('Beta used'), cc('Risk-free rate'), cc('Cost of equity = rf')
+wrows = [['Beta (raw regression)'] + [f'{b:.2f}' for b in beta],
          ['Risk-free rate'] + [sc.pct(x * 100, 2) for x in rf],
          ['Cost of equity'] + [sc.pct(x * 100, 2) for x in ke]]
 slides['wacc'] = text_slide(
@@ -183,7 +198,7 @@ slides['wacc'] = text_slide(
     table(['Input', 'adidas (EUR)', 'PUMA (EUR)', 'On (CHF)'], wrows, [34, 22, 22, 22],
           median=['WACC'] + [sc.pct(WACC[co] * 100, 2) for co in CO]),
     'Source: group model (CostOfCapital); 96 weekly returns; ERP 3.79% (Damodaran, Nov 2026)',
-    'CAPM with raw betas pulled a third of the way to 1. Target debt weights are FY21–25 market-value averages: 10.5%, 17.5% and 0%. PUMA’s 7.73% is below the 8.9–9.6% in its own impairment test.')
+    f'CAPM with raw regression betas, not adjusted towards 1. Target debt weights are FY21–25 market-value averages: 10.5%, 17.5% and 0%. PUMA’s {WACC["PUMA"] * 100:.2f}% is below the 8.9–9.6% in its own impairment test.')
 
 # 11 sensitivity (adidas)
 gs = [v('SENSITIVITY', f'{c}5') * 100 for c in 'BCDEF']
@@ -193,19 +208,19 @@ slides['sens'] = sc.heatmap(
     'sens', '05 · Valuation', 'adidas only reaches its price at a low WACC', 'WACC', 'g', ws, gs, m, (2, 2),
     lambda x: f'€{x:.0f}', lambda x: f'{x:.2f}%', lambda x: f'g {x:.1f}%',
     points=[f'Base Gordon value €{m[2][2]:.0f} vs price €{PRICE["adidas"]:.2f}',
-            'Terminal value is 78.5% of EV', '±1pt margin moves value €131.52–164.59'],
+            f'Terminal value is {TVPCT["adidas"] * 100:.1f}% of EV',
+            f'±1pt margin moves value €{MLO["adidas"]:.2f}–{MHI["adidas"]:.2f}'],
     source=f'{MODEL} (Sensitivity); Gordon-growth value per share',
     notes='WACC ±1 point and terminal growth 1–3%. The steady-state margin is the assumption to challenge first.')
 
-# 12 summary table
-sm = [[co, f'{CUR[co]}{PRICE[co]:.2f}', f'{CUR[co]}{v("SUMMARY", f"{c}33"):.2f}',
-       (('+' if UP[co] > 0 else '') + pct1(UP[co] * 100)), s]
-      for co, c, s in zip(CO, 'BCD', ['Hold', 'Sell', 'Buy'])]
+# 12 summary table: both methods side by side, no blend and no signal
+sm = [[co, f'{CUR[co]}{PRICE[co]:.2f}', f'{CUR[co]}{DCFV[co]:.2f}', vs(co, DCFV[co]),
+       f'{CUR[co]}{RELV[co]:.2f}', vs(co, RELV[co])] for co in CO]
 slides['summary'] = text_slide(
-    'summary', '05 · Valuation', 'Only On is worth more than its share price',
-    table(['Company', 'Price', 'Final value', 'Upside', 'Signal'], sm, [28, 18, 20, 18, 16]),
-    f'{MODEL} (Summary); DCF 70% (25/50/25 scenarios), peer multiples 30%; On in USD',
-    'Scenario-weighted DCF: €149.38, €22.31, $45.99. Peer values: €133.53, €11.74 (2027E fallback), $22.24. On’s peers grow far more slowly, which is why its two methods disagree.')
+    'summary', '05 · Valuation', 'The DCF and peer multiples agree on adidas and PUMA, not on On',
+    table(['Company', 'Price', 'DCF value', 'vs price', 'Peer value', 'vs price'], sm, [22, 14, 16, 16, 16, 16]),
+    f'{MODEL} (Summary); DCF scenario-weighted 25/50/25; peer value EV/EBITDA and P/E (PUMA: 2027E EV/EBITDA); On in USD',
+    f'Scenario range (bear–bull): adidas €{BEAR["adidas"]:.2f}–{BULL["adidas"]:.2f}, PUMA €{BEAR["PUMA"]:.2f}–{BULL["PUMA"]:.2f}, On ${BEAR["On"]:.2f}–{BULL["On"]:.2f}. PUMA’s 2026 EBITDA is too small for a multiple, so 2027E is used. On’s peers grow far more slowly, which is why its two methods disagree.')
 
 # 13 peers EV/EBITDA
 peers = [(V[('RELATIVE', f'A{r}')], v('RELATIVE', f'L{r}')) for r in range(5, 11)]
@@ -223,13 +238,13 @@ slides['peers'] = sc.hbar(
 slides['quote'] = tpl('quote', [
     ('“[Pull quote from management or an analyst, under 25 words, that sets up the next part of the story.]”',
      '“PUMA’s value rests on a margin recovery that has not happened yet.”'),
-    ('— [Name, role, source, year]', '— Our main risk call: we revisit the Sell after two quarters of margin repair'),
+    ('— [Name, role, source, year]', '— Our main risk call: the margin path decides PUMA’s value'),
     ('<aside>Accent statement slide. Use once or twice: a management quote, or the single sentence the audience should remember.</aside>',
-     '<aside>PUMA guides an EBIT loss of €80–130m for 2026. A one-point margin change moves value €17.54–26.40, which spans the price. ANTA’s 29.06% stake is a floor.</aside>'),
+     f'<aside>PUMA guides an EBIT loss of €80–130m for 2026. A one-point margin change moves value €{MLO["PUMA"]:.2f}–{MHI["PUMA"]:.2f}, which spans the €{PRICE["PUMA"]:.2f} price. ANTA’s 29.06% stake is a floor.</aside>'),
 ])
 slides['closing'] = tpl('closing', [
     ('<p class="ft">Business Analysis &amp; Valuation · [Group name]</p>',
-     '<p class="ft">Business Analysis &amp; Valuation · Dr. Mohit Kumar</p>'),
+     '<p class="ft">adidas · PUMA · On — Equity valuation · [Group name]</p>'),
 ])
 
 ORDER = ['cover', 'agenda', 'verdict', 'industry', 'accounting', 'revenue', 'margins', 'roic', 'dupont',
@@ -242,7 +257,7 @@ if __name__ == '__main__':
     idx = json.loads((TPL / 'deck.json').read_text())
     idx.update(title='Valuing the Race: adidas, PUMA, On', cover='cover', order=ORDER,
                createdOnFiles={'v': 1, 'at': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')},
-               sections={'s1': {'description': 'Cover, agenda and the verdict.', 'start': 'cover'},
+               sections={'s1': {'description': 'Cover, agenda and the answer first.', 'start': 'cover'},
                          's2': {'description': 'Strategy, accounting and financial analysis.', 'start': 'industry'},
                          's3': {'description': 'Cost of capital, DCF and peers.', 'start': 'wacc'},
                          's4': {'description': 'Key risk and Q&A.', 'start': 'quote'}})

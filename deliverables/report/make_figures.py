@@ -209,7 +209,9 @@ save(fig, 'fig10_peers.png')
 fig, axs = plt.subplots(3, 1, figsize=(6.6, 5.0))
 methods = ['DCF Gordon (WACC, g ±0.5pp)', 'DCF exit multiple (±20%)', 'Scenarios (downside to upside)',
            'Relative multiples', '2-year trading range']
-for ax, co, start, pc in zip(axs, CO, (44, 49, 54), 'BCD'):
+assert all(str(V.get(('SUMMARY', f'A{r}'))).startswith('DCF Gordon') for r in (37, 42, 47))  # rows moved once; check labels
+assert str(V.get(('SUMMARY', 'A31'))).startswith('Relative value used') and str(V.get(('COSTOFCAPITAL', 'A26'))).startswith('WACC')
+for ax, co, start, pc in zip(axs, CO, (37, 42, 47), 'BCD'):
     for i in range(5):
         lo, hi = v('SUMMARY', f'C{start + i}'), v('SUMMARY', f'D{start + i}')
         if co == 'PUMA' and i == 3:          # EV/EBITDA and P/E n.m.; show the 2027E fallback point (D-040)
@@ -220,9 +222,8 @@ for ax, co, start, pc in zip(axs, CO, (44, 49, 54), 'BCD'):
         ax.barh(i, hi - lo, left=lo, color=COL[co], alpha=0.75, height=0.6)
         ax.text(hi, i, f' {lo:.0f}–{hi:.0f}', va='center', fontsize=7,
                 bbox=dict(facecolor='white', edgecolor='none', pad=0.5, alpha=0.8))
-    price, final = v('SUMMARY', f'{pc}5'), v('SUMMARY', f'{pc}33')
+    price = v('SUMMARY', f'{pc}5')
     ax.axvline(price, color=INK, ls=(0, (1, 2)), lw=1.4, label=f'Price {price:.2f}')
-    ax.axvline(final, color=PINK, lw=1.6, label=f'Final value {final:.2f}')
     ax.set_yticks(range(5), methods, fontsize=7)
     ax.invert_yaxis()
     ax.set_title(f"{co} ({'USD' if co == 'On' else 'EUR'} per share)", fontsize=9)
@@ -235,8 +236,7 @@ save(fig, 'fig11_football.png')
 forces = ['Rivalry', 'Buyer power', 'Supplier power', 'Threat of entry', 'Substitutes']
 industry = [5, 3, 3, 3, 3]
 space = {'adidas': (2, 1), 'PUMA': (0, -2), 'On': (2, 1)}
-fig = plt.figure(figsize=(6.3, 2.7))
-ax1 = fig.add_subplot(1, 2, 1)
+fig, ax1 = plt.subplots(figsize=(4.6, 2.2))
 y = np.arange(len(forces))[::-1]
 ax1.barh(y, industry, color=MUTED, height=0.55)
 for yi, v in zip(y, industry):
@@ -246,8 +246,8 @@ ax1.set_xlim(0, 5.6)
 ax1.set_xticks([1, 2, 3, 4, 5])
 ax1.tick_params(axis='x', labelsize=7)
 ax1.set_title('Industry five forces (1 low, 5 high)', fontsize=9)
-ax2 = fig.add_subplot(1, 2, 2)
-fig.subplots_adjust(wspace=0.6)
+save(fig, 'fig12a_five_forces.png')
+fig, ax2 = plt.subplots(figsize=(3.6, 3.2))
 ax2.axhline(0, color=MUTED, lw=0.8)
 ax2.axvline(0, color=MUTED, lw=0.8)
 for co in CO:
@@ -262,6 +262,6 @@ for (x0, y0, t) in ((2, 3, 'Aggressive'), (-2, 3, 'Conservative'), (-2, -3, 'Def
 ax2.set_xlabel('Industry strength + competitive advantage', fontsize=7)
 ax2.set_ylabel('Financial strength + environmental stability', fontsize=7)
 ax2.set_title('SPACE matrix position', fontsize=9)
-save(fig, 'fig12_porter_space.png')
+save(fig, 'fig12b_space.png')
 
 print('figures written:', sorted(p.name for p in OUT.glob('*.png')))
