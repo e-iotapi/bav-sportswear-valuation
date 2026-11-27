@@ -5,7 +5,7 @@
 /* Layout: one column of figure studies; each pairs the verdict and reasoning (left) with the redrawn chart (right). */
 :root {
   --bg: #FFFFFF; --fg: #16120F; --muted: #5E554E; --soft: #857B74; --line: #E6E1DC; --panel: #F4F1EE;
-  --accent: #EE4B1F; --rust: #B8390F;
+  --accent: #E0301E; --rust: #B8390F;
   /* company colours checked on white: each >= 3:1 contrast, PUMA vs On separable under colour-blindness (D-063) */
   --c-adidas: #16120F; --c-puma: #E0301E; --c-on: #C28A00; --c-peer: #B3A99F; --seg: #D9D2CB;
   --grid: #D9D3CD; --keep: #5E554E; --restyle: #B8390F; --switch: #EE4B1F;
@@ -623,7 +623,7 @@ function f11(host) {
       }
     });
   });
-  H('p', { class: 'sub', style: 'margin:0' }, host, '* PUMA: EV/EBITDA and P/E not meaningful (loss), so one 2027E EV/EBITDA value, no range (D-040).');
+  H('p', { class: 'sub', style: 'margin:0' }, host, '* PUMA: EV/EBITDA and P/E not meaningful (loss), so one 2027E EV/EBITDA value, no range.');
   dataTable(host, ['Company', 'Method', 'Low', 'High'], CO.flatMap(co => D.football[co].map(r => [co, r.method, f(r.lo, 2), f(r.hi, 2)])));
 }
 
@@ -726,7 +726,7 @@ for (const [id, num, title, verdict, now, next, why, img, draw] of FIGS) {
   try { draw(ch); } catch (e) { H('p', { class: 'sub' }, ch, 'This chart could not be drawn.'); console.error(id, e); }
 }
 
-if (EXPORT) {
+if (EXPORT) document.fonts.ready.then(() => {  // measure after web fonts load, so boxes match the screenshot
   // one crop per chart segment: a new segment starts at each h3 inside a figure's chart column
   const out = [];
   document.querySelectorAll('section.fig').forEach(sec => {
@@ -746,7 +746,7 @@ if (EXPORT) {
     });
   });
   const pre = document.createElement('pre'); pre.id = 'rects'; pre.hidden = true; pre.textContent = JSON.stringify(out); document.body.appendChild(pre);
-}
+});
 const tipEl = document.getElementById('tip');
 document.addEventListener('pointermove', e => {
   const t = e.target.closest && e.target.closest('[data-tip]');

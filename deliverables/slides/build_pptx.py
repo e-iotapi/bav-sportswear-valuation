@@ -257,6 +257,12 @@ def chart(slide, s):
     path = PNG / s['image']
     bw, bh = CW * 0.62, BOTTOM - TOP
     iw, ih = Image.open(path).size
+    if iw / ih > 2.2:  # wide chart: full width on top, takeaways underneath
+        h = min(CW * ih / iw, bh * 0.62)
+        w = h * iw / ih
+        slide.shapes.add_picture(str(path), Inches(MX + (CW - w) / 2), Inches(TOP), Inches(w), Inches(h))
+        bullets(slide, s.get('bullets'), MX, TOP + h + 0.25, CW, bh - h - 0.25, 16, 11)
+        return
     k = min(bw / iw, bh / ih)
     w, h = iw * k, ih * k
     slide.shapes.add_picture(str(path), Inches(MX), Inches(TOP + (bh - h) / 2), Inches(w), Inches(h))
@@ -330,7 +336,7 @@ def check(path=OUT):
                 iw, ih = sh.image.size
                 if abs(sh.width / sh.height - iw / ih) > 0.01 * iw / ih:
                     bad.append(f'slide {n}: {sh.name} aspect distorted')
-                if sh.width > Inches(CW * 0.62) + 1 or sh.top + sh.height > Inches(BOTTOM) + 1:
+                if sh.width > Inches(CW) + 1 or sh.top + sh.height > Inches(BOTTOM) + 1:
                     bad.append(f'slide {n}: {sh.name} exceeds its box')
             if sh.has_table:
                 if sh.top + sum(r.height for r in sh.table.rows) > Inches(BOTTOM) + 1:
