@@ -79,9 +79,9 @@ def textbox(slide, x, y, w, h, paras, size, color=INK, bold=False, align=PP_ALIG
             pPr.set('indent', str(-Pt(size * 1.1)))
             etree.SubElement(etree.SubElement(pPr, qn('a:buClr')), qn('a:srgbClr'), val=bullet.lstrip('#'))
             etree.SubElement(pPr, qn('a:buChar'), char='■')
-        style_run(p.add_run(), size, color, bold, spc).text if False else None
-        r = p.runs[0]
+        r = p.add_run()
         r.text = str(text)
+        style_run(r, size, color, bold, spc)
     return tb
 
 
@@ -175,11 +175,11 @@ def table(slide, tbl, x, y, w, h):
     grid = [header_row] + rows
     weights = [min(40, max(6, max(len(r[c]) for r in grid))) for c in range(ncol)]
     widths = [w * wt / sum(weights) for wt in weights]
-    pad_x, pad_y = 0.08, 0.04
+    pad_x, pad_y = 0.08, 0.03
 
     def heights(size):
         return [max(n_lines(r[c], size, widths[c] - 2 * pad_x, i == 0) for c in range(ncol)) * size * 1.2 / 72
-                + 2 * pad_y + 0.04 for i, r in enumerate(grid)]
+                + 2 * pad_y + 0.02 for i, r in enumerate(grid)]
 
     size = next((s for s in range(13, 7, -1) if sum(heights(s)) <= h), 8)
     if sum(heights(size)) > h:
@@ -212,7 +212,7 @@ def table(slide, tbl, x, y, w, h):
             p.alignment = PP_ALIGN.RIGHT if right[c] else PP_ALIGN.LEFT
             run = p.add_run()
             run.text = text
-            style_run(run, size, MUTED if i == 0 else INK, i == 0 or c == 0 and False)
+            style_run(run, size, MUTED if i == 0 else INK, i == 0)
             for side in ('lnL', 'lnR', 'lnT'):
                 set_border(cell, side)
             set_border(cell, 'lnB', INK if i == 0 else LINE, 1 if i == 0 else 0.75)
