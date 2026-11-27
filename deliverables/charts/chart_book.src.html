@@ -275,12 +275,13 @@ function f2(host) {
       vals.forEach((a, i) => tip(E('circle', { cx: x(i), cy: y(a), r: 10, class: 'hit' }, g), `${co} ${D.years[i]} ${name} margin ${f(a)}%`));
       E('circle', { cx: x(4), cy: y(vals[4]), r: 4, fill: C[co] }, g);
     }
-    const lab = spreadLabels([{ y: y(gm[4]), t: `Gross ${f(gm[4])}%` }, { y: y(eb[4]), t: `EBIT ${f(eb[4])}%` }], 16);
+    const lab = spreadLabels([{ y: y(gm[4]), t: `${f(gm[4])}%` }, { y: y(eb[4]), t: `${f(eb[4])}%` }], 16);
     lab.forEach(l => E('text', { x: x(4) + 7, y: l.y + 4, class: 'lab', 'font-size': 10.5 }, g, l.t));
     [0, 4].forEach(i => E('text', { x: x(i), y: Hh - 6, class: 'ax', 'text-anchor': 'middle' }, g, D.years[i]));
     tip(E('rect', { x: x(4) - 6, y: y(gm[4]), width: 12, height: Math.max(2, y(eb[4]) - y(gm[4])), class: 'hit' }, g),
       `${co} FY25: operating costs absorb ${f(gm[4] - eb[4])} points of gross margin`);
   });
+  H('div', { class: 'legend-row' }, host, '<span class="key"><i style="width:22px;border-top:2.5px solid var(--fg);display:inline-block"></i>Gross margin</span><span class="key"><i style="width:22px;border-top:2.5px dashed var(--fg);display:inline-block"></i>EBIT margin (adj.)</span><span class="key"><i class="sw" style="background:var(--soft);opacity:.3"></i>Operating costs (gap)</span>');
   dataTable(host, ['Company', 'Margin', ...D.years], CO.flatMap(co => [[co, 'Gross', ...D.gross_margin[co].map(a => f(a) + '%')], [co, 'EBIT (adj.)', ...D.ebit_margin[co].map(a => f(a) + '%')]]));
 }
 
