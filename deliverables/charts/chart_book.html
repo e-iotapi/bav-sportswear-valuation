@@ -605,13 +605,14 @@ function f11(host) {
       if (r.lo === r.hi) tip(E('circle', { cx: x(r.lo), cy: y0 + 27, r: 7, fill: C[co] }, s), `${co} ${r.method}: ${f(r.lo, 2)}`);
       else tip(E('rect', { x: x(r.lo), y: y0 + 19, width: x(r.hi) - x(r.lo), height: 17, rx: 4, fill: C[co] }, s), `${co} ${r.method}: ${f(r.lo, 2)} to ${f(r.hi, 2)}`);
       // low value at the left end, high value at the right end: 115 |-----| 148
-      if (r.lo === r.hi) E('text', { x: x(r.lo) + 12, y: y0 + 32, class: 'lab', 'font-size': 12.5 }, s, `${f(r.lo, 0)} (2027E fallback)`);
+      if (r.lo === r.hi) E('text', { x: x(r.lo) + 12, y: y0 + 32, class: 'lab', 'font-size': 12.5 }, s, `${f(r.lo, 0)} · point only*`);
       else {
         E('text', { x: x(r.lo) - 6, y: y0 + 32, class: 'lab', 'text-anchor': 'end', 'font-size': 12.5 }, s, f(r.lo, 0));
         E('text', { x: x(r.hi) + 6, y: y0 + 32, class: 'lab', 'font-size': 12.5 }, s, f(r.hi, 0));
       }
     });
   });
+  H('p', { class: 'sub', style: 'margin:0' }, host, '* PUMA: EV/EBITDA and P/E not meaningful (loss), so one 2027E EV/EBITDA value, no range (D-040).');
   dataTable(host, ['Company', 'Method', 'Low', 'High'], CO.flatMap(co => D.football[co].map(r => [co, r.method, f(r.lo, 2), f(r.hi, 2)])));
 }
 
