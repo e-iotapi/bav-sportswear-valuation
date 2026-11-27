@@ -604,7 +604,12 @@ function f11(host) {
       const y0 = m.t + i * rowH, mid = Math.min(Math.max((x(r.lo) + x(r.hi)) / 2, x0 + 30), x0 + pw - 30);
       if (r.lo === r.hi) tip(E('circle', { cx: x(r.lo), cy: y0 + 27, r: 7, fill: C[co] }, s), `${co} ${r.method}: ${f(r.lo, 2)}`);
       else tip(E('rect', { x: x(r.lo), y: y0 + 19, width: x(r.hi) - x(r.lo), height: 17, rx: 4, fill: C[co] }, s), `${co} ${r.method}: ${f(r.lo, 2)} to ${f(r.hi, 2)}`);
-      pill(s, mid, y0 + 12, r.lo === r.hi ? `${f(r.lo, 0)} (2027E fallback)` : `${f(r.lo, 0)}–${f(r.hi, 0)}`, { anchor: 'middle', size: 11.5, padY: 1.5 });
+      // low value at the left end, high value at the right end: 115 |-----| 148
+      if (r.lo === r.hi) E('text', { x: x(r.lo) + 12, y: y0 + 32, class: 'lab', 'font-size': 12.5 }, s, `${f(r.lo, 0)} (2027E fallback)`);
+      else {
+        E('text', { x: x(r.lo) - 6, y: y0 + 32, class: 'lab', 'text-anchor': 'end', 'font-size': 12.5 }, s, f(r.lo, 0));
+        E('text', { x: x(r.hi) + 6, y: y0 + 32, class: 'lab', 'font-size': 12.5 }, s, f(r.hi, 0));
+      }
     });
   });
   dataTable(host, ['Company', 'Method', 'Low', 'High'], CO.flatMap(co => D.football[co].map(r => [co, r.method, f(r.lo, 2), f(r.hi, 2)])));
@@ -681,8 +686,8 @@ const FIGS = [
     'Keeps the report’s colour coding. Every cell prints its value and the hover shows it against today’s price, so the colours are a guide rather than the only cue.', 'fig09_sensitivity.png', f9],
   ['f10', 'Figure 10', 'Peer multiples', 'Keep', 'Ranked horizontal bars with a median line', 'Same form in the deck colours, values in pills that sit clear of the median line',
     'Ranked bars are the right form for a multiples comparison. The restyle only adds values and the company colours.', 'fig10_peers.png', f10],
-  ['f11', 'Figure 11', 'Value range by method', 'Restyle', 'Range bars per method with a price line', 'Same form, the three companies side by side on shared method rows, each low–high range printed above its bar',
-    'The football field is the standard valuation summary. Side by side, the same method lines up across the three companies, and each range is printed above its bar, clear of the price line.', 'fig11_football.png', f11],
+  ['f11', 'Figure 11', 'Value range by method', 'Restyle', 'Range bars per method with a price line', 'Same form, the three companies side by side on shared method rows, low and high values at each end of the bar',
+    'The football field is the standard valuation summary. Side by side, the same method lines up across the three companies, and each bar carries its low and high value at its ends.', 'fig11_football.png', f11],
   ['f12a', 'Figure 12a', 'Industry five forces', 'Switch', 'Bar chart of scores', 'Dot ratings out of five',
     'The scores are ratings on a 1–5 scale, not quantities, so bar length suggests more precision than there is. Five dots per force reads as a rating and matches the deck’s dot motif.', 'fig12a_five_forces.png', f12a],
   ['f12b', 'Figure 12b', 'SPACE matrix', 'Restyle', 'Quadrant scatter', 'Quadrant plot with named zones; shared points drawn side by side',
