@@ -337,7 +337,7 @@ function f3(host) {
       cell(f(x.roe) + '%', Math.abs(x.roe) / max.roe, C[co], x.roe < 0, 'roe'));
   }
   const yrs = D.years.slice(1);
-  const parts = [['net_margin', 'Net margin', v => f(v, 1) + '%', v => f(v, 0) + '%'], ['asset_turnover', 'Asset turnover', v => f(v, 2) + 'x', v => f(v, 2) + 'x', { lo: 0.5, hi: 1.5, ticks: [0.5, 0.75, 1, 1.25, 1.5] }],
+  const parts = [['net_margin', 'Net margin', v => f(v, 1) + '%', v => f(v, 0) + '%'], ['asset_turnover', 'Asset turnover', v => f(v, 2) + 'x', v => f(v, 1) + 'x', 'fit'],
     ['equity_multiplier', 'Equity multiplier', v => f(v, 2) + 'x', v => f(v, 1) + 'x'], ['roe', 'Return on equity', v => f(v, 1) + '%', v => f(v, 0) + '%']];
   H('h3', { style: 'margin-top:22px' }, host, 'FY22–FY25');
   H('div', { class: 'legend-row' }, host, CO.map(co => `<span class="key"><i class="dot" style="background:${C[co]}"></i>${co}</span>`).join(''));
@@ -349,7 +349,7 @@ function trend(host, title, series, yrs, fmtv, fmtt, fixed) {
   const w = 520, h = 250, m = { l: 44, r: 70, t: 36, b: 28 };
   const s = svg(host, w, h, `${title} by company, ${yrs[0]} to ${yrs[yrs.length - 1]}`);
   E('text', { x: 0, y: 16, class: 'ttl', 'font-size': 14 }, s, title);
-  const all = series.flatMap(([, v]) => v), dom = fixed || nice(Math.min(0, ...all), Math.max(...all), 4);
+  const all = series.flatMap(([, v]) => v), dom = fixed === 'fit' ? nice(Math.min(...all), Math.max(...all), 5) : fixed || nice(Math.min(0, ...all), Math.max(...all), 4);
   const y = sc(dom.lo, dom.hi, h - m.b, m.t), x = i => m.l + 10 + i * (w - m.l - m.r - 10) / (yrs.length - 1);
   yAxis(s, dom.ticks, y, m.l, w - m.r + 8, fmtt);
   E('line', { x1: m.l, x2: w - m.r + 8, y1: y(dom.lo <= 0 ? 0 : dom.lo), y2: y(dom.lo <= 0 ? 0 : dom.lo), class: 'zero' }, s);
