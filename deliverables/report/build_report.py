@@ -294,7 +294,7 @@ para("Table {T:swot} gives the full SWOT for each company. Internal items (stren
 table('swot', 'SWOT analysis by company',
       ['', 'adidas', 'PUMA', 'On'],
       [['Strengths',
-        '• Football, Originals and lifestyle franchises\n• Currency-neutral sales +11% and operating profit EUR 2,287m in 9M 2026\n• ROIC of 16.0% against a WACC of 7.33%\n• Beat its initial guidance in FY2023 to FY2025',
+        '• Football, Originals and lifestyle franchises\n• Currency-neutral sales +11% and operating profit EUR 2,287m in 9M 2026\n• ROIC of 16.0% against a WACC of 7.64%\n• Beat its initial guidance in FY2023 to FY2025',
         '• Football and performance heritage\n• ANTA holds 29.06% since October 2026, an anchor shareholder\n• Gross margin still 45.0% in FY2025',
         '• Premium, full-price brand with the highest gross margin (62.8%)\n• Revenue growth of 42.8% a year since FY2021\n• ROIC of 30.7% and net cash\n• Beat its opening sales guidance in every year FY2022 to FY2025'],
        ['Weaknesses',

@@ -1,0 +1,573 @@
+<title>Sportswear Valuation Chart Book</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@900&family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one column of figure studies; each pairs the verdict and reasoning (left) with the redrawn chart (right). */
+:root {
+  --bg: #FAF8F5; --fg: #16120F; --muted: #5E554E; --soft: #8A8079; --line: #E4DED7; --panel: #F2EEEA;
+  --accent: #EE4B1F; --rust: #B8390F;
+  --c-adidas: #16120F; --c-puma: #EE4B1F; --c-on: #FFA62A; --c-peer: #BDB4AB; --seg: #D9D2CB;
+  --grid: #DCD5CE; --keep: #5E554E; --restyle: #B8390F; --switch: #EE4B1F;
+  --display: 'Doto', 'Courier New', monospace;
+  --sans: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #15110E; --fg: #F1EBE5; --muted: #B5AAA1; --soft: #8F857D; --line: #352D27; --panel: #211B17;
+  --accent: #F0582E; --rust: #FF8A5B;
+  --c-adidas: #EDE6DF; --c-puma: #F0582E; --c-on: #FFB347; --c-peer: #6E655E; --seg: #4A413A;
+  --grid: #3A322C; --keep: #B5AAA1; --restyle: #FF8A5B; --switch: #F0582E; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #15110E; --fg: #F1EBE5; --muted: #B5AAA1; --soft: #8F857D; --line: #352D27; --panel: #211B17;
+  --accent: #F0582E; --rust: #FF8A5B;
+  --c-adidas: #EDE6DF; --c-puma: #F0582E; --c-on: #FFB347; --c-peer: #6E655E; --seg: #4A413A;
+  --grid: #3A322C; --keep: #B5AAA1; --restyle: #FF8A5B; --switch: #F0582E; color-scheme: dark }
+
+body { background: var(--bg); color: var(--fg); font: 15px/1.5 var(--sans); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 48px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header { display: grid; gap: 14px; padding-bottom: 28px; border-bottom: 2px solid var(--fg); }
+.kicker { font: 700 12px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--rust); }
+h1 { font: 900 clamp(40px, 7vw, 76px)/0.95 var(--display); margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+.lede { max-width: 62ch; color: var(--muted); margin: 0; font-size: 16px; }
+.keys { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; color: var(--muted); }
+.key { display: inline-flex; align-items: center; gap: 8px; }
+.dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; flex: none; }
+
+/* summary */
+.summary { margin: 32px 0 8px; overflow-x: auto; }
+.summary table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 13.5px; }
+.summary th { text-align: left; font: 700 11px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+  padding: 8px 10px 8px 0; border-bottom: 1px solid var(--fg); }
+.summary td { padding: 9px 10px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.summary a { color: inherit; text-decoration: none; font-weight: 600; }
+.summary a:hover, .summary a:focus-visible { color: var(--accent); }
+.tag { display: inline-block; font: 700 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; padding: 2px 8px;
+  border-radius: 999px; border: 1.5px solid currentColor; white-space: nowrap; }
+.tag.Keep { color: var(--keep); } .tag.Restyle { color: var(--restyle); } .tag.Switch { color: var(--bg); background: var(--switch); border-color: var(--switch); }
+
+/* figure studies */
+section.fig { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 36px; padding: 44px 0; border-bottom: 1px solid var(--line); }
+@media (max-width: 860px) { section.fig { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+.meta { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.meta .num { font: 700 12px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); display: flex; gap: 10px; align-items: center; }
+.meta h2 { font: 700 23px/1.15 var(--sans); margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+.swap { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: 13.5px; margin: 0; }
+.swap dt { font: 700 11px/1.9 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.swap dd { margin: 0; }
+.why { color: var(--muted); margin: 0; font-size: 14px; }
+.now { margin: 4px 0 0; }
+.now img { width: 100%; border: 1px solid var(--line); border-radius: 4px; background: #fff; display: block; }
+.now figcaption { font-size: 12px; color: var(--soft); margin-top: 6px; }
+.chart { min-width: 0; display: flex; flex-direction: column; gap: 10px; overflow-x: auto; }
+.chart > svg:not(.sq) { min-width: 540px; } /* phones scroll the chart sideways instead of shrinking its labels */
+.chart h3 { font: 600 15px var(--sans); margin: 0; }
+.chart .sub { font-size: 13px; color: var(--muted); margin: -6px 0 0; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { font-family: var(--sans); }
+.ax { fill: var(--muted); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.lab { fill: var(--fg); font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lab-m { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.lab, .lab-m { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+.ttl { fill: var(--fg); font-size: 13px; font-weight: 700; }
+.grid { stroke: var(--grid); stroke-width: 1.6; stroke-dasharray: 0.1 6; stroke-linecap: round; fill: none; }
+.zero { stroke: var(--fg); stroke-width: 1.2; }
+.ref { stroke: var(--fg); stroke-width: 2; stroke-dasharray: 0.1 6; stroke-linecap: round; fill: none; }
+[data-tip] { cursor: default; }
+.hit { fill: transparent; }
+.panels3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 620px) { .panels3 { grid-template-columns: minmax(0, 1fr); } }
+details { font-size: 13px; }
+details summary { cursor: pointer; color: var(--muted); font-weight: 600; width: max-content; }
+details summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dt { overflow-x: auto; margin-top: 8px; }
+.dt table, .ht { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.dt th, .dt td { padding: 4px 12px 4px 0; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.dt th:first-child, .dt td:first-child { text-align: left; }
+.dt th { color: var(--muted); font-weight: 600; }
+
+/* DuPont equation */
+.eq { display: grid; grid-template-columns: 90px repeat(7, auto); align-items: center; gap: 10px 8px; overflow-x: auto; }
+.eq .h { font: 700 10.5px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.eq .co { font-weight: 700; display: flex; gap: 8px; align-items: center; }
+.eq .op { color: var(--soft); font-size: 18px; text-align: center; }
+.eq .cell { display: grid; gap: 4px; min-width: 92px; }
+.eq .v { font: 700 18px var(--sans); font-variant-numeric: tabular-nums; }
+.eq .bar { height: 6px; border-radius: 3px; background: var(--line); position: relative; overflow: hidden; }
+.eq .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; }
+.eq .roe .v { font-size: 22px; }
+
+/* heat tables */
+.ht { width: 100%; font-size: 13.5px; }
+.ht th { font: 700 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 6px 4px; text-align: center; }
+.ht th.rowh { text-align: left; text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--fg); }
+.ht td { text-align: center; padding: 9px 4px; border: 3px solid var(--bg); border-radius: 6px; font-weight: 600; }
+.ht td small { display: block; font-weight: 500; font-size: 10.5px; opacity: .8; }
+.ht td.base { outline: 2px solid var(--fg); outline-offset: -2px; font-weight: 800; }
+.hts { display: grid; gap: 22px; }
+.htwrap { overflow-x: auto; }
+.legend-row { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px; color: var(--muted); align-items: center; }
+.swatches { display: inline-flex; gap: 2px; }
+.swatches i { width: 18px; height: 10px; display: inline-block; border-radius: 2px; }
+
+/* dot rating */
+.rating { display: grid; grid-template-columns: max-content max-content max-content; justify-content: start; gap: 12px 18px; align-items: center; }
+.rating .nm { font-weight: 600; }
+.rating .dots { display: flex; gap: 7px; }
+.rating .dots i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--fg); display: inline-block; }
+.rating .dots i.on { background: var(--fg); }
+.rating .dots i.on.hi { background: var(--accent); border-color: var(--accent); }
+.rating .sc { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+#tip { position: fixed; pointer-events: none; z-index: 20; background: var(--fg); color: var(--bg); font-size: 12.5px; line-height: 1.4;
+  padding: 7px 10px; border-radius: 6px; max-width: 260px; box-shadow: 0 6px 20px rgb(0 0 0 / .18); }
+footer { padding-top: 32px; color: var(--muted); font-size: 13px; display: grid; gap: 8px; max-width: 80ch; }
+footer code { font-size: 12px; }
+@media (prefers-reduced-motion: no-preference) { .chart svg { animation: fade .5s ease-out both; } @keyframes fade { from { opacity: .3; } } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="kicker">adidas · PUMA · On — figure review</div>
+    <h1>CHART BOOK*</h1>
+    <p class="lede">Every chart in the valuation report, redrawn in the deck’s style. Each figure says whether its form stays, gets restyled, or should switch to a chart that explains the point faster. The small image is the report figure as it stands today.</p>
+    <div class="keys">
+      <span class="key"><i class="dot" style="background:var(--c-adidas)"></i>adidas</span>
+      <span class="key"><i class="dot" style="background:var(--c-puma)"></i>PUMA</span>
+      <span class="key"><i class="dot" style="background:var(--c-on)"></i>On</span>
+      <span class="key"><i class="dot" style="background:var(--c-peer)"></i>Peers</span>
+    </div>
+  </header>
+  <div class="summary"><table id="summary"><thead><tr><th>Figure</th><th>Today</th><th>Proposed</th><th>Verdict</th></tr></thead><tbody></tbody></table></div>
+  <main id="figs"></main>
+  <footer>
+    <div>Numbers: <code>model/.vals.pkl</code> (the verified recalculation of the Excel model), exported by <code>deliverables/charts/export_chart_data.py</code> with the same cells as the report’s <code>make_figures.py</code>. Five forces and SPACE scores are analyst judgements (D-012, D-050). FY figures in reporting currency: EUR for adidas and PUMA, CHF for On; On per-share values in USD.</div>
+    <div>Every series is named on the chart and every figure has a data table, because On’s amber sits below 3:1 contrast on the light page. Gridlines and reference lines are dotted, as in the slides.</div>
+  </footer>
+</div>
+<div id="tip" hidden></div>
+
+<script>
+const D = /*DATA*/null;
+const CO = ['adidas', 'PUMA', 'On'];
+const C = { adidas: 'var(--c-adidas)', PUMA: 'var(--c-puma)', On: 'var(--c-on)' };
+const NS = 'http://www.w3.org/2000/svg';
+const W = 640;
+
+function E(tag, attrs, parent, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs || {}) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function H(tag, attrs, parent, html) {
+  const e = document.createElement(tag);
+  for (const k in attrs || {}) e.setAttribute(k, attrs[k]);
+  if (html != null) e.innerHTML = html;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function svg(host, w, h, label) { return E('svg', { viewBox: `0 0 ${w} ${h}`, role: 'img', 'aria-label': label }, host); }
+const sc = (d0, d1, r0, r1) => v => r0 + (v - d0) * (r1 - r0) / (d1 - d0);
+function nice(lo, hi, n = 5) {
+  const raw = (hi - lo) / n, mag = 10 ** Math.floor(Math.log10(raw)), f = raw / mag;
+  const step = (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * mag;
+  const a = Math.floor(lo / step) * step, b = Math.ceil(hi / step) * step, t = [];
+  for (let v = a; v <= b + step / 1e6; v += step) t.push(+v.toFixed(10));
+  return { lo: a, hi: b, ticks: t };
+}
+const f = (v, d = 1) => v == null ? 'n/a' : (v < 0 ? '−' : '') + Math.abs(v).toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: d });
+const sgn = (v, d = 1) => v == null ? 'n/a' : (v > 0 ? '+' : '') + f(v, d);
+const cur = co => co === 'On' ? 'CHF' : 'EUR';
+const ps = co => co === 'On' ? '$' : '€';
+
+function yAxis(s, ticks, y, x0, x1, fmt) {
+  for (const t of ticks) {
+    if (t !== 0) E('line', { x1: x0, x2: x1, y1: y(t), y2: y(t), class: 'grid' }, s);
+    E('text', { x: x0 - 8, y: y(t) + 4, class: 'ax', 'text-anchor': 'end' }, s, fmt(t));
+  }
+}
+function tip(el, text) { el.setAttribute('data-tip', text); return el; }
+function dataTable(host, head, rows) {
+  const d = H('details', {}, host); H('summary', {}, d, 'Show data');
+  const w = H('div', { class: 'dt' }, d), t = H('table', {}, w);
+  H('tr', {}, t, head.map(h => `<th>${h}</th>`).join(''));
+  for (const r of rows) H('tr', {}, t, r.map(c => `<td>${c}</td>`).join(''));
+}
+function spreadLabels(items, gap) { // items: [{y}] sorted by y; push apart
+  items.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < items.length; i++) items[i].y = Math.max(items[i].y, items[i - 1].y + gap);
+  return items;
+}
+
+/* ---------- Figure 1: indexed revenue ---------- */
+function f1(host) {
+  const Hh = 300, m = { l: 44, r: 150, t: 14, b: 30 };
+  const s = svg(host, W, Hh, 'Revenue indexed to FY21 = 100 for adidas, PUMA and On, FY21 to FY25');
+  const dom = nice(0, 500), y = sc(dom.lo, dom.hi, Hh - m.b, m.t), x = i => m.l + 16 + i * (W - m.l - m.r - 16) / 4;
+  yAxis(s, dom.ticks, y, m.l, W - m.r + 20, t => t);
+  E('line', { x1: m.l, x2: W - m.r + 20, y1: y(0), y2: y(0), class: 'zero' }, s);
+  D.years.forEach((yr, i) => E('text', { x: x(i), y: Hh - 8, class: 'ax', 'text-anchor': 'middle' }, s, yr));
+  const ends = [];
+  for (const co of CO) {
+    const v = D.revenue_index[co];
+    E('polyline', { points: v.map((a, i) => `${x(i)},${y(a)}`).join(' '), fill: 'none', stroke: C[co], 'stroke-width': 2.25, 'stroke-linejoin': 'round' }, s);
+    v.forEach((a, i) => {
+      E('circle', { cx: x(i), cy: y(a), r: i === 4 ? 5.5 : 4, fill: i === 4 ? C[co] : 'var(--bg)', stroke: C[co], 'stroke-width': 2 }, s);
+      tip(E('circle', { cx: x(i), cy: y(a), r: 12, class: 'hit' }, s), `${co} ${D.years[i]}: ${f(a, 0)} (FY21 = 100)`);
+    });
+    const cagr = ((v[4] / 100) ** (1 / 4) - 1) * 100;
+    ends.push({ y: y(v[4]), co, t: `${co} ${f(v[4], 0)}`, g: `${sgn(cagr, 1)}% a year` });
+  }
+  for (const e of spreadLabels(ends, 34)) {
+    E('text', { x: x(4) + 14, y: e.y + 1, class: 'lab' }, s, e.t);
+    E('text', { x: x(4) + 14, y: e.y + 16, class: 'lab-m' }, s, e.g);
+  }
+  dataTable(host, ['Company', ...D.years], CO.map(co => [co, ...D.revenue_index[co].map(a => f(a, 1))]));
+}
+
+/* ---------- small-multiple helper ---------- */
+function threePanels(host, label, Hh, draw) {
+  const gap = 18, pw = (W - 2 * gap) / 3, s = svg(host, W, Hh, label);
+  CO.forEach((co, k) => { const g = E('g', { transform: `translate(${k * (pw + gap)},0)` }, s); draw(g, co, pw, k); });
+  return s;
+}
+
+/* ---------- Figure 2: margins ---------- */
+function f2(host) {
+  const Hh = 270, m = { l: 34, r: 80, t: 30, b: 26 }, dom = nice(-20, 70, 4);
+  threePanels(host, 'Gross margin and adjusted EBIT margin by company, FY21 to FY25, gap shaded', Hh, (g, co, pw) => {
+    const y = sc(dom.lo, dom.hi, Hh - m.b, m.t), x = i => m.l + 8 + i * (pw - m.l - m.r - 8) / 4;
+    E('text', { x: 0, y: 14, class: 'ttl' }, g, co);
+    yAxis(g, dom.ticks, y, m.l, pw - m.r + 10, t => t + '%');
+    E('line', { x1: m.l, x2: pw - m.r + 10, y1: y(0), y2: y(0), class: 'zero' }, g);
+    const gm = D.gross_margin[co], eb = D.ebit_margin[co];
+    const band = gm.map((a, i) => `${x(i)},${y(a)}`).concat(eb.map((a, i) => `${x(i)},${y(a)}`).reverse());
+    E('polygon', { points: band.join(' '), fill: C[co], opacity: 0.13 }, g);
+    for (const [vals, w, name] of [[gm, 2.25, 'Gross'], [eb, 2.25, 'EBIT']]) {
+      E('polyline', { points: vals.map((a, i) => `${x(i)},${y(a)}`).join(' '), fill: 'none', stroke: C[co], 'stroke-width': w, 'stroke-dasharray': name === 'EBIT' ? '6 4' : null }, g);
+      vals.forEach((a, i) => tip(E('circle', { cx: x(i), cy: y(a), r: 10, class: 'hit' }, g), `${co} ${D.years[i]} ${name} margin ${f(a)}%`));
+      E('circle', { cx: x(4), cy: y(vals[4]), r: 4, fill: C[co] }, g);
+    }
+    const lab = spreadLabels([{ y: y(gm[4]), t: `Gross ${f(gm[4])}%` }, { y: y(eb[4]), t: `EBIT ${f(eb[4])}%` }], 16);
+    lab.forEach(l => E('text', { x: x(4) + 7, y: l.y + 4, class: 'lab', 'font-size': 10.5 }, g, l.t));
+    [0, 4].forEach(i => E('text', { x: x(i), y: Hh - 6, class: 'ax', 'text-anchor': 'middle' }, g, D.years[i]));
+    tip(E('rect', { x: x(4) - 6, y: y(gm[4]), width: 12, height: Math.max(2, y(eb[4]) - y(gm[4])), class: 'hit' }, g),
+      `${co} FY25: operating costs absorb ${f(gm[4] - eb[4])} points of gross margin`);
+  });
+  dataTable(host, ['Company', 'Margin', ...D.years], CO.flatMap(co => [[co, 'Gross', ...D.gross_margin[co].map(a => f(a) + '%')], [co, 'EBIT (adj.)', ...D.ebit_margin[co].map(a => f(a) + '%')]]));
+}
+
+/* ---------- Figure 3: DuPont equation ---------- */
+function f3(host) {
+  const g = H('div', { class: 'eq' }, host), X = D.dupont_fy25;
+  const max = { nm: Math.max(...CO.map(c => Math.abs(X[c].net_margin))), at: Math.max(...CO.map(c => X[c].asset_turnover)),
+    em: Math.max(...CO.map(c => X[c].equity_multiplier)), roe: Math.max(...CO.map(c => Math.abs(X[c].roe))) };
+  ['', 'Net margin', '', 'Asset turnover', '', 'Equity multiplier', '', 'ROE'].forEach(h => H('div', { class: 'h' }, g, h));
+  const cell = (val, frac, color, neg, cls = '') =>
+    `<div class="cell ${cls}"><span class="v">${val}</span><span class="bar"><i style="width:${(frac * 100).toFixed(1)}%;background:${neg ? 'var(--soft)' : color}"></i></span></div>`;
+  for (const co of CO) {
+    const x = X[co];
+    H('div', { class: 'co' }, g, `<i class="dot" style="background:${C[co]}"></i>${co}`);
+    g.insertAdjacentHTML('beforeend',
+      cell(f(x.net_margin) + '%', Math.abs(x.net_margin) / max.nm, C[co], x.net_margin < 0) + '<div class="op">×</div>' +
+      cell(f(x.asset_turnover, 2) + 'x', x.asset_turnover / max.at, C[co]) + '<div class="op">×</div>' +
+      cell(f(x.equity_multiplier, 2) + 'x', x.equity_multiplier / max.em, C[co]) + '<div class="op">=</div>' +
+      cell(f(x.roe) + '%', Math.abs(x.roe) / max.roe, C[co], x.roe < 0, 'roe'));
+  }
+  H('p', { class: 'sub', style: 'margin:4px 0 0' }, host, 'Bars compare each factor across the three companies; a grey bar is a negative value. FY25.');
+  dataTable(host, ['Company', 'Net margin', 'Asset turnover', 'Equity multiplier', 'ROE'],
+    CO.map(co => [co, f(X[co].net_margin, 2) + '%', f(X[co].asset_turnover, 3), f(X[co].equity_multiplier, 3), f(X[co].roe, 2) + '%']));
+}
+
+/* ---------- column small multiples (spread, EVA, FCF) ---------- */
+function columns(host, label, series, years, shared, fmtv, unit, sub) {
+  const Hh = 262, m = { l: 44, r: 6, t: sub ? 58 : 40, b: 26 };
+  const all = CO.flatMap(c => series[c].filter(v => v != null));
+  const gdom = nice(Math.min(0, ...all), Math.max(0, ...all), 4);
+  threePanels(host, label, Hh, (g, co, pw) => {
+    const vals = series[co];
+    const dom = shared ? gdom : nice(Math.min(0, ...vals), Math.max(0, ...vals), 4);
+    const y = sc(dom.lo, dom.hi, Hh - m.b, m.t), n = vals.length, bw = Math.min(30, (pw - m.l - m.r) / n - 12);
+    const x = i => m.l + (i + 0.5) * (pw - m.l - m.r) / n;
+    E('text', { x: 0, y: 14, class: 'ttl' }, g, co + (shared ? '' : ` (${cur(co)} m)`));
+    if (sub) E('text', { x: 0, y: 30, class: 'lab-m' }, g, sub(co));
+    yAxis(g, dom.ticks, y, m.l, pw - m.r, t => fmtv(t, 0));
+    vals.forEach((v, i) => {
+      const a = Math.min(y(0), y(v)), h = Math.max(2, Math.abs(y(v) - y(0)));
+      tip(E('rect', { x: x(i) - bw / 2, y: a, width: bw, height: h, rx: 3, fill: C[co] }, g), `${co} ${years[i]}: ${fmtv(v, 1)}${unit}`);
+      E('text', { x: x(i), y: v >= 0 ? a - 5 : a + h + 13, class: 'lab', 'font-size': 10.5, 'text-anchor': 'middle' }, g, fmtv(v, shared ? 1 : 0));
+      E('text', { x: x(i), y: Hh - 6, class: 'ax', 'text-anchor': 'middle', 'font-size': 10.5 }, g, years[i]);
+    });
+    E('line', { x1: m.l, x2: pw - m.r, y1: y(0), y2: y(0), class: 'zero' }, g);
+  });
+}
+function f4(host) {
+  const yrs = D.years.slice(1), sp = {};
+  for (const co of CO) sp[co] = D.roic[co].map(r => r - D.wacc[co]);
+  columns(host, 'ROIC minus WACC in percentage points, FY22 to FY25', sp, yrs, true, sgn, ' pp', co => `WACC ${f(D.wacc[co])}%`);
+  H('p', { class: 'sub', style: 'margin:0' }, host, 'Above zero: the company earns more than its cost of capital. Current WACC applied to every year, as in the report.');
+  dataTable(host, ['Company', 'Item', ...yrs], CO.flatMap(co => [[co, 'ROIC', ...D.roic[co].map(a => f(a) + '%')], [co, 'Spread', ...sp[co].map(a => sgn(a) + ' pp')]]));
+}
+function f13(host) {
+  const yrs = D.years.slice(1);
+  columns(host, 'Economic value added by company, FY22 to FY25, millions of reporting currency', D.eva, yrs, false, f, ' m', null);
+  H('p', { class: 'sub', style: 'margin:0' }, host, 'Each panel has its own scale and currency. EVA = spread × invested capital, so read it beside Figure 4.');
+  dataTable(host, ['Company', ...yrs], CO.map(co => [`${co} (${cur(co)} m)`, ...D.eva[co].map(a => f(a, 1))]));
+}
+function f6(host) {
+  const tot = co => D.fcf[co].reduce((a, b) => a + b, 0);
+  columns(host, 'Free cash flow after leases by company, FY21 to FY25', D.fcf, D.years, false, f, ' m', co => `5-year total ${f(tot(co), 0)}`);
+  dataTable(host, ['Company', ...D.years, 'Total'], CO.map(co => [`${co} (${cur(co)} m)`, ...D.fcf[co].map(a => f(a, 1)), f(tot(co), 1)]));
+}
+
+/* ---------- Figure 5: heat tables ---------- */
+const SEQ = ['#FDF0EA', '#F9CDB9', '#F4A283', '#EE6B42', '#C2380F'];
+function heat(host, title, rows, fmtc, neutralNeg) {
+  H('h3', {}, host, title);
+  const all = rows.flatMap(r => r.vals).filter(v => v != null && (!neutralNeg || v >= 0));
+  const lo = Math.min(...all), hi = Math.max(...all);
+  const w = H('div', { class: 'htwrap' }, host), t = H('table', { class: 'ht' }, w);
+  H('tr', {}, t, '<th></th>' + D.years.map(y => `<th>${y}</th>`).join(''));
+  for (const r of rows) {
+    const tr = H('tr', {}, t, `<th class="rowh"><span class="key"><i class="dot" style="background:${C[r.co]}"></i>${r.co}</span></th>`);
+    r.vals.forEach((v, i) => {
+      const td = H('td', {}, tr);
+      if (v == null) { td.textContent = 'n/a'; td.style.color = 'var(--soft)'; return; }
+      if (neutralNeg && v < 0) { td.style.background = 'var(--panel)'; td.innerHTML = `${fmtc(v)}<small>net cash</small>`; }
+      else { const b = Math.min(4, Math.floor((v - lo) / (hi - lo || 1) * 5)); td.style.background = SEQ[b]; td.style.color = b === 4 ? '#FAF8F5' : '#16120F'; td.textContent = fmtc(v); }
+      tip(td, `${r.co} ${D.years[i]}: ${fmtc(v)}`);
+    });
+  }
+}
+function f5(host) {
+  const box = H('div', { class: 'hts' }, host);
+  heat(H('div', {}, box), 'Cash conversion cycle (days)', CO.map(co => ({ co, vals: D.ccc[co] })), v => f(v, 0));
+  heat(H('div', {}, box), 'Net debt incl. leases / adjusted EBITDA (x)', CO.map(co => ({ co, vals: D.leverage[co] })), v => f(v, 1) + 'x', true);
+  H('div', { class: 'legend-row' }, host, `<span>Lower</span><span class="swatches">${SEQ.map(c => `<i style="background:${c}"></i>`).join('')}</span><span>Higher</span><span>· Shading runs across all companies and years in each table</span>`);
+}
+
+/* ---------- Figure 7: WACC build-up ---------- */
+function f7(host) {
+  const rowH = 62, m = { l: 92, r: 40, t: 10, b: 30 }, Hh = m.t + rowH * 3 + m.b;
+  const s = svg(host, W, Hh, 'Cost of equity build-up and WACC by company');
+  const dom = nice(0, 10, 5), x = sc(0, dom.hi, m.l, W - m.r);
+  for (const t of dom.ticks) { E('line', { x1: x(t), x2: x(t), y1: m.t, y2: Hh - m.b, class: 'grid' }, s); E('text', { x: x(t), y: Hh - 10, class: 'ax', 'text-anchor': 'middle' }, s, t + '%'); }
+  CO.forEach((co, k) => {
+    const b = D.wacc_build[co], y0 = m.t + k * rowH + 14, bh = 20, prem = b.ke - b.rf;
+    E('text', { x: 0, y: y0 + 15, class: 'lab' }, s, co);
+    E('text', { x: 0, y: y0 + 31, class: 'lab-m', 'font-size': 11 }, s, cur(co));
+    tip(E('rect', { x: x(0), y: y0, width: x(b.rf) - x(0), height: bh, fill: 'var(--seg)', rx: 3 }, s), `${co} risk-free rate ${f(b.rf, 2)}%`);
+    tip(E('rect', { x: x(b.rf) + 2, y: y0, width: Math.max(2, x(b.ke) - x(b.rf) - 2), height: bh, fill: C[co], rx: 3 }, s),
+      `${co} beta ${f(b.beta, 2)} × ERP ${f(b.erp, 2)}% = ${f(prem, 2)} pp`);
+    E('text', { x: x(b.ke) + 8, y: y0 + 15, class: 'lab' }, s, `Ke ${f(b.ke, 2)}%`);
+    E('line', { x1: x(b.wacc), x2: x(b.wacc), y1: y0 - 5, y2: y0 + bh + 5, stroke: 'var(--fg)', 'stroke-width': 2.5 }, s);
+    E('text', { x: x(b.wacc), y: y0 + bh + 18, class: 'lab-m', 'text-anchor': 'middle', 'font-size': 11 }, s, `WACC ${f(b.wacc, 2)}%`);
+  });
+  H('div', { class: 'legend-row' }, host, `<span class="key"><i class="dot" style="background:var(--seg);border-radius:2px"></i>Risk-free rate</span><span class="key"><i class="dot" style="background:var(--accent);border-radius:2px"></i>Beta × equity risk premium (company colour)</span><span class="key"><i style="width:2px;height:14px;background:var(--fg);display:inline-block"></i>WACC</span>`);
+  dataTable(host, ['Company', 'Risk-free', 'Beta', 'ERP', 'Cost of equity', 'WACC'], CO.map(co => { const b = D.wacc_build[co]; return [co, f(b.rf, 2) + '%', f(b.beta, 3), f(b.erp, 2) + '%', f(b.ke, 2) + '%', f(b.wacc, 2) + '%']; }));
+}
+
+/* ---------- Figure 8: scenarios vs price ---------- */
+function f8(host) {
+  const rowH = 64, m = { l: 92, r: 30, t: 34, b: 30 }, Hh = m.t + rowH * 3 + m.b;
+  const s = svg(host, W, Hh, 'Scenario values relative to the current share price');
+  const P = co => k => (D.scenarios[co][k] / D.price[co] - 1) * 100;
+  const all = CO.flatMap(co => ['down', 'up'].map(P(co)));
+  const dom = nice(Math.min(...all), Math.max(...all), 6), x = sc(dom.lo, dom.hi, m.l, W - m.r);
+  for (const t of dom.ticks) { E('line', { x1: x(t), x2: x(t), y1: m.t - 6, y2: Hh - m.b, class: 'grid' }, s); E('text', { x: x(t), y: Hh - 10, class: 'ax', 'text-anchor': 'middle' }, s, sgn(t, 0) + '%'); }
+  E('line', { x1: x(0), x2: x(0), y1: m.t - 14, y2: Hh - m.b, class: 'ref' }, s);
+  E('text', { x: x(0), y: m.t - 20, class: 'lab', 'text-anchor': 'middle', 'font-size': 11.5 }, s, 'Current share price');
+  CO.forEach((co, k) => {
+    const p = P(co), sc_ = D.scenarios[co], yc = m.t + k * rowH + rowH / 2;
+    E('text', { x: 0, y: yc - 2, class: 'lab' }, s, co);
+    E('text', { x: 0, y: yc + 14, class: 'lab-m', 'font-size': 11 }, s, `${ps(co)}${f(D.price[co], 2)}`);
+    tip(E('line', { x1: x(p('down')), x2: x(p('up')), y1: yc, y2: yc, stroke: C[co], 'stroke-width': 9, 'stroke-linecap': 'round', opacity: 0.55 }, s),
+      `${co}: downside ${ps(co)}${f(sc_.down, 2)} to upside ${ps(co)}${f(sc_.up, 2)}`);
+    tip(E('circle', { cx: x(p('base')), cy: yc, r: 8, fill: C[co], stroke: 'var(--bg)', 'stroke-width': 2 }, s), `${co} base ${ps(co)}${f(sc_.base, 2)} (${sgn(p('base'))}%)`);
+    const wx = x(p('weighted'));
+    tip(E('path', { d: `M${wx},${yc - 9} L${wx + 7},${yc} L${wx},${yc + 9} L${wx - 7},${yc} Z`, fill: 'var(--fg)', stroke: 'var(--bg)', 'stroke-width': 1.5 }, s),
+      `${co} probability-weighted ${ps(co)}${f(sc_.weighted, 2)} (${sgn(p('weighted'))}%)`);
+    E('text', { x: x(p('down')) - 12, y: yc + 4, class: 'lab-m', 'text-anchor': 'end' }, s, sgn(p('down'), 0) + '%');
+    E('text', { x: x(p('up')) + 12, y: yc + 4, class: 'lab-m' }, s, sgn(p('up'), 0) + '%');
+    E('text', { x: wx, y: yc - 15, class: 'lab', 'text-anchor': 'middle', 'font-size': 11.5 }, s, sgn(p('weighted'), 0) + '%');
+  });
+  H('div', { class: 'legend-row' }, host, '<span>Bar: downside to upside</span><span class="key"><i class="dot" style="background:var(--muted)"></i>Base case</span><span class="key"><i style="width:10px;height:10px;background:var(--fg);transform:rotate(45deg);display:inline-block"></i>Probability-weighted value</span>');
+  dataTable(host, ['Company', 'Price', 'Downside', 'Base', 'Upside', 'Weighted', 'Weighted vs price'],
+    CO.map(co => { const z = D.scenarios[co]; return [co, ps(co) + f(D.price[co], 2), f(z.down, 2), f(z.base, 2), f(z.up, 2), f(z.weighted, 2), sgn((z.weighted / D.price[co] - 1) * 100) + '%']; }));
+}
+
+/* ---------- Figure 9: sensitivity vs price ---------- */
+const BELOW = ['#FBE3D9', '#F6B59B', '#EE6B42'], ABOVE = ['#E9E4DF', '#BDB4AB', '#5E554E'];
+function cellColor(r) { // r = value / price - 1
+  if (Math.abs(r) < 0.05) return ['var(--panel)', 'var(--fg)'];
+  const k = Math.abs(r) < 0.15 ? 0 : Math.abs(r) < 0.3 ? 1 : 2;
+  return r < 0 ? [BELOW[k], k === 2 ? '#FAF8F5' : '#16120F'] : [ABOVE[k], k === 2 ? '#FAF8F5' : '#16120F'];
+}
+function f9(host) {
+  const box = H('div', { class: 'panels3' }, host);
+  for (const co of CO) {
+    const g = D.sensitivity[co], p = D.price[co], el = H('div', {}, box);
+    H('h3', {}, el, `<span class="key"><i class="dot" style="background:${C[co]}"></i>${co}</span>`);
+    H('p', { class: 'sub', style: 'margin:2px 0 6px' }, el, `Price ${ps(co)}${f(p, 2)}`);
+    const t = H('table', { class: 'ht', style: 'font-size:12px' }, H('div', { class: 'htwrap' }, el));
+    H('tr', {}, t, '<th style="text-align:left;text-transform:none">WACC ↓ g →</th>' + g.g.map(v => `<th>${f(v)}%</th>`).join(''));
+    g.wacc.forEach((w, i) => {
+      const tr = H('tr', {}, t, `<th class="rowh" style="font-size:12px">${f(w, 2)}%</th>`);
+      g.value[i].forEach((v, j) => {
+        const r = v / p - 1, [bg, fg] = cellColor(r), td = H('td', { style: `background:${bg};color:${fg};padding:7px 2px` }, tr, f(v, 0));
+        if (i === 2 && j === 2) td.classList.add('base');
+        tip(td, `${co}: WACC ${f(w, 2)}%, g ${f(g.g[j])}% → ${ps(co)}${f(v, 2)} (${sgn(r * 100, 0)}% vs price)`);
+      });
+    });
+  }
+  H('div', { class: 'legend-row' }, host,
+    `<span>Below price</span><span class="swatches">${BELOW.slice().reverse().map(c => `<i style="background:${c}"></i>`).join('')}<i style="background:var(--panel)"></i>${ABOVE.map(c => `<i style="background:${c}"></i>`).join('')}</span><span>Above price</span><span>· within ±5% is neutral; outlined cell is the base case</span>`);
+}
+
+/* ---------- Figure 10: peers ---------- */
+function f10(host) {
+  const P = D.peers, gap = 30, pw = (W - gap) / 2, rowH = 27, m = { l: 92, t: 30, r: 40 };
+  const Hh = m.t + rowH * 8 + 8, s = svg(host, W, Hh, 'Peer EV/EBITDA and P/E multiples with adidas and On');
+  [['ev_ebitda', 'EV/EBITDA', 'median_ev_ebitda'], ['pe', 'P/E', 'median_pe']].forEach(([key, name, mk], k) => {
+    const g = E('g', { transform: `translate(${k * (pw + gap)},0)` }, s);
+    const rows = P.names.map((n, i) => ({ n, v: P[key][i], c: 'var(--c-peer)' }))
+      .concat([{ n: 'adidas', v: P['adidas_' + key], c: C.adidas }, { n: 'On', v: P['on_' + key], c: C.On }])
+      .sort((a, b) => b.v - a.v);
+    const x = sc(0, Math.max(...rows.map(r => r.v)) * 1.05, m.l, pw - m.r);
+    E('text', { x: 0, y: 14, class: 'ttl' }, g, name);
+    const md = P[mk];
+    E('line', { x1: x(md), x2: x(md), y1: m.t - 6, y2: Hh - 4, class: 'ref' }, g);
+    E('text', { x: x(md) + 5, y: m.t - 9, class: 'lab', 'font-size': 11 }, g, `peer median ${f(md)}x`);
+    rows.forEach((r, i) => {
+      const y0 = m.t + i * rowH, sub = r.n === 'adidas' || r.n === 'On';
+      E('text', { x: m.l - 8, y: y0 + 13, class: sub ? 'lab' : 'lab-m', 'text-anchor': 'end' }, g, r.n);
+      tip(E('rect', { x: m.l, y: y0 + 2, width: Math.max(2, x(r.v) - m.l), height: 15, rx: 3, fill: r.c }, g), `${r.n}: ${f(r.v)}x`);
+      E('text', { x: x(r.v) + 6, y: y0 + 14, class: sub ? 'lab' : 'lab-m', 'font-size': 11.5 }, g, f(r.v) + 'x');
+    });
+  });
+  H('p', { class: 'sub', style: 'margin:0' }, host, 'PUMA is not shown: with a loss and depressed EBITDA its multiples are not meaningful (D-040).');
+  dataTable(host, ['Company', 'EV/EBITDA', 'P/E'], P.names.map((n, i) => [n, f(P.ev_ebitda[i]) + 'x', f(P.pe[i]) + 'x'])
+    .concat([['Peer median', f(P.median_ev_ebitda) + 'x', f(P.median_pe) + 'x'], ['adidas', f(P.adidas_ev_ebitda) + 'x', f(P.adidas_pe) + 'x'], ['On', f(P.on_ev_ebitda) + 'x', f(P.on_pe) + 'x']]));
+}
+
+/* ---------- Figure 11: football field ---------- */
+function f11(host) {
+  for (const co of CO) {
+    const rows = D.football[co], price = D.price[co], rowH = 34, m = { l: 214, r: 92, t: 30, b: 28 }, Hh = m.t + rows.length * rowH + m.b;
+    const lo = Math.min(price, ...rows.map(r => r.lo)), hi = Math.max(price, ...rows.map(r => r.hi));
+    const dom = nice(lo * 0.92, hi * 1.04, 5), x = sc(dom.lo, dom.hi, m.l, W - m.r);
+    const s = svg(host, W, Hh, `${co} value per share by method against the share price`);
+    E('text', { x: 0, y: 14, class: 'ttl' }, s, `${co} · ${co === 'On' ? 'USD' : 'EUR'} per share`);
+    for (const t of dom.ticks) { E('line', { x1: x(t), x2: x(t), y1: m.t - 4, y2: Hh - m.b, class: 'grid' }, s); E('text', { x: x(t), y: Hh - 8, class: 'ax', 'text-anchor': 'middle' }, s, t); }
+    E('line', { x1: x(price), x2: x(price), y1: m.t - 10, y2: Hh - m.b, class: 'ref' }, s);
+    E('text', { x: x(price), y: m.t - 14, class: 'lab', 'text-anchor': 'middle', 'font-size': 11.5 }, s, `Price ${f(price, 2)}`);
+    rows.forEach((r, i) => {
+      const y0 = m.t + i * rowH;
+      E('text', { x: m.l - 12, y: y0 + 16, class: 'lab-m', 'text-anchor': 'end' }, s, r.method);
+      if (r.lo === r.hi) {
+        tip(E('circle', { cx: x(r.lo), cy: y0 + 12, r: 7, fill: C[co] }, s), `${co} ${r.method}: ${f(r.lo, 2)}`);
+        E('text', { x: x(r.lo) + 12, y: y0 + 16, class: 'lab', 'font-size': 11.5 }, s, f(r.lo, 0));
+      } else {
+        tip(E('rect', { x: x(r.lo), y: y0 + 3, width: x(r.hi) - x(r.lo), height: 18, rx: 4, fill: C[co] }, s), `${co} ${r.method}: ${f(r.lo, 2)} to ${f(r.hi, 2)}`);
+        E('text', { x: x(r.hi) + 8, y: y0 + 16, class: 'lab', 'font-size': 11.5 }, s, `${f(r.lo, 0)}–${f(r.hi, 0)}`);
+      }
+    });
+  }
+  dataTable(host, ['Company', 'Method', 'Low', 'High'], CO.flatMap(co => D.football[co].map(r => [co, r.method, f(r.lo, 2), f(r.hi, 2)])));
+}
+
+/* ---------- Figure 12a: dot ratings ---------- */
+function f12a(host) {
+  const g = H('div', { class: 'rating' }, host);
+  for (const [name, sc_] of Object.entries(D.five_forces)) {
+    H('div', { class: 'nm' }, g, name);
+    H('div', { class: 'dots', role: 'img', 'aria-label': `${name}: ${sc_} of 5` }, g,
+      [1, 2, 3, 4, 5].map(i => `<i class="${i <= sc_ ? 'on' : ''} ${sc_ === 5 ? 'hi' : ''}"></i>`).join(''));
+    H('div', { class: 'sc' }, g, `${sc_} of 5`);
+  }
+  H('p', { class: 'sub', style: 'margin:4px 0 0' }, host, 'Industry level: branded athletic footwear and apparel. 1 = weak force, 5 = strong force.');
+}
+
+/* ---------- Figure 12b: SPACE ---------- */
+function f12b(host) {
+  const S = 420, m = 44, s = svg(host, S + 40, S, 'SPACE matrix positions');
+  s.style.maxWidth = '470px';
+  s.classList.add('sq');
+  const x = sc(-4, 4, m, S - 4), y = sc(-4, 4, S - m, 4);
+  for (let t = -4; t <= 4; t++) {
+    if (t) { E('line', { x1: x(t), x2: x(t), y1: y(4), y2: y(-4), class: 'grid' }, s); E('line', { x1: x(-4), x2: x(4), y1: y(t), y2: y(t), class: 'grid' }, s); }
+    E('text', { x: x(t), y: S - m + 18, class: 'ax', 'text-anchor': 'middle' }, s, t);
+    E('text', { x: m - 10, y: y(t) + 4, class: 'ax', 'text-anchor': 'end' }, s, t);
+  }
+  E('line', { x1: x(0), x2: x(0), y1: y(4), y2: y(-4), class: 'zero' }, s);
+  E('line', { x1: x(-4), x2: x(4), y1: y(0), y2: y(0), class: 'zero' }, s);
+  [[2.2, 3.5, 'Aggressive'], [-2.2, 3.5, 'Conservative'], [-2.2, -3.5, 'Defensive'], [2.2, -3.5, 'Competitive']]
+    .forEach(([a, b, t]) => E('text', { x: x(a), y: y(b) + 4, class: 'lab-m', 'text-anchor': 'middle', 'font-weight': 700, 'letter-spacing': '.08em' }, s, t.toUpperCase()));
+  const same = D.space.adidas[0] === D.space.On[0] && D.space.adidas[1] === D.space.On[1];
+  for (const co of CO) {
+    const [a, b] = D.space[co], dx = same && co === 'adidas' ? -9 : same && co === 'On' ? 9 : 0;
+    tip(E('circle', { cx: x(a) + dx, cy: y(b), r: 8, fill: C[co], stroke: 'var(--bg)', 'stroke-width': 2 }, s), `${co} (${a}, ${b})`);
+  }
+  const [aa, ab] = D.space.adidas;
+  E('text', { x: x(aa) + 22, y: y(ab) + 4, class: 'lab' }, s, same ? `adidas and On (${aa}, ${ab})` : 'adidas');
+  const [pa, pb] = D.space.PUMA;
+  E('text', { x: x(pa) + 14, y: y(pb) + 4, class: 'lab' }, s, `PUMA (${pa}, ${pb})`);
+  H('p', { class: 'sub', style: 'margin:0' }, host, 'Across: industry strength + competitive advantage. Up: financial strength + environmental stability. adidas and On share a point and are drawn side by side.');
+}
+
+const FIGS = [
+  ['f1', 'Figure 1', 'Revenue growth, indexed', 'Restyle', 'Line chart with a legend box', 'Same lines, each named at its end with its yearly growth rate',
+    'A legend makes readers match colours back and forth. Naming each line where it ends, with its growth rate, tells the story at a glance: On is growing at a different pace from the two incumbents.', 'fig01_indexed_revenue.png', f1],
+  ['f2', 'Figure 2', 'Gross and operating margin', 'Switch', 'Two line charts, one per margin type', 'One panel per company, both margins together, gap shaded',
+    'Splitting by margin type hides the comparison that matters: how much gross margin each company spends on operating costs. The shaded gap is that cost load, and PUMA’s FY25 EBIT margin dropping below zero stands out.', 'fig02_margins.png', f2],
+  ['f3', 'Figure 3', 'What drives return on equity', 'Switch', 'ROE lines plus FY25 bars with net margin scaled ×10', 'The DuPont identity written out per company, a bar under each factor',
+    'The ×10 rescaling makes readers do arithmetic. Writing margin × turnover × leverage = ROE shows directly where each return comes from: adidas leans on leverage, On on margin with little debt, and PUMA’s loss turns ROE negative.', 'fig03_dupont.png', f3],
+  ['f4', 'Figure 4', 'Return on capital against its cost', 'Switch', 'ROIC lines with three dotted WACC lines', 'Spread columns: ROIC minus WACC, one panel per company',
+    'Three hurdle lines in three colours are hard to pair with their company. The spread moves every hurdle to zero, so above the line creates value and below it destroys value.', 'fig04_roic_wacc.png', f4],
+  ['f13', 'Figure 4b', 'Economic value added', 'Restyle', 'Three bar panels, negative years in grey', 'Same form with values on the bars; place it beside Figure 4',
+    'EVA is the spread multiplied by invested capital, so it belongs next to Figure 4. Painting negative years grey broke the company colour; sitting below zero already says it.', 'fig13_eva.png', f13],
+  ['f5', 'Figure 5', 'Working capital and leverage', 'Switch', 'Two line charts', 'Heat tables, company by year, every value printed',
+    'The lines cross and tangle, and PUMA’s FY25 leverage stretches the axis so the other two flatten out. A shaded table keeps every exact value readable while still showing where stress builds. On’s net cash gets its own label instead of a negative ratio.', 'fig05_wc_leverage.png', f5],
+  ['f6', 'Figure 6', 'Free cash flow after leases', 'Restyle', 'Three bar panels', 'Labelled columns with a five-year total per company',
+    'Free cash flow swings from year to year, so the five-year total is the fairer read. Value labels remove the need to estimate bar heights.', 'fig06_fcf.png', f6],
+  ['f7', 'Figure 7', 'Cost of capital build-up', 'Switch', 'Stacked cost-of-equity bars beside separate WACC bars', 'One horizontal build per company: risk-free + beta × ERP = cost of equity, WACC marked',
+    'Side-by-side bars of two different kinds ask the reader to compare unlike things. One bar per company reads left to right like the CAPM formula, with WACC as a marker on the same scale.', 'fig07_wacc.png', f7],
+  ['f8', 'Figure 8', 'Scenarios against the share price', 'Switch', 'Three bar panels with price lines, each on its own scale and currency', 'Upside and downside to today’s price on one shared axis',
+    'Separate scales and currencies hide the comparison that drives the recommendation. Expressing every scenario as a percentage above or below the current price puts the three companies on one line.', 'fig08_scenarios.png', f8],
+  ['f9', 'Figure 9', 'DCF sensitivity to WACC and growth', 'Restyle', 'Red–yellow–green heatmaps', 'Same grids, coloured by value against the share price; base case outlined',
+    'Red–green fails for colour-blind readers, and the colours had no anchor. Colouring each cell by whether it sits above or below today’s price answers the real question: how far do the inputs have to move to change the call?', 'fig09_sensitivity.png', f9],
+  ['f10', 'Figure 10', 'Peer multiples', 'Keep', 'Ranked horizontal bars with a median line', 'Same form in the deck colours, values on the bars',
+    'Ranked bars are the right form for a multiples comparison. The restyle only adds values and the company colours.', 'fig10_peers.png', f10],
+  ['f11', 'Figure 11', 'Value range by method', 'Keep', 'Range bars per method with a price line', 'Same form, low–high values at the bar ends',
+    'The football field is the standard valuation summary and already answers the question. Printing each range removes guesswork against the axis.', 'fig11_football.png', f11],
+  ['f12a', 'Figure 12a', 'Industry five forces', 'Switch', 'Bar chart of scores', 'Dot ratings out of five',
+    'The scores are ratings on a 1–5 scale, not quantities, so bar length suggests more precision than there is. Five dots per force reads as a rating and matches the deck’s dot motif.', 'fig12a_five_forces.png', f12a],
+  ['f12b', 'Figure 12b', 'SPACE matrix', 'Restyle', 'Quadrant scatter', 'Quadrant plot with named zones; shared points drawn side by side',
+    'adidas and On score the same position, so in the current figure one company hides the other. Drawing them side by side keeps both visible.', 'fig12b_space.png', f12b],
+];
+
+const sum = document.querySelector('#summary tbody'), main = document.getElementById('figs');
+for (const [id, num, title, verdict, now, next, why, img, draw] of FIGS) {
+  H('tr', {}, sum, `<td><a href="#${id}">${num} · ${title}</a></td><td>${now}</td><td>${next}</td><td><span class="tag ${verdict}">${verdict}</span></td>`);
+  const sec = H('section', { class: 'fig', id }, main);
+  const meta = H('div', { class: 'meta' }, sec);
+  H('div', { class: 'num' }, meta, `${num}<span class="tag ${verdict}">${verdict}</span>`);
+  H('h2', {}, meta, title);
+  H('dl', { class: 'swap' }, meta, `<dt>Today</dt><dd>${now}</dd><dt>Proposed</dt><dd>${next}</dd>`);
+  H('p', { class: 'why' }, meta, why);
+  H('figure', { class: 'now' }, meta, `<img src="figs/${img}" alt="Current report version of ${num}" loading="lazy"><figcaption>In the report today</figcaption>`);
+  const ch = H('div', { class: 'chart' }, sec);
+  try { draw(ch); } catch (e) { H('p', { class: 'sub' }, ch, 'This chart could not be drawn.'); console.error(id, e); }
+}
+
+const tipEl = document.getElementById('tip');
+document.addEventListener('pointermove', e => {
+  const t = e.target.closest && e.target.closest('[data-tip]');
+  if (!t) { tipEl.hidden = true; return; }
+  tipEl.textContent = t.getAttribute('data-tip'); tipEl.hidden = false;
+  const r = tipEl.getBoundingClientRect(), xx = Math.min(e.clientX + 14, innerWidth - r.width - 8), yy = e.clientY - r.height - 12;
+  tipEl.style.left = xx + 'px'; tipEl.style.top = (yy < 8 ? e.clientY + 18 : yy) + 'px';
+});
+document.addEventListener('pointerleave', () => { tipEl.hidden = true; });
+</script>
