@@ -143,6 +143,14 @@ section.fig.full .now { grid-column: 2; grid-row: 1 / span 5; }
 .ckey b { color: var(--fg); font-weight: 700; margin-right: 2px; }
 .sw { width: 22px; height: 12px; border-radius: 3px; display: inline-block; flex: none; }
 .sw.hatch { background: repeating-linear-gradient(45deg, var(--soft) 0 3px, var(--bg) 3px 5px); outline: 1px dashed var(--fg); }
+.axcell { padding: 0 !important; }
+.axh { display: flex; align-items: center; gap: 8px; font: 600 11px var(--sans); color: var(--muted); text-transform: none; letter-spacing: 0; padding: 2px 4px 0; }
+.axh i { flex: 1; height: 1.5px; background: var(--muted); position: relative; }
+.axh i::after { content: ''; position: absolute; right: -2px; top: -4.25px; border-left: 8px solid var(--muted); border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+.axv { display: flex; flex-direction: column; align-items: center; gap: 8px; height: 180px; padding: 4px 6px 0 0; }
+.axv span { writing-mode: vertical-rl; transform: rotate(180deg); font: 600 11px var(--sans); color: var(--muted); }
+.axv i { flex: 1; width: 1.5px; background: var(--muted); position: relative; }
+.axv i::after { content: ''; position: absolute; bottom: -2px; left: -4.25px; border-top: 8px solid var(--muted); border-left: 5px solid transparent; border-right: 5px solid transparent; }
 #tip { position: fixed; pointer-events: none; z-index: 20; background: var(--fg); color: var(--bg); font-size: 12.5px; line-height: 1.4;
   padding: 7px 10px; border-radius: 6px; max-width: 260px; box-shadow: 0 6px 20px rgb(0 0 0 / .18); }
 footer { padding-top: 32px; color: var(--muted); font-size: 13px; display: grid; gap: 8px; max-width: 80ch; }
@@ -546,9 +554,11 @@ function f9(host) {
     H('h3', {}, el, `<span class="key"><i class="dot" style="background:${C[co]}"></i>${co}</span>`);
     H('p', { class: 'sub', style: 'margin:2px 0 6px' }, el, `Price ${ps(co)}${f(p, 2)} · base ${ps(co)}${f(g.value[2][2], 0)}`);
     const t = H('table', { class: 'ht', style: 'font-size:12px' }, H('div', { class: 'htwrap' }, el));
-    H('tr', {}, t, '<th style="text-align:left;text-transform:none">WACC ↓ g →</th>' + g.g.map(v => `<th>${f(v)}%</th>`).join(''));
+    // axis arrows: growth runs left to right across the top, WACC runs down the side
+    H('tr', {}, t, '<th></th><th></th><th colspan="5" class="axcell"><div class="axh"><span>Terminal growth (g)</span><i></i></div></th>');
+    H('tr', {}, t, '<th></th><th></th>' + g.g.map(v => `<th>${f(v)}%</th>`).join(''));
     g.wacc.forEach((w, i) => {
-      const tr = H('tr', {}, t, `<th class="rowh" style="font-size:12px">${f(w, 2)}%</th>`);
+      const tr = H('tr', {}, t, (i === 0 ? '<th rowspan="5" class="axcell"><div class="axv"><span>WACC</span><i></i></div></th>' : '') + `<th class="rowh" style="font-size:12px">${f(w, 2)}%</th>`);
       g.value[i].forEach((v, j) => {
         const b = Math.min(RYG.length - 1, Math.floor((v - lo) / (hi - lo || 1) * RYG.length)), dark = b === 0 || b === RYG.length - 1;
         const td = H('td', { style: `background:${RYG[b]};color:${dark ? '#FFFFFF' : '#16120F'};padding:7px 2px` }, tr, f(v, 0));
