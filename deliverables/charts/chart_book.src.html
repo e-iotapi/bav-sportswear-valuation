@@ -624,8 +624,7 @@ function f12a(host) {
 
 /* ---------- Figure 12b: SPACE ---------- */
 function f12b(host) {
-  H('div', { class: 'legend-row' }, host, CO.map(co => `<span class="key"><i class="dot" style="background:${C[co]}"></i>${co}</span>`).join('') +
-    '<span>→ industry strength + competitive advantage</span><span>↑ financial strength + environmental stability</span>');
+  H('div', { class: 'legend-row' }, host, CO.map(co => `<span class="key"><i class="dot" style="background:${C[co]}"></i>${co}</span>`).join(''));
   const S = 420, m = 44, s = svg(host, S + 40, S, 'SPACE matrix positions');
   s.style.maxWidth = '470px';
   s.classList.add('sq');
