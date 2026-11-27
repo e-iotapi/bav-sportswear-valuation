@@ -4,7 +4,8 @@
 Writes, next to this script:
   BAV_Doc_Template.docx  sample document with every element (upload to Drive, open with Google Docs)
   BAV_Doc_Template.dotx  the same file as a Word template
-  cover_band.png, dots.png  the two graphics (halftone track band, corner dots)
+  ramp.png               the one graphic: a strip of growing dots (the slides' halftone, reduced);
+                         the page header repeats it as text bullets
 
 Google Docs rules this file follows (Docs drops or changes anything else on import):
   * Fonts: Montserrat (headings, labels, numbers) + Lato (body). Both are in the Google Docs font list.
@@ -12,7 +13,7 @@ Google Docs rules this file follows (Docs drops or changes anything else on impo
   * Every run carries its own font, size and colour: Docs drops custom paragraph styles.
   * Labels are typed in capitals: Docs has no all-caps or letter-spacing formatting.
   * Graphics are inline images: Docs positions floating images unreliably.
-  * Shaded boxes (KPIs, takeaway) are table cells: Docs drops shading behind text.
+  * Shaded boxes (takeaway, summary row) are table cells: Docs drops shading behind text.
 
 The helpers (new_doc, h1, h2, label, body, kpis, table, figure, callout, quote) are importable,
 so a build script can write a real document in this style.
@@ -119,66 +120,28 @@ def spacing(p, before=0, after=8, line=1.25):
     return p
 
 
-# ---------------------------------------------------------------- graphics (same motif as the slides)
+# ---------------------------------------------------------------- graphic: the dot ramp (the slides' halftone, reduced to one line)
 
-def _plt():
+def dot_ramp(path, w_cm, h_cm, rows=1, grow=1.6):
+    """A strip of dots that grow left to right, like a halftone fading in: pink specks, then orange."""
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
-    return plt
-
-
-def cover_band(path, w_cm=TEXT_W, h_cm=8.2):
-    """Orange halftone running track, as on the cover slide."""
-    plt = _plt()
-    W, H = 1920, 1920 * h_cm / w_cm
-    fig = plt.figure(figsize=(w_cm / 2.54, h_cm / 2.54), dpi=300)
+    fig = plt.figure(figsize=(w_cm / 2.54, h_cm / 2.54), dpi=400)
     ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_xlim(0, W)
-    ax.set_ylim(H, 0)
+    step = h_cm / rows
+    ax.set_xlim(0, w_cm)
+    ax.set_ylim(-0.15 * h_cm, 1.15 * h_cm)  # breathing room: some renderers crop dots touching the edge
     ax.axis('off')
-    ax.add_patch(plt.Rectangle((0, 0), W, H, color='#' + ORANGE, lw=0))
-    pt = fig.get_figwidth() * 72 / W  # points per unit
-    s = lambda r: (2 * r * pt) ** 2
-    small = [(x, y) for x in range(6, W, 12) for y in range(6, int(H) + 12, 12)]
-    ax.scatter(*zip(*small), s=s(1.8), c='#' + PINK, alpha=0.6, lw=0)
-    cx, cy, rx, ry, rot = 1300, H * 0.58, 1100, 470, math.radians(-12)
-    bands = {3.5: [], 7: [], 10.5: []}
-    for x in range(12, W, 24):
-        for y in range(12, int(H) + 24, 24):
-            dx, dy = x - cx, y - cy
-            u = dx * math.cos(rot) + dy * math.sin(rot)
-            v = -dx * math.sin(rot) + dy * math.cos(rot)
-            e = math.hypot(u / rx, v / ry)
-            r = 10.5 if 0.55 <= e < 0.68 else 7 if 0.68 <= e < 0.83 else 3.5 if 0.83 <= e < 1.0 else None
-            if r:
-                bands[r].append((x, y))
-    for r, col in ((3.5, '#FF9F24'), (7, '#' + AMBER), (10.5, '#FFB035')):
-        if bands[r]:
-            ax.scatter(*zip(*bands[r]), s=s(r), c=col, lw=0)
-    for e in (0.755, 0.915):  # dotted lane lines
-        t = [i / 400 * 2 * math.pi for i in range(401)]
-        xs = [cx + e * (rx * math.cos(a) * math.cos(rot) - ry * math.sin(a) * math.sin(rot)) for a in t]
-        ys = [cy + e * (rx * math.cos(a) * math.sin(rot) + ry * math.sin(a) * math.cos(rot)) for a in t]
-        ax.plot(xs, ys, color='#FFE0A6', lw=1.6, ls=(0, (0.1, 3.2)), dash_capstyle='round')
-    fig.savefig(path)
-    plt.close(fig)
-
-
-def dots_png(path):
-    """Corner cluster: quarter-discs of dots, small pink outside, larger orange inside."""
-    plt = _plt()
-    fig = plt.figure(figsize=(3.6, 3.6), dpi=200)
-    ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_xlim(0, 360)
-    ax.set_ylim(360, 0)
-    ax.axis('off')
-    for x in range(10, 360, 20):
-        for y in range(10, 360, 20):
-            d = math.hypot(360 - x, y)
-            r, c = (8.5, ORANGE) if d < 130 else (5, ORANGE) if d < 230 else (2.2, PINK) if d < 340 else (0, None)
-            if r:
-                ax.add_patch(plt.Circle((x, y), r, color='#' + c, lw=0))
+    n = int(w_cm / step)
+    pt_per_cm = 72 / 2.54
+    for i in range(n):
+        t = (i / (n - 1)) ** grow  # 0 -> 1, slow start
+        r = step * (0.08 + 0.38 * t)
+        col = '#' + (PINK if t < 0.12 else ORANGE)
+        xs = [step * (i + 0.5)] * rows
+        ys = [step * (k + 0.5) for k in range(rows)]
+        ax.scatter(xs, ys, s=(2 * r * pt_per_cm) ** 2, c=col, lw=0)
     fig.savefig(path, transparent=True)
     plt.close(fig)
 
@@ -191,15 +154,15 @@ def new_doc():
     sec.page_width, sec.page_height = Cm(21), Cm(29.7)
     sec.left_margin = sec.right_margin = Cm(2.3)
     sec.top_margin, sec.bottom_margin = Cm(2.4), Cm(2.2)
-    sec.header_distance = sec.footer_distance = Cm(1.0)
+    sec.header_distance = sec.footer_distance = Cm(1.1)
     st = doc.styles
     # Styles help Word users; Docs maps Title/Subtitle/Heading 1-3 and keeps the run formatting below.
     fmt(st['Normal'], BODY, 10.5)
     st['Normal'].paragraph_format.space_after = Pt(8)
-    st['Normal'].paragraph_format.line_spacing = 1.25
-    for name, face, size, color in (('Title', HEAD, 36, INK), ('Subtitle', BODY, 13, MUTED),
-                                    ('Heading 1', HEAD, 17, INK), ('Heading 2', HEAD, 12, INK),
-                                    ('Heading 3', HEAD, 8, RUST)):
+    st['Normal'].paragraph_format.line_spacing = 1.3
+    for name, face, size, color in (('Title', HEAD, 30, INK), ('Subtitle', BODY, 12, MUTED),
+                                    ('Heading 1', HEAD, 16, INK), ('Heading 2', HEAD, 11.5, INK),
+                                    ('Heading 3', HEAD, 7.5, RUST)):
         s = st[name]
         fmt(s, face, size, bold=name != 'Subtitle', color=color)
         ppr = s.element.get_or_add_pPr()
@@ -213,148 +176,158 @@ def new_doc():
     return doc
 
 
-def header_footer(doc, left_text):
+def header_footer(doc, left_text, right_text):
     sec = doc.sections[0]
     sec.different_first_page_header_footer = True
     hp = sec.header.paragraphs[0]
     hp.style = doc.styles['Normal']  # the Header/Footer styles carry centre tabs that hijack '\t'
     hp.paragraph_format.tab_stops.add_tab_stop(Cm(TEXT_W), WD_TAB_ALIGNMENT.RIGHT)
-    run(hp, left_text, face=HEAD, size=7.5, color=MUTED)
-    hp.add_run('\t').add_picture(str(HERE / 'dots.png'), width=Cm(1.1))
-    spacing(hp, 0, 0, 1.0)
-    pborder(hp, 'bottom', LINE, 4, space=4)
+    for i, size in enumerate((5, 6, 7.5, 9, 10.5, 12)):  # the dot ramp as text, so Docs keeps it crisp
+        run(hp, '•', face=HEAD, size=size, color=PINK if i < 2 else ORANGE)
+    run(hp, '   ' + left_text, face=HEAD, size=7, color=MUTED)
+    run(hp, '\t' + right_text, face=HEAD, size=7, color=MUTED)
+    spacing(hp, 0, 0, 1.3)
     fp = sec.footer.paragraphs[0]
     fp.style = doc.styles['Normal']
     fp.paragraph_format.tab_stops.add_tab_stop(Cm(TEXT_W), WD_TAB_ALIGNMENT.RIGHT)
-    run(fp, 'BUSINESS ANALYSIS & VALUATION', face=HEAD, size=7, bold=True, color=MUTED)
+    run(fp, 'Business Analysis & Valuation', size=7.5, color=MUTED)
     fp.add_run('\t')
-    page_field(run(fp, '', face=HEAD, size=9, bold=True, color=ORANGE))
+    page_field(run(fp, '', face=HEAD, size=8, bold=True))
     spacing(fp, 0, 0, 1.0)
+    pborder(fp, 'top', LINE, 4, space=6)
 
 
 def body(doc, text, after=8):
     p = doc.add_paragraph()
     run(p, text)
-    return spacing(p, 0, after)
+    return spacing(p, 0, after, 1.3)
 
 
-def label(doc, text, color=RUST, after=3):
+def label(doc, text, color=RUST, before=10, after=3):
     """Small capitals label, like the slide eyebrows. Typed in capitals for Docs."""
     p = doc.add_paragraph(style='Heading 3')
-    run(p, text.upper(), face=HEAD, size=8, bold=True, color=color)
-    return spacing(p, 10, after, 1.1)
+    run(p, text.upper(), face=HEAD, size=7.5, bold=True, color=color)
+    return spacing(p, before, after, 1.1)
 
 
 def h1(doc, num, text, new_page=False):
+    """Section opener: hairline rule, small orange section label, then the heading."""
+    lab = doc.add_paragraph()
+    lab.paragraph_format.page_break_before = new_page
+    lab.paragraph_format.keep_with_next = True
+    pborder(lab, 'top', INK, 6, space=10)
+    run(lab, f'SECTION {num}', face=HEAD, size=7.5, bold=True, color=ORANGE)
+    spacing(lab, 18, 4, 1.0)
     p = doc.add_paragraph(style='Heading 1')
-    p.paragraph_format.page_break_before = new_page
     p.paragraph_format.keep_with_next = True
-    run(p, f'{num:02d}  ', face=HEAD, size=17, bold=True, color=ORANGE)
-    run(p, text, face=HEAD, size=17, bold=True)
-    pborder(p, 'bottom', ORANGE, 12, 'dotted', 8)
-    return spacing(p, 22, 12, 1.1)
+    run(p, text, face=HEAD, size=16, bold=True)
+    return spacing(p, 0, 10, 1.15)
 
 
 def h2(doc, text):
     p = doc.add_paragraph(style='Heading 2')
     p.paragraph_format.keep_with_next = True
-    run(p, text, face=HEAD, size=12, bold=True)
-    return spacing(p, 14, 5, 1.1)
+    run(p, text, face=HEAD, size=11.5, bold=True)
+    return spacing(p, 12, 4, 1.15)
 
 
 def bullets(doc, items):
     for t in items:
         p = doc.add_paragraph(style='List Bullet')
         run(p, t)
-        spacing(p, 0, 3)
+        spacing(p, 0, 3, 1.3)
 
 
-def cover(doc, title_lines, subtitle, chip, meta):
-    cover_band(HERE / 'cover_band.png')
-    p = doc.add_paragraph()
-    p.add_run().add_picture(str(HERE / 'cover_band.png'), width=Cm(TEXT_W))
-    spacing(p, 0, 26, 1.0)
-    lab = doc.add_paragraph()
-    run(lab, chip.upper(), face=HEAD, size=8.5, bold=True, color=RUST)
-    spacing(lab, 0, 8, 1.0)
+def cover(doc, kicker, date, title_lines, subtitle, meta):
+    dot_ramp(HERE / 'ramp.png', TEXT_W, 0.55, rows=2)
+    top = doc.add_paragraph()
+    top.paragraph_format.tab_stops.add_tab_stop(Cm(TEXT_W), WD_TAB_ALIGNMENT.RIGHT)
+    pborder(top, 'top', INK, 12, space=8)
+    run(top, kicker.upper(), face=HEAD, size=7.5, bold=True)
+    run(top, '\t' + date, face=HEAD, size=7.5, color=MUTED)
+    spacing(top, 0, 150, 1.0)
     for line in title_lines:
         t = doc.add_paragraph(style='Title')
-        run(t, line, face=HEAD, size=36, bold=True)
-        spacing(t, 0, 0, 1.0)
+        run(t, line, face=HEAD, size=30, bold=True)
+        spacing(t, 0, 0, 1.05)
     s = doc.add_paragraph(style='Subtitle')
-    run(s, subtitle, size=13, color=MUTED)
-    spacing(s, 10, 120, 1.2)
+    run(s, subtitle, size=12, color=MUTED)
+    spacing(s, 12, 18, 1.3)
+    r = doc.add_paragraph()
+    r.add_run().add_picture(str(HERE / 'ramp.png'), width=Cm(TEXT_W))
+    spacing(r, 0, 230, 1.0)
     t = doc.add_table(rows=1, cols=len(meta))
+    cell_pad(t, 0, 0)
     for cell, (k, v) in zip(t.rows[0].cells, meta):
-        cell_borders(cell, top=(INK, 8))
+        cell_borders(cell, top=(LINE, 6))
         a = cell.paragraphs[0]
-        run(a, k.upper(), face=HEAD, size=7, bold=True, color=RUST)
-        spacing(a, 6, 2, 1.0)
+        run(a, k.upper(), face=HEAD, size=6.5, bold=True, color=MUTED)
+        spacing(a, 8, 2, 1.0)
         b = cell.add_paragraph()
         run(b, v, size=9.5)
-        spacing(b, 0, 0, 1.1)
+        spacing(b, 0, 0, 1.2)
 
 
 def kpis(doc, items):
     """Key-figure row echoing the big-number slide: [(value, label, note)]."""
     t = doc.add_table(rows=1, cols=len(items))
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
-    cell_pad(t, 100, 0)
+    cell_pad(t, 60, 0)
     for cell, (big, lab, note) in zip(t.rows[0].cells, items):
-        cell_borders(cell, top=(INK, 12))
-        p = cell.paragraphs[0]
-        run(p, big, face=HEAD, size=24, bold=True, color=ORANGE)
-        spacing(p, 4, 0, 1.0)
-        p2 = cell.add_paragraph()
-        run(p2, lab, face=HEAD, size=8.5, bold=True)
-        spacing(p2, 4, 0, 1.1)
+        cell_borders(cell, top=(ORANGE, 12))
+        a = cell.paragraphs[0]
+        run(a, lab.upper(), face=HEAD, size=6.5, bold=True, color=MUTED)
+        spacing(a, 6, 2, 1.0)
+        p = cell.add_paragraph()
+        run(p, big, face=HEAD, size=20, bold=True)
+        spacing(p, 0, 0, 1.0)
         p3 = cell.add_paragraph()
         run(p3, note, size=8, color=MUTED)
-        spacing(p3, 0, 0, 1.1)
-    spacing(doc.add_paragraph(), 0, 4, 1.0)
+        spacing(p3, 2, 0, 1.15)
+    spacing(doc.add_paragraph(), 0, 2, 1.0)
 
 
 def callout(doc, lab, text):
-    """Grey takeaway box with an orange left edge."""
+    """Takeaway box: pale ground, orange left edge."""
     t = doc.add_table(rows=1, cols=1)
-    cell_pad(t, 120, 200)
+    cell_pad(t, 110, 190)
     cell = t.rows[0].cells[0]
     shade(cell, CHIP)
-    cell_borders(cell, left=(ORANGE, 36))
+    cell_borders(cell, left=(ORANGE, 24))
     p = cell.paragraphs[0]
-    run(p, lab.upper(), face=HEAD, size=7.5, bold=True, color=RUST)
+    run(p, lab.upper(), face=HEAD, size=6.5, bold=True, color=RUST)
     spacing(p, 0, 3, 1.0)
     p2 = cell.add_paragraph()
-    run(p2, text, size=11)
-    spacing(p2, 0, 0, 1.25)
+    run(p2, text, size=10.5)
+    spacing(p2, 0, 0, 1.3)
     spacing(doc.add_paragraph(), 0, 4, 1.0)
 
 
 def quote(doc, text, who):
-    p = doc.add_paragraph()
-    run(p, '“', face=HEAD, size=30, bold=True, color=ORANGE)
-    spacing(p, 8, 0, 0.8)
     q = doc.add_paragraph()
-    run(q, text, size=13, italic=True)
-    spacing(q, 0, 4, 1.3)
+    q.paragraph_format.left_indent = Cm(0.5)
+    pborder(q, 'left', ORANGE, 12, space=10)
+    run(q, text, size=11.5, italic=True)
+    spacing(q, 8, 2, 1.35)
     w = doc.add_paragraph()
-    run(w, '— ' + who, face=HEAD, size=8, bold=True, color=RUST)
+    w.paragraph_format.left_indent = Cm(0.5)
+    run(w, who, size=8.5, color=MUTED)
     spacing(w, 0, 12, 1.0)
 
 
 def caption(doc, head, rest, before=4, after=12):
     c = doc.add_paragraph(style='Caption')
-    run(c, head + ' ', face=HEAD, size=8, bold=True)
+    run(c, head + '  ', face=HEAD, size=7.5, bold=True)
     run(c, rest, size=8.5, color=MUTED)
-    return spacing(c, before, after, 1.2)
+    return spacing(c, before, after, 1.25)
 
 
 def table(doc, head, rest, header, rows, widths=None, numeric_from=1, summary_last=False, source=None):
-    """Ink header row, hairline rows, optional shaded summary row; numbers right-aligned."""
+    """Ink rule above and below the header, hairline rows, optional summary row; numbers right-aligned."""
     caption(doc, head, rest, 6, 4)
     t = doc.add_table(rows=1 + len(rows), cols=len(header))
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
-    cell_pad(t, 60, 110)
+    cell_pad(t, 50, 80)
     for i, row in enumerate([header] + rows):
         last = summary_last and i == len(rows)
         for j, val in enumerate(row):
@@ -362,21 +335,20 @@ def table(doc, head, rest, header, rows, widths=None, numeric_from=1, summary_la
             if widths:
                 cell.width = Cm(widths[j])
             p = cell.paragraphs[0]
-            spacing(p, 0, 0, 1.1)
+            spacing(p, 0, 0, 1.15)
             p.alignment = WD_ALIGN_PARAGRAPH.RIGHT if j >= numeric_from else WD_ALIGN_PARAGRAPH.LEFT
             if i == 0:
-                shade(cell, INK)
-                cell_borders(cell)
-                run(p, str(val), face=HEAD, size=8, bold=True, color=PAPER)
+                cell_borders(cell, top=(INK, 12), bottom=(INK, 6))
+                run(p, str(val), face=HEAD, size=7.5, bold=True)
             else:
+                cell_borders(cell, top=(INK, 6)) if last else cell_borders(cell, bottom=(LINE, 4))
                 if last:
                     shade(cell, CHIP)
-                cell_borders(cell, bottom=(LINE, 6))
                 run(p, str(val), size=9, bold=last)
     if source:
         s = doc.add_paragraph()
-        run(s, source, size=8, color=MUTED)
-        spacing(s, 4, 12, 1.1)
+        run(s, source, size=7.5, color=MUTED)
+        spacing(s, 4, 12, 1.15)
 
 
 def figure(doc, image, head, rest, width_cm=TEXT_W):
@@ -386,46 +358,46 @@ def figure(doc, image, head, rest, width_cm=TEXT_W):
     caption(doc, head, rest)
 
 
-# ---------------------------------------------------------------- sample document (placeholders only)
+# ---------------------------------------------------------------- sample document (no real numbers)
 
 def sample():
-    dots_png(HERE / 'dots.png')
     doc = new_doc()
-    header_footer(doc, 'adidas · PUMA · On — Equity valuation')
-    cover(doc, ['Valuing', 'the race*'], 'Business analysis and equity valuation of three sportswear companies',
-          'adidas AG · PUMA SE · On Holding AG',
-          [('Course', 'Business Analysis & Valuation'), ('Group', '[Group name]'),
-           ('Valuation date', '[Date]'), ('Submitted', '[Date]')])
+    header_footer(doc, 'adidas · PUMA · On', 'Equity valuation')
+    cover(doc, 'Equity valuation · Sportswear', 'Month 2026', ['Valuing the race'],
+          'A business analysis and valuation of adidas AG, PUMA SE and On Holding AG',
+          [('Course', 'Business Analysis & Valuation'), ('Group', 'Group name'),
+           ('Valuation date', 'Day Month 2026'), ('Authors', 'Names')])
 
     h1(doc, 1, 'Executive summary', new_page=True)
-    body(doc, '[Two or three short paragraphs. State the recommendation first, then the value range, then the '
-              'two or three reasons that drive it. Body text is Lato 10.5 pt with 1.25 line spacing.]')
-    kpis(doc, [('€XXbn', '[Equity value]', '[DCF base case]'), ('X.X%', '[WACC]', '[CAPM inputs, section 6]'),
-               ('+XX%', '[Upside vs price]', '[Close on valuation date]')])
-    callout(doc, 'Key takeaway', '[One sentence the reader should remember from this section.]')
+    body(doc, 'Open with the recommendation and the value range. Follow with the two or three reasons that drive '
+              'the result, each in one sentence. A reader who stops after this page should know the answer.')
+    kpis(doc, [('€ —', 'Equity value', 'DCF, base case'), ('— %', 'WACC', 'Section 6'),
+               ('— %', 'Upside to price', 'Close on valuation date')])
+    callout(doc, 'Key takeaway', 'One sentence the reader should remember from this section.')
 
     h1(doc, 2, 'Industry and strategy')
-    h2(doc, 'Subsection heading')
-    body(doc, '[Heading 2 opens a subsection. The small orange capitals below label a run of related paragraphs.]')
-    label(doc, 'Label heading')
-    body(doc, '[Body paragraph.]')
-    bullets(doc, ['[Bulleted point, one idea per line]', '[Second point]', '[Third point]'])
-    quote(doc, '[A quotation from management or an analyst that sets up the next part of the argument.]',
-          '[Name, role, source, year]')
+    h2(doc, 'Competitive position')
+    body(doc, 'Subsections use a plain bold heading. Keep paragraphs short and lead with the point, then the '
+              'evidence and its source.')
+    label(doc, 'Note')
+    body(doc, 'A small orange label introduces a short run of related paragraphs.')
+    bullets(doc, ['One idea per bullet', 'Parallel wording across bullets', 'No more than five in a list'])
+    quote(doc, 'Use a quotation only when the exact words matter, such as management guidance.',
+          'Name, role, source, year')
 
     h1(doc, 3, 'Financial analysis')
     fig = ROOT / 'deliverables' / 'report' / 'figures' / 'fig01_indexed_revenue.png'
     if fig.exists():
-        figure(doc, fig, 'Figure 1.', '[Caption: what the chart shows, then the source.]')
-    table(doc, 'Table 1.', '[Peer snapshot: caption above the table]',
+        figure(doc, fig, 'Figure 1', 'What the chart shows, in one line. Source: group model.')
+    table(doc, 'Table 1', 'Peer snapshot. Caption sits above the table, source below.',
           ['Company', 'Revenue FY25', 'EBIT margin', 'ROIC', 'EV/EBITDA'],
-          [['adidas AG', '€XX.Xbn', 'X.X%', 'X.X%', 'X.Xx'], ['PUMA SE', '€X.Xbn', 'X.X%', 'X.X%', 'X.Xx'],
-           ['On Holding AG', 'CHF X.Xbn', 'X.X%', 'X.X%', 'X.Xx'], ['Peer median', '—', 'X.X%', 'X.X%', 'X.Xx']],
+          [['adidas AG', '—', '—', '—', '—'], ['PUMA SE', '—', '—', '—', '—'],
+           ['On Holding AG', '—', '—', '—', '—'], ['Peer median', '—', '—', '—', '—']],
           widths=[5.2, 3, 2.8, 2.6, 2.8], summary_last=True,
-          source='Source: [annual reports, page; market data as of the valuation date]. Placeholder values.')
+          source='Source: company annual reports; market data as of the valuation date.')
 
     h1(doc, 4, 'References')
-    ref = body(doc, '[Author, A. (Year). Title. Publisher. URL — APA 7, hanging indent.]')
+    ref = body(doc, 'Author, A. (Year). Title of the work. Publisher. https://doi.org/xx — APA 7, hanging indent.')
     ref.paragraph_format.left_indent, ref.paragraph_format.first_line_indent = Cm(1), Cm(-1)
 
     out = HERE / 'BAV_Doc_Template.docx'
