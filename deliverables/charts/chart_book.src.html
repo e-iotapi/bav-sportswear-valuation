@@ -11,17 +11,8 @@
   --grid: #D9D3CD; --keep: #5E554E; --restyle: #B8390F; --switch: #EE4B1F;
   --display: 'Doto', 'Courier New', monospace;
   --sans: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  color-scheme: light;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #15110E; --fg: #F1EBE5; --muted: #B5AAA1; --soft: #8F857D; --line: #352D27; --panel: #211B17;
-  --accent: #F0582E; --rust: #FF8A5B;
-  --c-adidas: #EDE6DF; --c-puma: #F0582E; --c-on: #FFB347; --c-peer: #6E655E; --seg: #4A413A;
-  --grid: #3A322C; --keep: #B5AAA1; --restyle: #FF8A5B; --switch: #F0582E; color-scheme: dark } }
-:root[data-theme="dark"] {
-  --bg: #15110E; --fg: #F1EBE5; --muted: #B5AAA1; --soft: #8F857D; --line: #352D27; --panel: #211B17;
-  --accent: #F0582E; --rust: #FF8A5B;
-  --c-adidas: #EDE6DF; --c-puma: #F0582E; --c-on: #FFB347; --c-peer: #6E655E; --seg: #4A413A;
-  --grid: #3A322C; --keep: #B5AAA1; --restyle: #FF8A5B; --switch: #F0582E; color-scheme: dark }
 
 body { background: var(--bg); color: var(--fg); font: 15px/1.5 var(--sans); }
 .wrap { max-width: 1120px; margin: 0 auto; padding-block: 48px 72px;
