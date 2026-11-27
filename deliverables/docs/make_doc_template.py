@@ -222,7 +222,7 @@ def h1(doc, num, text, new_page=False):
     spacing(lab, 18, 4, 1.0)
     p = doc.add_paragraph(style='Heading 1')
     p.paragraph_format.keep_with_next = True
-    run(p, text, face=DOT, size=22, bold=True)
+    run(p, text.upper(), face=DOT, size=22, bold=True)  # dot type reads best in capitals, as on the slides
     return spacing(p, 0, 10, 1.05)
 
 
@@ -250,7 +250,7 @@ def cover(doc, kicker, date, title_lines, subtitle, meta):
     spacing(top, 0, 150, 1.0)
     for line in title_lines:
         t = doc.add_paragraph(style='Title')
-        run(t, line, face=DOT, size=44, bold=True)
+        run(t, line.upper(), face=DOT, size=44, bold=True)
         spacing(t, 0, 0, 0.95)
     s = doc.add_paragraph(style='Subtitle')
     run(s, subtitle, size=12, color=MUTED)
@@ -365,7 +365,7 @@ def figure(doc, image, head, rest, width_cm=TEXT_W):
 def sample():
     doc = new_doc()
     header_footer(doc, 'adidas · PUMA · On', 'Equity valuation')
-    cover(doc, 'Equity valuation · Sportswear', 'Month 2026', ['Valuing the race'],
+    cover(doc, 'Equity valuation · Sportswear', 'Month 2026', ['Valuing', 'the race*'],
           'A business analysis and valuation of adidas AG, PUMA SE and On Holding AG',
           [('Course', 'Business Analysis & Valuation'), ('Group', 'Group name'),
            ('Valuation date', 'Day Month 2026'), ('Authors', 'Names')])
