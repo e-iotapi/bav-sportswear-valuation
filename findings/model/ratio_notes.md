@@ -19,7 +19,7 @@ Source: `model/BAV_Sportswear_Model.xlsx` sheet `Ratios` (native currency; ratio
 
 ## ROIC / ROCE
 - **Observation:** FY25 ROIC: adidas 16.0% [model: Ratios!G30]; PUMA -2.9% [model: Ratios!G81]; On 30.7% [model: Ratios!G132]; ROCE: adidas 18.4% [model: Ratios!G31]; PUMA -11.0% [model: Ratios!G82]; On 17.9% [model: Ratios!G133]
-- **Suggestion:** Compare ROIC with each company WACC. [model: Ratios!G81] [model: CostOfCapital!D27]
+- **Suggestion:** Compare ROIC with each company WACC. [model: Ratios!G81] [model: CostOfCapital!D26]
 - **Limitation:** NOPAT uses the Assumptions tax rate; invested capital includes net debt and pensions. [model: Ratios!G81]
 
 ## Turnover and working capital
@@ -38,9 +38,9 @@ Source: `model/BAV_Sportswear_Model.xlsx` sheet `Ratios` (native currency; ratio
 - **Limitation:** FCF deducts lease principal; the CF D&A line can include impairment. [model: Ratios!G49]
 
 ## EVA and CVA
-- **Observation:** FY25 EVA (native m): adidas 872 [model: Ratios!G53]; PUMA -446 [model: Ratios!G104]; On 258 [model: Ratios!G155]; CVA: adidas -874 [model: Ratios!G54]; PUMA -1,011 [model: Ratios!G105]; On 184 [model: Ratios!G156]
+- **Observation:** FY25 EVA (native m): adidas 844 [model: Ratios!G53]; PUMA -471 [model: Ratios!G104]; On 254 [model: Ratios!G155]; CVA: adidas -902 [model: Ratios!G54]; PUMA -1,036 [model: Ratios!G105]; On 180 [model: Ratios!G156]
 - **Suggestion:** Compare EVA and CVA with ROIC and free cash flow. [model: Ratios!G104] [model: Ratios!G105]
-- **Limitation:** A single current WACC is applied to all years; CVA is a simplified cash surplus. [model: Ratios!G105] [model: CostOfCapital!D27]
+- **Limitation:** A single current WACC is applied to all years; CVA is a simplified cash surplus. [model: Ratios!G105] [model: CostOfCapital!D26]
 
 ## Sportswear KPIs
 - **Observation:** FY25 DTC share: adidas 40.0% [model: Ratios!G16]; PUMA 32.4% [model: Ratios!G67]; On 41.8% [model: Ratios!G118]; footwear share: adidas 57.4% [model: Ratios!G17]; PUMA 56.4% [model: Ratios!G68]; On 93.0% [model: Ratios!G119]

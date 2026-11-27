@@ -213,7 +213,7 @@ def a_all(key):  # single global value (column C)
 wb = openpyxl.Workbook()
 wsSum = wb.active; wsSum.title = 'Summary'
 S = {n: wb.create_sheet(n) for n in ['Assumptions', 'Inputs', 'MarketData', 'Prices', 'Recast', 'Ratios', 'Compare_EUR', 'CostOfCapital', 'DCF',
-                                    'Relative', 'Sensitivity', 'AnchorSens', 'Scenarios', 'ReverseDCF', 'Checks', 'Notes']}
+                                    'Relative', 'Sensitivity', 'AnchorSens', 'Scenarios', 'Checks', 'Notes']}
 S['Summary'] = wsSum
 
 # ---------------------------------------------------------------- 4.1 Inputs
@@ -530,8 +530,6 @@ def define_assumptions():
     # ---- cost of capital
     areg('rf', 'Risk-free rate (10y government, currency of cash flows)', {'adidas': '=' + MD['macro']['rf_EUR'] + '/100', 'puma': '=' + MD['macro']['rf_EUR'] + '/100', 'on': '=' + MD['macro']['rf_CHF'] + '/100'}, 'D-037 / D-043', 'Bund 3.33% / Bund 3.33% / Swiss 10y 0.53% (CHF cash flows at CHF WACC). SNB October 30 cross-check 0.505%, not a valuation-date print; D-043 supersedes D-023 UST 4.84% and D-028 UST choice for On', '0.00%')
     areg('erp', 'Equity risk premium (mature market)', '=' + MD['macro']['erp_mature'] + '/100', 'D-041', 'Damodaran implied ERP (T12m), start of month Nov-2026, local copy erp-damodaran-ERPbymonth-2026-11.xlsx; supersedes the 4.23% of D-028', '0.00%')
-    areg('blume_w', 'Blume weight on raw beta', 0.67, 'D-027', 'adjusted beta = w x raw + (1-w) x 1', '0.00')
-    areg('use_blume', 'Use Blume-adjusted beta? (1 = yes, 0 = raw)', 1, 'D-027', '', '0')
     areg('spread', 'Credit spread over risk-free (pre-tax cost of debt)', {'adidas': 0.010, 'puma': 0.0175, 'on': 0.015}, 'D-028', 'judgement: adidas A-/BBB+ type, PUMA BBB-, On has no bank debt (lease-driven); spread added to the Swiss rf for On', '0.00%')
     areg('tax', 'Marginal / normalised tax rate (NOPAT, tax shield)', {'adidas': 0.25, 'puma': 0.27, 'on': 0.20}, 'D-028', 'adidas FY25 ETR 24.3%; PUMA German statutory 27.2%; On between Swiss (~15-20%) and US 21%', '0.0%')
     areg('wacc_floor', 'Minimum WACC - terminal growth spread (sanity floor)', 0.02, 'D-044', 'model sanity threshold, not a value driver: Checks fail if WACC - g is below 2 pp (Gordon TV explodes as the spread -> 0); not anchored to a company figure', '0.0%')
@@ -596,11 +594,7 @@ def define_assumptions():
     areg('step_w', 'Sensitivity step: WACC (pp)', 0.005, 'D-032', '', '0.0%')
     areg('step_g', 'Sensitivity step: terminal growth (pp)', 0.005, 'D-032', '', '0.0%')
     areg('step_m', 'Sensitivity step: margin shift (pp)', 0.01, 'D-032', '', '0.0%')
-    areg('step_rev', 'Reverse DCF: growth-shift grid step (pp)', 0.005, 'D-032', '', '0.0%')
     # ---- valuation blend / recommendation
-    areg('w_dcf', 'Weight of probability-weighted DCF in final value', 0.7, 'D-033', 'rest = relative valuation', '0%')
-    areg('buy', 'Buy if upside >=', 0.15, 'D-033', '', '0%')
-    areg('sell', 'Sell if upside <=', -0.15, 'D-033', '', '0%')
     areg('capitalise', 'Capitalise sponsorship commitments in EV bridge? (1 = yes, 0 = no)', 0, 'D-025', 'default no: executory contracts; memo shown on Recast / Summary', '0')
     areg('commit_pv', 'PV factor applied to undiscounted commitments if capitalised', 0.75, 'D-044', 'judgement, no maturity schedule in the ledger to derive it; only used if the switch = 1 (base: 0, so it does not affect any value); switch-on effect visible by setting the switch', '0.00')
     areg('pe_floor', 'PEG: minimum growth (%) for a meaningful PEG', 0.0, 'D-031', 'PEG shown as n.m. if growth <= this', '0.0%')
@@ -774,15 +768,14 @@ def build_compare():
 def build_coc():
     ws = S['CostOfCapital']
     title(ws, 'CostOfCapital - Module 6. WACC per company in its own cash-flow currency (adidas, PUMA: EUR; On: CHF, D-037).',
-          'Beta by regression (2y weekly, Prices sheet) against DAX (German stocks) / S&P 500 (On), Blume-adjusted (D-027). Weights = TARGET structure: average FY21-25 year-end market D/(D+E) (D-038). ERP: Damodaran Nov-2026 (D-041).')
+          'Beta by regression (2y weekly, Prices sheet) against DAX (German stocks) / S&P 500 (On), raw regression beta (D-058). Weights = TARGET structure: average FY21-25 year-end market D/(D+E) (D-038). ERP: Damodaran Nov-2026 (D-041).')
     header(ws, 4, ['item', 'unit', 'adidas', 'PUMA', 'On', 'basis / source'])
     rows = [
         ('idx', 'Regression index', None, lambda co: PR['beta'][co][2], None, 'D-027'),
         ('nobs', 'Observations (weekly returns)', None, lambda co: PR['n'] - 1, '0', ''),
         ('beta_raw', 'Raw beta (SLOPE of stock on index weekly returns)', 'x', lambda co: '=' + PR['beta'][co][0], '0.00', 'Prices sheet'),
         ('r2', 'R-squared', '', lambda co: '=' + PR['beta'][co][1], '0.00', 'Prices sheet'),
-        ('beta_adj', 'Blume-adjusted beta = w x raw + (1-w)', 'x', lambda co: f'={a("blume_w",co)}*{{c}}{{beta_raw}}+(1-{a("blume_w",co)})', '0.00', 'D-027'),
-        ('beta', 'Beta used', 'x', lambda co: f'=IF({a("use_blume",co)}=1,{{c}}{{beta_adj}},{{c}}{{beta_raw}})', '0.00', 'Assumptions use_blume'),
+        ('beta', 'Beta used = raw regression beta (no Blume adjustment, D-058)', 'x', lambda co: '={c}{beta_raw}', '0.00', 'D-058'),
         ('rf', 'Risk-free rate (10y govt, currency of cash flows)', '%', lambda co: f'={a("rf",co)}', '0.00%', 'Bund (adidas, PUMA) / Swiss Confederation 10y (On, CHF basis, D-037)'),
         ('erp', 'Equity risk premium', '%', lambda co: f'={a("erp",co)}', '0.00%', 'Damodaran implied ERP, Nov-2026 (D-041)'),
         ('ke', 'Cost of equity = rf + beta x ERP', '%', lambda co: '={c}{rf}+{c}{beta}*{c}{erp}', '0.00%', 'CAPM'),
@@ -1056,7 +1049,7 @@ def build_dcf():
     ws.column_dimensions['A'].width = 78
     for c in 'BCDEFGHI': ws.column_dimensions[c].width = 13
 
-# ================================================================ 11. Scenarios, Sensitivity, ReverseDCF
+# ================================================================ 11. Scenarios, Sensitivity
 SC = {}
 def build_scenarios():
     ws = S['Scenarios']
@@ -1165,69 +1158,12 @@ def build_sensitivity():
     ws.column_dimensions['A'].width = 46
     for c in 'BCDEF': ws.column_dimensions[c].width = 12
 
-RV = {}
-def build_reverse():
-    ws = S['ReverseDCF']
-    title(ws, 'ReverseDCF - what the 24-Nov-26 price implies (Gordon basis, WACC and terminal assumptions held at base).',
-          '(1) Margin: exact, because EV is linear in margin. (2) Growth: grid of uniform growth shifts, linear interpolation of EV to find the shift that matches market EV. D-032.')
-    r = 4
-    for co in CO:
-        d = BLOCK[(co, 'base')]
-        put(ws, f'A{r}', NAME[co], font=Font(bold=True, size=12), fill=SUB)
-        for c in range(2, 20): ws.cell(r, c).fill = SUB
-        r += 1
-        def L(label, f, fmt=NUM1):
-            nonlocal r
-            put(ws, f'A{r}', label); put(ws, f'B{r}', f, fmt); r += 1; return f'B{r-1}'
-        eqm = L('Market equity value (cash-flow ccy m) = price / fx x shares', f'=DCF!C{d["price"]}/DCF!C{d["fx"]}*DCF!C{d["shares"]}')
-        evm = L('Market-implied EV incl. leases = equity + deductions', f'={eqm}+DCF!C{d["bridge"]}')
-        evb = L('DCF base EV (Gordon)', f'=DCF!C{d["ev_g"]}')
-        rev, fr, tx = f'DCF!$D${d["rev"]}:$H${d["rev"]}', f'DCF!$D${d["frac"]}:$H${d["frac"]}', f'DCF!$D${d["tax"]}:$H${d["tax"]}'
-        tt = f'DCF!$D${d["t"]}:$H${d["t"]}'; w = f'DCF!$C${d["wacc"]}'; g = f'DCF!$C${d["gt"]}'; ro = f'DCF!$C${d["ronic"]}'
-        slope = L('EV change per +1.00 margin (all years + terminal)', f'=SUMPRODUCT({rev}*(1-{tx})*{fr},(1+{w})^(-{tt}))+DCF!$H${d["rev"]}*(1-DCF!$H${d["tax"]})*(1+{g})*(1-{g}/{ro})/({w}-{g})*(1+{w})^(-DCF!$H${d["t"]})')
-        dm = L('(1) Implied margin shift vs base path (pp)', f'=({evm}-{evb})/{slope}', '0.00%')
-        RV[(co, 'dm')] = f'ReverseDCF!{dm}'
-        mH = L('    -> implied 2030E adjusted EBIT margin', f'=DCF!H{d["m"]}+{dm}', '0.0%'); RV[(co, 'm30')] = f'ReverseDCF!{mH}'
-        L('    base 2030E adjusted EBIT margin', f'=DCF!H{d["m"]}', '0.0%')
-        # growth grid
-        put(ws, f'A{r}', '(2) Growth-shift grid (uniform pp added to 2026E-30E growth)', font=BOLD); r += 1
-        hdrs = ['shift', 'rev26', 'rev27', 'rev28', 'rev29', 'rev30', 'FCFF26', 'FCFF27', 'FCFF28', 'FCFF29', 'FCFF30', 'EV Gordon', 'CAGR 25-30']
-        header(ws, r, hdrs); r += 1
-        g0 = r
-        n = 25   # -12 .. +12 steps
-        mid = g0 + 12
-        for i in range(n):
-            rw = g0 + i
-            if rw == mid: put(ws, f'A{rw}', f'=0*{a_all("step_rev")}', '0.0%')
-            elif rw < mid: put(ws, f'A{rw}', f'=A{rw+1}-{a_all("step_rev")}', '0.0%')
-        for rw in range(mid + 1, g0 + n): put(ws, f'A{rw}', f'=A{rw-1}+{a_all("step_rev")}', '0.0%')
-        for rw in range(g0, g0 + n):
-            for j, c in enumerate('BCDEF'):
-                prev = f'DCF!$C${d["rev"]}' if j == 0 else f'{"BCDEF"[j-1]}{rw}'
-                put(ws, f'{c}{rw}', f'={prev}*(1+DCF!{FC[j]}${d["g"]}+$A{rw})', NUM1)
-            for j, c in enumerate('GHIJK'):
-                rv = 'BCDEF'[j]; prev = f'DCF!$C${d["rev"]}' if j == 0 else f'{"BCDEF"[j-1]}{rw}'
-                put(ws, f'{c}{rw}', f'=({rv}{rw}*DCF!{FC[j]}${d["q"]}-{a("nwc_pct", co)}*({rv}{rw}-{prev}))*DCF!{FC[j]}${d["frac"]}', NUM1)
-            put(ws, f'L{rw}', f'=SUMPRODUCT(G{rw}:K{rw},DCF!$D${d["df"]}:$H${d["df"]})+F{rw}*DCF!$H${d["m"]}*(1-DCF!$H${d["tax"]})*(1+{g})*(1-{g}/{ro})/({w}-{g})*DCF!$H${d["df"]}', NUM1)
-            put(ws, f'M{rw}', f'=(F{rw}/DCF!$C${d["rev"]})^(1/5)-1', PCT)
-        gl = g0 + n - 1
-        r = g0 + n + 1
-        idx = L('    grid position (MATCH of market EV in EV column)', f'=IFERROR(MATCH({evm},L{g0}:L{gl},1),"outside grid")', '0')
-        ish = L('(2) Implied uniform growth shift (pp)', f'=IFERROR(INDEX(A{g0}:A{gl},{idx})+({evm}-INDEX(L{g0}:L{gl},{idx}))/(INDEX(L{g0}:L{gl},{idx}+1)-INDEX(L{g0}:L{gl},{idx}))*{a_all("step_rev")},"outside grid")', '0.00%')
-        icg = L('    -> implied revenue CAGR 2025-30', f'=IFERROR(INDEX(M{g0}:M{gl},{idx})+({evm}-INDEX(L{g0}:L{gl},{idx}))/(INDEX(L{g0}:L{gl},{idx}+1)-INDEX(L{g0}:L{gl},{idx}))*(INDEX(M{g0}:M{gl},{idx}+1)-INDEX(M{g0}:M{gl},{idx})),"outside grid")', '0.0%')
-        bcg = L('    base-case revenue CAGR 2025-30', f'=(DCF!H{d["rev"]}/DCF!C{d["rev"]})^(1/5)-1', '0.0%')
-        RV[(co, 'shift')] = f'ReverseDCF!{ish}'; RV[(co, 'cagr')] = f'ReverseDCF!{icg}'; RV[(co, 'bcagr')] = f'ReverseDCF!{bcg}'
-        RV[(co, 'mid_ev')] = f'ReverseDCF!L{mid}'
-        r += 2
-    ws.column_dimensions['A'].width = 62
-    for c in 'BCDEFGHIJKLM': ws.column_dimensions[c].width = 12
-
 # ================================================================ 12. Summary
 SM = {}
 def build_summary():
     ws = S['Summary']
     title(ws, 'Summary - valuation at 24-Nov-26 close (valuation date 25-Nov-26). Per-share values in listing currency (adidas, PUMA: EUR; On: USD).',
-          'All cells are formulas. Recommendation thresholds on Assumptions (D-033). For the group to read and write up; the model gives no prose.')
+          'All cells are formulas.')
     header(ws, 4, ['metric', 'adidas AG', 'PUMA SE', 'On Holding AG', 'note'])
     r = 5
     def row(label, fn, fmt='#,##0.00', note='', key=None):
@@ -1265,13 +1201,6 @@ def build_summary():
     row('Relative: implied price, P/E', lambda co: f'=IF(ISNUMBER(Relative!Q{REL[co]}),Relative!Q{REL[co]}*DCF!C{BLOCK[(co,"base")]["fx"]},"n.m.")', key='rel_p')
     row('Relative value used (listing ccy; D-040 fallback order if 2026E multiples are n.m.)', lambda co: f'=IF(ISNUMBER(Relative!Y{REL[co]}),Relative!Y{REL[co]}*DCF!C{BLOCK[(co,"base")]["fx"]},"n.m.")', note='D-040: never silently dropped', key='rel_avg')
     row('  relative method used', lambda co: f'=Relative!Z{REL[co]}', None, key='rel_method')
-    row('FINAL VALUE per share = w x scenario DCF + (1-w) x relative', lambda co: f'=IF(ISNUMBER({CL(2+CO.index(co))}{SM["rel_avg"]}),{a_all("w_dcf")}*{CL(2+CO.index(co))}{SM["dcf_pw"]}+(1-{a_all("w_dcf")})*{CL(2+CO.index(co))}{SM["rel_avg"]},"MISSING RELATIVE VALUE")', note='same 70/30 weights for all three (D-040); missing relative leg is an error', key='final')
-    row('Upside / (downside) vs price', lambda co: f'={CL(2+CO.index(co))}{SM["final"]}/{CL(2+CO.index(co))}{SM["price"]}-1', PCT, key='up')
-    row('SIGNAL (Buy >= +15%, Sell <= -15%, else Hold)', lambda co: f'=IF({CL(2+CO.index(co))}{SM["up"]}>={a_all("buy")},"BUY",IF({CL(2+CO.index(co))}{SM["up"]}<={a_all("sell")},"SELL","HOLD"))', None, key='signal')
-    row('Reverse DCF: market-implied revenue CAGR 2025-30', lambda co: f'={RV[(co,"cagr")]}', PCT, key='rv_c')
-    row('  base-case revenue CAGR 2025-30', lambda co: f'={RV[(co,"bcagr")]}', PCT, key='rv_bc')
-    row('Reverse DCF: market-implied 2030E adj. EBIT margin', lambda co: f'={RV[(co,"m30")]}', PCT, key='rv_m')
-    row('  base-case 2030E adj. EBIT margin', lambda co: f'=DCF!H{BLOCK[(co,"base")]["m"]}', PCT, key='rv_bm')
     row('Memo: sponsorship commitments FY25 (cash-flow ccy m, undiscounted, NOT capitalised)', lambda co: f'={rc(co,"commit","G")}', NUM, 'D-025', key='commit')
     r += 1
     put(ws, f'A{r}', 'FOOTBALL FIELD data (listing ccy per share)', font=BOLD); r += 1
@@ -1336,7 +1265,6 @@ def build_checks():
         chk('WACC - g exceeds floor (diff = shortfall, must be <= 0 => shown as 0)', co, 2026, f'=MAX(0,{a_all("wacc_floor")}-DCF!C{d["wchk"]})', '=0', '0')
         chk('Sensitivity centre cell = DCF Gordon value per share', co, 2026, f'=Sensitivity!{SE[(co,"centre")]}', f'=DCF!C{d["ps_g"]}', '0.0001')
         chk('Margin-grid centre cell = DCF Gordon value per share', co, 2026, f'=Sensitivity!{SE[(co,"m_centre")]}', f'=DCF!C{d["ps_g"]}', '0.0001')
-        chk('Reverse-DCF grid at zero shift = DCF EV (Gordon)', co, 2026, f'={RV[(co,"mid_ev")]}', f'=DCF!C{d["ev_g"]}', '0.01')
         chk('Scenarios base case = DCF base (blended value per share)', co, 2026, f'=Scenarios!D{SC[(co,"ps_blend")]}', f'=DCF!C{d["ps_blend"]}', '0.0001')
         chk('Equity bridge: EV - deductions = equity (Gordon)', co, 2026, f'=DCF!C{d["ev_g"]}-DCF!C{d["bridge"]}', f'=DCF!C{d["eq_g"]}', '0.0001')
         chk('Market cap EUR (Compare) = price x shares / FX', co, 2026, f'=Compare_EUR!D{CMP[("mcap",co)]}', f'={MD["price"][co]}*{MD["sh"][co]}/MarketData!$G${MD["fx"][LIST_CCY[co]]}', '0.01')
@@ -1384,7 +1312,7 @@ if __name__ == '__main__':
     build_relative_peers()
     # DCF blocks need REL median + COC; Relative subjects need BLOCK -> build DCF/Scenarios first
     build_dcf(); build_scenarios(); build_anchorsens(); build_relative_subjects()
-    build_sensitivity(); build_reverse(); build_summary(); build_checks()
+    build_sensitivity(); build_summary(); build_checks()
     write_assumptions()
     import notes_and_charts  # noqa: E402  (same folder)
     os.makedirs('model/charts', exist_ok=True)

@@ -121,8 +121,8 @@ def run(wb, vals, g):
             lo, hi = num(V('Summary', f'C{r}')), num(V('Summary', f'D{r}'))
             if np.isnan(lo) or np.isnan(hi): continue
             ax.barh(len(used), hi - lo, left=lo, color=COL[co], alpha=.75); ax.text(hi, len(used), f' {lo:,.0f}-{hi:,.0f}', va='center', fontsize=8); used.append(m)
-        price = num(V('Summary', f'{"BCD"[CO.index(co)]}{SM["price"]}')); fin = num(V('Summary', f'{"BCD"[CO.index(co)]}{SM["final"]}'))
-        ax.axvline(price, color='k', ls='--', lw=1, label=f'price {price:,.2f}'); ax.axvline(fin, color='orange', lw=1.5, label=f'final value {fin:,.2f}')
+        price = num(V('Summary', f'{"BCD"[CO.index(co)]}{SM["price"]}'))
+        ax.axvline(price, color='k', ls='--', lw=1, label=f'price {price:,.2f}')
         ax.set_yticks(range(len(used))); ax.set_yticklabels([u.split(' (')[0] for u in used]); ax.invert_yaxis(); ax.legend(loc='upper right', fontsize=8)
         ax.set_title(f'{LAB[co]} - valuation football field ({"USD" if co == "on" else "EUR"} per share)'); ax.grid(alpha=.3, axis='x')
         fig.tight_layout(); fig.savefig(f'{OUT}/06_football_{co}.png', dpi=160); plt.close(fig)

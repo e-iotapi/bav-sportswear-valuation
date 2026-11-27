@@ -66,6 +66,12 @@ Status codes:
 
 Format: `[agent] question — blocking? (y/n)`
 
+- [orchestrator] 2026-11-28: three working sessions in this checkout:
+  - Excel session: model/.
+  - Doc session: deliverables/report/ and Google Doc 1hpjeKmL….
+  - Slides session: deliverables/slides/.
+  - Orchestrator changes already in model/build_model.py: raw betas, 70/30 final value and signal removed, reverse DCF sheet removed; rebuilt, checks pass. The Excel session logs the D-NNN entry. Still open with the user: the new valuation date (SNB data availability), how the final value is derived once the 70/30 blend is gone, and Google Sheets/Slides links once the user uploads them — blocking? n
+
 - [orchestrator] Optional extras X1–X8 (APM reconciliations, Q3 supplement, On MD&A, compensation report) not downloaded yet; fetch in Phase 2 if needed — blocking? n
 - [filings-analyst] On's EDGAR filings are HTML, not PDF, so they don't fit the `data/raw/<company>/<id>.pdf` convention. Proposal: save them as `.htm`, and use On's IR-site annual-report PDF (R20–R24, which bundles the 20-F) as the page-cited reading copy, with the 20-F .htm (R15–R19) as the SEC-filed cross-check. OK? — blocking? n → RESOLVED by D-006 (accepted)
 - [filings-analyst] The URL for adidas-AR-FY2025 carries a Cloudinary version stamp from around Sep 2026, after the Mar 2026 publication, so it may be a re-uploaded or corrected version. Check the imprint after download — blocking? n → CHECKED (adidas filings-analyst): PDF created 3 Mar 2026, modified 25 Sep 2026; auditor report 24 Feb 2026; figures tie to statements; no correction notice found

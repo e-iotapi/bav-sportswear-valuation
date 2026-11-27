@@ -13,7 +13,7 @@ FONT = 'Calibri'
 INK, ORANGE, AMBER, MUTED, LINE, PAPER = '16120F', 'EE4B1F', 'FFA62A', '5E554E', 'E4DED7', 'F5F1EC'
 OLD_HDR, OLD_SUB, OLD_INP, OLD_GOOD = '1F3864', 'D9E1F2', 'FFF2CC', 'E2EFDA'
 YR = re.compile(r'^(FY)?20\d\d[AE]?$')
-KEY_ROWS = ('Share price', 'FINAL VALUE', 'Upside', 'SIGNAL')
+KEY_ROWS = ('Share price', 'DCF scenario-weighted', 'Relative value used')
 fill = lambda c: PatternFill('solid', fgColor=c)
 HAIR = Side(style='thin', color=LINE)
 
@@ -32,7 +32,6 @@ GROUPS = [  # (tab colour, label, [(sheet, what it holds)])
                              ('Scenarios', 'Bear, base and bull cases with probability weights'),
                              ('Sensitivity', 'WACC x growth and margin grids'),
                              ('AnchorSens', 'DCF re-run with the steady-state margin shifted'),
-                             ('ReverseDCF', 'What the share price implies'),
                              ('Relative', 'Peer multiples and implied values (Module 8)')]),
     ('BDB4AB', 'Control', [('Checks', 'Accounting identities and model checks, all must be TRUE')]),
 ]

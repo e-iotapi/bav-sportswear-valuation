@@ -94,10 +94,10 @@ save(fig, 'fig03_dupont.png')
 fig, ax = plt.subplots(figsize=(6.3, 2.4))
 for co, wc in zip(CO, 'CDE'):
     ax.plot(YRS[1:], [x * 100 for x in ratio_row(co, 30, 'DEFG')], marker='o', color=COL[co], label=f'{co} ROIC')
-    ax.axhline(v('COSTOFCAPITAL', f'{wc}27') * 100, color=COL[co], ls=(0, (1, 2)), lw=1.2)
+    ax.axhline(v('COSTOFCAPITAL', f'{wc}26') * 100, color=COL[co], ls=(0, (1, 2)), lw=1.2)
 ax.axhline(0, color=MUTED, lw=0.8)
 ax.set_ylabel('%')
-ax.text(3.05, v('COSTOFCAPITAL', 'C27') * 100 + 0.6, 'dotted lines = WACC', fontsize=7, color=MUTED, ha='right')
+ax.text(3.05, v('COSTOFCAPITAL', 'C26') * 100 + 0.6, 'dotted lines = WACC', fontsize=7, color=MUTED, ha='right')
 ax.legend(frameon=False, ncol=3, loc='upper left')
 save(fig, 'fig04_roic_wacc.png')
 
@@ -135,10 +135,10 @@ save(fig, 'fig06_fcf.png')
 # 7. WACC build-up
 fig, ax = plt.subplots(figsize=(6.3, 2.4))
 x = np.arange(3)
-rf = [v('COSTOFCAPITAL', f'{c}11') * 100 for c in 'CDE']
-eqp = [v('COSTOFCAPITAL', f'{c}10') * v('COSTOFCAPITAL', f'{c}12') * 100 for c in 'CDE']
-ke = [v('COSTOFCAPITAL', f'{c}13') * 100 for c in 'CDE']
-wacc = [v('COSTOFCAPITAL', f'{c}27') * 100 for c in 'CDE']
+rf = [v('COSTOFCAPITAL', f'{c}10') * 100 for c in 'CDE']
+eqp = [v('COSTOFCAPITAL', f'{c}9') * v('COSTOFCAPITAL', f'{c}11') * 100 for c in 'CDE']
+ke = [v('COSTOFCAPITAL', f'{c}12') * 100 for c in 'CDE']
+wacc = [v('COSTOFCAPITAL', f'{c}26') * 100 for c in 'CDE']
 ax.bar(x - 0.18, rf, 0.34, color=LINE, label='Risk-free rate')
 ax.bar(x - 0.18, eqp, 0.34, bottom=rf, color=GREY, label='Beta x ERP')
 ax.bar(x + 0.18, wacc, 0.34, color=[COL[c] for c in CO], label='WACC')
