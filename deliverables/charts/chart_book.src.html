@@ -4,10 +4,11 @@
 <style>
 /* Layout: one column of figure studies; each pairs the verdict and reasoning (left) with the redrawn chart (right). */
 :root {
-  --bg: #FAF8F5; --fg: #16120F; --muted: #5E554E; --soft: #8A8079; --line: #E4DED7; --panel: #F2EEEA;
+  --bg: #FFFFFF; --fg: #16120F; --muted: #5E554E; --soft: #857B74; --line: #E6E1DC; --panel: #F4F1EE;
   --accent: #EE4B1F; --rust: #B8390F;
-  --c-adidas: #16120F; --c-puma: #EE4B1F; --c-on: #FFA62A; --c-peer: #BDB4AB; --seg: #D9D2CB;
-  --grid: #DCD5CE; --keep: #5E554E; --restyle: #B8390F; --switch: #EE4B1F;
+  /* company colours checked on white: each >= 3:1 contrast, PUMA vs On separable under colour-blindness (D-063) */
+  --c-adidas: #16120F; --c-puma: #E0301E; --c-on: #C28A00; --c-peer: #B3A99F; --seg: #D9D2CB;
+  --grid: #D9D3CD; --keep: #5E554E; --restyle: #B8390F; --switch: #EE4B1F;
   --display: 'Doto', 'Courier New', monospace;
   --sans: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
 }
@@ -151,6 +152,10 @@ section.fig.full .now { grid-column: 2; grid-row: 1 / span 5; }
 .axv span { writing-mode: vertical-rl; transform: rotate(180deg); font: 600 11px var(--sans); color: var(--muted); }
 .axv i { flex: none; height: 28px; width: 1.2px; background: var(--muted); position: relative; }
 .axv i::after { content: ''; position: absolute; bottom: -1px; left: -2.9px; border-top: 6px solid var(--muted); border-left: 3.5px solid transparent; border-right: 3.5px solid transparent; }
+/* export mode (?export): transparent page, charts only, for slide-ready PNGs */
+html.export, html.export body { background: transparent !important; }
+html.export header, html.export .summary, html.export footer, html.export .meta, html.export details { display: none !important; }
+html.export section.fig { grid-template-columns: minmax(0, 1fr) !important; border: 0; padding: 28px 0; }
 #tip { position: fixed; pointer-events: none; z-index: 20; background: var(--fg); color: var(--bg); font-size: 12.5px; line-height: 1.4;
   padding: 7px 10px; border-radius: 6px; max-width: 260px; box-shadow: 0 6px 20px rgb(0 0 0 / .18); }
 footer { padding-top: 32px; color: var(--muted); font-size: 13px; display: grid; gap: 8px; max-width: 80ch; }
@@ -174,13 +179,15 @@ footer code { font-size: 12px; }
   <main id="figs"></main>
   <footer>
     <div>Numbers: <code>model/.vals.pkl</code> (the verified recalculation of the Excel model), exported by <code>deliverables/charts/export_chart_data.py</code> with the same cells as the report’s <code>make_figures.py</code>. Five forces and SPACE scores are analyst judgements (D-012, D-050). FY figures in reporting currency: EUR for adidas and PUMA, CHF for On; On per-share values in USD.</div>
-    <div>Every series is named on the chart and every figure has a data table, because On’s amber sits below 3:1 contrast on the light page. Gridlines and reference lines are dotted, as in the slides.</div>
+    <div>Charts are drawn for a white background and every company colour clears 3:1 contrast on white. Add <code>?export</code> to the page address for a transparent-background view; <code>deliverables/charts/export_pngs.py</code> saves each chart as a transparent PNG for slides.</div>
   </footer>
 </div>
 <div id="tip" hidden></div>
 
 <script>
 const D = /*DATA*/null;
+const EXPORT = location.search.includes('export');
+if (EXPORT) { document.documentElement.dataset.theme = 'light'; document.documentElement.classList.add('export'); }
 const CO = ['adidas', 'PUMA', 'On'];
 const C = { adidas: 'var(--c-adidas)', PUMA: 'var(--c-puma)', On: 'var(--c-on)' };
 const NS = 'http://www.w3.org/2000/svg';
@@ -728,6 +735,27 @@ for (const [id, num, title, verdict, now, next, why, img, draw] of FIGS) {
   try { draw(ch); } catch (e) { H('p', { class: 'sub' }, ch, 'This chart could not be drawn.'); console.error(id, e); }
 }
 
+if (EXPORT) {
+  // one crop per chart segment: a new segment starts at each h3 inside a figure's chart column
+  const out = [];
+  document.querySelectorAll('section.fig').forEach(sec => {
+    const segs = [];
+    for (const el of sec.querySelector('.chart').children) {
+      if (el.tagName === 'DETAILS') continue;
+      if (el.tagName === 'H3' || !segs.length) segs.push([]);
+      segs[segs.length - 1].push(el);
+    }
+    segs.forEach((els, k) => {
+      const r = els.map(e => e.getBoundingClientRect());
+      // svg labels may overflow their box, so measure every descendant too
+      els.forEach(e => e.querySelectorAll('*').forEach(c => r.push(c.getBoundingClientRect())));
+      const ok = r.filter(b => b.width || b.height);
+      out.push({ id: sec.id, k, x: Math.min(...ok.map(b => b.left)) + scrollX, y: Math.min(...ok.map(b => b.top)) + scrollY,
+        r: Math.max(...ok.map(b => b.right)) + scrollX, b: Math.max(...ok.map(b => b.bottom)) + scrollY });
+    });
+  });
+  const pre = document.createElement('pre'); pre.id = 'rects'; pre.hidden = true; pre.textContent = JSON.stringify(out); document.body.appendChild(pre);
+}
 const tipEl = document.getElementById('tip');
 document.addEventListener('pointermove', e => {
   const t = e.target.closest && e.target.closest('[data-tip]');

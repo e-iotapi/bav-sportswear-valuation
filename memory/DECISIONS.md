@@ -362,3 +362,9 @@ Never delete an entry. To change a decision, add a new entry that says which one
   - **Decision:** chart book Figures 4B (EVA) and 6 (FCF) show all three companies on one EUR axis. On's CHF EVA is converted at the model's annual-average CHF→EUR rate, read back as COMPARE_EUR FCF ÷ RECAST FCF for the same year (deliverables/charts/export_chart_data.py, `fx_on_eur_per_chf`).
   - **Why:** one axis needs one currency; EVA is a flow over the year, so the annual-average rate (D-003/D-035) matches how the model converts On's FCF.
   - **Affects:** chart book only (https://claude.ai/artifact/8A673LagDhaFFWkjGSdNRU); report figures and the model are unchanged.
+
+- **D-063** | 2026-11-28 | slide-template (chart book, user request: "completely readable on a white background", transparent for slides)
+  - **Decision:** chart book charts are drawn for white. Company colours in the charts change to PUMA #E0301E (from #EE4B1F) and On #C28A00 (from #FFA62A); adidas stays #16120F.
+  - **Why:** the old On amber was 2.4:1 on white. A darker amber at ≥3:1 collides with the old orange (ΔE 2.6 deutan, 13.3 normal; dataviz validator). The new pair passes 3:1 contrast and the normal-vision floor (ΔE 18.1); deutan ΔE 7.5 sits in the floor band, which is allowed because every series is direct-labelled. The validator's ink chroma/lightness flags are a deliberate brand choice, as before.
+  - **Export:** `chart_book.html?export` renders charts only on a transparent page. `deliverables/charts/export_pngs.py` saves one 2x transparent PNG per chart to `deliverables/charts/png/`. Text halos are white, so the PNGs are for white or light slides.
+  - **Affects:** chart book and PNG exports only. The slide template (D-051) and report figures (D-052) still use #EE4B1F / #FFA62A until the group decides to align them.
