@@ -139,6 +139,10 @@ section.fig.full .now { grid-column: 2; grid-row: 1 / span 5; }
 .chart > svg.wide { min-width: 860px; }
 .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 36px; }
 @media (max-width: 760px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+.ckey { gap: 10px 22px; }
+.ckey b { color: var(--fg); font-weight: 700; margin-right: 2px; }
+.sw { width: 22px; height: 12px; border-radius: 3px; display: inline-block; flex: none; }
+.sw.hatch { background: repeating-linear-gradient(45deg, var(--soft) 0 3px, var(--bg) 3px 5px); outline: 1px dashed var(--fg); }
 #tip { position: fixed; pointer-events: none; z-index: 20; background: var(--fg); color: var(--bg); font-size: 12.5px; line-height: 1.4;
   padding: 7px 10px; border-radius: 6px; max-width: 260px; box-shadow: 0 6px 20px rgb(0 0 0 / .18); }
 footer { padding-top: 32px; color: var(--muted); font-size: 13px; display: grid; gap: 8px; max-width: 80ch; }
@@ -403,29 +407,36 @@ function f4(host) {
 }
 
 /* ---------- grouped columns with an aligned value strip (FCF, EVA in EUR) ---------- */
-function grouped(host, label, series, years, unit) {
+function grouped(host, label, series, years, unit, o = {}) {
+  const total = o.total ?? true, fmt = o.fmt || (v => f(v, 0));
   H('div', { class: 'legend-row' }, host, CO.map(co => `<span class="key"><i class="dot" style="background:${C[co]}"></i>${co}</span>`).join(''));
-  const groups = years.concat(['Total']), n = groups.length, m = { l: 60, r: 10, t: 22, b: 30 }, plotH = 340;
+  const groups = total ? years.concat(['Total']) : years.slice(), n = groups.length, m = { l: 60, r: 10, t: 22, b: 30 }, plotH = 340;
   const Hh = m.t + plotH + m.b, s = svg(host, WW, Hh, label);
   s.classList.add('wide');
   const tot = co => series[co].reduce((a, b) => a + b, 0);
-  const vals = co => series[co].concat([tot(co)]);
-  const all = CO.flatMap(vals), lo = Math.min(0, ...all), hi = Math.max(0, ...all), pad = (hi - lo) * 0.07;
+  const vals = co => total ? series[co].concat([tot(co)]) : series[co];
+  const all = CO.flatMap(vals).filter(v => v != null), lo = Math.min(0, ...all), hi = Math.max(0, ...all), pad = (hi - lo) * 0.07;
   const dom = nice(lo < 0 ? lo - pad : 0, hi + pad, 6);
-  const y = sc(dom.lo, dom.hi, m.t + plotH, m.t), gw = (WW - m.l - m.r) / (n + 0.4), bw = Math.min(42, gw / 4.1);
-  const gx = i => m.l + gw * (i + 0.5) + (i === n - 1 ? gw * 0.4 : 0);
-  yAxis(s, dom.ticks, y, m.l, WW - m.r, t => f(t, 0));
-  E('rect', { x: m.l + gw * (n - 1) + gw * 0.25, y: m.t, width: gw * 1.1, height: plotH, fill: 'var(--panel)', rx: 6 }, s);
+  const y = sc(dom.lo, dom.hi, m.t + plotH, m.t), gw = (WW - m.l - m.r) / (n + (total ? 0.4 : 0)), bw = Math.min(42, gw / 4.1);
+  const gx = i => m.l + gw * (i + 0.5) + (total && i === n - 1 ? gw * 0.4 : 0);
+  yAxis(s, dom.ticks, y, m.l, WW - m.r, o.tick || (t => f(t, 0)));
+  // a solid divider between years so each group reads as one unit
+  for (let i = 1; i < (total ? n - 1 : n); i++) E('line', { x1: m.l + gw * i, x2: m.l + gw * i, y1: m.t, y2: m.t + plotH + 14, stroke: 'var(--line)', 'stroke-width': 1.5 }, s);
+  if (total) E('rect', { x: m.l + gw * (n - 1) + gw * 0.25, y: m.t, width: gw * 1.1, height: plotH, fill: 'var(--panel)', rx: 6 }, s);
   E('line', { x1: m.l, x2: WW - m.r, y1: y(0), y2: y(0), class: 'zero' }, s);
   groups.forEach((gname, i) => {
-    E('text', { x: gx(i), y: Hh - 8, class: 'ax', 'text-anchor': 'middle', 'font-weight': i === n - 1 ? 700 : 400, 'font-size': 12.5 }, s, i === n - 1 ? `Total ${years[0]}–${years[years.length - 1]}` : gname);
+    E('text', { x: gx(i), y: Hh - 8, class: 'ax', 'text-anchor': 'middle', 'font-weight': total && i === n - 1 ? 700 : 400, 'font-size': 12.5 }, s, total && i === n - 1 ? `Total ${years[0]}–${years[years.length - 1]}` : gname);
     CO.forEach((co, k) => {
-      const v = vals(co)[i], bx = gx(i) + (k - 1) * (bw + 3) - bw / 2, a = Math.min(y(0), y(v)), h = Math.max(2, Math.abs(y(v) - y(0)));
-      tip(E('rect', { x: bx, y: a, width: bw, height: h, rx: 3, fill: C[co] }, s), `${co} ${gname}: ${f(v, 0)}${unit}`);
-      const t = E('text', { x: bx + bw / 2, y: v >= 0 ? y(v) - 6 : y(v) + 15, class: i === n - 1 ? 'lab' : 'lab-m', 'text-anchor': 'middle', 'font-size': i === n - 1 ? 12.5 : 11.5 }, s, f(v, 0));
+      const v = vals(co)[i];
+      const bx = gx(i) + (k - 1) * (bw + 3) - bw / 2;
+      if (v == null) { E('text', { x: bx + bw / 2, y: y(0) - 6, class: 'lab-m', 'text-anchor': 'middle', 'font-size': 11 }, s, 'n/a'); return; }
+      const _ = 0, a = Math.min(y(0), y(v)), h = Math.max(2, Math.abs(y(v) - y(0)));
+      tip(E('rect', { x: bx, y: a, width: bw, height: h, rx: 3, fill: C[co] }, s), `${co} ${gname}: ${fmt(v)}${unit}`);
+      const t = E('text', { x: bx + bw / 2, y: v >= 0 ? y(v) - 6 : y(v) + 15, class: 'lab', 'text-anchor': 'middle', 'font-weight': 700, 'font-size': total && i === n - 1 ? 13 : 12 }, s, fmt(v));
       if (v < 0) t.style.fill = 'var(--rust)';
     });
   });
+  s._y = y;
   return s;
 }
 function f13(host) {
@@ -444,14 +455,16 @@ function f6(host) {
 function f5(host) {
   const P = D.ccc_parts, yrs = D.years;
   H('h3', {}, host, 'How long cash is tied up, FY21 to FY25');
-  H('p', { class: 'sub', style: 'margin:0' }, host, 'One bar per year. Goods sit in inventory, then customers take time to pay; supplier credit (hatched) pays for the end of that wait. The black line under each bar is what is left: the cash cycle.');
+  H('p', { class: 'sub', style: 'margin:0' }, host, 'One bar per year, read left to right as the days from buying stock to being paid.');
+  H('div', { class: 'legend-row ckey' }, host, `<span class="key"><i class="sw" style="background:var(--soft)"></i><b>Inventory</b> days goods wait to be sold</span><span class="key"><i class="sw" style="background:var(--soft);opacity:.42"></i><b>Collect</b> days customers take to pay</span><span class="key"><i class="sw hatch"></i><b>Suppliers</b> days the company waits before paying suppliers: their credit covers this stretch</span><span class="key"><i class="sw" style="height:4px;background:var(--fg)"></i><b>Cash cycle</b> what is left: days the company’s own cash is tied up</span>`);
+  H('p', { class: 'sub', style: 'margin:0' }, host, 'Bars use each company’s colour; the sums on the right use the same shading as the bar part they measure.');
   const maxD = Math.max(...CO.flatMap(co => P[co].dio.map((d, i) => d + P[co].dso[i])));
   const rowH = 36, blockGap = 30, m = { l: 150, t: 40 }, barR = 720, cols = [805, 885, 965, 1040];
   const Hh = m.t + 3 * 5 * rowH + 2 * blockGap + 4, s = svg(host, WW, Hh, 'Cash conversion cycle FY21 to FY25 for each company: inventory days plus receivable days minus payable days');
   s.classList.add('wide');
   s.insertAdjacentHTML('afterbegin', '<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="none"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--bg)" stroke-width="2.2"/></pattern></defs>');
   const x = sc(0, maxD * 1.02, m.l, barR);
-  [[x(0), 'start', 'Days, from buying stock to being paid'], [cols[0], 'end', 'Inventory'], [cols[1], 'end', '+ Collect'], [cols[2], 'end', '− Suppliers'], [cols[3], 'end', '= Cash cycle']]
+  [[x(0), 'start', 'Days'], [cols[0], 'end', 'Inventory'], [cols[1], 'end', '+ Collect'], [cols[2], 'end', '− Suppliers'], [cols[3], 'end', '= Cash cycle']]
     .forEach(([xx, a, t]) => E('text', { x: xx, y: 18, class: 'ax', 'text-anchor': a, 'font-weight': 600 }, s, t));
   CO.forEach((co, k) => {
     const b0 = m.t + k * (5 * rowH + blockGap);
@@ -468,21 +481,27 @@ function f5(host) {
       tip(E('rect', { x: ps0, y: ry + 0.5, width: ps1 - ps0, height: 19, rx: 3, fill: 'none', stroke: 'var(--fg)', 'stroke-width': 1, 'stroke-dasharray': '3 2' }, s), `${co} ${yr}: supplier credit ${f(dpo, 0)} days`);
       E('line', { x1: x(0), x2: x(ccc), y1: ry + 25, y2: ry + 25, stroke: 'var(--fg)', 'stroke-width': 3, 'stroke-linecap': 'round' }, s);
       const cl = last ? 'lab' : 'lab-m';
-      [[0, f(dio, 0)], [1, f(dso, 0)], [2, f(dpo, 0)]].forEach(([c, t]) => E('text', { x: cols[c], y: ry + 15, class: cl, 'text-anchor': 'end', 'font-size': 13 }, s, t));
-      E('text', { x: cols[3], y: ry + 15, class: 'lab', 'text-anchor': 'end', 'font-size': last ? 15 : 13 }, s, `${f(ccc, 0)} days`);
+      // sums shaded like the bar part they measure
+      const chip = (c, t, fill, op, ink, hatch) => {
+        const cw = 46, cx0 = cols[c] - cw;
+        E('rect', { x: cx0, y: ry, width: cw, height: 20, rx: 4, fill, opacity: op }, s);
+        if (hatch) { E('rect', { x: cx0, y: ry, width: cw, height: 20, fill: 'url(#hatch)' }, s); E('rect', { x: cx0, y: ry - 0.5, width: cw, height: 21, rx: 4, fill: 'none', stroke: 'var(--fg)', 'stroke-dasharray': '3 2' }, s); }
+        const tt = E('text', { x: cx0 + cw / 2, y: ry + 14.5, class: hatch ? 'lab' : '', 'text-anchor': 'middle', 'font-size': 13, 'font-weight': last ? 800 : 600 }, s, t);
+        if (!hatch) tt.style.fill = ink; else tt.style.strokeWidth = '3px';
+      };
+      const solidInk = co === 'On' ? '#16120F' : co === 'PUMA' ? '#FFFFFF' : 'var(--bg)';
+      chip(0, f(dio, 0), C[co], 0.9, solidInk);
+      chip(1, f(dso, 0), C[co], 0.42, 'var(--fg)');
+      chip(2, f(dpo, 0), C[co], 0.42, 'var(--fg)', true);
+      E('text', { x: cols[3], y: ry + 14.5, class: 'lab', 'text-anchor': 'end', 'font-size': last ? 15 : 13 }, s, `${f(ccc, 0)} days`);
+      E('line', { x1: cols[3] - (last ? 66 : 58), x2: cols[3], y1: ry + 22, y2: ry + 22, stroke: 'var(--fg)', 'stroke-width': 3, 'stroke-linecap': 'round' }, s);
     });
   });
   H('h3', { style: 'margin-top:14px' }, host, 'Years of EBITDA to repay net debt (incl. leases)');
-  const cards = H('div', { class: 'cards3' }, host);
-  for (const co of CO) {
-    const L = D.leverage[co], now = L[4], prev = L[3], c = H('div', { class: 'card' }, cards);
-    const net = now < 0;
-    c.innerHTML = `<div class="ch"><i class="dot" style="background:${C[co]}"></i>${co}</div>
-      <div class="big">${net ? 'Net cash' : f(now, 1) + '<span>x</span>'}</div>
-      <div class="cs">${net ? `Cash exceeds debt by ${f(-now, 1)}x EBITDA` : `${sgn(now - prev, 1)}x since FY24`}</div>
-      <div class="trail">${L.map((v, i) => `<span title="${D.years[i]}: ${v == null ? 'n/a' : f(v, 1) + 'x'}"><b style="height:${v == null ? 0 : Math.max(2, Math.min(1, Math.abs(v) / 7.5) * 34)}px;${v != null && v < 0 ? 'background:var(--soft)' : 'background:' + C[co]}"></b><em>${D.years[i].slice(2)}</em></span>`).join('')}</div>`;
-  }
-  H('p', { class: 'sub', style: 'margin:0' }, host, 'Bars under each card: FY21–FY25 on a shared 0–7.5x scale; grey = net cash.');
+  H('p', { class: 'sub', style: 'margin:-4px 0 0' }, host, 'Net debt including leases divided by EBITDA, FY21–FY25. Below zero is net cash: cash exceeds debt.');
+  const lv = grouped(host, 'Net debt to EBITDA FY21 to FY25 for three companies, one shared scale', D.leverage, D.years, 'x', { total: false, fmt: v => f(v, 1) + 'x', tick: t => f(t, 0) + 'x' });
+  lv.querySelectorAll('text').forEach(t => { if (t.textContent.startsWith('−') && t.classList.contains('lab')) t.style.fill = 'var(--muted)'; });
+  E('text', { x: 68, y: lv._y(0) + 18, class: 'lab-m', 'font-size': 11.5 }, lv, '↓ net cash');
   dataTable(host, ['Company', 'Item', ...D.years], CO.flatMap(co => [[co, 'Inventory days', ...P[co].dio.map(a => f(a, 0))], [co, 'Receivable days', ...P[co].dso.map(a => f(a, 0))],
     [co, 'Payable days', ...P[co].dpo.map(a => f(a, 0))], [co, 'Cash cycle', ...D.ccc[co].map(a => f(a, 0))], [co, 'Net debt / EBITDA', ...D.leverage[co].map(a => a == null ? 'n/a' : f(a, 2) + 'x')]]));
 }
@@ -643,8 +662,8 @@ const FIGS = [
     'Each year is its own bar, so the timeline reads left to right, and the hurdle cuts every bar at the same height. The solid part above the line is the return that creates value; PUMA’s FY25 shortfall shows as an empty dashed box. The spread row turns the picture into numbers: On widens every year, adidas recovers from FY23, PUMA slides below its cost of capital.', 'fig04_roic_wacc.png', f4],
   ['f13', 'Figure 4b', 'Economic value added', 'Switch', 'Three bar panels, each in its own currency', 'One grouped chart in EUR, companies side by side, a total column, every value printed on its bar',
     'One axis and one currency make the comparison direct, and the total shows who created value over the period. Each value sits on the end of its own bar, negatives in red-brown.', 'fig13_eva.png', f13],
-  ['f5', 'Figure 5', 'Working capital and leverage', 'Switch', 'Two line charts', 'A cash-cycle bar for every year FY21–FY25 (inventory + collection − supplier credit) with the sum written beside it, and one card per company for leverage',
-    'Lines of days and ratios do not say what the numbers mean. Each bar shows why cash is tied up and for how long, year by year, and the sum beside it gives the exact days. Each card states the debt load in one number with its five-year trail, and On’s net cash is called what it is.', 'fig05_wc_leverage.png', f5],
+  ['f5', 'Figure 5', 'Working capital and leverage', 'Switch', 'Two line charts', 'A cash-cycle bar for every year FY21–FY25 (inventory + collection − supplier credit) with the sum written beside it, and one chart of debt to EBITDA on a shared scale',
+    'Lines of days and ratios do not say what the numbers mean. Each bar shows why cash is tied up and for how long, year by year, and the sum beside it gives the exact days. The leverage chart puts all three companies on one scale, with net cash below zero, so PUMA’s FY25 jump to 7.4x stands out.', 'fig05_wc_leverage.png', f5],
   ['f6', 'Figure 6', 'Free cash flow after leases', 'Switch', 'Three bar panels, each in its own currency', 'One grouped chart in EUR, companies side by side, a five-year total, every value printed on its bar',
     'Free cash flow swings from year to year, so the five-year total is the fairer read, and one EUR axis lets the companies be compared directly. Each value sits on the end of its own bar, negatives in red-brown.', 'fig06_fcf.png', f6],
   ['f7', 'Figure 7', 'Cost of capital build-up', 'Switch', 'Stacked cost-of-equity bars beside separate WACC bars', 'One horizontal build per company: risk-free + beta × ERP = cost of equity, WACC marked',
