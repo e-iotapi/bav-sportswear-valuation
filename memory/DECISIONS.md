@@ -322,3 +322,14 @@ Never delete an entry. To change a decision, add a new entry that says which one
   - **Decision:** a Word document template matches the slide template (D-051): white A4 page, Doto (the slides' dot-matrix face) for the cover title and section headings at 22 pt and up, typed in capitals (lowercase dot type is hard to read; Bold is the heaviest weight a .docx can ask Google Docs for), Montserrat for subheadings/labels/numbers, Lato body (both in the Google Docs font list; the file is built to import cleanly into Google Docs: run-level formatting, labels typed in capitals, inline graphics only, shaded boxes as table cells), one graphic only: a thin strip of dots that grow left to right (the slides' halftone reduced to a line) under the cover title, repeated as small text bullets in the page header; section openers are a hairline rule + small orange SECTION label + heading; ink #16120F text, orange #EE4B1F for section numbers and key figures, rust #B8390F labels, hairline #E4DED7 rules, ink table header rows, no hero image. Built by deliverables/docs/make_doc_template.py (BAV_Doc_Template.docx and .dotx). All sample text and numbers are placeholders.
   - **Why:** the user asked for a professional, minimal document design that matches the slides.
   - **Affects:** documents the group writes from the template. The submitted report (build_report.py, Times New Roman per D-047) is NOT restyled unless the user asks.
+
+- **D-057** | 2026-11-28 | orchestrator (user instruction: "update the report using that design")
+  - **Decision:** the submitted report now uses the D-056 document template. This supersedes the Times New Roman 12 look from D-047.
+  - **How:** build_report.py imports deliverables/docs/make_doc_template.py and maps para, h1, h2, table and figure onto the template helpers:
+    - Doto section headings under the "SECTION n" labels.
+    - Montserrat subheadings and captions; Lato body.
+    - Ink-ruled tables and the dot-ramp cover and header.
+  - **Content unchanged:** text, numbers, 13 figures, 13 tables and 11 references are the same as D-055.
+  - **Page cap:** to stay under 20 pages, body spacing is 1.17 with 5 pt after (the template default is 1.3 with 8 pt), and figures are 78% of their earlier width.
+  - **Render:** 19 pages in ONLYOFFICE. ONLYOFFICE ignores keep-with-next inside tables, so the cost of capital and forecast tables split there; Word and Docs should keep them together.
+  - **Affects:** the report docx only.

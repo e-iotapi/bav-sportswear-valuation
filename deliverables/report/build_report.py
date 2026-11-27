@@ -16,68 +16,19 @@ from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
 from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import qn, nsdecls
-from docx.shared import Pt, Inches, RGBColor
+from docx.shared import Pt, Inches, RGBColor, Cm
 
 ROOT = Path(__file__).resolve().parents[2]
 FIG = ROOT / 'deliverables' / 'report' / 'figures'
 OUT = ROOT / 'deliverables' / 'BAV_Sportswear_Valuation_Report.docx'
 FONT = 'Times New Roman'
 
-doc = Document()
-sec = doc.sections[0]
-sec.page_height, sec.page_width = Inches(11.69), Inches(8.27)
-for side in ('left_margin', 'right_margin', 'top_margin', 'bottom_margin'):
-    setattr(sec, side, Inches(1))
+import sys
+sys.path.insert(0, str(ROOT / 'deliverables' / 'docs'))
+import make_doc_template as T  # noqa: E402  design template (D-056): fonts, colours, section openers, tables
 
-
-def set_font(style, size, bold=False, italic=False):
-    style.font.name = FONT
-    style.font.size = Pt(size)
-    style.font.bold = bold
-    style.font.italic = italic
-    style.font.color.rgb = RGBColor(0, 0, 0)
-    rpr = style.element.get_or_add_rPr()
-    rfonts = rpr.find(qn('w:rFonts'))
-    if rfonts is None:
-        rfonts = OxmlElement('w:rFonts')
-        rpr.append(rfonts)
-    for a in ('w:ascii', 'w:hAnsi', 'w:cs', 'w:eastAsia'):
-        rfonts.set(qn(a), FONT)
-    for a in ('w:asciiTheme', 'w:hAnsiTheme', 'w:cstheme', 'w:eastAsiaTheme'):
-        if rfonts.get(qn(a)) is not None:
-            del rfonts.attrib[qn(a)]
-
-
-normal = doc.styles['Normal']
-set_font(normal, 12)
-normal.paragraph_format.line_spacing = 1.0
-normal.paragraph_format.space_after = Pt(4)
-for name, size, bold, italic in (('Heading 1', 14, True, False), ('Heading 2', 14, False, True), ('Title', 15, True, False)):
-    st = doc.styles[name]
-    set_font(st, size, bold=bold, italic=italic)
-    st.paragraph_format.space_before = Pt(10 if name == 'Heading 1' else 6)
-    st.paragraph_format.space_after = Pt(4)
-    st.paragraph_format.keep_with_next = True
-cap = doc.styles['Caption']
-set_font(cap, 12, italic=False)
-cap.paragraph_format.space_after = Pt(8)
-
-# footer page number
-fp = sec.footer.paragraphs[0]
-fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
-for tag, text in (('begin', None), (None, 'PAGE'), ('end', None)):
-    r = fp.add_run()
-    if tag:
-        el = OxmlElement('w:fldChar')
-        el.set(qn('w:fldCharType'), tag)
-    else:
-        el = OxmlElement('w:instrText')
-        el.set(qn('xml:space'), 'preserve')
-        el.text = text
-    r._r.append(el)
-    r.font.name = FONT
-    r.font.size = Pt(10)
-
+doc = T.new_doc()
+T.header_footer(doc, 'adidas · PUMA · On', 'Equity valuation')
 
 FIGS = ['revenue', 'porter', 'margins', 'dupont', 'roic', 'eva', 'wc', 'fcf', 'wacc', 'scenarios', 'sens', 'peers', 'football']
 TABS = ['summary', 'pestle', 'swot', 'space', 'guidance', 'acct', 'quality', 'mix', 'ratios', 'coc', 'forecast', 'sens', 'reverse']
@@ -89,26 +40,30 @@ def smart(t):
     return t.replace("'", '’')
 
 
-def para(text, indent=True, align=WD_ALIGN_PARAGRAPH.JUSTIFY, size=None, bold=False, italic=False, after=None):
-    p = doc.add_paragraph()
-    p.alignment = align
-    if indent:
-        p.paragraph_format.first_line_indent = Inches(0.5)
-    if after is not None:
-        p.paragraph_format.space_after = Pt(after)
-    r = p.add_run(smart(text))
-    r.bold, r.italic = bold, italic
-    if size:
-        r.font.size = Pt(size)
+def para(text, **_):
+    p = T.spacing(T.body(doc, smart(text)), 0, 5, 1.17)  # template body, slightly tighter for the 20-page cap
+    p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
     return p
 
 
 def h1(t):
-    doc.add_heading(smart(t), level=1)
+    m = re.match(r'(\d+)\.\s+(.*)', t)
+    num, title = (m[1], m[2]) if m else (None, t)
+    if num:
+        return T.h1(doc, num, smart(title))
+    lab = doc.add_paragraph()  # unnumbered openers (summary, references): same rule and label, no number
+    lab.paragraph_format.keep_with_next = True
+    T.pborder(lab, 'top', T.INK, 6, space=10)
+    T.run(lab, 'OVERVIEW' if t.startswith('Exec') else 'SOURCES', face=T.HEAD, size=7.5, bold=True, color=T.ORANGE)
+    T.spacing(lab, 18, 4, 1.0)
+    h = doc.add_paragraph(style='Heading 1')
+    h.paragraph_format.keep_with_next = True
+    T.run(h, smart(t).upper(), face=T.DOT, size=22, bold=True)
+    return T.spacing(h, 0, 10, 1.05)
 
 
 def h2(t):
-    doc.add_heading(smart(t), level=2)
+    return T.h2(doc, smart(t))
 
 
 fig_no = [0]
@@ -118,54 +73,33 @@ tab_no = [0]
 def figure(fname, label, caption, width=6.2):
     fig_no[0] += 1
     assert FIGS.index(label) + 1 == fig_no[0], (label, fig_no[0])
-    p = doc.add_paragraph()
-    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p.paragraph_format.keep_with_next = True
-    p.paragraph_format.space_after = Pt(2)
-    p.add_run().add_picture(str(FIG / fname), width=Inches(width))
-    c = doc.add_paragraph(style='Caption')
-    c.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    c.add_run(f'Figure {fig_no[0]}. ').italic = True
-    c.add_run(smart(caption))
-
-
-def shade(cell, hexcolor):
-    cell._tc.get_or_add_tcPr().append(parse_xml(f'<w:shd {nsdecls("w")} w:val="clear" w:color="auto" w:fill="{hexcolor}"/>'))
+    T.figure(doc, FIG / fname, f'Figure {fig_no[0]}', smart(caption), width_cm=min(T.TEXT_W, width * 2.54 * 0.78))
+    doc.paragraphs[-2].paragraph_format.keep_with_next = True
+    doc.paragraphs[-2].alignment = WD_ALIGN_PARAGRAPH.CENTER
 
 
 def table(label, caption, header, rows, widths=None, size=9.5, note=None):
     tab_no[0] += 1
     assert TABS.index(label) + 1 == tab_no[0], (label, tab_no[0])
-    c = doc.add_paragraph(style='Caption')
-    c.alignment = WD_ALIGN_PARAGRAPH.LEFT
-    c.paragraph_format.keep_with_next = True
-    c.paragraph_format.space_after = Pt(2)
-    c.add_run(f'Table {tab_no[0]}. ').italic = True
-    c.add_run(smart(caption))
-    t = doc.add_table(rows=1 + len(rows), cols=len(header))
-    t.style = 'Table Grid'
-    t.alignment = WD_TABLE_ALIGNMENT.CENTER
-    for i, row in enumerate([header] + rows):
-        for j, val in enumerate(row):
-            cell = t.cell(i, j)
-            cell.text = ''
-            pp = cell.paragraphs[0]
-            pp.paragraph_format.space_after = Pt(0)
-            pp.alignment = WD_ALIGN_PARAGRAPH.LEFT if j == 0 else WD_ALIGN_PARAGRAPH.CENTER
-            r = pp.add_run(smart(str(val)))
-            r.font.size = Pt(size)
-            if i == 0:
-                shade(cell, 'E7E6E6')
-            if widths:
-                cell.width = Inches(widths[j])
-    if note:
-        n = doc.add_paragraph()
-        n.paragraph_format.space_after = Pt(8)
-        r = n.add_run(smart(note))
-        r.font.size = Pt(9)
-        r.italic = True
-    else:
-        doc.add_paragraph().paragraph_format.space_after = Pt(2)
+    cm = None
+    if widths:
+        k = T.TEXT_W / sum(widths)
+        cm = [w * k for w in widths]
+    wordy = any(len(str(c)) > 24 for r in rows for c in r[1:])  # text tables stay left-aligned
+    T.table(doc, f'Table {tab_no[0]}', smart(caption), [smart(h) for h in header],
+            [[smart(str(c)) for c in r] for r in rows], widths=cm,
+            numeric_from=len(header) if wordy else 1, source=smart(note) if note else None)
+    t = doc.tables[-1]
+    t._tbl.getprevious().get_or_add_pPr()  # caption paragraph sits right before the table
+    from docx.text.paragraph import Paragraph
+    Paragraph(t._tbl.getprevious(), doc._body).paragraph_format.keep_with_next = True
+    if len(rows) <= 12:  # short tables stay on one page: every row but the last keeps with the next
+        for r in t.rows[:-1]:
+            for c in r.cells:
+                for cp in c.paragraphs:
+                    cp.paragraph_format.keep_with_next = True
+    if not note:
+        T.spacing(doc.add_paragraph(), 0, 6, 1.0)
 
 
 M = 'http://schemas.openxmlformats.org/officeDocument/2006/math'
@@ -187,31 +121,29 @@ def msub(base, sub):
 def equation(inner, number):
     p = doc.add_paragraph()
     p.paragraph_format.space_after = Pt(4)
-    p.paragraph_format.tab_stops.add_tab_stop(Inches(6.27), alignment=2)
+    p.paragraph_format.tab_stops.add_tab_stop(Cm(T.TEXT_W), alignment=2)
     omath = parse_xml(f'<m:oMathPara xmlns:m="{M}"><m:oMath>{inner}</m:oMath></m:oMathPara>')
     p._p.append(omath)
-    r = p.add_run(f'\t({number})')
+    T.run(p, f'\t({number})')
     return p
 
 
-# ------------------------------------------------------------------ title page
-for _ in range(5):
-    doc.add_paragraph()
-t = doc.add_paragraph(style='Title')
-t.alignment = WD_ALIGN_PARAGRAPH.CENTER
-t.add_run('Valuing Three Sportswear Brands: adidas AG, PUMA SE and On Holding AG')
-para('Business Analysis and Valuation: Group Project Report', indent=False, align=WD_ALIGN_PARAGRAPH.CENTER, after=18)
-para('Course instructor: Dr. Mohit Kumar', indent=False, align=WD_ALIGN_PARAGRAPH.CENTER)
-para('Group: [group number and member names]', indent=False, align=WD_ALIGN_PARAGRAPH.CENTER)
-para('Valuation date: 25 November 2026 (closing prices of 24 November 2026)', indent=False, align=WD_ALIGN_PARAGRAPH.CENTER, after=24)
-para('Data: annual reports FY2021 to FY2025 and 2026 interim results of each company, market prices and '
-     'peer filings. All figures are in the reporting currency of each company (EUR for adidas and PUMA, '
-     'CHF for On) unless stated. Per-share values are in the listing currency (EUR for adidas and PUMA, USD for On).',
-     indent=False, align=WD_ALIGN_PARAGRAPH.CENTER)
-doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
+# ------------------------------------------------------------------ cover
+T.cover(doc, 'Equity valuation · Sportswear', '25 November 2026', ['Valuing', 'the race'],
+        'Valuing three sportswear brands: adidas AG, PUMA SE and On Holding AG',
+        [('Course', 'Business Analysis & Valuation'), ('Instructor', 'Dr. Mohit Kumar'),
+         ('Valuation date', '25 Nov 2026 (24 Nov closes)'), ('Group', '[group number and names]')])
+note = T.body(doc, 'Data: annual reports FY2021 to FY2025 and 2026 interim results of each company, market prices and '
+              'peer filings. Figures are in each company\'s reporting currency (EUR for adidas and PUMA, CHF for On) '
+              'unless stated. Per-share values are in the listing currency (EUR for adidas and PUMA, USD for On).')
+for r in note.runs:
+    r.font.size = T.Pt(8.5)
+    r.font.color.rgb = T.RGBColor.from_string(T.MUTED)
+T.spacing(note, 14, 0, 1.25)
 
 # ------------------------------------------------------------------ executive summary
 h1('Executive Summary')
+doc.paragraphs[-2].paragraph_format.page_break_before = True
 para("We value three listed sportswear companies that report under IFRS with a calendar year: the two German "
      "incumbents adidas and PUMA, and the Swiss challenger On. Their paths since 2021 could hardly differ more. "
      "On has grown revenue by 42.8% a year from CHF 724.6m to CHF 3,014.0m. adidas grew 4.0% a year and recovered "
@@ -754,13 +686,11 @@ refs = [
 ]
 for a, title, rest in refs:
     p = doc.add_paragraph()
-    p.alignment = WD_ALIGN_PARAGRAPH.LEFT
-    p.paragraph_format.left_indent = Inches(0.5)
-    p.paragraph_format.first_line_indent = Inches(-0.5)
-    p.paragraph_format.space_after = Pt(4)
-    p.add_run(smart(a))
-    p.add_run(smart(title)).italic = True
-    p.add_run(smart(rest))
+    p.paragraph_format.left_indent, p.paragraph_format.first_line_indent = Cm(1), Cm(-1)
+    T.run(p, smart(a), size=9.5)
+    T.run(p, smart(title), size=9.5, italic=True)
+    T.run(p, smart(rest), size=9.5)
+    T.spacing(p, 0, 5, 1.2)
 
 doc.core_properties.author = ''
 doc.core_properties.title = 'Valuing Three Sportswear Brands'
