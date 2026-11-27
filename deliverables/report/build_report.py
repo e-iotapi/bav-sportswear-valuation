@@ -19,7 +19,7 @@ from docx.oxml.ns import qn, nsdecls
 from docx.shared import Pt, Inches, RGBColor, Cm
 
 ROOT = Path(__file__).resolve().parents[2]
-FIG = ROOT / 'deliverables' / 'report' / 'figures'
+FIG = ROOT / 'deliverables' / 'charts' / 'png'
 OUT = ROOT / 'deliverables' / 'BAV_Sportswear_Valuation_Report.docx'
 FONT = 'Times New Roman'
 BODY_PT = 9.5  # table body text size
@@ -31,7 +31,7 @@ import make_doc_template as T  # noqa: E402  design template (D-056): fonts, col
 doc = T.new_doc()
 T.header_footer(doc, 'adidas · PUMA · On', 'Equity valuation')
 
-FIGS = ['revenue', 'porter', 'space', 'margins', 'dupont', 'roic', 'eva', 'wc', 'fcf', 'wacc', 'scenarios', 'sens', 'peers', 'football']
+FIGS = ['revenue', 'porter', 'space', 'margins', 'dupont_eq', 'dupont_trend', 'roic', 'eva', 'ccc', 'leverage', 'fcf', 'wacc', 'scenarios', 'sens', 'peers', 'football']
 TABS = ['summary', 'pestle', 'swot', 'space', 'guidance', 'acct', 'quality', 'mix', 'ratios', 'coc', 'forecast', 'sens']
 
 
@@ -174,8 +174,8 @@ table('summary', 'Valuation summary at the 24 November 2026 close',
        ['WACC', '7.64%', '8.32%', '5.80% (CHF)']],
       widths=[2.6, 1.2, 1.2, 1.2],
       note='Source: group valuation model (BAV_Sportswear_Model.xlsx), Summary sheet, built from the company filings cited in the text.')
-figure('fig01_indexed_revenue.png', 'revenue', 'Revenue in EUR, indexed with FY2021 set to 100. On revenue is translated at ECB annual average rates. '
-       'PUMA FY2024 to FY2025 exclude the discontinued PUMA United business, so its series breaks in FY2024.')
+figure('fig01.png', 'revenue', 'Revenue in EUR, indexed with FY2021 set to 100. On revenue is translated at ECB annual average rates. '
+       'PUMA FY2024 to FY2025 exclude the discontinued PUMA United business, so its series breaks in FY2024.', width=5.3)
 
 # ------------------------------------------------------------------ 1 introduction
 h1('1. Introduction and Approach')
@@ -225,8 +225,8 @@ para("Taken together, the forces explain why returns differ so much inside one i
      "hardest on a brand that has lost consumer pull, because it must discount and accept retailer terms. That was "
      "PUMA's position in 2025. On faces the same rivals but sells at full price, so the forces cost it less today. "
      "Its exposure lies in a narrow supplier base and in the chance that a new running brand repeats its own rise.")
-figure('fig12a_five_forces.png', 'porter', 'Industry five-forces scores, where 1 means weak pressure and 5 strong pressure. '
-       'Scores are based on the evidence from the filings set out in the text.', width=3.9)
+figure('fig12a.png', 'porter', 'Industry five-forces scores, where 1 means weak pressure and 5 strong pressure. '
+       'Scores are based on the evidence from the filings set out in the text.', width=3.6)
 para("All three firms pursue differentiation rather than cost leadership. They charge a premium for brand, design "
      "and athlete credibility, and they invest heavily in demand creation: marketing was 12.4% of sales at adidas "
      "and 12.5% at On in FY2025. PUMA does not report marketing separately: its marketing and own-retail costs "
@@ -363,8 +363,8 @@ para("ES and IS take the same score for all three firms because they describe th
      "cash. PUMA lands at (0, −2) because its financial strength collapsed in 2025. A defensive posture means "
      "cutting costs and repairing the balance sheet first, which is exactly what its capex cut and wholesale clean-up "
      "do (PUMA SE, 2026b).")
-figure('fig12b_space.png', 'space', 'SPACE matrix position of each company. The x-axis adds industry strength and '
-       'competitive advantage, and the y-axis adds financial strength and environmental stability.', width=2.7)
+figure('fig12b.png', 'space', 'SPACE matrix position of each company. The x-axis adds industry strength and '
+       'competitive advantage, and the y-axis adds financial strength and environmental stability.', width=3.0)
 para("None of the firms discloses market share by product category, so a BCG plot would rest on guesses. The "
      "revenue split still shows the shape of the portfolio. On's shoes earned CHF 2,804.4m in FY2025 against CHF 169.9m from "
      "apparel, so apparel is still a small question mark next to a core star.")
@@ -481,7 +481,7 @@ para("On is the only steady grower in the group. Its revenue rose 68.7%, 46.6%, 
      "(Figure {F:margins}). The gross margin ladder is On at 62.8%, adidas at 51.6% and PUMA at 45.0% in FY2025, and PUMA is the "
      "only one moving down. adidas rebuilt its adjusted EBIT margin from 1.4% in FY2023 to 8.3% in FY2025. On reached "
      "12.5%, while PUMA's turned negative at −2.3%.")
-figure('fig02_margins.png', 'margins', 'Gross margin and recast adjusted EBIT margin, FY2021 to FY2025.')
+figure('fig02.png', 'margins', 'Gross margin and recast adjusted EBIT margin, FY2021 to FY2025.', width=6.4)
 
 h2('4.2 Revenue mix by region, channel and product')
 para("Revenue mix explains part of the margin gap (Table {T:mix}). adidas is the most balanced. Europe is its largest "

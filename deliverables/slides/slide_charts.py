@@ -7,7 +7,7 @@ are drawn in an <svg>; every label is a <p> pinned over it, because text inside
 an svg does not render in the deck.
 
 Design rules the functions already apply:
-  * Company colours are fixed: adidas ink #16120F, PUMA orange #EE4B1F, On amber #FFA62A.
+  * Company colours are fixed: adidas ink #16120F, PUMA red #E0301E, On gold #C28A00.
     Anything else (peers, regions) is grey, or orange when highlighted.
   * Gridlines and reference lines are DOTTED (round caps), echoing the halftone cover.
     Reference lines (WACC, median, share price) are dotted ink and labelled with their value.
@@ -33,7 +33,7 @@ import re
 import sys
 from pathlib import Path
 
-INK, ORANGE, AMBER, PINK = '#16120F', '#EE4B1F', '#FFA62A', '#E45AA9'
+INK, ORANGE, AMBER, PINK = '#16120F', '#E0301E', '#C28A00', '#E45AA9'
 PAPER, MUTED, LINE, GREY = '#FAF8F5', '#5E554E', '#E4DED7', '#BDB4AB'
 SERIES = {'adidas': INK, 'PUMA': ORANGE, 'On': AMBER}
 CYCLE = [INK, ORANGE, AMBER, PINK, GREY]
