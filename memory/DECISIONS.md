@@ -357,3 +357,8 @@ Never delete an entry. To change a decision, add a new entry that says which one
   - **Layout:** table body 9.5 pt (from 9; Table 1 unchanged), section-label space above 10 pt, body 1.15 line spacing / 4 pt after, figures 72% width, references 9 pt. ONLYOFFICE render: 20 pages.
   - **Figures:** five forces (fig12a) and SPACE (fig12b) split; football figure has no final-value line. Images to swap by hand in the Doc: Figure 2 (fig12a_five_forces.png), new Figure 3 placeholder (fig12b_space.png), Figures 6, 7, 10, 11, 12, 14 (fig04, fig13, fig07, fig08, fig09, fig11).
   - **Affects:** deliverables/report/, the Google Doc, data/facts.csv (one row).
+
+- **D-062** | 2026-11-28 | slide-template (chart book v2, user feedback)
+  - **Decision:** chart book Figures 4B (EVA) and 6 (FCF) show all three companies on one EUR axis. On's CHF EVA is converted at the model's annual-average CHF→EUR rate, read back as COMPARE_EUR FCF ÷ RECAST FCF for the same year (deliverables/charts/export_chart_data.py, `fx_on_eur_per_chf`).
+  - **Why:** one axis needs one currency; EVA is a flow over the year, so the annual-average rate (D-003/D-035) matches how the model converts On's FCF.
+  - **Affects:** chart book only (https://claude.ai/artifact/8A673LagDhaFFWkjGSdNRU); report figures and the model are unchanged.

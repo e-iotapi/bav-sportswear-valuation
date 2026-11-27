@@ -118,6 +118,18 @@ details summary:focus-visible { outline: 2px solid var(--accent); outline-offset
 .rating .dots i.on.hi { background: var(--accent); border-color: var(--accent); }
 .rating .sc { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
 
+/* leverage cards */
+.cards3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 620px) { .cards3 { grid-template-columns: minmax(0, 1fr); } }
+.card { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 4px; }
+.card .ch { display: flex; gap: 8px; align-items: center; font-weight: 700; }
+.card .big { font: 700 30px/1.1 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.card .big span { font-size: 18px; margin-left: 2px; color: var(--muted); }
+.card .cs { font-size: 13px; color: var(--muted); }
+.card .trail { display: flex; gap: 6px; align-items: flex-end; height: 52px; margin-top: 6px; }
+.card .trail span { display: grid; justify-items: center; gap: 3px; flex: 1; }
+.card .trail b { width: 100%; max-width: 22px; border-radius: 3px; display: block; }
+.card .trail em { font-style: normal; font-size: 10.5px; color: var(--soft); }
 #tip { position: fixed; pointer-events: none; z-index: 20; background: var(--fg); color: var(--bg); font-size: 12.5px; line-height: 1.4;
   padding: 7px 10px; border-radius: 6px; max-width: 260px; box-shadow: 0 6px 20px rgb(0 0 0 / .18); }
 footer { padding-top: 32px; color: var(--muted); font-size: 13px; display: grid; gap: 8px; max-width: 80ch; }
@@ -147,7 +159,7 @@ footer code { font-size: 12px; }
 <div id="tip" hidden></div>
 
 <script>
-const D = {"years": ["FY21", "FY22", "FY23", "FY24", "FY25"], "revenue_index": {"adidas": [100.0, 106.01394, 100.90892, 111.53339, 116.845625], "PUMA": [100.0, 124.387986, 126.395216, 123.402004, 107.21192], "On": [100.0, 181.492182, 275.155493, 363.110594, 479.933333]}, "gross_margin": {"adidas": [50.697, 47.284, 47.524, 50.775, 51.61], "PUMA": [47.871, 46.105, 46.347, 47.604, 44.951], "On": [59.383, 56.043, 59.556, 60.635, 62.83]}, "ebit_margin": {"adidas": [9.353, 4.527, 1.437, 4.801, 8.287], "PUMA": [8.186, 7.568, 7.226, 6.534, -2.27], "On": [-18.478, 6.963, 10.055, 9.127, 12.508]}, "roe": {"adidas": [9.675, -0.273, 15.419, 23.099], "PUMA": [17.62, 14.083, 12.652, -26.809], "On": [6.348, 7.789, 19.649, 13.471]}, "dupont_fy25": {"adidas": {"net_margin": 5.582, "asset_turnover": 1.212748, "equity_multiplier": 3.412025, "roe": 23.099}, "PUMA": {"net_margin": -8.432, "asset_turnover": 1.073349, "equity_multiplier": 2.96224, "roe": -26.809}, "On": {"net_margin": 6.759, "asset_turnover": 1.15654, "equity_multiplier": 1.723464, "roe": 13.471}}, "roic": {"adidas": [7.371, 2.277, 9.317, 15.97], "PUMA": [14.145, 12.081, 9.936, -2.918], "On": [11.868, 18.29, 20.71, 30.725]}, "wacc": {"adidas": 7.636, "PUMA": 8.318, "On": 5.796}, "eva": {"adidas": [30.624981, -618.926768, 153.106779, 843.807688], "PUMA": [221.750355, 149.673138, 79.795798, -470.755128], "On": [45.93883, 99.803473, 122.26892, 253.858628]}, "ccc": {"adidas": [97.180173, 135.277883, 105.474407, 96.456797, 127.582429], "PUMA": [77.973073, 86.734376, 71.547864, 64.146975, 117.357921], "On": [159.437387, 245.518308, 188.457267, 139.815635, 123.322887]}, "leverage": {"adidas": [0.479426, 2.364662, 2.696053, 1.335608, 1.22648], "PUMA": [0.748407, 1.095567, 1.278215, 1.443352, 7.406462], "On": [null, -1.60076, -1.083639, -1.823846, -0.988105]}, "fcf": {"adidas": [1953.0, -1805.0, 1443.0, 1714.0, -369.0], "PUMA": [96.8, -35.3, 145.2, 209.3, -773.4], "On": [-32.608, -325.4, 159.4, 394.3, 211.0]}, "wacc_build": {"adidas": {"rf": 3.33, "beta": 1.271915, "erp": 3.79, "ke": 8.151, "wacc": 7.636}, "PUMA": {"rf": 3.33, "beta": 1.574227, "erp": 3.79, "ke": 9.296, "wacc": 8.318}, "On": {"rf": 0.53, "beta": 1.389437, "erp": 3.79, "ke": 5.796, "wacc": 5.796}}, "price": {"adidas": 168.15, "PUMA": 23.05, "On": 31.48}, "scenarios": {"adidas": {"down": 97.115339, "base": 142.652018, "up": 193.016008, "weighted": 143.858846}, "PUMA": {"down": 8.602906, "base": 19.779264, "up": 32.133942, "weighted": 20.073844}, "On": {"down": 34.115067, "base": 42.547308, "up": 52.167429, "weighted": 42.844278}}, "sensitivity": {"adidas": {"g": [1.0, 1.5, 2.0, 2.5, 3.0], "wacc": [6.636, 7.136, 7.636, 8.136, 8.636], "value": [[151.857895, 156.375046, 161.754826, 168.310056, 176.525611], [137.132285, 140.150917, 143.658442, 147.813033, 152.849339], [124.626105, 126.566803, 128.763543, 131.2911, 134.256501], [113.872863, 115.026118, 116.287811, 117.6868, 119.263181], [104.528244, 105.099469, 105.684686, 106.287316, 106.911993]]}, "PUMA": {"g": [1.0, 1.5, 2.0, 2.5, 3.0], "wacc": [7.318, 7.818, 8.318, 8.818, 9.318], "value": [[18.357233, 18.871846, 19.458417, 20.139351, 20.947429], [15.483764, 15.772839, 16.089365, 16.441084, 16.838954], [13.009558, 13.134517, 13.259176, 13.383456, 13.507252], [10.857861, 10.862315, 10.849176, 10.814267, 10.751975], [8.970377, 8.885864, 8.77313, 8.625966, 8.436198]]}, "On": {"g": [0.0, 0.5, 1.0, 1.5, 2.0], "wacc": [4.796, 5.296, 5.796, 6.296, 6.796], "value": [[51.790149, 55.863309, 60.99614, 67.670899, 76.714811], [46.850102, 50.009631, 53.893063, 58.786451, 65.149429], [42.766739, 45.265488, 48.275098, 51.973942, 56.634376], [39.335859, 41.343639, 43.721524, 46.585269, 50.104519], [36.41336, 38.048092, 39.9568, 42.217084, 44.938905]]}}, "peers": {"names": ["Nike", "ASICS", "Deckers", "Lululemon", "Amer Sports", "Anta Sports"], "ev_ebitda": [11.528861, 13.448523, 6.932195, 4.366489, 12.226805, 6.898029], "pe": [17.146808, 22.934866, 10.630824, 8.735274, 27.276583, 11.798678], "median_ev_ebitda": 9.230528, "median_pe": 14.472743, "adidas_ev_ebitda": 10.886207, "adidas_pe": 19.288666, "on_ev_ebitda": 13.261944, "on_pe": 21.560242}, "football": {"adidas": [{"method": "DCF Gordon (WACC, g ±0.5pp)", "lo": 115.026118, "hi": 147.813033}, {"method": "DCF exit multiple (±20%)", "lo": 130.007322, "hi": 183.073664}, {"method": "Scenarios (downside to upside)", "lo": 97.115339, "hi": 193.016008}, {"method": "Relative multiples", "lo": 126.166927, "hi": 140.899202}, {"method": "2-year trading range", "lo": 134.9, "hi": 258.8}], "PUMA": [{"method": "DCF Gordon (WACC, g ±0.5pp)", "lo": 10.814267, "hi": 16.441084}, {"method": "DCF exit multiple (±20%)", "lo": 19.787716, "hi": 32.810991}, {"method": "Scenarios (downside to upside)", "lo": 8.602906, "hi": 32.133942}, {"method": "Relative multiples (2027E fallback point)", "lo": 11.741972, "hi": 11.741972}, {"method": "2-year trading range", "lo": 15.63, "hi": 46.53}], "On": [{"method": "DCF Gordon (WACC, g ±0.5pp)", "lo": 41.343639, "hi": 58.786451}, {"method": "DCF exit multiple (±20%)", "lo": 31.834878, "hi": 41.804156}, {"method": "Scenarios (downside to upside)", "lo": 34.115067, "hi": 52.167429}, {"method": "Relative multiples", "lo": 21.131579, "hi": 23.353216}, {"method": "2-year trading range", "lo": 27.26, "hi": 60.15}]}, "five_forces": {"Rivalry": 5, "Buyer power": 3, "Supplier power": 3, "Threat of entry": 3, "Substitutes": 3}, "space": {"adidas": [2, 1], "PUMA": [0, -2], "On": [2, 1]}, "currency": {"adidas": "EUR", "PUMA": "EUR", "On": "CHF", "On_per_share": "USD"}};
+const D = {"years": ["FY21", "FY22", "FY23", "FY24", "FY25"], "revenue_index": {"adidas": [100.0, 106.01394, 100.90892, 111.53339, 116.845625], "PUMA": [100.0, 124.387986, 126.395216, 123.402004, 107.21192], "On": [100.0, 181.492182, 275.155493, 363.110594, 479.933333]}, "gross_margin": {"adidas": [50.697, 47.284, 47.524, 50.775, 51.61], "PUMA": [47.871, 46.105, 46.347, 47.604, 44.951], "On": [59.383, 56.043, 59.556, 60.635, 62.83]}, "ebit_margin": {"adidas": [9.353, 4.527, 1.437, 4.801, 8.287], "PUMA": [8.186, 7.568, 7.226, 6.534, -2.27], "On": [-18.478, 6.963, 10.055, 9.127, 12.508]}, "roe": {"adidas": [9.675, -0.273, 15.419, 23.099], "PUMA": [17.62, 14.083, 12.652, -26.809], "On": [6.348, 7.789, 19.649, 13.471]}, "dupont_fy25": {"adidas": {"net_margin": 5.582, "asset_turnover": 1.212748, "equity_multiplier": 3.412025, "roe": 23.099}, "PUMA": {"net_margin": -8.432, "asset_turnover": 1.073349, "equity_multiplier": 2.96224, "roe": -26.809}, "On": {"net_margin": 6.759, "asset_turnover": 1.15654, "equity_multiplier": 1.723464, "roe": 13.471}}, "roic": {"adidas": [7.371, 2.277, 9.317, 15.97], "PUMA": [14.145, 12.081, 9.936, -2.918], "On": [11.868, 18.29, 20.71, 30.725]}, "wacc": {"adidas": 7.636, "PUMA": 8.318, "On": 5.796}, "eva": {"adidas": [30.624981, -618.926768, 153.106779, 843.807688], "PUMA": [221.750355, 149.673138, 79.795798, -470.755128], "On": [45.93883, 99.803473, 122.26892, 253.858628]}, "ccc": {"adidas": [97.180173, 135.277883, 105.474407, 96.456797, 127.582429], "PUMA": [77.973073, 86.734376, 71.547864, 64.146975, 117.357921], "On": [159.437387, 245.518308, 188.457267, 139.815635, 123.322887]}, "leverage": {"adidas": [0.479426, 2.364662, 2.696053, 1.335608, 1.22648], "PUMA": [0.748407, 1.095567, 1.278215, 1.443352, 7.406462], "On": [null, -1.60076, -1.083639, -1.823846, -0.988105]}, "fcf": {"adidas": [1953.0, -1805.0, 1443.0, 1714.0, -369.0], "PUMA": [96.8, -35.3, 145.2, 209.3, -773.4], "On": [-32.608, -325.4, 159.4, 394.3, 211.0]}, "wacc_build": {"adidas": {"rf": 3.33, "beta": 1.271915, "erp": 3.79, "ke": 8.151, "wacc": 7.636}, "PUMA": {"rf": 3.33, "beta": 1.574227, "erp": 3.79, "ke": 9.296, "wacc": 8.318}, "On": {"rf": 0.53, "beta": 1.389437, "erp": 3.79, "ke": 5.796, "wacc": 5.796}}, "price": {"adidas": 168.15, "PUMA": 23.05, "On": 31.48}, "scenarios": {"adidas": {"down": 97.115339, "base": 142.652018, "up": 193.016008, "weighted": 143.858846}, "PUMA": {"down": 8.602906, "base": 19.779264, "up": 32.133942, "weighted": 20.073844}, "On": {"down": 34.115067, "base": 42.547308, "up": 52.167429, "weighted": 42.844278}}, "sensitivity": {"adidas": {"g": [1.0, 1.5, 2.0, 2.5, 3.0], "wacc": [6.636, 7.136, 7.636, 8.136, 8.636], "value": [[151.857895, 156.375046, 161.754826, 168.310056, 176.525611], [137.132285, 140.150917, 143.658442, 147.813033, 152.849339], [124.626105, 126.566803, 128.763543, 131.2911, 134.256501], [113.872863, 115.026118, 116.287811, 117.6868, 119.263181], [104.528244, 105.099469, 105.684686, 106.287316, 106.911993]]}, "PUMA": {"g": [1.0, 1.5, 2.0, 2.5, 3.0], "wacc": [7.318, 7.818, 8.318, 8.818, 9.318], "value": [[18.357233, 18.871846, 19.458417, 20.139351, 20.947429], [15.483764, 15.772839, 16.089365, 16.441084, 16.838954], [13.009558, 13.134517, 13.259176, 13.383456, 13.507252], [10.857861, 10.862315, 10.849176, 10.814267, 10.751975], [8.970377, 8.885864, 8.77313, 8.625966, 8.436198]]}, "On": {"g": [0.0, 0.5, 1.0, 1.5, 2.0], "wacc": [4.796, 5.296, 5.796, 6.296, 6.796], "value": [[51.790149, 55.863309, 60.99614, 67.670899, 76.714811], [46.850102, 50.009631, 53.893063, 58.786451, 65.149429], [42.766739, 45.265488, 48.275098, 51.973942, 56.634376], [39.335859, 41.343639, 43.721524, 46.585269, 50.104519], [36.41336, 38.048092, 39.9568, 42.217084, 44.938905]]}}, "peers": {"names": ["Nike", "ASICS", "Deckers", "Lululemon", "Amer Sports", "Anta Sports"], "ev_ebitda": [11.528861, 13.448523, 6.932195, 4.366489, 12.226805, 6.898029], "pe": [17.146808, 22.934866, 10.630824, 8.735274, 27.276583, 11.798678], "median_ev_ebitda": 9.230528, "median_pe": 14.472743, "adidas_ev_ebitda": 10.886207, "adidas_pe": 19.288666, "on_ev_ebitda": 13.261944, "on_pe": 21.560242}, "football": {"adidas": [{"method": "DCF Gordon (WACC, g ±0.5pp)", "lo": 115.026118, "hi": 147.813033}, {"method": "DCF exit multiple (±20%)", "lo": 130.007322, "hi": 183.073664}, {"method": "Scenarios (downside to upside)", "lo": 97.115339, "hi": 193.016008}, {"method": "Relative multiples", "lo": 126.166927, "hi": 140.899202}, {"method": "2-year trading range", "lo": 134.9, "hi": 258.8}], "PUMA": [{"method": "DCF Gordon (WACC, g ±0.5pp)", "lo": 10.814267, "hi": 16.441084}, {"method": "DCF exit multiple (±20%)", "lo": 19.787716, "hi": 32.810991}, {"method": "Scenarios (downside to upside)", "lo": 8.602906, "hi": 32.133942}, {"method": "Relative multiples (2027E fallback point)", "lo": 11.741972, "hi": 11.741972}, {"method": "2-year trading range", "lo": 15.63, "hi": 46.53}], "On": [{"method": "DCF Gordon (WACC, g ±0.5pp)", "lo": 41.343639, "hi": 58.786451}, {"method": "DCF exit multiple (±20%)", "lo": 31.834878, "hi": 41.804156}, {"method": "Scenarios (downside to upside)", "lo": 34.115067, "hi": 52.167429}, {"method": "Relative multiples", "lo": 21.131579, "hi": 23.353216}, {"method": "2-year trading range", "lo": 27.26, "hi": 60.15}]}, "dupont": {"adidas": {"net_margin": [2.834, -0.065, 3.513, 5.582], "asset_turnover": [1.061014, 1.118436, 1.224719, 1.212748], "equity_multiplier": [3.217546, 3.728688, 3.583673, 3.412025], "roe": [9.675, -0.273, 15.419, 23.099]}, "PUMA": {"net_margin": [5.013, 4.192, 4.076, -8.432], "asset_turnover": [1.354308, 1.282582, 1.218779, 1.073349], "equity_multiplier": [2.595022, 2.619183, 2.546896, 2.96224], "roe": [17.62, 14.083, 12.652, -26.809]}, "On": {"net_margin": [4.721, 4.442, 10.452, 6.759], "asset_turnover": [0.933284, 1.204611, 1.167998, 1.15654], "equity_multiplier": [1.440648, 1.455675, 1.609577, 1.723464], "roe": [6.348, 7.789, 19.649, 13.471]}}, "ccc_parts": {"adidas": {"dio": [139.77314, 183.714924, 146.889452, 156.200463, 177.301349], "dso": [37.386974, 41.005953, 32.467914, 37.188912, 38.749345], "dpo": [79.979941, 89.442993, 73.88296, 96.932578, 88.468266]}, "PUMA": {"dio": [153.527173, 179.615874, 142.706767, 167.037976, 187.202788], "dso": [45.481529, 45.916587, 47.457596, 54.176292, 45.693786], "dpo": [121.03563, 138.798084, 118.616498, 157.067292, 115.538653]}, "On": {"dio": [166.408896, 268.790022, 179.528836, 167.661626, 136.773186], "dso": [50.002498, 52.147124, 41.711958, 38.746711, 36.984406], "dpo": [56.974007, 75.418838, 32.783526, 66.592702, 50.434705]}}, "fcf_eur": {"adidas": [1953.0, -1805.0, 1443.0, 1714.0, -369.0], "PUMA": [96.8, -35.3, 145.2, 209.3, -773.4], "On": [-30.160575, -323.874764, 164.025983, 413.908596, 225.179321]}, "fx_on_eur_per_chf": [0.924944, 0.995313, 1.029021, 1.04973, 1.067201], "eva_eur": {"adidas": [30.624981, -618.926768, 153.106779, 843.807688], "PUMA": [221.750355, 149.673138, 79.795798, -470.755128], "On": [45.723503, 102.699892, 128.349371, 270.918073]}, "five_forces": {"Rivalry": 5, "Buyer power": 3, "Supplier power": 3, "Threat of entry": 3, "Substitutes": 3}, "space": {"adidas": [2, 1], "PUMA": [0, -2], "On": [2, 1]}, "currency": {"adidas": "EUR", "PUMA": "EUR", "On": "CHF", "On_per_share": "USD"}};
 const CO = ['adidas', 'PUMA', 'On'];
 const C = { adidas: 'var(--c-adidas)', PUMA: 'var(--c-puma)', On: 'var(--c-on)' };
 const NS = 'http://www.w3.org/2000/svg';
@@ -258,95 +270,6 @@ function f2(host) {
   dataTable(host, ['Company', 'Margin', ...D.years], CO.flatMap(co => [[co, 'Gross', ...D.gross_margin[co].map(a => f(a) + '%')], [co, 'EBIT (adj.)', ...D.ebit_margin[co].map(a => f(a) + '%')]]));
 }
 
-/* ---------- Figure 3: DuPont equation ---------- */
-function f3(host) {
-  const g = H('div', { class: 'eq' }, host), X = D.dupont_fy25;
-  const max = { nm: Math.max(...CO.map(c => Math.abs(X[c].net_margin))), at: Math.max(...CO.map(c => X[c].asset_turnover)),
-    em: Math.max(...CO.map(c => X[c].equity_multiplier)), roe: Math.max(...CO.map(c => Math.abs(X[c].roe))) };
-  ['', 'Net margin', '', 'Asset turnover', '', 'Equity multiplier', '', 'ROE'].forEach(h => H('div', { class: 'h' }, g, h));
-  const cell = (val, frac, color, neg, cls = '') =>
-    `<div class="cell ${cls}"><span class="v">${val}</span><span class="bar"><i style="width:${(frac * 100).toFixed(1)}%;background:${neg ? 'var(--soft)' : color}"></i></span></div>`;
-  for (const co of CO) {
-    const x = X[co];
-    H('div', { class: 'co' }, g, `<i class="dot" style="background:${C[co]}"></i>${co}`);
-    g.insertAdjacentHTML('beforeend',
-      cell(f(x.net_margin) + '%', Math.abs(x.net_margin) / max.nm, C[co], x.net_margin < 0) + '<div class="op">×</div>' +
-      cell(f(x.asset_turnover, 2) + 'x', x.asset_turnover / max.at, C[co]) + '<div class="op">×</div>' +
-      cell(f(x.equity_multiplier, 2) + 'x', x.equity_multiplier / max.em, C[co]) + '<div class="op">=</div>' +
-      cell(f(x.roe) + '%', Math.abs(x.roe) / max.roe, C[co], x.roe < 0, 'roe'));
-  }
-  H('p', { class: 'sub', style: 'margin:4px 0 0' }, host, 'Bars compare each factor across the three companies; a grey bar is a negative value. FY25.');
-  dataTable(host, ['Company', 'Net margin', 'Asset turnover', 'Equity multiplier', 'ROE'],
-    CO.map(co => [co, f(X[co].net_margin, 2) + '%', f(X[co].asset_turnover, 3), f(X[co].equity_multiplier, 3), f(X[co].roe, 2) + '%']));
-}
-
-/* ---------- column small multiples (spread, EVA, FCF) ---------- */
-function columns(host, label, series, years, shared, fmtv, unit, sub) {
-  const Hh = 262, m = { l: 44, r: 6, t: sub ? 58 : 40, b: 26 };
-  const all = CO.flatMap(c => series[c].filter(v => v != null));
-  const gdom = nice(Math.min(0, ...all), Math.max(0, ...all), 4);
-  threePanels(host, label, Hh, (g, co, pw) => {
-    const vals = series[co];
-    const dom = shared ? gdom : nice(Math.min(0, ...vals), Math.max(0, ...vals), 4);
-    const y = sc(dom.lo, dom.hi, Hh - m.b, m.t), n = vals.length, bw = Math.min(30, (pw - m.l - m.r) / n - 12);
-    const x = i => m.l + (i + 0.5) * (pw - m.l - m.r) / n;
-    E('text', { x: 0, y: 14, class: 'ttl' }, g, co + (shared ? '' : ` (${cur(co)} m)`));
-    if (sub) E('text', { x: 0, y: 30, class: 'lab-m' }, g, sub(co));
-    yAxis(g, dom.ticks, y, m.l, pw - m.r, t => fmtv(t, 0));
-    vals.forEach((v, i) => {
-      const a = Math.min(y(0), y(v)), h = Math.max(2, Math.abs(y(v) - y(0)));
-      tip(E('rect', { x: x(i) - bw / 2, y: a, width: bw, height: h, rx: 3, fill: C[co] }, g), `${co} ${years[i]}: ${fmtv(v, 1)}${unit}`);
-      E('text', { x: x(i), y: v >= 0 ? a - 5 : a + h + 13, class: 'lab', 'font-size': 10.5, 'text-anchor': 'middle' }, g, fmtv(v, shared ? 1 : 0));
-      E('text', { x: x(i), y: Hh - 6, class: 'ax', 'text-anchor': 'middle', 'font-size': 10.5 }, g, years[i]);
-    });
-    E('line', { x1: m.l, x2: pw - m.r, y1: y(0), y2: y(0), class: 'zero' }, g);
-  });
-}
-function f4(host) {
-  const yrs = D.years.slice(1), sp = {};
-  for (const co of CO) sp[co] = D.roic[co].map(r => r - D.wacc[co]);
-  columns(host, 'ROIC minus WACC in percentage points, FY22 to FY25', sp, yrs, true, sgn, ' pp', co => `WACC ${f(D.wacc[co])}%`);
-  H('p', { class: 'sub', style: 'margin:0' }, host, 'Above zero: the company earns more than its cost of capital. Current WACC applied to every year, as in the report.');
-  dataTable(host, ['Company', 'Item', ...yrs], CO.flatMap(co => [[co, 'ROIC', ...D.roic[co].map(a => f(a) + '%')], [co, 'Spread', ...sp[co].map(a => sgn(a) + ' pp')]]));
-}
-function f13(host) {
-  const yrs = D.years.slice(1);
-  columns(host, 'Economic value added by company, FY22 to FY25, millions of reporting currency', D.eva, yrs, false, f, ' m', null);
-  H('p', { class: 'sub', style: 'margin:0' }, host, 'Each panel has its own scale and currency. EVA = spread × invested capital, so read it beside Figure 4.');
-  dataTable(host, ['Company', ...yrs], CO.map(co => [`${co} (${cur(co)} m)`, ...D.eva[co].map(a => f(a, 1))]));
-}
-function f6(host) {
-  const tot = co => D.fcf[co].reduce((a, b) => a + b, 0);
-  columns(host, 'Free cash flow after leases by company, FY21 to FY25', D.fcf, D.years, false, f, ' m', co => `5-year total ${f(tot(co), 0)}`);
-  dataTable(host, ['Company', ...D.years, 'Total'], CO.map(co => [`${co} (${cur(co)} m)`, ...D.fcf[co].map(a => f(a, 1)), f(tot(co), 1)]));
-}
-
-/* ---------- Figure 5: heat tables ---------- */
-const SEQ = ['#FDF0EA', '#F9CDB9', '#F4A283', '#EE6B42', '#C2380F'];
-function heat(host, title, rows, fmtc, neutralNeg) {
-  H('h3', {}, host, title);
-  const all = rows.flatMap(r => r.vals).filter(v => v != null && (!neutralNeg || v >= 0));
-  const lo = Math.min(...all), hi = Math.max(...all);
-  const w = H('div', { class: 'htwrap' }, host), t = H('table', { class: 'ht' }, w);
-  H('tr', {}, t, '<th></th>' + D.years.map(y => `<th>${y}</th>`).join(''));
-  for (const r of rows) {
-    const tr = H('tr', {}, t, `<th class="rowh"><span class="key"><i class="dot" style="background:${C[r.co]}"></i>${r.co}</span></th>`);
-    r.vals.forEach((v, i) => {
-      const td = H('td', {}, tr);
-      if (v == null) { td.textContent = 'n/a'; td.style.color = 'var(--soft)'; return; }
-      if (neutralNeg && v < 0) { td.style.background = 'var(--panel)'; td.innerHTML = `${fmtc(v)}<small>net cash</small>`; }
-      else { const b = Math.min(4, Math.floor((v - lo) / (hi - lo || 1) * 5)); td.style.background = SEQ[b]; td.style.color = b === 4 ? '#FAF8F5' : '#16120F'; td.textContent = fmtc(v); }
-      tip(td, `${r.co} ${D.years[i]}: ${fmtc(v)}`);
-    });
-  }
-}
-function f5(host) {
-  const box = H('div', { class: 'hts' }, host);
-  heat(H('div', {}, box), 'Cash conversion cycle (days)', CO.map(co => ({ co, vals: D.ccc[co] })), v => f(v, 0));
-  heat(H('div', {}, box), 'Net debt incl. leases / adjusted EBITDA (x)', CO.map(co => ({ co, vals: D.leverage[co] })), v => f(v, 1) + 'x', true);
-  H('div', { class: 'legend-row' }, host, `<span>Lower</span><span class="swatches">${SEQ.map(c => `<i style="background:${c}"></i>`).join('')}</span><span>Higher</span><span>· Shading runs across all companies and years in each table</span>`);
-}
-
 /* ---------- Figure 7: WACC build-up ---------- */
 function f7(host) {
   const rowH = 62, m = { l: 92, r: 40, t: 10, b: 30 }, Hh = m.t + rowH * 3 + m.b;
@@ -368,82 +291,236 @@ function f7(host) {
   dataTable(host, ['Company', 'Risk-free', 'Beta', 'ERP', 'Cost of equity', 'WACC'], CO.map(co => { const b = D.wacc_build[co]; return [co, f(b.rf, 2) + '%', f(b.beta, 3), f(b.erp, 2) + '%', f(b.ke, 2) + '%', f(b.wacc, 2) + '%']; }));
 }
 
-/* ---------- Figure 8: scenarios vs price ---------- */
+/* ---------- pills: labels with their own ground, so lines never cut through them ---------- */
+function pill(g, x, y, text, o = {}) {
+  const t = E('text', { x, y, class: o.cls || 'lab', 'text-anchor': o.anchor || 'start', 'font-size': o.size || 12.5 }, g, text);
+  t.style.stroke = 'none';
+  const b = t.getBBox(), px = o.padX ?? 5, py = o.padY ?? 2.5;
+  const r = E('rect', { x: b.x - px, y: b.y - py, width: b.width + 2 * px, height: b.height + 2 * py, rx: 5,
+    fill: o.fill || 'var(--bg)', stroke: o.stroke || 'var(--line)', 'stroke-width': 1 });
+  g.insertBefore(r, t);
+  if (o.color) t.style.fill = o.color;
+  return { t, r, box: { x: b.x - px, y: b.y - py, w: b.width + 2 * px, h: b.height + 2 * py } };
+}
+
+/* ---------- Figure 3: DuPont as an equation of small multiples ---------- */
+function f3(host) {
+  const yrs = D.years.slice(1), WW = 780, Hh = 250, pw = 158, op = 30, m = { l: 34, r: 46, t: 34, b: 26 };
+  const s = svg(host, WW, Hh, 'DuPont factors by year: net margin times asset turnover times equity multiplier equals ROE');
+  s.classList.add('wide');
+  const parts = [['net_margin', 'Net margin', v => f(v, 1) + '%', v => f(v, 0) + '%'], ['asset_turnover', 'Asset turnover', v => f(v, 2) + 'x', v => f(v, 1) + 'x'],
+    ['equity_multiplier', 'Equity multiplier', v => f(v, 2) + 'x', v => f(v, 1) + 'x'], ['roe', 'ROE', v => f(v, 1) + '%', v => f(v, 0) + '%']];
+  parts.forEach(([key, name, fmtv, fmtt], k) => {
+    const gx = k * (pw + op), g = E('g', { transform: `translate(${gx},0)` }, s);
+    const all = CO.flatMap(co => D.dupont[co][key]);
+    const dom = nice(Math.min(0, ...all), Math.max(...all), 3), y = sc(dom.lo, dom.hi, Hh - m.b, m.t);
+    const x = i => m.l + 6 + i * (pw - m.l - m.r - 6) / 3;
+    E('text', { x: 0, y: 14, class: 'ttl' }, g, name);
+    yAxis(g, dom.ticks, y, m.l, pw - m.r + 6, fmtt);
+    if (dom.lo < 0) E('line', { x1: m.l, x2: pw - m.r + 6, y1: y(0), y2: y(0), class: 'zero' }, g);
+    const ends = [];
+    for (const co of CO) {
+      const vals = D.dupont[co][key];
+      E('polyline', { points: vals.map((a, i) => `${x(i)},${y(a)}`).join(' '), fill: 'none', stroke: C[co], 'stroke-width': key === 'roe' ? 2.75 : 2 }, g);
+      vals.forEach((a, i) => tip(E('circle', { cx: x(i), cy: y(a), r: i === 3 ? 4.5 : 3, fill: i === 3 ? C[co] : 'var(--bg)', stroke: C[co], 'stroke-width': 1.75 }, g),
+        `${co} ${yrs[i]} ${name}: ${fmtv(a)}`));
+      ends.push({ y: y(vals[3]), t: fmtv(vals[3]), co });
+    }
+    spreadLabels(ends, 14).forEach(e => E('text', { x: x(3) + 8, y: e.y + 4, class: 'lab', 'font-size': 10.5, fill: 'var(--fg)' }, g, e.t));
+    [0, 3].forEach(i => E('text', { x: x(i), y: Hh - 7, class: 'ax', 'text-anchor': 'middle', 'font-size': 10.5 }, g, yrs[i]));
+    if (k < 3) E('text', { x: pw + op / 2 - 2, y: Hh / 2 + 6, class: 'ttl', 'text-anchor': 'middle', 'font-size': 20, fill: 'var(--soft)' }, g, k < 2 ? '×' : '=');
+  });
+  H('p', { class: 'sub', style: 'margin:0' }, host, 'Each panel is one factor of the identity, FY22–FY25. End labels are FY25, top to bottom in the order the lines finish.');
+  dataTable(host, ['Company', 'Factor', ...yrs], CO.flatMap(co => parts.map(([key, name, fmtv]) => [co, name, ...D.dupont[co][key].map(fmtv)])));
+}
+
+/* ---------- Figure 4: ROIC trail against each company's WACC ---------- */
+function f4(host) {
+  const yrs = D.years.slice(1), rowH = 92, m = { l: 92, r: 36, t: 26, b: 30 }, Hh = m.t + rowH * 3 + m.b;
+  const s = svg(host, W, Hh, 'ROIC by year against WACC for each company');
+  const all = CO.flatMap(co => D.roic[co].concat([D.wacc[co]]));
+  const dom = nice(Math.min(0, ...all), Math.max(...all), 6), x = sc(dom.lo, dom.hi, m.l, W - m.r);
+  for (const t of dom.ticks) { E('line', { x1: x(t), x2: x(t), y1: m.t - 8, y2: Hh - m.b, class: t === 0 ? 'zero' : 'grid' }, s); E('text', { x: x(t), y: Hh - 10, class: 'ax', 'text-anchor': 'middle' }, s, t + '%'); }
+  E('text', { x: W - m.r, y: m.t - 12, class: 'lab-m', 'text-anchor': 'end', 'font-size': 11 }, s, 'Return on invested capital →');
+  CO.forEach((co, k) => {
+    const r = D.roic[co], w = D.wacc[co], yc = m.t + k * rowH + rowH / 2 + 4, last = r[3], spread = last - w;
+    E('text', { x: 0, y: yc - 2, class: 'lab' }, s, co);
+    E('text', { x: 0, y: yc + 14, class: 'lab-m', 'font-size': 11 }, s, `spread ${sgn(spread)} pp`);
+    // shaded gap between the hurdle and FY25: value created (company colour) or destroyed (hatched grey)
+    const x0 = Math.min(x(w), x(last)), x1 = Math.max(x(w), x(last));
+    E('rect', { x: x0, y: yc - 11, width: x1 - x0, height: 22, rx: 4, fill: spread >= 0 ? C[co] : 'var(--soft)', opacity: spread >= 0 ? 0.16 : 0.22 }, s);
+    // hurdle
+    E('line', { x1: x(w), x2: x(w), y1: yc - 20, y2: yc + 20, stroke: 'var(--fg)', 'stroke-width': 3, 'stroke-linecap': 'round' }, s);
+    pill(s, x(w), yc + 36, `WACC ${f(w)}%`, { anchor: 'middle', cls: 'lab-m', size: 11 });
+    // trail FY22 → FY25
+    E('polyline', { points: r.map(a => `${x(a)},${yc}`).join(' '), fill: 'none', stroke: C[co], 'stroke-width': 1.5, opacity: 0.6 }, s);
+    r.forEach((a, i) => {
+      const rr = 3 + i * 1.6;
+      tip(E('circle', { cx: x(a), cy: yc, r: rr, fill: i === 3 ? C[co] : 'var(--bg)', stroke: C[co], 'stroke-width': 2 }, s), `${co} ${yrs[i]} ROIC ${f(a)}% vs WACC ${f(w)}%`);
+    });
+    // year tags alternate above the row so neighbours never collide
+    const tags = r.map((a, i) => ({ x: x(a), i })).sort((p, q) => p.x - q.x);
+    tags.forEach((t, j) => E('text', { x: t.x, y: yc - 16 - (j % 2) * 12, class: 'ax', 'text-anchor': 'middle', 'font-size': 9.5 }, s, yrs[t.i].replace('FY', "'")));
+    // negative spread: the trail runs toward the label column, so the FY25 pill drops below the dot instead
+    if (spread >= 0) pill(s, x(last) + 18, yc + 4.5, `FY25 ${f(last)}%`, { size: 12 });
+    else pill(s, Math.max(m.l + 4, x(last) - 10), yc + 36, `FY25 ${f(last)}%`, { size: 12 });
+  });
+  H('div', { class: 'legend-row' }, host, `<span>Dots run FY22 → FY25, growing with time; the filled dot is FY25</span><span class="key"><i style="width:3px;height:14px;background:var(--fg);display:inline-block"></i>WACC hurdle</span><span>Shaded: FY25 gap to the hurdle</span>`);
+  dataTable(host, ['Company', 'WACC', ...yrs.map(y => 'ROIC ' + y)], CO.map(co => [co, f(D.wacc[co]) + '%', ...D.roic[co].map(a => f(a) + '%')]));
+}
+
+/* ---------- grouped columns with an aligned value strip (FCF, EVA in EUR) ---------- */
+function grouped(host, label, series, years, unit) {
+  const groups = years.concat(['Total']), n = groups.length, m = { l: 56, r: 10, t: 14 }, plotH = 230, stripH = 3 * 18 + 30;
+  const Hh = m.t + plotH + stripH, s = svg(host, W, Hh, label);
+  const tot = co => series[co].reduce((a, b) => a + b, 0);
+  const vals = co => series[co].concat([tot(co)]);
+  const all = CO.flatMap(vals), dom = nice(Math.min(0, ...all), Math.max(0, ...all), 5);
+  const y = sc(dom.lo, dom.hi, m.t + plotH, m.t), gw = (W - m.l - m.r) / (n + 0.4), bw = Math.min(24, gw / 4.2);
+  const gx = i => m.l + gw * (i + 0.5) + (i === n - 1 ? gw * 0.4 : 0);
+  yAxis(s, dom.ticks, y, m.l, W - m.r, t => f(t, 0));
+  E('line', { x1: m.l + gw * (n - 1) + gw * 0.2, x2: m.l + gw * (n - 1) + gw * 0.2, y1: m.t, y2: m.t + plotH, stroke: 'var(--line)', 'stroke-width': 1.5 }, s);
+  groups.forEach((gname, i) => {
+    CO.forEach((co, k) => {
+      const v = vals(co)[i], bx = gx(i) + (k - 1) * (bw + 3) - bw / 2, a = Math.min(y(0), y(v)), h = Math.max(2, Math.abs(y(v) - y(0)));
+      tip(E('rect', { x: bx, y: a, width: bw, height: h, rx: 3, fill: C[co], opacity: i === n - 1 ? 1 : 0.92 }, s), `${co} ${gname}: ${f(v, 0)}${unit}`);
+    });
+  });
+  E('line', { x1: m.l, x2: W - m.r, y1: y(0), y2: y(0), class: 'zero' }, s);
+  // aligned value strip: one row per company under its group, no labels on top of bars
+  const sy = m.t + plotH + 22;
+  groups.forEach((gname, i) => E('text', { x: gx(i), y: sy, class: 'ax', 'text-anchor': 'middle', 'font-weight': i === n - 1 ? 700 : 400 }, s, gname));
+  CO.forEach((co, k) => {
+    const ry = sy + 18 + k * 18;
+    E('circle', { cx: m.l - 44, cy: ry - 4, r: 4.5, fill: C[co] }, s);
+    E('text', { x: m.l - 34, y: ry, class: 'lab-m', 'font-size': 11 }, s, co);
+    vals(co).forEach((v, i) => E('text', { x: gx(i), y: ry, class: i === n - 1 ? 'lab' : 'lab-m', 'text-anchor': 'middle', 'font-size': 11,
+      fill: v < 0 ? 'var(--rust)' : null }, s, f(v, 0)));
+  });
+  return s;
+}
+function f13(host) {
+  const yrs = D.years.slice(1);
+  grouped(host, 'Economic value added FY22 to FY25 and total, EUR millions, three companies', D.eva_eur, yrs, ' EUR m');
+  H('p', { class: 'sub', style: 'margin:0' }, host, 'EUR millions. On converted from CHF at the model’s annual-average rate (as in its EUR comparison sheet). Negative values in the strip are in red-brown.');
+  dataTable(host, ['Company', ...yrs, 'Total'], CO.map(co => [co, ...D.eva_eur[co].map(a => f(a, 1)), f(D.eva_eur[co].reduce((a, b) => a + b, 0), 1)]));
+}
+function f6(host) {
+  grouped(host, 'Free cash flow after leases FY21 to FY25 and five-year total, EUR millions, three companies', D.fcf_eur, D.years, ' EUR m');
+  H('p', { class: 'sub', style: 'margin:0' }, host, 'EUR millions from the model’s EUR comparison sheet (On converted from CHF at annual-average rates). The total column is the five-year sum.');
+  dataTable(host, ['Company', ...D.years, 'Total'], CO.map(co => [co, ...D.fcf_eur[co].map(a => f(a, 1)), f(D.fcf_eur[co].reduce((a, b) => a + b, 0), 1)]));
+}
+
+/* ---------- Figure 5: the cash cycle as a journey + leverage cards ---------- */
+function f5(host) {
+  const P = D.ccc_parts, maxDays = Math.max(...CO.map(co => P[co].dio[4] + P[co].dso[4])) * 1.2;
+  H('h3', {}, host, 'How long cash is tied up, FY25');
+  H('p', { class: 'sub', style: 'margin:0' }, host, 'Goods wait in inventory, then customers take time to pay; suppliers fund part of that wait. What is left is the cash cycle.');
+  const rowH = 74, m = { l: 92, r: 20, t: 8 }, Hh = m.t + rowH * 3 + 6, s = svg(host, W, Hh, 'Cash conversion cycle FY25 broken into inventory days, receivable days and payable days');
+  const x = sc(0, maxDays, m.l, W - m.r);
+  CO.forEach((co, k) => {
+    const dio = P[co].dio[4], dso = P[co].dso[4], dpo = P[co].dpo[4], ccc = D.ccc[co][4], ccc0 = D.ccc[co][0], y0 = m.t + k * rowH;
+    E('text', { x: 0, y: y0 + 16, class: 'lab' }, s, co);
+    E('text', { x: 0, y: y0 + 32, class: 'lab-m', 'font-size': 11 }, s, `FY21 ${f(ccc0, 0)} days`);
+    tip(E('rect', { x: x(0), y: y0 + 2, width: x(dio) - x(0) - 1.5, height: 18, rx: 4, fill: C[co], opacity: 0.85 }, s), `${co} inventory ${f(dio, 0)} days`);
+    tip(E('rect', { x: x(dio) + 1.5, y: y0 + 2, width: x(dio + dso) - x(dio) - 1.5, height: 18, rx: 4, fill: C[co], opacity: 0.45 }, s), `${co} receivables ${f(dso, 0)} days`);
+    if (x(dio) - x(0) > 110) E('text', { x: x(0) + 8, y: y0 + 15, class: 'lab', 'font-size': 10.5, style: `stroke:none;fill:${co === 'adidas' ? '#FAF8F5' : '#16120F'}` }, s, `Inventory ${f(dio, 0)}d`);
+    E('text', { x: x(dio + dso) + 6, y: y0 + 15, class: 'lab-m', 'font-size': 10.5 }, s, `+ collect ${f(dso, 0)}d`);
+    // supplier credit hangs back from the end; the remaining stretch is the cash cycle
+    const pStart = x(dio + dso - dpo), pEnd = x(dio + dso);
+    tip(E('rect', { x: pStart, y: y0 + 25, width: pEnd - pStart, height: 10, rx: 3, fill: 'none', stroke: 'var(--soft)', 'stroke-dasharray': '3 3', 'stroke-width': 1.5 }, s), `${co} supplier credit ${f(dpo, 0)} days`);
+    E('text', { x: pEnd - 4, y: y0 + 48, class: 'lab-m', 'font-size': 10.5, 'text-anchor': 'end' }, s, `− suppliers ${f(dpo, 0)}d`);
+    E('line', { x1: x(0), x2: x(ccc), y1: y0 + 30, y2: y0 + 30, stroke: 'var(--fg)', 'stroke-width': 3, 'stroke-linecap': 'round' }, s);
+    pill(s, x(ccc) / 2 + x(0) / 2, y0 + 52, `${f(ccc, 0)} days cash tied up (${sgn(ccc - ccc0, 0)} vs FY21)`, { anchor: 'middle', size: 11.5 });
+  });
+  H('h3', { style: 'margin-top:14px' }, host, 'Years of EBITDA to repay net debt (incl. leases)');
+  const cards = H('div', { class: 'cards3' }, host);
+  for (const co of CO) {
+    const L = D.leverage[co], now = L[4], prev = L[3], c = H('div', { class: 'card' }, cards);
+    const net = now < 0;
+    c.innerHTML = `<div class="ch"><i class="dot" style="background:${C[co]}"></i>${co}</div>
+      <div class="big">${net ? 'Net cash' : f(now, 1) + '<span>x</span>'}</div>
+      <div class="cs">${net ? `Cash exceeds debt by ${f(-now, 1)}x EBITDA` : `${sgn(now - prev, 1)}x since FY24`}</div>
+      <div class="trail">${L.map((v, i) => `<span title="${D.years[i]}: ${v == null ? 'n/a' : f(v, 1) + 'x'}"><b style="height:${v == null ? 0 : Math.max(2, Math.min(1, Math.abs(v) / 7.5) * 34)}px;${v != null && v < 0 ? 'background:var(--soft)' : 'background:' + C[co]}"></b><em>${D.years[i].slice(2)}</em></span>`).join('')}</div>`;
+  }
+  H('p', { class: 'sub', style: 'margin:0' }, host, 'Bars under each card: FY21–FY25 on a shared 0–7.5x scale; grey = net cash.');
+  dataTable(host, ['Company', 'Item', ...D.years], CO.flatMap(co => [[co, 'Inventory days', ...P[co].dio.map(a => f(a, 0))], [co, 'Receivable days', ...P[co].dso.map(a => f(a, 0))],
+    [co, 'Payable days', ...P[co].dpo.map(a => f(a, 0))], [co, 'Cash cycle', ...D.ccc[co].map(a => f(a, 0))], [co, 'Net debt / EBITDA', ...D.leverage[co].map(a => a == null ? 'n/a' : f(a, 2) + 'x')]]));
+}
+
+/* ---------- Figure 8: scenarios vs price, base and weighted on separate leader lines ---------- */
 function f8(host) {
-  const rowH = 64, m = { l: 92, r: 30, t: 34, b: 30 }, Hh = m.t + rowH * 3 + m.b;
+  const rowH = 92, m = { l: 92, r: 30, t: 34, b: 30 }, Hh = m.t + rowH * 3 + m.b;
   const s = svg(host, W, Hh, 'Scenario values relative to the current share price');
   const P = co => k => (D.scenarios[co][k] / D.price[co] - 1) * 100;
   const all = CO.flatMap(co => ['down', 'up'].map(P(co)));
   const dom = nice(Math.min(...all), Math.max(...all), 6), x = sc(dom.lo, dom.hi, m.l, W - m.r);
   for (const t of dom.ticks) { E('line', { x1: x(t), x2: x(t), y1: m.t - 6, y2: Hh - m.b, class: 'grid' }, s); E('text', { x: x(t), y: Hh - 10, class: 'ax', 'text-anchor': 'middle' }, s, sgn(t, 0) + '%'); }
   E('line', { x1: x(0), x2: x(0), y1: m.t - 14, y2: Hh - m.b, class: 'ref' }, s);
-  E('text', { x: x(0), y: m.t - 20, class: 'lab', 'text-anchor': 'middle', 'font-size': 11.5 }, s, 'Current share price');
+  pill(s, x(0), m.t - 18, 'Current share price', { anchor: 'middle', size: 11.5 });
   CO.forEach((co, k) => {
-    const p = P(co), sc_ = D.scenarios[co], yc = m.t + k * rowH + rowH / 2;
+    const p = P(co), z = D.scenarios[co], yc = m.t + k * rowH + rowH / 2;
     E('text', { x: 0, y: yc - 2, class: 'lab' }, s, co);
     E('text', { x: 0, y: yc + 14, class: 'lab-m', 'font-size': 11 }, s, `${ps(co)}${f(D.price[co], 2)}`);
-    tip(E('line', { x1: x(p('down')), x2: x(p('up')), y1: yc, y2: yc, stroke: C[co], 'stroke-width': 9, 'stroke-linecap': 'round', opacity: 0.55 }, s),
-      `${co}: downside ${ps(co)}${f(sc_.down, 2)} to upside ${ps(co)}${f(sc_.up, 2)}`);
-    tip(E('circle', { cx: x(p('base')), cy: yc, r: 8, fill: C[co], stroke: 'var(--bg)', 'stroke-width': 2 }, s), `${co} base ${ps(co)}${f(sc_.base, 2)} (${sgn(p('base'))}%)`);
-    const wx = x(p('weighted'));
-    tip(E('path', { d: `M${wx},${yc - 9} L${wx + 7},${yc} L${wx},${yc + 9} L${wx - 7},${yc} Z`, fill: 'var(--fg)', stroke: 'var(--bg)', 'stroke-width': 1.5 }, s),
-      `${co} probability-weighted ${ps(co)}${f(sc_.weighted, 2)} (${sgn(p('weighted'))}%)`);
-    E('text', { x: x(p('down')) - 12, y: yc + 4, class: 'lab-m', 'text-anchor': 'end' }, s, sgn(p('down'), 0) + '%');
-    E('text', { x: x(p('up')) + 12, y: yc + 4, class: 'lab-m' }, s, sgn(p('up'), 0) + '%');
-    E('text', { x: wx, y: yc - 15, class: 'lab', 'text-anchor': 'middle', 'font-size': 11.5 }, s, sgn(p('weighted'), 0) + '%');
+    tip(E('line', { x1: x(p('down')), x2: x(p('up')), y1: yc, y2: yc, stroke: C[co], 'stroke-width': 8, 'stroke-linecap': 'round', opacity: 0.4 }, s),
+      `${co}: downside ${ps(co)}${f(z.down, 2)} to upside ${ps(co)}${f(z.up, 2)}`);
+    E('text', { x: x(p('down')) - 10, y: yc + 4, class: 'lab-m', 'text-anchor': 'end', 'font-size': 11 }, s, `Down ${sgn(p('down'), 0)}%`);
+    E('text', { x: x(p('up')) + 10, y: yc + 4, class: 'lab-m', 'font-size': 11 }, s, `Up ${sgn(p('up'), 0)}%`);
+    const bx = x(p('base')), wx = x(p('weighted'));
+    // leader lines: base goes down-left, weighted goes up-right, so the two never share space
+    E('polyline', { points: `${bx},${yc + 7} ${bx},${yc + 26} ${bx - 16},${yc + 26}`, fill: 'none', stroke: 'var(--muted)', 'stroke-width': 1.2 }, s);
+    pill(s, bx - 20, yc + 30, `Base ${ps(co)}${f(z.base, 0)} · ${sgn(p('base'), 0)}%`, { anchor: 'end', cls: 'lab', size: 11.5 });
+    E('polyline', { points: `${wx},${yc - 9} ${wx},${yc - 26} ${wx + 16},${yc - 26}`, fill: 'none', stroke: 'var(--fg)', 'stroke-width': 1.2 }, s);
+    pill(s, wx + 20, yc - 22, `Weighted ${ps(co)}${f(z.weighted, 0)} · ${sgn(p('weighted'), 0)}%`, { cls: 'lab', size: 11.5 });
+    tip(E('circle', { cx: bx, cy: yc, r: 7, fill: C[co], stroke: 'var(--bg)', 'stroke-width': 2 }, s), `${co} base ${ps(co)}${f(z.base, 2)}`);
+    tip(E('path', { d: `M${wx},${yc - 8} L${wx + 6.5},${yc} L${wx},${yc + 8} L${wx - 6.5},${yc} Z`, fill: 'var(--fg)', stroke: 'var(--bg)', 'stroke-width': 1.5 }, s),
+      `${co} probability-weighted ${ps(co)}${f(z.weighted, 2)}`);
   });
-  H('div', { class: 'legend-row' }, host, '<span>Bar: downside to upside</span><span class="key"><i class="dot" style="background:var(--muted)"></i>Base case</span><span class="key"><i style="width:10px;height:10px;background:var(--fg);transform:rotate(45deg);display:inline-block"></i>Probability-weighted value</span>');
+  H('div', { class: 'legend-row' }, host, '<span>Bar: downside to upside</span><span class="key"><i class="dot" style="background:var(--muted)"></i>Base case (label below)</span><span class="key"><i style="width:10px;height:10px;background:var(--fg);transform:rotate(45deg);display:inline-block"></i>Probability-weighted value (label above)</span>');
   dataTable(host, ['Company', 'Price', 'Downside', 'Base', 'Upside', 'Weighted', 'Weighted vs price'],
     CO.map(co => { const z = D.scenarios[co]; return [co, ps(co) + f(D.price[co], 2), f(z.down, 2), f(z.base, 2), f(z.up, 2), f(z.weighted, 2), sgn((z.weighted / D.price[co] - 1) * 100) + '%']; }));
 }
 
-/* ---------- Figure 9: sensitivity vs price ---------- */
-const BELOW = ['#FBE3D9', '#F6B59B', '#EE6B42'], ABOVE = ['#E9E4DF', '#BDB4AB', '#5E554E'];
-function cellColor(r) { // r = value / price - 1
-  if (Math.abs(r) < 0.05) return ['var(--panel)', 'var(--fg)'];
-  const k = Math.abs(r) < 0.15 ? 0 : Math.abs(r) < 0.3 ? 1 : 2;
-  return r < 0 ? [BELOW[k], k === 2 ? '#FAF8F5' : '#16120F'] : [ABOVE[k], k === 2 ? '#FAF8F5' : '#16120F'];
-}
+/* ---------- Figure 9: grid design, original red–yellow–green colouring ---------- */
+const RYG = ['#D73027', '#F46D43', '#FDAE61', '#FEE08B', '#D9EF8B', '#A6D96A', '#66BD63', '#1A9850'];
 function f9(host) {
   const box = H('div', { class: 'panels3' }, host);
   for (const co of CO) {
-    const g = D.sensitivity[co], p = D.price[co], el = H('div', {}, box);
+    const g = D.sensitivity[co], p = D.price[co], el = H('div', {}, box), flat = g.value.flat(), lo = Math.min(...flat), hi = Math.max(...flat);
     H('h3', {}, el, `<span class="key"><i class="dot" style="background:${C[co]}"></i>${co}</span>`);
-    H('p', { class: 'sub', style: 'margin:2px 0 6px' }, el, `Price ${ps(co)}${f(p, 2)}`);
+    H('p', { class: 'sub', style: 'margin:2px 0 6px' }, el, `Price ${ps(co)}${f(p, 2)} · base ${ps(co)}${f(g.value[2][2], 0)}`);
     const t = H('table', { class: 'ht', style: 'font-size:12px' }, H('div', { class: 'htwrap' }, el));
     H('tr', {}, t, '<th style="text-align:left;text-transform:none">WACC ↓ g →</th>' + g.g.map(v => `<th>${f(v)}%</th>`).join(''));
     g.wacc.forEach((w, i) => {
       const tr = H('tr', {}, t, `<th class="rowh" style="font-size:12px">${f(w, 2)}%</th>`);
       g.value[i].forEach((v, j) => {
-        const r = v / p - 1, [bg, fg] = cellColor(r), td = H('td', { style: `background:${bg};color:${fg};padding:7px 2px` }, tr, f(v, 0));
+        const b = Math.min(RYG.length - 1, Math.floor((v - lo) / (hi - lo || 1) * RYG.length)), dark = b === 0 || b === RYG.length - 1;
+        const td = H('td', { style: `background:${RYG[b]};color:${dark ? '#FFFFFF' : '#16120F'};padding:7px 2px` }, tr, f(v, 0));
         if (i === 2 && j === 2) td.classList.add('base');
-        tip(td, `${co}: WACC ${f(w, 2)}%, g ${f(g.g[j])}% → ${ps(co)}${f(v, 2)} (${sgn(r * 100, 0)}% vs price)`);
+        tip(td, `${co}: WACC ${f(w, 2)}%, g ${f(g.g[j])}% → ${ps(co)}${f(v, 2)} (${sgn((v / p - 1) * 100, 0)}% vs price)`);
       });
     });
   }
-  H('div', { class: 'legend-row' }, host,
-    `<span>Below price</span><span class="swatches">${BELOW.slice().reverse().map(c => `<i style="background:${c}"></i>`).join('')}<i style="background:var(--panel)"></i>${ABOVE.map(c => `<i style="background:${c}"></i>`).join('')}</span><span>Above price</span><span>· within ±5% is neutral; outlined cell is the base case</span>`);
+  H('div', { class: 'legend-row' }, host, `<span>Lower value</span><span class="swatches">${RYG.map(c => `<i style="background:${c}"></i>`).join('')}</span><span>Higher value</span><span>· scaled within each company’s grid, as in the report; outlined cell is the base case</span>`);
 }
 
-/* ---------- Figure 10: peers ---------- */
+/* ---------- Figure 10: peers, labels as pills ---------- */
 function f10(host) {
-  const P = D.peers, gap = 30, pw = (W - gap) / 2, rowH = 27, m = { l: 92, t: 30, r: 40 };
+  const P = D.peers, gap = 34, pw = (W - gap) / 2, rowH = 30, m = { l: 92, t: 40, r: 52 };
   const Hh = m.t + rowH * 8 + 8, s = svg(host, W, Hh, 'Peer EV/EBITDA and P/E multiples with adidas and On');
   [['ev_ebitda', 'EV/EBITDA', 'median_ev_ebitda'], ['pe', 'P/E', 'median_pe']].forEach(([key, name, mk], k) => {
     const g = E('g', { transform: `translate(${k * (pw + gap)},0)` }, s);
     const rows = P.names.map((n, i) => ({ n, v: P[key][i], c: 'var(--c-peer)' }))
-      .concat([{ n: 'adidas', v: P['adidas_' + key], c: C.adidas }, { n: 'On', v: P['on_' + key], c: C.On }])
-      .sort((a, b) => b.v - a.v);
-    const x = sc(0, Math.max(...rows.map(r => r.v)) * 1.05, m.l, pw - m.r);
+      .concat([{ n: 'adidas', v: P['adidas_' + key], c: C.adidas }, { n: 'On', v: P['on_' + key], c: C.On }]).sort((a, b) => b.v - a.v);
+    const x = sc(0, Math.max(...rows.map(r => r.v)) * 1.04, m.l, pw - m.r), md = P[mk];
     E('text', { x: 0, y: 14, class: 'ttl' }, g, name);
-    const md = P[mk];
-    E('line', { x1: x(md), x2: x(md), y1: m.t - 6, y2: Hh - 4, class: 'ref' }, g);
-    E('text', { x: x(md) + 5, y: m.t - 9, class: 'lab', 'font-size': 11 }, g, `peer median ${f(md)}x`);
+    E('line', { x1: x(md), x2: x(md), y1: m.t - 8, y2: Hh - 4, class: 'ref' }, g);
+    pill(g, x(md), m.t - 12, `Peer median ${f(md)}x`, { anchor: 'middle', size: 11 });
     rows.forEach((r, i) => {
       const y0 = m.t + i * rowH, sub = r.n === 'adidas' || r.n === 'On';
-      E('text', { x: m.l - 8, y: y0 + 13, class: sub ? 'lab' : 'lab-m', 'text-anchor': 'end' }, g, r.n);
-      tip(E('rect', { x: m.l, y: y0 + 2, width: Math.max(2, x(r.v) - m.l), height: 15, rx: 3, fill: r.c }, g), `${r.n}: ${f(r.v)}x`);
-      E('text', { x: x(r.v) + 6, y: y0 + 14, class: sub ? 'lab' : 'lab-m', 'font-size': 11.5 }, g, f(r.v) + 'x');
+      E('text', { x: m.l - 8, y: y0 + 15, class: sub ? 'lab' : 'lab-m', 'text-anchor': 'end' }, g, r.n);
+      tip(E('rect', { x: m.l, y: y0 + 3, width: Math.max(2, x(r.v) - m.l), height: 17, rx: 3, fill: r.c }, g), `${r.n}: ${f(r.v)}x`);
+      pill(g, x(r.v) + 9, y0 + 16, f(r.v) + 'x', { size: 11.5, cls: 'lab', stroke: sub ? 'var(--fg)' : 'var(--line)' });
     });
   });
   H('p', { class: 'sub', style: 'margin:0' }, host, 'PUMA is not shown: with a loss and depressed EBITDA its multiples are not meaningful (D-040).');
@@ -451,26 +528,26 @@ function f10(host) {
     .concat([['Peer median', f(P.median_ev_ebitda) + 'x', f(P.median_pe) + 'x'], ['adidas', f(P.adidas_ev_ebitda) + 'x', f(P.adidas_pe) + 'x'], ['On', f(P.on_ev_ebitda) + 'x', f(P.on_pe) + 'x']]));
 }
 
-/* ---------- Figure 11: football field ---------- */
+/* ---------- Figure 11: football field, labels as pills ---------- */
 function f11(host) {
   for (const co of CO) {
-    const rows = D.football[co], price = D.price[co], rowH = 34, m = { l: 214, r: 92, t: 30, b: 28 }, Hh = m.t + rows.length * rowH + m.b;
+    const rows = D.football[co], price = D.price[co], rowH = 38, m = { l: 214, r: 96, t: 38, b: 28 }, Hh = m.t + rows.length * rowH + m.b;
     const lo = Math.min(price, ...rows.map(r => r.lo)), hi = Math.max(price, ...rows.map(r => r.hi));
     const dom = nice(lo * 0.92, hi * 1.04, 5), x = sc(dom.lo, dom.hi, m.l, W - m.r);
     const s = svg(host, W, Hh, `${co} value per share by method against the share price`);
     E('text', { x: 0, y: 14, class: 'ttl' }, s, `${co} · ${co === 'On' ? 'USD' : 'EUR'} per share`);
     for (const t of dom.ticks) { E('line', { x1: x(t), x2: x(t), y1: m.t - 4, y2: Hh - m.b, class: 'grid' }, s); E('text', { x: x(t), y: Hh - 8, class: 'ax', 'text-anchor': 'middle' }, s, t); }
-    E('line', { x1: x(price), x2: x(price), y1: m.t - 10, y2: Hh - m.b, class: 'ref' }, s);
-    E('text', { x: x(price), y: m.t - 14, class: 'lab', 'text-anchor': 'middle', 'font-size': 11.5 }, s, `Price ${f(price, 2)}`);
+    E('line', { x1: x(price), x2: x(price), y1: m.t - 12, y2: Hh - m.b, class: 'ref' }, s);
+    pill(s, x(price), m.t - 16, `Price ${f(price, 2)}`, { anchor: 'middle', size: 11.5, stroke: 'var(--fg)' });
     rows.forEach((r, i) => {
       const y0 = m.t + i * rowH;
-      E('text', { x: m.l - 12, y: y0 + 16, class: 'lab-m', 'text-anchor': 'end' }, s, r.method);
+      E('text', { x: m.l - 12, y: y0 + 18, class: 'lab-m', 'text-anchor': 'end' }, s, r.method);
       if (r.lo === r.hi) {
-        tip(E('circle', { cx: x(r.lo), cy: y0 + 12, r: 7, fill: C[co] }, s), `${co} ${r.method}: ${f(r.lo, 2)}`);
-        E('text', { x: x(r.lo) + 12, y: y0 + 16, class: 'lab', 'font-size': 11.5 }, s, f(r.lo, 0));
+        tip(E('circle', { cx: x(r.lo), cy: y0 + 14, r: 7, fill: C[co] }, s), `${co} ${r.method}: ${f(r.lo, 2)}`);
+        pill(s, x(r.lo) + 14, y0 + 18, f(r.lo, 0), { size: 11.5 });
       } else {
-        tip(E('rect', { x: x(r.lo), y: y0 + 3, width: x(r.hi) - x(r.lo), height: 18, rx: 4, fill: C[co] }, s), `${co} ${r.method}: ${f(r.lo, 2)} to ${f(r.hi, 2)}`);
-        E('text', { x: x(r.hi) + 8, y: y0 + 16, class: 'lab', 'font-size': 11.5 }, s, `${f(r.lo, 0)}–${f(r.hi, 0)}`);
+        tip(E('rect', { x: x(r.lo), y: y0 + 5, width: x(r.hi) - x(r.lo), height: 18, rx: 4, fill: C[co] }, s), `${co} ${r.method}: ${f(r.lo, 2)} to ${f(r.hi, 2)}`);
+        pill(s, x(r.hi) + 10, y0 + 18, `${f(r.lo, 0)}–${f(r.hi, 0)}`, { size: 11.5 });
       }
     });
   }
@@ -521,25 +598,25 @@ const FIGS = [
     'A legend makes readers match colours back and forth. Naming each line where it ends, with its growth rate, tells the story at a glance: On is growing at a different pace from the two incumbents.', 'fig01_indexed_revenue.png', f1],
   ['f2', 'Figure 2', 'Gross and operating margin', 'Switch', 'Two line charts, one per margin type', 'One panel per company, both margins together, gap shaded',
     'Splitting by margin type hides the comparison that matters: how much gross margin each company spends on operating costs. The shaded gap is that cost load, and PUMA’s FY25 EBIT margin dropping below zero stands out.', 'fig02_margins.png', f2],
-  ['f3', 'Figure 3', 'What drives return on equity', 'Switch', 'ROE lines plus FY25 bars with net margin scaled ×10', 'The DuPont identity written out per company, a bar under each factor',
-    'The ×10 rescaling makes readers do arithmetic. Writing margin × turnover × leverage = ROE shows directly where each return comes from: adidas leans on leverage, On on margin with little debt, and PUMA’s loss turns ROE negative.', 'fig03_dupont.png', f3],
-  ['f4', 'Figure 4', 'Return on capital against its cost', 'Switch', 'ROIC lines with three dotted WACC lines', 'Spread columns: ROIC minus WACC, one panel per company',
-    'Three hurdle lines in three colours are hard to pair with their company. The spread moves every hurdle to zero, so above the line creates value and below it destroys value.', 'fig04_roic_wacc.png', f4],
-  ['f13', 'Figure 4b', 'Economic value added', 'Restyle', 'Three bar panels, negative years in grey', 'Same form with values on the bars; place it beside Figure 4',
-    'EVA is the spread multiplied by invested capital, so it belongs next to Figure 4. Painting negative years grey broke the company colour; sitting below zero already says it.', 'fig13_eva.png', f13],
-  ['f5', 'Figure 5', 'Working capital and leverage', 'Switch', 'Two line charts', 'Heat tables, company by year, every value printed',
-    'The lines cross and tangle, and PUMA’s FY25 leverage stretches the axis so the other two flatten out. A shaded table keeps every exact value readable while still showing where stress builds. On’s net cash gets its own label instead of a negative ratio.', 'fig05_wc_leverage.png', f5],
-  ['f6', 'Figure 6', 'Free cash flow after leases', 'Restyle', 'Three bar panels', 'Labelled columns with a five-year total per company',
-    'Free cash flow swings from year to year, so the five-year total is the fairer read. Value labels remove the need to estimate bar heights.', 'fig06_fcf.png', f6],
+  ['f3', 'Figure 3', 'What drives return on equity', 'Switch', 'ROE lines plus FY25 bars with net margin scaled ×10', 'Four small charts in a row, one per DuPont factor, joined by × and =; every year FY22–FY25 kept',
+    'The identity reads left to right and each factor keeps its history. adidas’s ROE recovery comes from margin while its leverage barely moves; PUMA’s fall to a negative ROE is all margin; On runs with far less leverage than the other two.', 'fig03_dupont.png', f3],
+  ['f4', 'Figure 4', 'Return on capital against its cost', 'Switch', 'ROIC lines with three dotted WACC lines', 'One row per company: ROIC each year as a trail of dots against that company’s own WACC, all on one scale',
+    'Return and hurdle sit on the same line for each company, every year is kept, and the three rows compare on one axis. The shaded gap is the FY25 spread: On far above its hurdle, adidas comfortably above, PUMA below.', 'fig04_roic_wacc.png', f4],
+  ['f13', 'Figure 4b', 'Economic value added', 'Switch', 'Three bar panels, each in its own currency', 'One grouped chart in EUR, companies side by side, a total column and an aligned value strip',
+    'One axis and one currency make the comparison direct, and the total shows who created value over the period. Values sit in a strip under the bars, so no label overlaps a bar or another label.', 'fig13_eva.png', f13],
+  ['f5', 'Figure 5', 'Working capital and leverage', 'Switch', 'Two line charts', 'A cash-cycle diagram (inventory + collection − supplier credit) and one card per company for leverage',
+    'Lines of days and ratios do not say what the numbers mean. The diagram shows why cash is tied up and for how long; each card states the debt load in one number with its five-year trail, and On’s net cash is called what it is.', 'fig05_wc_leverage.png', f5],
+  ['f6', 'Figure 6', 'Free cash flow after leases', 'Switch', 'Three bar panels, each in its own currency', 'One grouped chart in EUR, companies side by side, a five-year total and an aligned value strip',
+    'Free cash flow swings from year to year, so the five-year total is the fairer read, and one EUR axis lets the companies be compared directly. Every value is printed in the strip below, clear of the bars.', 'fig06_fcf.png', f6],
   ['f7', 'Figure 7', 'Cost of capital build-up', 'Switch', 'Stacked cost-of-equity bars beside separate WACC bars', 'One horizontal build per company: risk-free + beta × ERP = cost of equity, WACC marked',
     'Side-by-side bars of two different kinds ask the reader to compare unlike things. One bar per company reads left to right like the CAPM formula, with WACC as a marker on the same scale.', 'fig07_wacc.png', f7],
-  ['f8', 'Figure 8', 'Scenarios against the share price', 'Switch', 'Three bar panels with price lines, each on its own scale and currency', 'Upside and downside to today’s price on one shared axis',
+  ['f8', 'Figure 8', 'Scenarios against the share price', 'Switch', 'Three bar panels with price lines, each on its own scale and currency', 'Upside and downside to today’s price on one shared axis; base and weighted values on separate leader lines',
     'Separate scales and currencies hide the comparison that drives the recommendation. Expressing every scenario as a percentage above or below the current price puts the three companies on one line.', 'fig08_scenarios.png', f8],
-  ['f9', 'Figure 9', 'DCF sensitivity to WACC and growth', 'Restyle', 'Red–yellow–green heatmaps', 'Same grids, coloured by value against the share price; base case outlined',
-    'Red–green fails for colour-blind readers, and the colours had no anchor. Colouring each cell by whether it sits above or below today’s price answers the real question: how far do the inputs have to move to change the call?', 'fig09_sensitivity.png', f9],
-  ['f10', 'Figure 10', 'Peer multiples', 'Keep', 'Ranked horizontal bars with a median line', 'Same form in the deck colours, values on the bars',
+  ['f9', 'Figure 9', 'DCF sensitivity to WACC and growth', 'Restyle', 'Red–yellow–green heatmaps', 'Same red–yellow–green colouring in the cleaner grid; price and base value in each header, base case outlined',
+    'Keeps the report’s colour coding. Every cell prints its value and the hover shows it against today’s price, so the colours are a guide rather than the only cue.', 'fig09_sensitivity.png', f9],
+  ['f10', 'Figure 10', 'Peer multiples', 'Keep', 'Ranked horizontal bars with a median line', 'Same form in the deck colours, values in pills that sit clear of the median line',
     'Ranked bars are the right form for a multiples comparison. The restyle only adds values and the company colours.', 'fig10_peers.png', f10],
-  ['f11', 'Figure 11', 'Value range by method', 'Keep', 'Range bars per method with a price line', 'Same form, low–high values at the bar ends',
+  ['f11', 'Figure 11', 'Value range by method', 'Keep', 'Range bars per method with a price line', 'Same form, low–high values in pills that sit clear of the price line',
     'The football field is the standard valuation summary and already answers the question. Printing each range removes guesswork against the axis.', 'fig11_football.png', f11],
   ['f12a', 'Figure 12a', 'Industry five forces', 'Switch', 'Bar chart of scores', 'Dot ratings out of five',
     'The scores are ratings on a 1–5 scale, not quantities, so bar length suggests more precision than there is. Five dots per force reads as a rating and matches the deck’s dot motif.', 'fig12a_five_forces.png', f12a],

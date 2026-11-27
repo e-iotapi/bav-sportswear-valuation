@@ -80,6 +80,15 @@ for co, start in zip(CO, (37, 42, 47)):
             m += ' (2027E fallback point)'
         rows.append({'method': m, 'lo': lo, 'hi': hi})
     D['football'][co] = rows
+D['dupont'] = {co: {'net_margin': pct(ratio_row(co, 19, 'DEFG')), 'asset_turnover': ratio_row(co, 20, 'DEFG'),
+                    'equity_multiplier': ratio_row(co, 21, 'DEFG'), 'roe': pct(ratio_row(co, 22, 'DEFG'))} for co in CO}
+D['ccc_parts'] = {co: {'dio': ratio_row(co, 36), 'dso': ratio_row(co, 37), 'dpo': ratio_row(co, 38)} for co in CO}
+D['fcf_eur'] = {co: [v('COMPARE_EUR', f'{c}{r}') for c in 'CDEFG'] for co, r in zip(CO, (25, 26, 27))}
+# On's P&L/CF items in EUR use the model's annual-average CHF rate (COMPARE_EUR, D-003/D-035); read it back
+# as EUR FCF / CHF FCF and apply it to On's EVA (a flow over the same year). adidas and PUMA already report in EUR.
+fx_on = [e / n for e, n in zip(D['fcf_eur']['On'], D['fcf']['On'])]
+D['fx_on_eur_per_chf'] = [round(x, 6) for x in fx_on]
+D['eva_eur'] = {co: (D['eva'][co] if co != 'On' else [round(x * r, 6) for x, r in zip(D['eva'][co], fx_on[1:])]) for co in CO}
 D['five_forces'] = dict(zip(['Rivalry', 'Buyer power', 'Supplier power', 'Threat of entry', 'Substitutes'], [5, 3, 3, 3, 3]))
 D['space'] = {'adidas': [2, 1], 'PUMA': [0, -2], 'On': [2, 1]}
 D['currency'] = {'adidas': 'EUR', 'PUMA': 'EUR', 'On': 'CHF', 'On_per_share': 'USD'}
