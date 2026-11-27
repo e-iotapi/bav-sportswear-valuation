@@ -639,11 +639,20 @@ function f12b(host) {
     .forEach(([a, b, t]) => E('text', { x: x(a), y: y(b) + 4, class: 'lab-m', 'text-anchor': 'middle', 'font-weight': 700, 'letter-spacing': '.08em' }, s, t.toUpperCase()));
   const same = D.space.adidas[0] === D.space.On[0] && D.space.adidas[1] === D.space.On[1];
   for (const co of CO) {
-    const [a, b] = D.space[co], dx = same && co === 'adidas' ? -9 : same && co === 'On' ? 9 : 0;
-    tip(E('circle', { cx: x(a) + dx, cy: y(b), r: 8, fill: C[co], stroke: 'var(--bg)', 'stroke-width': 2 }, s), `${co} (${a}, ${b})`);
+    const [a, b] = D.space[co], cx = x(a), cy = y(b), r = 10;
+    if (same && co === 'On') continue;
+    if (same && co === 'adidas') {
+      // one dot, split down the middle: adidas left half, On right half
+      E('circle', { cx, cy, r: r + 2, fill: 'var(--bg)' }, s);
+      E('path', { d: `M${cx},${cy - r} A${r},${r} 0 0 0 ${cx},${cy + r} Z`, fill: C.adidas }, s);
+      E('path', { d: `M${cx},${cy - r} A${r},${r} 0 0 1 ${cx},${cy + r} Z`, fill: C.On }, s);
+      tip(E('circle', { cx, cy, r: r + 4, class: 'hit' }, s), `adidas and On (${a}, ${b})`);
+      continue;
+    }
+    tip(E('circle', { cx, cy, r, fill: C[co], stroke: 'var(--bg)', 'stroke-width': 2 }, s), `${co} (${a}, ${b})`);
   }
   const [aa, ab] = D.space.adidas;
-  E('text', { x: x(aa) + 22, y: y(ab) + 4, class: 'lab' }, s, same ? `(${aa}, ${ab})` : `(${aa}, ${ab})`);
+  E('text', { x: x(aa) + 18, y: y(ab) + 4, class: 'lab' }, s, same ? `(${aa}, ${ab})` : `(${aa}, ${ab})`);
   const [pa, pb] = D.space.PUMA;
   E('text', { x: x(pa) + 14, y: y(pb) + 4, class: 'lab' }, s, `(${pa}, ${pb})`);
   H('p', { class: 'sub', style: 'margin:0' }, host, 'adidas and On share a point.');
