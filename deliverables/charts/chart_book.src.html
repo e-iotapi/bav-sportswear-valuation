@@ -227,6 +227,7 @@ function spreadLabels(items, gap) { // items: [{y}] sorted by y; push apart
 
 /* ---------- Figure 1: indexed revenue ---------- */
 function f1(host) {
+  H('div', { class: 'legend-row' }, host, CO.map(co => `<span class="key"><i class="dot" style="background:${C[co]}"></i>${co}</span>`).join(''));
   const Hh = 300, m = { l: 44, r: 150, t: 14, b: 30 };
   const s = svg(host, W, Hh, 'Revenue indexed to FY21 = 100 for adidas, PUMA and On, FY21 to FY25');
   const dom = nice(0, 500), y = sc(dom.lo, dom.hi, Hh - m.b, m.t), x = i => m.l + 16 + i * (W - m.l - m.r - 16) / 4;
@@ -242,7 +243,7 @@ function f1(host) {
       tip(E('circle', { cx: x(i), cy: y(a), r: 12, class: 'hit' }, s), `${co} ${D.years[i]}: ${f(a, 0)} (FY21 = 100)`);
     });
     const cagr = ((v[4] / 100) ** (1 / 4) - 1) * 100;
-    ends.push({ y: y(v[4]), co, t: `${co} ${f(v[4], 0)}`, g: `${sgn(cagr, 1)}% a year` });
+    ends.push({ y: y(v[4]), co, t: f(v[4], 0), g: `${sgn(cagr, 1)}% a year` });
   }
   for (const e of spreadLabels(ends, 34)) {
     E('text', { x: x(4) + 14, y: e.y + 1, class: 'lab' }, s, e.t);
@@ -338,12 +339,13 @@ function f3(host) {
   const parts = [['net_margin', 'Net margin', v => f(v, 1) + '%', v => f(v, 0) + '%'], ['asset_turnover', 'Asset turnover', v => f(v, 2) + 'x', v => f(v, 1) + 'x'],
     ['equity_multiplier', 'Equity multiplier', v => f(v, 2) + 'x', v => f(v, 1) + 'x'], ['roe', 'Return on equity', v => f(v, 1) + '%', v => f(v, 0) + '%']];
   H('h3', { style: 'margin-top:22px' }, host, 'FY22–FY25');
+  H('div', { class: 'legend-row' }, host, CO.map(co => `<span class="key"><i class="dot" style="background:${C[co]}"></i>${co}</span>`).join(''));
   const grid = H('div', { class: 'grid2' }, host);
   parts.forEach(([key, name, fmtv, fmtt]) => trend(grid, name, CO.map(co => [co, D.dupont[co][key]]), yrs, fmtv, fmtt));
   dataTable(host, ['Company', 'Factor', ...yrs], CO.flatMap(co => parts.map(([key, name, fmtv]) => [co, name, ...D.dupont[co][key].map(fmtv)])));
 }
 function trend(host, title, series, yrs, fmtv, fmtt) {
-  const w = 520, h = 250, m = { l: 44, r: 118, t: 36, b: 28 };
+  const w = 520, h = 250, m = { l: 44, r: 70, t: 36, b: 28 };
   const s = svg(host, w, h, `${title} by company, ${yrs[0]} to ${yrs[yrs.length - 1]}`);
   E('text', { x: 0, y: 16, class: 'ttl', 'font-size': 14 }, s, title);
   const all = series.flatMap(([, v]) => v), dom = nice(Math.min(0, ...all), Math.max(...all), 4);
@@ -362,7 +364,6 @@ function trend(host, title, series, yrs, fmtv, fmtt) {
   }
   for (const e of spreadLabels(ends, 17)) {
     const t = E('text', { x: x(yrs.length - 1) + 12, y: e.y + 4, class: 'lab', 'font-size': 13 }, s, e.t);
-    E('tspan', { class: 'lab-m', dx: 5, 'font-size': 12, 'font-weight': 400, fill: 'var(--muted)' }, t, e.co);
   }
   return s;
 }
@@ -441,12 +442,12 @@ function grouped(host, label, series, years, unit, o = {}) {
 function f13(host) {
   const yrs = D.years.slice(1);
   grouped(host, 'Economic value added FY22 to FY25 and total, EUR millions, three companies', D.eva_eur, yrs, ' EUR m');
-  H('p', { class: 'sub', style: 'margin:0' }, host, 'EUR m; On converted from CHF.');
+  H('p', { class: 'sub', style: 'margin:0' }, host, 'On converted from CHF.');
   dataTable(host, ['Company', ...yrs, 'Total'], CO.map(co => [co, ...D.eva_eur[co].map(a => f(a, 1)), f(D.eva_eur[co].reduce((a, b) => a + b, 0), 1)]));
 }
 function f6(host) {
   grouped(host, 'Free cash flow after leases FY21 to FY25 and five-year total, EUR millions, three companies', D.fcf_eur, D.years, ' EUR m');
-  H('p', { class: 'sub', style: 'margin:0' }, host, 'EUR m; On converted from CHF.');
+  H('p', { class: 'sub', style: 'margin:0' }, host, 'On converted from CHF.');
   dataTable(host, ['Company', ...D.years, 'Total'], CO.map(co => [co, ...D.fcf_eur[co].map(a => f(a, 1)), f(D.fcf_eur[co].reduce((a, b) => a + b, 0), 1)]));
 }
 
@@ -648,8 +649,8 @@ function f12b(host) {
 }
 
 const FIGS = [
-  ['f1', 'Figure 1', 'Revenue growth, indexed', 'Restyle', 'Line chart with a legend box', 'Same lines, each named at its end with its yearly growth rate',
-    'A legend makes readers match colours back and forth. Naming each line where it ends, with its growth rate, tells the story at a glance: On is growing at a different pace from the two incumbents.', 'fig01_indexed_revenue.png', f1],
+  ['f1', 'Figure 1', 'Revenue growth, indexed', 'Restyle', 'Line chart with a legend box', 'Same lines, a company legend, each line ending with its FY25 value and yearly growth rate',
+    'The end of each line carries its FY25 value and yearly growth rate, so the story reads at a glance: On is growing at a different pace from the two incumbents.', 'fig01_indexed_revenue.png', f1],
   ['f2', 'Figure 2', 'Gross and operating margin', 'Switch', 'Two line charts, one per margin type', 'One panel per company, both margins together, gap shaded',
     'Splitting by margin type hides the comparison that matters: how much gross margin each company spends on operating costs. The shaded gap is that cost load, and PUMA’s FY25 EBIT margin dropping below zero stands out.', 'fig02_margins.png', f2],
   ['f3', 'Figure 3', 'What drives return on equity', 'Switch', 'ROE lines plus FY25 bars with net margin scaled ×10', 'The FY25 identity as an equation (× and =), then one chart per factor tracing FY22–FY25',
@@ -678,6 +679,10 @@ const FIGS = [
     'adidas and On score the same position, so in the current figure one company hides the other. Drawing them side by side keeps both visible.', 'fig12b_space.png', f12b],
 ];
 
+const CT = { f1: 'Revenue, indexed (FY21 = 100)', f2: 'Gross and EBIT margin, FY21–FY25', f4: 'ROIC against WACC, FY22–FY25',
+  f13: 'Economic value added, FY22–FY25 (EUR m)', f6: 'Free cash flow after leases, FY21–FY25 (EUR m)', f7: 'Cost of equity and WACC',
+  f8: 'Scenario values against the share price', f9: 'DCF value per share by WACC and terminal growth', f10: 'Peer valuation multiples',
+  f11: 'Value per share by method', f12a: 'Five forces, industry rating', f12b: 'SPACE matrix' };
 const FULL = new Set(['f3', 'f4', 'f13', 'f5', 'f6', 'f11']);
 const sum = document.querySelector('#summary tbody'), main = document.getElementById('figs');
 for (const [id, num, title, verdict, now, next, why, img, draw] of FIGS) {
@@ -690,6 +695,7 @@ for (const [id, num, title, verdict, now, next, why, img, draw] of FIGS) {
   H('p', { class: 'why' }, meta, why);
   H('figure', { class: 'now' }, meta, `<img src="figs/${img}" alt="Current report version of ${num}" loading="lazy"><figcaption>In the report today</figcaption>`);
   const ch = H('div', { class: 'chart' }, sec);
+  if (CT[id]) H('h3', {}, ch, CT[id]);
   try { draw(ch); } catch (e) { H('p', { class: 'sub' }, ch, 'This chart could not be drawn.'); console.error(id, e); }
 }
 
