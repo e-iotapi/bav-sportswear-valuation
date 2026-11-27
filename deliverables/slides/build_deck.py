@@ -255,8 +255,10 @@ if __name__ == '__main__':
     (OUT / 'slides').mkdir(parents=True, exist_ok=True)
     shutil.copy(TPL / 'deck.css', OUT / 'deck.css')
     idx = json.loads((TPL / 'deck.json').read_text())
-    idx.update(title='Valuing the Race: adidas, PUMA, On', cover='cover', order=ORDER,
-               createdOnFiles={'v': 1, 'at': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')},
+    old = OUT / 'deck.json'  # keep the published deck's creation stamp
+    made = json.loads(old.read_text())['createdOnFiles'] if old.exists() else \
+        {'v': 1, 'at': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}
+    idx.update(title='Valuing the Race: adidas, PUMA, On', cover='cover', order=ORDER, createdOnFiles=made,
                sections={'s1': {'description': 'Cover, agenda and the answer first.', 'start': 'cover'},
                          's2': {'description': 'Strategy, accounting and financial analysis.', 'start': 'industry'},
                          's3': {'description': 'Cost of capital, DCF and peers.', 'start': 'wacc'},

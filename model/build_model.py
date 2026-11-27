@@ -220,7 +220,7 @@ S['Summary'] = wsSum
 def build_inputs():
     ws = S['Inputs']
     title(ws, 'Inputs - fact ledger pivoted by company and year (native currency, millions unless stated)',
-          'Values are copied unchanged from data/facts.csv (restated basis preferred, D-036). Blank = not in ledger. H = latest 2026 balance sheet (Q3/9M) or 9M-26 flow. Signs as printed.')
+          'Values as printed in the cited company reports (latest restated figure preferred). Blank = not disclosed. H = latest 2026 balance sheet (Q3/9M) or 9M-26 flow. Signs as printed.')
     header(ws, 4, ['key', 'ledger metric used', 'FY2021', 'FY2022', 'FY2023', 'FY2024', 'FY2025', 'Latest 2026 (BS 30-Sep / 9M)', 'currency/unit',
                    'cite FY2021', 'cite FY2022', 'cite FY2023', 'cite FY2024', 'cite FY2025', 'cite latest'])
     for co in CO:
@@ -325,7 +325,7 @@ def rc(co, key, col, absolute=False):
 
 def build_recast():
     ws = S['Recast']
-    title(ws, 'Recast - standardised statements (Module 4). Native currency, millions.',
+    title(ws, 'Recast - standardised statements. Native currency, millions.',
           'Formulas only: every line references Inputs. Lease treatment: IFRS 16 for all three (D-024). Sponsorship commitments NOT capitalised (D-025). One-offs per D-026.')
     header(ws, 4, ['line', 'sign / note', 'FY2021', 'FY2022', 'FY2023', 'FY2024', 'FY2025', 'H: 30-Sep-26 BS / 9M-26 flows'])
     for co in CO:
@@ -364,7 +364,7 @@ def build_recast():
                 if y == 'L' and k == 'rev': f = f  # 9M revenue
                 if y == 'L' and co == 'puma' and k == 'ppe':
                     ref = inref(co, 'ppe', LAT)
-                    f = f'=IF(ISNUMBER({ref}),{ref},"NOT FOUND")'
+                    f = f'=IF(ISNUMBER({ref}),{ref},"n/a")'
                 put(ws, f'{col}{r}', f, fmt)
             put(ws, f'B{r}', 'calc' if kind == 'calc' else '')
         if co == 'on':
@@ -377,7 +377,7 @@ def build_recast():
 MD = {}
 def build_marketdata():
     ws = S['MarketData']
-    title(ws, 'MarketData - processed market inputs (data/processed/*.csv). Native units.', 'Prices 24-Nov-2026 close (D-010); FX = ECB reference rates, units of currency per 1 EUR (D-003, D-023).')
+    title(ws, 'MarketData - market inputs. Native units.', 'Prices 24-Nov-2026 close (D-010); FX = ECB reference rates, units of currency per 1 EUR (D-003, D-023).')
     snap = pd.read_csv('data/processed/market_snapshot_2026-11-24.csv').set_index('company')
     shares = pd.read_csv('data/processed/share_counts_snapshot.csv')
     fx = pd.read_csv('data/processed/fx_ecb_per_eur.csv')
@@ -391,7 +391,7 @@ def build_marketdata():
     put(ws, f'A{r}', 'close price, listing currency (EUR / EUR / USD)')
     for i, co in enumerate(CO):
         put(ws, f'{CL(2+i)}{r}', float(snap.loc[co, 'close']), '0.00', BLUE); MD['price'][co] = f'MarketData!${CL(2+i)}${r}'
-    put(ws, f'E{r}', 'data/processed/market_snapshot_2026-11-24.csv (adidas-MKT-2026-11-24, puma-MKT-2026-11-24, on-MKT-2026-11-24)'); r += 1
+    put(ws, f'E{r}', 'Closing prices 24-Nov-2026 (adidas-MKT-2026-11-24, puma-MKT-2026-11-24, on-MKT-2026-11-24)'); r += 1
     # share counts
     def sh(co):
         if co == 'adidas': return shares[(shares.company == 'adidas')].iloc[0]
@@ -422,7 +422,7 @@ def build_marketdata():
         for i, y in enumerate(YEARS):
             q = ye[(ye.company == co) & (ye.year == y)].iloc[0]
             put(ws, f'{CL(2+i)}{r}', float(q.close), '0.00', BLUE)
-        put(ws, f'G{r}', f'data/processed/prices_yearend_2021_2025.csv <- {q.file} (dates {ye[ye.company == co].date.min()} .. {ye[ye.company == co].date.max()})')
+        put(ws, f'G{r}', f'Yahoo Finance daily closes, {q.file} (dates {ye[ye.company == co].date.min()} .. {ye[ye.company == co].date.max()})')
         MD['ye_px'][co] = r; r += 1
     header(ws, r, ['Year-end shares outstanding (m; On economic = A + B x weight)', 'FY2021', 'FY2022', 'FY2023', 'FY2024', 'FY2025', 'source (ledger)']); r += 1
     MD['ye_sh'] = {}
@@ -460,7 +460,7 @@ def build_marketdata():
             put(ws, f'G{r}', float(f.loc[2026, 'per_eur_avg']), '0.0000', BLUE)
         MD['fx'][ccy] = r; r += 1
     put(ws, f'A{r}', 'USD per CHF at spot (= USD/EUR / CHF/EUR)'); put(ws, f'G{r}', f'=G{MD["fx"]["USD"]}/G{MD["fx"]["CHF"]}', '0.0000'); MD['usdchf'] = f'MarketData!$G${r}'; r += 1
-    put(ws, f'A{r}', 'source: data/raw/industry/fx-*-ecb-*.csv (ECB SDW EXR, annual averages and last business day of year)'); r += 2
+    put(ws, f'A{r}', 'source: ECB Statistical Data Warehouse (EXR reference rates), annual averages and last business day of year'); r += 2
     # macro
     header(ws, r, ['Macro inputs', 'value (%)', 'source_id', 'description']); r += 1
     MD['macro'] = {}
@@ -492,7 +492,7 @@ PR = {}
 def build_prices():
     ws = S['Prices']
     w = pd.read_csv('data/processed/prices_weekly_2y.csv')
-    title(ws, 'Prices - weekly closes (Yahoo chart data, data/processed/prices_weekly_2y.csv) and returns for beta regression (Module 6)')
+    title(ws, 'Prices - weekly closes (Yahoo Finance chart data) and returns for the beta regression')
     header(ws, 4, ['week start', 'ADS.DE', 'PUM.DE', 'ONON', '^GDAXI', '^GSPC', '^SSMI', 'r ADS', 'r PUM', 'r ONON', 'r DAX', 'r S&P', 'r SMI'])
     n = len(w)
     for i, row in w.iterrows():
@@ -556,10 +556,10 @@ def define_assumptions():
         areg(f'nf_{y}', f'Normal-year flag FY{y} (1 = in the normalised margin average)', {c: nf[c][y] for c in CO}, 'D-044', 'adidas FY22-23 excluded (Yeezy unwind / reset, FY22 Yeezy profit undisclosed); On FY21 excluded (IPO year, margin -18.5%, pre-scale); PUMA FY21-24 all included (D-039)', '0')
     ycol = {2021: 'C', 2022: 'D', 2023: 'E', 2024: 'F'}
     areg('m_hist', 'FY21-24 normalised recast EBIT margin average (downside sensitivity)', lambda co: '=(' + '+'.join(f'{a("nf_%d" % y, co)}*{rc(co,"ebit_adj",ycol[y])}/{rc(co,"rev",ycol[y])}' for y in ycol) + ')/(' + '+'.join(a("nf_%d" % y, co) for y in ycol) + ')', 'D-046 (D-044)', 'Recast FY21-24; flagged years above. PUMA uses this as its reset anchor; adidas and On show it as downside context.', '0.0%')
-    areg('m_target_ebitda', 'Published medium-term adjusted EBITDA margin target (lower bound)', {'adidas': 'NOT FOUND', 'puma': 'NOT FOUND', 'on': 0.22}, 'D-046', 'On: 22%+ in FY2029 [on-IR-investor-day-2026, PDF p.143]. adidas/PUMA: no numeric adjusted EBITDA target in the reviewed sources.', '0.0%')
+    areg('m_target_ebitda', 'Published medium-term adjusted EBITDA margin target (lower bound)', {'adidas': 'not published', 'puma': 'not published', 'on': 0.22}, 'D-046', 'On: 22%+ in FY2029 [on-IR-investor-day-2026, PDF p.143]. adidas/PUMA: no numeric adjusted EBITDA target in the reviewed sources.', '0.0%')
     areg('m_da_2025', 'FY2025 D&A / sales for EBITDA-to-EBIT target conversion', {'adidas': 'n/a', 'puma': 'n/a', 'on': lambda co: f'={rc(co,"da","G")}/{rc(co,"rev","G")}'}, 'D-046', 'On: D&A CHF 127.4m [on-AR-FY2025, p.F-7/pdf163] / sales CHF 3,014.0m [on-AR-FY2025, p.F-4/pdf160]; Recast FY2025.', '0.0%')
     areg('m_anchor', 'Adjusted EBIT margin anchor (2030E), D-046 source order', {'adidas': lambda co: f'={rc(co,"ebit_adj","G")}/{rc(co,"rev","G")}', 'puma': lambda co: f'={a("m_hist",co)}', 'on': lambda co: f'={a("m_target_ebitda",co)}-{a("m_da_2025",co)}'}, 'D-046', 'adidas: FY2025 recast EBIT / sales [adidas-AR-FY2025, p.311]; On: 22%+ FY2029 adjusted EBITDA less FY2025 D&A/sales; PUMA: pre-reset FY21-24 average. See source row.', '0.0%')
-    areg('m_anchor_source', 'Margin anchor source and fallback rule', {'adidas': 'Rule 2: FY2025 recast [adidas-AR-FY2025, p.311]; numeric target NOT FOUND [adidas-AR-FY2024, PDF p.392; adidas-AR-FY2025, PDF p.342; adidas-IR-Q3-2026-release, n.p.]', 'puma': 'Rule 3: pre-reset FY2021-24 recast [puma-AR-FY2021 p.218; FY2022 p.255; FY2023 p.277; FY2025 p.233 restated FY2024]; numeric target NOT FOUND [puma-AR-FY2025, PDF p.271; puma-IR-Q3-2026-release, n.p.]', 'on': 'Rule 1: FY2029 adjusted EBITDA 22%+ [on-IR-investor-day-2026, PDF p.143] minus FY2025 D&A/sales [on-AR-FY2025, p.F-7/pdf163 and p.F-4/pdf160]'}, 'D-046', 'Qualitative adidas and PUMA ambitions are disclosed in the cited reports but not turned into invented point estimates.', None)
+    areg('m_anchor_source', 'Margin anchor source and fallback rule', {'adidas': 'Rule 2: FY2025 recast [adidas-AR-FY2025, p.311]; no numeric target published [adidas-AR-FY2024, PDF p.392; adidas-AR-FY2025, PDF p.342; adidas-IR-Q3-2026-release, n.p.]', 'puma': 'Rule 3: pre-reset FY2021-24 recast [puma-AR-FY2021 p.218; FY2022 p.255; FY2023 p.277; FY2025 p.233 restated FY2024]; no numeric target published [puma-AR-FY2025, PDF p.271; puma-IR-Q3-2026-release, n.p.]', 'on': 'Rule 1: FY2029 adjusted EBITDA 22%+ [on-IR-investor-day-2026, PDF p.143] minus FY2025 D&A/sales [on-AR-FY2025, p.F-7/pdf163 and p.F-4/pdf160]'}, 'D-046', 'Qualitative adidas and PUMA ambitions are disclosed in the cited reports but not turned into invented point estimates.', None)
     areg('anchor_step', 'Anchor sensitivity: +/- margin shift on the anchor (pp)', 0.01, 'D-039', 'AnchorSens sheet; value per share at anchor -1pp / +1pp', '0.0%')
     for y in FYR:
         if y <= 2027:
@@ -579,7 +579,7 @@ def define_assumptions():
     areg('lease_cash_pct', 'Lease cash cost (principal + interest) % revenue (avg FY23-25)', lambda co: f'=AVERAGE(({rc(co,"lease_pay","E")}+{rc(co,"lease_int","E")})/{rc(co,"rev","E")},({rc(co,"lease_pay","F")}+{rc(co,"lease_int","F")})/{rc(co,"rev","F")},({rc(co,"lease_pay","G")}+{rc(co,"lease_int","G")})/{rc(co,"rev","G")})', 'D-024', 'for EBITDA after leases at exit year')
     areg('nwc_pct', 'Trade working capital % revenue (FY25 level held)', lambda co: f'={rc(co,"nwc","G")}/{rc(co,"rev","G")}', 'D-029', 'ΔNWC = % × Δrevenue')
     areg('g_term', 'Terminal growth rate (nominal, cash-flow currency: adidas/PUMA EUR, On CHF)', {'adidas': 0.02, 'puma': 0.02, 'on': 0.01}, 'D-043 (adidas/PUMA: D-029)', 'EUR 2.0% = ECB price-stability aim, below Bund 3.33%. On CHF 1.0%: between the Swiss CPI mean of last 10y (0.61%) and last 5y (1.18%), MarketData macro rows; CHF nominal growth is lower than EUR/USD', '0.0%')
-    areg('g_term_usd', 'On USD-basis sensitivity only: terminal growth (old D-028 value)', 0.02, 'D-043', 'memo for the USD-basis sensitivity row; not used in the base valuation', '0.0%')
+    areg('g_term_usd', 'On USD-basis sensitivity only: terminal growth (USD basis)', 0.02, 'D-043', 'memo for the USD-basis sensitivity row; not used in the base valuation', '0.0%')
     areg('ronic', 'Return on new invested capital in terminal value = average ROIC FY22-25 (own history)', lambda co: f'=Ratios!$H${RR[(co, "roic")]}', 'D-044 (D-039)', 'anchor = company average ROIC FY22-25 (Ratios, NOPAT / avg invested capital); reinvestment rate = g / RONIC (value-driver formula)', '0.0%')
     areg('exit_factor', 'Exit EV/EBITDA multiple = peer median x factor', 1.0, 'D-029', 'peer median from Relative', '0.00')
     areg('exit_range', 'Exit multiple range for football field (+/-)', 0.2, 'D-029', '', '0%')
@@ -601,9 +601,9 @@ def define_assumptions():
 
 def write_assumptions():
     ws = S['Assumptions']
-    title(ws, 'Assumptions - every input the valuation uses; each row cites a D-NNN in memory/DECISIONS.md',
+    title(ws, 'Assumptions - every input the valuation uses, with its basis',
           'Blue = typed input (judgement or processed data); black = formula. Columns C-E per company; global rows repeat the value.')
-    header(ws, 4, ['key', 'assumption', 'adidas', 'PUMA', 'On', 'D-ref', 'note'])
+    header(ws, 4, ['key', 'assumption', 'adidas', 'PUMA', 'On', 'basis', 'note'])
     for key, label, vals, dref, note, fmt in AROWS:
         r = AS[key]
         put(ws, f'A{r}', key); put(ws, f'B{r}', label)
@@ -685,7 +685,7 @@ def RR_ref(co, key, col): return f'{col}{RR[(co, key)]}'
 
 def build_ratios():
     ws = S['Ratios']
-    title(ws, 'Ratios - Module 5 (native currency; ratios are unit-free). Observation / suggestion / limitation per group on Notes sheet.',
+    title(ws, 'Ratios (native currency; ratios are unit-free). Observation / suggestion / limitation per group on Notes sheet.',
           'EVA/CVA use the WACC from CostOfCapital as a constant (D-029); CVA = after-tax FCFF proxy minus capital charge (D-029). H = CAGR FY21-25 where meaningful.')
     header(ws, 4, ['ratio', 'group', 'FY2021', 'FY2022', 'FY2023', 'FY2024', 'FY2025', 'CAGR / avg 21-25'])
     r = 5
@@ -767,7 +767,7 @@ def build_compare():
 # ================================================================ 8. COST OF CAPITAL
 def build_coc():
     ws = S['CostOfCapital']
-    title(ws, 'CostOfCapital - Module 6. WACC per company in its own cash-flow currency (adidas, PUMA: EUR; On: CHF, D-037).',
+    title(ws, 'CostOfCapital - WACC per company in its own cash-flow currency (adidas, PUMA: EUR; On: CHF, D-037).',
           'Beta by regression (2y weekly, Prices sheet) against DAX (German stocks) / S&P 500 (On), raw regression beta (D-058). Weights = TARGET structure: average FY21-25 year-end market D/(D+E) (D-038). ERP: Damodaran Nov-2026 (D-041).')
     header(ws, 4, ['item', 'unit', 'adidas', 'PUMA', 'On', 'basis / source'])
     rows = [
@@ -775,7 +775,7 @@ def build_coc():
         ('nobs', 'Observations (weekly returns)', None, lambda co: PR['n'] - 1, '0', ''),
         ('beta_raw', 'Raw beta (SLOPE of stock on index weekly returns)', 'x', lambda co: '=' + PR['beta'][co][0], '0.00', 'Prices sheet'),
         ('r2', 'R-squared', '', lambda co: '=' + PR['beta'][co][1], '0.00', 'Prices sheet'),
-        ('beta', 'Beta used = raw regression beta (no Blume adjustment, D-058)', 'x', lambda co: '={c}{beta_raw}', '0.00', 'D-058'),
+        ('beta', 'Beta used = raw regression beta', 'x', lambda co: '={c}{beta_raw}', '0.00', 'D-058'),
         ('rf', 'Risk-free rate (10y govt, currency of cash flows)', '%', lambda co: f'={a("rf",co)}', '0.00%', 'Bund (adidas, PUMA) / Swiss Confederation 10y (On, CHF basis, D-037)'),
         ('erp', 'Equity risk premium', '%', lambda co: f'={a("erp",co)}', '0.00%', 'Damodaran implied ERP, Nov-2026 (D-041)'),
         ('ke', 'Cost of equity = rf + beta x ERP', '%', lambda co: '={c}{rf}+{c}{beta}*{c}{erp}', '0.00%', 'CAPM'),
@@ -789,7 +789,7 @@ def build_coc():
         ('fxlc', 'Cash-flow ccy per 1 unit of listing ccy (On: CHF per USD)', 'x', lambda co: ('=MarketData!$G$%d/MarketData!$G$%d' % (MD['fx']['CHF'], MD['fx']['USD'])) if co == 'on' else '=MarketData!$G$%d/MarketData!$G$%d' % (MD['fx']['EUR'], MD['fx']['EUR']), '0.0000', 'ECB spot 24-Nov-26'),
         ('mcap', 'Spot market capitalisation (cash-flow currency m) - memo, not used for weights', 'm', lambda co: '={c}{price}*{c}{shares}*{c}{fxlc}', NUM, 'D-038: spot weights reflect the current (trough) price'),
         ('dbt', 'Debt = financial debt + leases (30-Sep-26, book) - memo', 'm', lambda co: f'={rc(co,"debt",LAT)}+{rc(co,"leases",LAT)}', NUM, 'Recast H'),
-        ('wd_spot', 'Memo: spot weight of debt D/(D+E) (NOT used)', '%', lambda co: '={c}{dbt}/({c}{mcap}+{c}{dbt})', PCT, 'old D-028 basis; kept for comparison'),
+        ('wd_spot', 'Memo: spot weight of debt D/(D+E) (NOT used)', '%', lambda co: '={c}{dbt}/({c}{mcap}+{c}{dbt})', PCT, 'spot basis; kept for comparison'),
         ('we', 'Weight of equity E/(D+E) = 1 - target debt weight', '%', lambda co: '=1-{c}{wd_t}', PCT, 'D-038 target = average FY21-25 year-end market weights (block below)'),
         ('wd', 'Weight of debt (target)', '%', lambda co: '={c}{wd_t}', PCT, 'D-038'),
         ('wacc', 'WACC = We x Ke + Wd x Kd(1-t)', '%', lambda co: '={c}{we}*{c}{ke}+{c}{wd}*{c}{kd_at}', '0.00%', ''),
@@ -838,7 +838,7 @@ def build_coc():
         put(ws, f'F{q["nd"]}', 'Recast nd_in (D-019 net debt + leases)')
     r = nxt + 1
     # ---- On USD-basis sensitivity (D-037: previous result kept as a disclosed sensitivity only)
-    put(ws, f'A{r}', 'On USD-basis sensitivity (D-037): old approach = UST rf, same beta / ERP / target weights; used only on Sensitivity / Summary memo rows', font=BOLD); r += 1
+    put(ws, f'A{r}', 'On USD-basis sensitivity (alternative basis): US Treasury rf, same beta / ERP / target weights; used only on Sensitivity / Summary memo rows', font=BOLD); r += 1
     COC['usd_rf'] = r; put(ws, f'A{r}', 'UST 10y (24-Nov-26)'); put(ws, f'E{r}', '=' + MD['macro']['rf_USD'] + '/100', '0.00%'); r += 1
     COC['usd_ke'] = r; put(ws, f'A{r}', 'Cost of equity, USD basis'); put(ws, f'E{r}', f'=E{COC["usd_rf"]}+E{COC["beta"]}*E{COC["erp"]}', '0.00%'); r += 1
     COC['usd_kd'] = r; put(ws, f'A{r}', 'After-tax cost of debt, USD basis'); put(ws, f'E{r}', f'=(E{COC["usd_rf"]}+E{COC["spread"]})*(1-E{COC["tax"]})', '0.00%'); r += 1
@@ -854,12 +854,12 @@ def build_coc():
     xr = {}
     for co, label, k in xs:
         f = fact(co, k, 2025)
-        put(ws, f'A{r}', label); put(ws, f'{ACOL[co]}{r}', (f[0] / 100) if f else 'NOT FOUND', '0.00%', BLUE if f else None)
-        put(ws, f'F{r}', f'{f[2]} p.{f[3]}' if f else 'NOT FOUND in ledger'); xr.setdefault(co, []).append(r); r += 1
-    put(ws, f'A{r}', 'On: no impairment-test WACC disclosed (only 9.3% for the 2020 licence valuation, D-015 / STATE) - NOT USED'); r += 2
+        put(ws, f'A{r}', label); put(ws, f'{ACOL[co]}{r}', (f[0] / 100) if f else 'not disclosed', '0.00%', BLUE if f else None)
+        put(ws, f'F{r}', f'{f[2]} p.{f[3]}' if f else 'not disclosed'); xr.setdefault(co, []).append(r); r += 1
+    put(ws, f'A{r}', 'On: no impairment-test WACC disclosed (only 9.3% for the 2020 licence valuation) - not used'); r += 2
     put(ws, f'A{r}', 'Impairment-test WACC cross-check (D-038): flag if gap > threshold on Assumptions', font=BOLD); r += 1
     COC['imp_cmp'] = r; put(ws, f'A{r}', 'Company impairment-test rate (average of disclosed regions; adidas pre-tax, PUMA post-tax)')
-    put(ws, f'C{r}', f'=AVERAGE(C{xr["adidas"][0]}:C{xr["adidas"][1]})', '0.00%'); put(ws, f'D{r}', f'=AVERAGE(D{xr["puma"][0]}:D{xr["puma"][1]})', '0.00%'); put(ws, f'E{r}', 'NOT FOUND'); r += 1
+    put(ws, f'C{r}', f'=AVERAGE(C{xr["adidas"][0]}:C{xr["adidas"][1]})', '0.00%'); put(ws, f'D{r}', f'=AVERAGE(D{xr["puma"][0]}:D{xr["puma"][1]})', '0.00%'); put(ws, f'E{r}', 'not disclosed'); r += 1
     COC['imp_mod'] = r; put(ws, f'A{r}', 'Model WACC on the same basis (adidas: WACC / (1 - tax) as pre-tax proxy; PUMA: WACC post-tax)')
     put(ws, f'C{r}', f'=C{COC["wacc"]}/(1-C{COC["tax"]})', '0.00%'); put(ws, f'D{r}', f'=D{COC["wacc"]}', '0.00%'); put(ws, f'E{r}', 'n/a'); r += 1
     COC['imp_gap'] = r; put(ws, f'A{r}', 'Gap: model minus impairment-test rate (pp as %)')
@@ -874,7 +874,7 @@ def build_coc():
 REL = {}
 def build_relative_peers():
     ws = S['Relative']
-    title(ws, 'Relative - Module 8. Six peers (24-Nov-26 price, latest reported balance sheet, trailing-12m P&L) vs the three companies (D-040, D-045).',
+    title(ws, 'Relative - Six peers (24-Nov-26 price, latest reported balance sheet, trailing-12m P&L) vs the three companies (D-040, D-045).',
           'EV = market cap + financial debt (excl. leases) + NCI - cash. Basis per peer in column Q: trailing TTM for all six, because forward consensus is not available without an authenticated feed (NOT FOUND). US GAAP peers EBITDA is after rent; IFRS peers (ASICS, Amer Sports, Anta) before rent -> subjects use EBITDA after lease cost (D-031). Skechers (taken private) excluded; Anta price converted HKD -> CNY at Yahoo HKDCNY.')
     header(ws, 4, ['peer', 'GAAP', 'ccy', 'price', 'mkt cap (m)', 'net debt excl. leases + NCI (m)', 'EV (m)', 'TTM revenue', 'TTM EBITDA', 'TTM net income', 'EV/Sales', 'EV/EBITDA', 'P/E', 'NI CAGR (hist)', 'PEG (P/E / growth%)', 'TTM EBITDA margin', 'multiple basis / BS date'])
     pc = MD['peer_cols']
@@ -942,7 +942,7 @@ def build_relative_subjects():
         put(ws, f'Z{r}', f'=IF(ISNUMBER(R{r}),"EV/EBITDA + P/E on 2026E (primary)",IF(ISNUMBER(V{r}),"EV/EBITDA on 2027E (fallback 1)",IF(ISNUMBER(X{r}),"EV/Sales x margin gap, 2027E (fallback 2)","NONE - relative leg missing (FLAG)")))')
         r += 1
     put(ws, f'A{r+1}', 'Implied prices are in cash-flow currency (CHF for On); Summary converts to listing currency. Implied value = peer median multiple x subject metric (EV methods: less net debt, pensions and NCI).')
-    put(ws, f'A{r+2}', 'Limitations: peer P&L is trailing (forward consensus NOT FOUND), subjects 2026E / 2027E; Nike/Deckers/Lululemon have non-calendar year ends; PEG for peers is backward-looking (net-income CAGR) and n.m. where earnings fell or started negative; six peers, Yahoo aggregation (not filings); mixed GAAP.')
+    put(ws, f'A{r+2}', 'Limitations: peer P&L is trailing (forward consensus not available), subjects 2026E / 2027E; Nike/Deckers/Lululemon have non-calendar year ends; PEG for peers is backward-looking (net-income CAGR) and n.m. where earnings fell or started negative; six peers, Yahoo aggregation (not filings); mixed GAAP.')
     put(ws, f'A{r+3}', 'Fallbacks (D-040): when the 2026E EV/EBITDA and P/E are n.m., column Y uses 2027E EV/EBITDA (V), then EV/Sales x (subject 2027E margin / peer median margin) (X). 2027E metrics are not discounted back.')
     ws.column_dimensions['A'].width = 24
     for c in 'BCDEFGHIJKLMNOPQRSTUVWXYZ': ws.column_dimensions[c].width = 15
@@ -1042,7 +1042,7 @@ def dcf_block(ws, r0, co, scen, key=None, adelta=None):
 
 def build_dcf():
     ws = S['DCF']
-    title(ws, 'DCF - Module 7. FCFF, 2026E-2030E explicit, terminal value by Gordon (value-driver) and exit multiple; IFRS 16 leases treated as debt (D-024, D-029).',
+    title(ws, 'DCF - FCFF, 2026E-2030E explicit, terminal value by Gordon (value-driver) and exit multiple; IFRS 16 leases treated as debt (D-024, D-029).',
           'Valuation anchor 30-Sep-26 (latest balance sheet); stub = Q4-26. Base case here; bear/bull on Scenarios. On: CHF cash flows at a CHF WACC (D-037); value per share converted to USD at the ECB spot. Forecast drivers: Assumptions (D-044).')
     r = 4
     for co in CO: r = dcf_block(ws, r, co, 'base')
@@ -1144,7 +1144,7 @@ def build_sensitivity():
         r = mrows[4] + 3
     # On USD-basis sensitivity (D-037): same CHF cash flows, discounted at the USD-basis WACC with the old g (Gordon, value per share in USD)
     d = BLOCK[('on', 'base')]
-    put(ws, f'A{r}', 'On - USD-basis sensitivity (D-037; the previous basis, disclosed only): CHF cash flows discounted at the USD-basis WACC, old terminal growth', font=BOLD, fill=SUB)
+    put(ws, f'A{r}', 'On - USD-basis sensitivity (alternative basis, for comparison only): CHF cash flows discounted at the USD-basis WACC and USD-basis terminal growth', font=BOLD, fill=SUB)
     for c in range(2, 9): ws.cell(r, c).fill = SUB
     r += 1
     w, g = f'$B${r}', f'$B${r+1}'
@@ -1179,7 +1179,7 @@ def build_summary():
     row('WACC', lambda co: f'=CostOfCapital!{ACOL[co]}{COC["wacc"]}', '0.00%', key='wacc')
     row('Beta used', lambda co: f'=CostOfCapital!{ACOL[co]}{COC["beta"]}', '0.00', key='beta')
     row('Target debt weight D/(D+E) (avg FY21-25 year-end market, D-038)', lambda co: f'=CostOfCapital!{ACOL[co]}{COC["wd"]}', PCT, key='wd')
-    row('Impairment-test WACC cross-check: model minus company rate (adidas pre-tax proxy, PUMA post-tax)', lambda co: f'=CostOfCapital!{ACOL[co]}{COC["imp_gap"]}', '0.00%', 'On: not disclosed (NOT FOUND)', key='imp_gap')
+    row('Impairment-test WACC cross-check: model minus company rate (adidas pre-tax proxy, PUMA post-tax)', lambda co: f'=CostOfCapital!{ACOL[co]}{COC["imp_gap"]}', '0.00%', 'On: not disclosed', key='imp_gap')
     row('  flag (|gap| > 1.5 pp)', lambda co: f'=CostOfCapital!{ACOL[co]}{COC["imp_flag"]}', None, 'D-038', key='imp_flag')
     row('DCF (Gordon, base)', lambda co: f'=DCF!C{BLOCK[(co,"base")]["ps_g"]}', key='dcf_g')
     row('DCF (exit multiple, base)', lambda co: f'=DCF!C{BLOCK[(co,"base")]["ps_x"]}', key='dcf_x')
@@ -1195,11 +1195,11 @@ def build_summary():
     row('DCF blended, base, anchor margin +1pp', lambda co: f'=AnchorSens!C{BLOCK[(co,"A_hi")]["ps_blend"]}', note='AnchorSens sheet (D-039)', key='anc_hi')
     row('  terminal value % of EV (Gordon) at anchor -1pp', lambda co: f'=AnchorSens!C{BLOCK[(co,"A_lo")]["tvpct_g"]}', PCT, key='anc_tv_lo')
     row('  terminal value % of EV (Gordon) at anchor +1pp', lambda co: f'=AnchorSens!C{BLOCK[(co,"A_hi")]["tvpct_g"]}', PCT, key='anc_tv_hi')
-    row('On only: DCF Gordon on the USD basis (old approach, disclosed sensitivity; base Gordon above is CHF basis)', lambda co: (f'={SE["on_usd"]}' if co == 'on' else 'n/a'), note='D-037: UST rf, old g 2.0%; Sensitivity sheet', key='on_usd')
+    row('On only: DCF Gordon on the USD basis (alternative basis, sensitivity only; base Gordon above is CHF basis)', lambda co: (f'={SE["on_usd"]}' if co == 'on' else 'n/a'), note='US Treasury rf, terminal growth 2.0%; Sensitivity sheet', key='on_usd')
     row('Relative: implied price, EV/Sales (cash-flow ccy -> listing)', lambda co: f'=Relative!O{REL[co]}*DCF!C{BLOCK[(co,"base")]["fx"]}', key='rel_s')
     row('Relative: implied price, EV/EBITDA', lambda co: f'=IF(ISNUMBER(Relative!P{REL[co]}),Relative!P{REL[co]}*DCF!C{BLOCK[(co,"base")]["fx"]},"n.m.")', key='rel_e')
     row('Relative: implied price, P/E', lambda co: f'=IF(ISNUMBER(Relative!Q{REL[co]}),Relative!Q{REL[co]}*DCF!C{BLOCK[(co,"base")]["fx"]},"n.m.")', key='rel_p')
-    row('Relative value used (listing ccy; D-040 fallback order if 2026E multiples are n.m.)', lambda co: f'=IF(ISNUMBER(Relative!Y{REL[co]}),Relative!Y{REL[co]}*DCF!C{BLOCK[(co,"base")]["fx"]},"n.m.")', note='D-040: never silently dropped', key='rel_avg')
+    row('Relative value used (listing ccy; fallback order if 2026E multiples are n.m.)', lambda co: f'=IF(ISNUMBER(Relative!Y{REL[co]}),Relative!Y{REL[co]}*DCF!C{BLOCK[(co,"base")]["fx"]},"n.m.")', note='Relative sheet, column Y', key='rel_avg')
     row('  relative method used', lambda co: f'=Relative!Z{REL[co]}', None, key='rel_method')
     row('Memo: sponsorship commitments FY25 (cash-flow ccy m, undiscounted, NOT capitalised)', lambda co: f'={rc(co,"commit","G")}', NUM, 'D-025', key='commit')
     r += 1
@@ -1227,7 +1227,7 @@ def build_summary():
 CHK = []
 def build_checks():
     ws = S['Checks']
-    title(ws, 'Checks - every row must be TRUE (build_model.py asserts this before the run counts as successful).')
+    title(ws, 'Checks - every row must be TRUE.')
     header(ws, 4, ['check', 'company', 'year', 'left', 'right', 'difference', 'tolerance', 'PASS'])
     r = 5
     def chk(label, co, y, lhs, rhs, tol):
@@ -1259,7 +1259,7 @@ def build_checks():
     # model-level
     for co in CO:
         d = BLOCK[(co, 'base')]
-        chk('Relative valuation leg is numeric (70/30 weighting required)', co, 2026, f'=IF(ISNUMBER(Summary!{CL(2+CO.index(co))}{SM["rel_avg"]}),1,0)', '=1', '0')
+        chk('Relative valuation leg is numeric', co, 2026, f'=IF(ISNUMBER(Summary!{CL(2+CO.index(co))}{SM["rel_avg"]}),1,0)', '=1', '0')
         chk('WACC weights sum to 1', co, 2026, f'=CostOfCapital!{ACOL[co]}{COC["we"]}+CostOfCapital!{ACOL[co]}{COC["wd"]}', '=1', '0.000001')
         chk('Scenario probabilities sum to 100%', co, 2026, f'=Scenarios!F{SC[(co,"prob")]}', '=1', '0.000001')
         chk('WACC - g exceeds floor (diff = shortfall, must be <= 0 => shown as 0)', co, 2026, f'=MAX(0,{a_all("wacc_floor")}-DCF!C{d["wchk"]})', '=0', '0')

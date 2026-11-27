@@ -30,7 +30,7 @@ Source: `model/BAV_Sportswear_Model.xlsx` sheet `Ratios` (native currency; ratio
 ## Leverage and coverage
 - **Observation:** FY25 net debt including leases / EBITDA: adidas 1.23x [model: Ratios!G41]; PUMA 7.41x [model: Ratios!G92]; On -0.99x [model: Ratios!G143]; interest cover: adidas 6.63x [model: Ratios!G44]; PUMA -0.69x [model: Ratios!G95]; On 12.74x [model: Ratios!G146]
 - **Suggestion:** Compare borrowings and EBITDA when assessing coverage. [model: Ratios!G92] [model: Ratios!G95]
-- **Limitation:** Lease liabilities are included in net debt under D-024. [model: Ratios!G92]
+- **Limitation:** Lease liabilities are included in net debt (IFRS 16). [model: Ratios!G92]
 
 ## Cash-flow ratios
 - **Observation:** FY25 CFO / net income: adidas 0.54x [model: Ratios!G47]; PUMA n/a [model: Ratios!G98]; On 1.76x [model: Ratios!G149]; FCF after leases / revenue: adidas -1.5% [model: Ratios!G49]; PUMA -10.6% [model: Ratios!G100]; On 7.0% [model: Ratios!G151]

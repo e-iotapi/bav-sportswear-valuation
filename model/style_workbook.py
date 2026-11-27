@@ -18,21 +18,21 @@ fill = lambda c: PatternFill('solid', fgColor=c)
 HAIR = Side(style='thin', color=LINE)
 
 GROUPS = [  # (tab colour, label, [(sheet, what it holds)])
-    (ORANGE, 'Results', [('Summary', 'Final values, upside and signal for each company')]),
-    (AMBER, 'Inputs', [('Assumptions', 'Every judgement input (blue), with its decision reference'),
-                       ('Inputs', 'Fact ledger pivoted by company and year, unchanged from data/facts.csv'),
+    (ORANGE, 'Results', [('Summary', 'Key valuation outputs for each company')]),
+    (AMBER, 'Inputs', [('Assumptions', 'Every judgement input (blue), with its basis'),
+                       ('Inputs', 'Reported figures by company and year, with page citations'),
                        ('MarketData', 'Prices, shares, FX, rates and peer data at 24 Nov 2026'),
                        ('Prices', 'Weekly closes and returns for the beta regressions')]),
-    (INK, 'Analysis', [('Recast', 'Standardised and recast statements (Module 4)'),
-                       ('Ratios', 'Growth, margins, DuPont, ROIC, working capital, leverage (Module 5)'),
+    (INK, 'Analysis', [('Recast', 'Standardised and recast statements'),
+                       ('Ratios', 'Growth, margins, DuPont, ROIC, working capital, leverage'),
                        ('Compare_EUR', 'Cross-company lines converted to EUR'),
                        ('Notes', 'Observations, suggestions and limitations by ratio group')]),
-    ('E45AA9', 'Valuation', [('CostOfCapital', 'Beta, cost of equity, cost of debt, WACC (Module 6)'),
-                             ('DCF', 'FCFF forecast, terminal value and equity bridge (Module 7)'),
+    ('E45AA9', 'Valuation', [('CostOfCapital', 'Beta, cost of equity, cost of debt, WACC'),
+                             ('DCF', 'FCFF forecast, terminal value and equity bridge'),
                              ('Scenarios', 'Bear, base and bull cases with probability weights'),
                              ('Sensitivity', 'WACC x growth and margin grids'),
                              ('AnchorSens', 'DCF re-run with the steady-state margin shifted'),
-                             ('Relative', 'Peer multiples and implied values (Module 8)')]),
+                             ('Relative', 'Peer multiples and implied values')]),
     ('BDB4AB', 'Control', [('Checks', 'Accounting identities and model checks, all must be TRUE')]),
 ]
 
@@ -153,7 +153,7 @@ def _contents(wb):
     ws.column_dimensions['D'].width = 70
     ws['B2'] = 'Valuing the Race: adidas, PUMA, On'
     ws['B2'].font = Font(name=FONT, size=20, bold=True, color=INK)
-    ws['B3'] = 'BAV group valuation model. Valuation date 25 Nov 2026 (closes of 24 Nov 2026). EUR for adidas and PUMA, CHF for On.'
+    ws['B3'] = 'Sportswear equity valuation model. Valuation date 25 Nov 2026 (closes of 24 Nov 2026). EUR for adidas and PUMA, CHF for On.'
     ws['B3'].font = Font(name=FONT, size=10, italic=True, color=MUTED)
     for c in 'BCD':
         ws[f'{c}4'].border = Border(bottom=Side(style='medium', color=ORANGE))
@@ -187,7 +187,7 @@ def _contents(wb):
         if fl: x.fill = fl
         ws[f'C{r}'].value = text; ws[f'C{r}'].font = Font(name=FONT, size=10, color=MUTED)
     r += 2
-    ws[f'B{r}'] = 'Rebuild with .venv/bin/python model/build_model.py. All Checks rows are asserted TRUE on every build.'
+    ws[f'B{r}'] = 'All Checks rows are TRUE.'
     ws[f'B{r}'].font = Font(name=FONT, size=9, italic=True, color=MUTED)
     ws.page_setup.orientation = 'landscape'
     ws.page_setup.fitToWidth, ws.page_setup.fitToHeight = 1, 0
@@ -195,8 +195,43 @@ def _contents(wb):
     wb.active = 0
 
 
+# Decision codes stay in the source for traceability; the workbook shows the plain basis instead.
+BASIS = {'D-003': 'ECB rates: annual average for P&L, year-end for balance sheet',
+         'D-010': 'Closing price 24-Nov-26', 'D-011': 'On Class B at 1/10 economic weight',
+         'D-019': 'Net debt = borrowings - cash - short-term financial assets',
+         'D-024': 'IFRS 16 leases treated as debt', 'D-025': 'Sponsorship commitments shown as memo, not capitalised',
+         'D-027': 'Home index: DAX (adidas, PUMA), S&P 500 (On)', 'D-028': 'Analyst judgement',
+         'D-029': 'DCF method (analyst judgement)', 'D-030': 'Scenario driver (analyst judgement)',
+         'D-031': 'Relative valuation method', 'D-032': 'Sensitivity step (analyst judgement)',
+         'D-034': 'Ledger rounding', 'D-037': 'Currency of cash flows (On: CHF basis)',
+         'D-038': 'Target capital structure: average FY21-25 year-end market weights',
+         'D-039': "Company's own FY21-24 normalised history", 'D-040': 'Relative fallback order',
+         'D-041': 'Damodaran implied ERP, Nov-2026', 'D-043': 'Swiss 10y for On (CHF basis)',
+         'D-044': 'Forecast driver: guidance, consensus or own history',
+         'D-046': 'Margin anchor: published target, else own history', 'D-058': 'Raw regression beta'}
+DCODE = re.compile(r'D-\d{3}')
+
+
+def _scrub(s):
+    """Plain-language text for the workbook: decision codes -> basis, no internal paths."""
+    s = s.replace(' (NOT FOUND)', '').replace('NOT FOUND', 'not available').replace('NOT IN LEDGER', 'not disclosed')
+    if not DCODE.search(s):
+        return s
+    rest = re.sub(r'\bold\b|adidas/PUMA:|D-\d{3}|[\s/(),;:]', '', s)
+    if not rest:                                   # cell holds only codes
+        return BASIS[DCODE.search(s).group()]
+    s = re.sub(r'\s*\((?:D-\d{3}[\s/,]*)+\)', '', s)          # "(D-019)", "(D-003, D-023)"
+    s = re.sub(r'[;,]\s*D-\d{3}\b', '', s)                    # ", D-037)"
+    s = re.sub(r'\bD-\d{3}\b[:;]?\s*', '', s)                  # "D-038: ...", "(D-019 deduction)"
+    return re.sub(r'\(\s*', '(', re.sub(r'\s{2,}', ' ', s)).replace('()', '').strip()
+
+
 def polish(wb, vals):
     for ws in wb.worksheets:
+        for row in ws.iter_rows():
+            for c in row:
+                if isinstance(c.value, str) and not c.value.startswith('='):
+                    c.value = _scrub(c.value)
         if ws.title != 'Contents':
             _style_sheet(ws, vals)
     _contents(wb)

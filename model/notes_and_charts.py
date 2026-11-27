@@ -47,7 +47,7 @@ def run(wb, vals, g):
          'Days use year-end balances, so seasonality and translation can affect comparisons. ' + cite('on', 'ccc')),
         ('Leverage and coverage', 'FY25 net debt including leases / EBITDA: ' + listed('ndl_ebitda', xf) + '; interest cover: ' + listed('cov', xf),
          'Compare borrowings and EBITDA when assessing coverage. ' + cite('puma', 'ndl_ebitda') + ' ' + cite('puma', 'cov'),
-         'Lease liabilities are included in net debt under D-024. ' + cite('puma', 'ndl_ebitda')),
+         'Lease liabilities are included in net debt (IFRS 16). ' + cite('puma', 'ndl_ebitda')),
         ('Cash-flow ratios', 'FY25 CFO / net income: ' + listed('cfo_ni', xf) + '; FCF after leases / revenue: ' + listed('fcf_rev', pct),
          'Compare cash conversion with inventory and capex. ' + cite('adidas', 'cfo_ni') + ' ' + cite('adidas', 'fcf_rev'),
          'FCF deducts lease principal; the CF D&A line can include impairment. ' + cite('adidas', 'fcf_rev')),
@@ -59,7 +59,7 @@ def run(wb, vals, g):
          'Product and channel shares use the reported segment denominators. ' + cite('on', 'dtc_share')),
     ]
     ws = g['S']['Notes']
-    ws['A1'] = 'Notes - observation / suggestion / limitation per ratio group (auto-generated at build time from model values; note form)'; ws['A1'].font = Font(bold=True, size=13)
+    ws['A1'] = 'Notes - observation / suggestion / limitation per ratio group (figures from the Ratios sheet)'; ws['A1'].font = Font(bold=True, size=13)
     for i, h in enumerate(['ratio group', 'observation (numbers from the Ratios sheet)', 'suggestion', 'limitation']):
         c = ws.cell(3, 1 + i, h); c.font = Font(bold=True)
     for i, (grp, obs, sug, lim) in enumerate(notes):
@@ -110,7 +110,7 @@ def run(wb, vals, g):
         c = ACOL[co]; rf = num(V('CostOfCapital', f'{c}{COC["rf"]}')); beta = num(V('CostOfCapital', f'{c}{COC["beta"]}')); erp = num(V('CostOfCapital', f'{c}{COC["erp"]}'))
         ys = [rf, beta * erp, num(V('CostOfCapital', f'{c}{COC["ke"]}')), num(V('CostOfCapital', f'{c}{COC["kd_at"]}')), num(V('CostOfCapital', f'{c}{COC["wacc"]}'))]
         ax.bar(np.arange(5) + (i - 1) * w, [y * 100 for y in ys], w, label=LAB[co], color=COL[co])
-    ax.set_xticks(range(5)); ax.set_xticklabels(labs); ax.set_ylabel('%'); ax.set_title('WACC build-up (own cash-flow currency; On on CHF basis, D-037)'); ax.legend(); ax.grid(alpha=.3, axis='y')
+    ax.set_xticks(range(5)); ax.set_xticklabels(labs); ax.set_ylabel('%'); ax.set_title('WACC build-up (own cash-flow currency; On on CHF basis)'); ax.legend(); ax.grid(alpha=.3, axis='y')
     fig.tight_layout(); fig.savefig(f'{OUT}/05_wacc_buildup.png', dpi=160); plt.close(fig)
     # 6 football field
     for co in CO:
