@@ -317,3 +317,8 @@ Never delete an entry. To change a decision, add a new entry that says which one
   - Accruals = (NI − CFO) / average total assets. This is a derived measure, not a model row.
   - Figure and table numbering is now label-driven (FIGS/TABS lists, asserted at build).
 - **Affects:** report only. The model is unchanged. ONLYOFFICE render gives 19 pages.
+
+- **D-056** | 2026-11-28 | orchestrator (user instruction)
+  - **Decision:** a Word document template matches the slide template (D-051): white A4 page, Arial (portable stand-in for Inter Tight), ink #16120F text, orange #EE4B1F for section numbers and key figures, rust #B8390F labels, hairline #E4DED7 rules, ink table header rows, halftone dots only on the cover. Built by deliverables/docs/make_doc_template.py (BAV_Doc_Template.docx and .dotx). All sample text and numbers are placeholders.
+  - **Why:** the user asked for a professional, minimal document design that matches the slides.
+  - **Affects:** documents the group writes from the template. The submitted report (build_report.py, Times New Roman per D-047) is NOT restyled unless the user asks.
