@@ -300,7 +300,7 @@ function f7(host) {
     E('line', { x1: x(b.wacc), x2: x(b.wacc), y1: y0 - 5, y2: y0 + bh + 5, stroke: 'var(--fg)', 'stroke-width': 2.5 }, s);
     E('text', { x: x(b.wacc), y: y0 + bh + 18, class: 'lab-m', 'text-anchor': 'middle', 'font-size': 11 }, s, `WACC ${f(b.wacc, 2)}%`);
   });
-  H('div', { class: 'legend-row' }, host, `<span class="key"><i class="dot" style="background:var(--seg);border-radius:2px"></i>Risk-free rate</span><span class="key"><i class="dot" style="background:var(--accent);border-radius:2px"></i>Beta × equity risk premium (company colour)</span><span class="key"><i style="width:2px;height:14px;background:var(--fg);display:inline-block"></i>WACC</span>`);
+  H('div', { class: 'legend-row' }, host, `<span class="key"><i class="dot" style="background:var(--seg);border-radius:2px"></i>Risk-free rate</span><span class="key"><i class="dot" style="background:var(--accent);border-radius:2px"></i>Beta × ERP</span><span class="key"><i style="width:2px;height:14px;background:var(--fg);display:inline-block"></i>WACC</span>`);
   dataTable(host, ['Company', 'Risk-free', 'Beta', 'ERP', 'Cost of equity', 'WACC'], CO.map(co => { const b = D.wacc_build[co]; return [co, f(b.rf, 2) + '%', f(b.beta, 3), f(b.erp, 2) + '%', f(b.ke, 2) + '%', f(b.wacc, 2) + '%']; }));
 }
 
@@ -334,14 +334,12 @@ function f3(host) {
       cell(f(x.equity_multiplier, 2) + 'x', x.equity_multiplier / max.em, C[co]) + '<div class="op">=</div>' +
       cell(f(x.roe) + '%', Math.abs(x.roe) / max.roe, C[co], x.roe < 0, 'roe'));
   }
-  H('p', { class: 'sub', style: 'margin:4px 0 0' }, host, 'Bars compare each factor across the three companies; a grey bar is a negative value.');
   const yrs = D.years.slice(1);
   const parts = [['net_margin', 'Net margin', v => f(v, 1) + '%', v => f(v, 0) + '%'], ['asset_turnover', 'Asset turnover', v => f(v, 2) + 'x', v => f(v, 1) + 'x'],
     ['equity_multiplier', 'Equity multiplier', v => f(v, 2) + 'x', v => f(v, 1) + 'x'], ['roe', 'Return on equity', v => f(v, 1) + '%', v => f(v, 0) + '%']];
-  H('h3', { style: 'margin-top:22px' }, host, 'How each factor moved, FY22 to FY25');
+  H('h3', { style: 'margin-top:22px' }, host, 'FY22–FY25');
   const grid = H('div', { class: 'grid2' }, host);
   parts.forEach(([key, name, fmtv, fmtt]) => trend(grid, name, CO.map(co => [co, D.dupont[co][key]]), yrs, fmtv, fmtt));
-  H('p', { class: 'sub', style: 'margin:0' }, host, 'Each line is named with its FY25 value; hover a point for any year. Each chart has its own scale.');
   dataTable(host, ['Company', 'Factor', ...yrs], CO.flatMap(co => parts.map(([key, name, fmtv]) => [co, name, ...D.dupont[co][key].map(fmtv)])));
 }
 function trend(host, title, series, yrs, fmtv, fmtt) {
@@ -384,7 +382,7 @@ function f4(host) {
   CO.forEach((co, k) => {
     const x0 = m.l + k * (pw + gap), w = D.wacc[co], r = D.roic[co], cx = i => x0 + pw * (i + 0.5) / 4, bw = pw / 4 * 0.52;
     E('text', { x: x0, y: 16, class: 'ttl', 'font-size': 15 }, s, co);
-    E('text', { x: x0, y: 34, class: 'lab-m' }, s, `hurdle: WACC ${f(w)}%`);
+    E('text', { x: x0, y: 34, class: 'lab-m' }, s, `WACC ${f(w)}%`);
     E('line', { x1: x0, x2: x0 + pw, y1: y(0), y2: y(0), class: 'zero' }, s);
     r.forEach((a, i) => {
       const xb = cx(i) - bw / 2, top = Math.min(a, w);
@@ -402,7 +400,7 @@ function f4(host) {
     });
     E('line', { x1: x0 - 4, x2: x0 + pw + 4, y1: y(w), y2: y(w), stroke: 'var(--fg)', 'stroke-width': 2, 'stroke-dasharray': '6 4' }, s);
   });
-  H('div', { class: 'legend-row' }, host, `<span class="key"><i style="width:18px;border-top:2px dashed var(--fg);display:inline-block"></i>WACC hurdle</span><span class="key"><i class="dot" style="background:var(--c-on);border-radius:2px"></i>ROIC above the hurdle: value created</span><span class="key"><i class="dot" style="background:var(--c-on);opacity:.3;border-radius:2px"></i>ROIC that only covers the hurdle</span><span class="key"><i class="dot" style="border:1.5px dashed var(--rust);border-radius:2px"></i>Shortfall below the hurdle</span><span>Spread = ROIC − WACC, pp</span>`);
+  H('div', { class: 'legend-row' }, host, `<span class="key"><i style="width:18px;border-top:2px dashed var(--fg);display:inline-block"></i>WACC</span><span class="key"><i class="dot" style="background:var(--c-on);border-radius:2px"></i>Above WACC</span><span class="key"><i class="dot" style="background:var(--c-on);opacity:.3;border-radius:2px"></i>Covers WACC</span><span class="key"><i class="dot" style="border:1.5px dashed var(--rust);border-radius:2px"></i>Shortfall</span>`);
   dataTable(host, ['Company', 'WACC', ...yrs.map(y => 'ROIC ' + y), ...yrs.map(y => 'Spread ' + y)], CO.map(co => [co, f(D.wacc[co]) + '%', ...D.roic[co].map(a => f(a) + '%'), ...D.roic[co].map(a => sgn(a - D.wacc[co]))]));
 }
 
@@ -411,19 +409,20 @@ function grouped(host, label, series, years, unit, o = {}) {
   const total = o.total ?? true, fmt = o.fmt || (v => f(v, 0));
   H('div', { class: 'legend-row' }, host, CO.map(co => `<span class="key"><i class="dot" style="background:${C[co]}"></i>${co}</span>`).join(''));
   const groups = total ? years.concat(['Total']) : years.slice(), n = groups.length, m = { l: 60, r: 10, t: 22, b: 30 }, plotH = 340;
-  const Hh = m.t + plotH + m.b, s = svg(host, WW, Hh, label);
-  s.classList.add('wide');
+  const bw = 40, gw = 3 * (bw + 3) + 20, extra = total ? 0.3 : 0, Wg = m.l + gw * (n + extra) + m.r;
+  const Hh = m.t + plotH + m.b, s = svg(host, Wg, Hh, label);
+  s.style.maxWidth = Wg + 'px'; s.style.minWidth = Math.min(Wg, 700) + 'px';
   const tot = co => series[co].reduce((a, b) => a + b, 0);
   const vals = co => total ? series[co].concat([tot(co)]) : series[co];
   const all = CO.flatMap(vals).filter(v => v != null), lo = Math.min(0, ...all), hi = Math.max(0, ...all), pad = (hi - lo) * 0.07;
   const dom = nice(lo < 0 ? lo - pad : 0, hi + pad, 6);
-  const y = sc(dom.lo, dom.hi, m.t + plotH, m.t), gw = (WW - m.l - m.r) / (n + (total ? 0.4 : 0)), bw = Math.min(42, gw / 4.1);
-  const gx = i => m.l + gw * (i + 0.5) + (total && i === n - 1 ? gw * 0.4 : 0);
-  yAxis(s, dom.ticks, y, m.l, WW - m.r, o.tick || (t => f(t, 0)));
+  const y = sc(dom.lo, dom.hi, m.t + plotH, m.t);
+  const gx = i => m.l + gw * (i + 0.5) + (total && i === n - 1 ? gw * extra : 0);
+  yAxis(s, dom.ticks, y, m.l, Wg - m.r, o.tick || (t => f(t, 0)));
   // a solid divider between years so each group reads as one unit
   for (let i = 1; i < (total ? n - 1 : n); i++) E('line', { x1: m.l + gw * i, x2: m.l + gw * i, y1: m.t, y2: m.t + plotH + 14, stroke: 'var(--line)', 'stroke-width': 1.5 }, s);
-  if (total) E('rect', { x: m.l + gw * (n - 1) + gw * 0.25, y: m.t, width: gw * 1.1, height: plotH, fill: 'var(--panel)', rx: 6 }, s);
-  E('line', { x1: m.l, x2: WW - m.r, y1: y(0), y2: y(0), class: 'zero' }, s);
+  if (total) E('rect', { x: m.l + gw * (n - 1) + gw * extra * 0.5, y: m.t, width: gw * 1.05, height: plotH, fill: 'var(--panel)', rx: 6 }, s);
+  E('line', { x1: m.l, x2: Wg - m.r, y1: y(0), y2: y(0), class: 'zero' }, s);
   groups.forEach((gname, i) => {
     E('text', { x: gx(i), y: Hh - 8, class: 'ax', 'text-anchor': 'middle', 'font-weight': total && i === n - 1 ? 700 : 400, 'font-size': 12.5 }, s, total && i === n - 1 ? `Total ${years[0]}–${years[years.length - 1]}` : gname);
     CO.forEach((co, k) => {
@@ -442,12 +441,12 @@ function grouped(host, label, series, years, unit, o = {}) {
 function f13(host) {
   const yrs = D.years.slice(1);
   grouped(host, 'Economic value added FY22 to FY25 and total, EUR millions, three companies', D.eva_eur, yrs, ' EUR m');
-  H('p', { class: 'sub', style: 'margin:0' }, host, 'EUR millions. On converted from CHF at the model’s annual-average rate (as in its EUR comparison sheet). Negative values are in red-brown.');
+  H('p', { class: 'sub', style: 'margin:0' }, host, 'EUR m; On converted from CHF.');
   dataTable(host, ['Company', ...yrs, 'Total'], CO.map(co => [co, ...D.eva_eur[co].map(a => f(a, 1)), f(D.eva_eur[co].reduce((a, b) => a + b, 0), 1)]));
 }
 function f6(host) {
   grouped(host, 'Free cash flow after leases FY21 to FY25 and five-year total, EUR millions, three companies', D.fcf_eur, D.years, ' EUR m');
-  H('p', { class: 'sub', style: 'margin:0' }, host, 'EUR millions from the model’s EUR comparison sheet (On converted from CHF at annual-average rates). The total column is the five-year sum.');
+  H('p', { class: 'sub', style: 'margin:0' }, host, 'EUR m; On converted from CHF.');
   dataTable(host, ['Company', ...D.years, 'Total'], CO.map(co => [co, ...D.fcf_eur[co].map(a => f(a, 1)), f(D.fcf_eur[co].reduce((a, b) => a + b, 0), 1)]));
 }
 
@@ -455,9 +454,7 @@ function f6(host) {
 function f5(host) {
   const P = D.ccc_parts, yrs = D.years;
   H('h3', {}, host, 'How long cash is tied up, FY21 to FY25');
-  H('p', { class: 'sub', style: 'margin:0' }, host, 'One bar per year, read left to right as the days from buying stock to being paid.');
-  H('div', { class: 'legend-row ckey' }, host, `<span class="key"><i class="sw" style="background:var(--soft)"></i><b>Inventory</b> days goods wait to be sold</span><span class="key"><i class="sw" style="background:var(--soft);opacity:.42"></i><b>Collect</b> days customers take to pay</span><span class="key"><i class="sw hatch"></i><b>Suppliers</b> days the company waits before paying suppliers: their credit covers this stretch</span><span class="key"><i class="sw" style="height:4px;background:var(--fg)"></i><b>Cash cycle</b> what is left: days the company’s own cash is tied up</span>`);
-  H('p', { class: 'sub', style: 'margin:0' }, host, 'Bars use each company’s colour; the sums on the right use the same shading as the bar part they measure.');
+  H('div', { class: 'legend-row ckey' }, host, `<span class="key"><i class="sw" style="background:var(--soft)"></i><b>Inventory</b> days</span><span class="key"><i class="sw" style="background:var(--soft);opacity:.42"></i><b>Collect</b> from customers</span><span class="key"><i class="sw hatch"></i><b>Suppliers</b> credit</span><span class="key"><i class="sw" style="height:4px;background:var(--fg)"></i><b>Cash cycle</b> days cash is tied up</span>`);
   const maxD = Math.max(...CO.flatMap(co => P[co].dio.map((d, i) => d + P[co].dso[i])));
   const rowH = 36, blockGap = 30, m = { l: 150, t: 40 }, barR = 720, cols = [805, 885, 965, 1040];
   const Hh = m.t + 3 * 5 * rowH + 2 * blockGap + 4, s = svg(host, WW, Hh, 'Cash conversion cycle FY21 to FY25 for each company: inventory days plus receivable days minus payable days');
@@ -498,7 +495,6 @@ function f5(host) {
     });
   });
   H('h3', { style: 'margin-top:14px' }, host, 'Years of EBITDA to repay net debt (incl. leases)');
-  H('p', { class: 'sub', style: 'margin:-4px 0 0' }, host, 'Net debt including leases divided by EBITDA, FY21–FY25. Below zero is net cash: cash exceeds debt.');
   const lv = grouped(host, 'Net debt to EBITDA FY21 to FY25 for three companies, one shared scale', D.leverage, D.years, 'x', { total: false, fmt: v => f(v, 1) + 'x', tick: t => f(t, 0) + 'x' });
   lv.querySelectorAll('text').forEach(t => { if (t.textContent.startsWith('−') && t.classList.contains('lab')) t.style.fill = 'var(--muted)'; });
   E('text', { x: 68, y: lv._y(0) + 18, class: 'lab-m', 'font-size': 11.5 }, lv, '↓ net cash');
@@ -534,7 +530,7 @@ function f8(host) {
     tip(E('path', { d: `M${wx},${yc - 8} L${wx + 6.5},${yc} L${wx},${yc + 8} L${wx - 6.5},${yc} Z`, fill: 'var(--fg)', stroke: 'var(--bg)', 'stroke-width': 1.5 }, s),
       `${co} probability-weighted ${ps(co)}${f(z.weighted, 2)}`);
   });
-  H('div', { class: 'legend-row' }, host, '<span>Bar: downside to upside</span><span class="key"><i class="dot" style="background:var(--muted)"></i>Base case (label below)</span><span class="key"><i style="width:10px;height:10px;background:var(--fg);transform:rotate(45deg);display:inline-block"></i>Probability-weighted value (label above)</span>');
+  H('div', { class: 'legend-row' }, host, '<span>Bar: downside–upside</span><span class="key"><i class="dot" style="background:var(--muted)"></i>Base case</span><span class="key"><i style="width:10px;height:10px;background:var(--fg);transform:rotate(45deg);display:inline-block"></i>Probability-weighted</span>');
   dataTable(host, ['Company', 'Price', 'Downside', 'Base', 'Upside', 'Weighted', 'Weighted vs price'],
     CO.map(co => { const z = D.scenarios[co]; return [co, ps(co) + f(D.price[co], 2), f(z.down, 2), f(z.base, 2), f(z.up, 2), f(z.weighted, 2), sgn((z.weighted / D.price[co] - 1) * 100) + '%']; }));
 }
@@ -559,7 +555,7 @@ function f9(host) {
       });
     });
   }
-  H('div', { class: 'legend-row' }, host, `<span>Lower value</span><span class="swatches">${RYG.map(c => `<i style="background:${c}"></i>`).join('')}</span><span>Higher value</span><span>· scaled within each company’s grid, as in the report; outlined cell is the base case</span>`);
+  H('div', { class: 'legend-row' }, host, `<span>Lower value</span><span class="swatches">${RYG.map(c => `<i style="background:${c}"></i>`).join('')}</span><span>Higher value</span><span>· outlined = base case</span>`);
 }
 
 /* ---------- Figure 10: peers, labels as pills ---------- */
@@ -581,7 +577,7 @@ function f10(host) {
       pill(g, x(r.v) + 9, y0 + 16, f(r.v) + 'x', { size: 11.5, cls: 'lab', stroke: sub ? 'var(--fg)' : 'var(--line)' });
     });
   });
-  H('p', { class: 'sub', style: 'margin:0' }, host, 'PUMA is not shown: with a loss and depressed EBITDA its multiples are not meaningful (D-040).');
+  H('p', { class: 'sub', style: 'margin:0' }, host, 'PUMA not meaningful (loss-making).');
   dataTable(host, ['Company', 'EV/EBITDA', 'P/E'], P.names.map((n, i) => [n, f(P.ev_ebitda[i]) + 'x', f(P.pe[i]) + 'x'])
     .concat([['Peer median', f(P.median_ev_ebitda) + 'x', f(P.median_pe) + 'x'], ['adidas', f(P.adidas_ev_ebitda) + 'x', f(P.adidas_pe) + 'x'], ['On', f(P.on_ev_ebitda) + 'x', f(P.on_pe) + 'x']]));
 }
@@ -621,7 +617,7 @@ function f12a(host) {
       [1, 2, 3, 4, 5].map(i => `<i class="${i <= sc_ ? 'on' : ''} ${sc_ === 5 ? 'hi' : ''}"></i>`).join(''));
     H('div', { class: 'sc' }, g, `${sc_} of 5`);
   }
-  H('p', { class: 'sub', style: 'margin:4px 0 0' }, host, 'Industry level: branded athletic footwear and apparel. 1 = weak force, 5 = strong force.');
+  H('p', { class: 'sub', style: 'margin:4px 0 0' }, host, '1 = weak, 5 = strong.');
 }
 
 /* ---------- Figure 12b: SPACE ---------- */
@@ -648,7 +644,7 @@ function f12b(host) {
   E('text', { x: x(aa) + 22, y: y(ab) + 4, class: 'lab' }, s, same ? `adidas and On (${aa}, ${ab})` : 'adidas');
   const [pa, pb] = D.space.PUMA;
   E('text', { x: x(pa) + 14, y: y(pb) + 4, class: 'lab' }, s, `PUMA (${pa}, ${pb})`);
-  H('p', { class: 'sub', style: 'margin:0' }, host, 'Across: industry strength + competitive advantage. Up: financial strength + environmental stability. adidas and On share a point and are drawn side by side.');
+  H('p', { class: 'sub', style: 'margin:0' }, host, 'adidas and On share a point.');
 }
 
 const FIGS = [
