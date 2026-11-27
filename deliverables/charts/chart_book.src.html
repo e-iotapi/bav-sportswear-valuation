@@ -134,7 +134,7 @@ section.fig.full .now { grid-column: 2; grid-row: 1 / span 5; }
 .ckey { gap: 10px 22px; }
 .ckey b { color: var(--fg); font-weight: 700; margin-right: 2px; }
 .sw { width: 22px; height: 12px; border-radius: 3px; display: inline-block; flex: none; }
-.sw.hatch { background: repeating-linear-gradient(45deg, var(--soft) 0 3px, var(--bg) 3px 5px); outline: 1px dashed var(--fg); }
+.sw.hatch { height: 8px; border-radius: 0; background: repeating-linear-gradient(45deg, rgb(22 18 15 / .7) 0 1.6px, rgb(22 18 15 / .12) 1.6px 4.2px); outline: 1px solid var(--fg); }
 .axcell { padding: 0 !important; }
 .axh { display: flex; align-items: center; gap: 8px; font: 600 11px var(--sans); color: var(--muted); text-transform: none; letter-spacing: 0; padding: 2px 4px 0; }
 .axh i { flex: none; width: 28px; height: 1.2px; background: var(--muted); position: relative; }
@@ -462,12 +462,12 @@ function f6(host) {
 function f5(host) {
   const P = D.ccc_parts, yrs = D.years;
   H('h3', {}, host, 'Cash Conversion Cycle (CCC), FY21–FY25');
-  H('div', { class: 'legend-row ckey' }, host, `<span class="key"><i class="sw" style="background:var(--soft)"></i><b>DIO</b> days inventory outstanding</span><span class="key"><i class="sw" style="background:var(--soft);opacity:.42"></i><b>DSO</b> days sales outstanding</span><span class="key"><i class="sw hatch"></i><b>DPO</b> days payables outstanding</span><span class="key"><i class="sw" style="height:4px;background:var(--fg)"></i><b>CCC</b> = DIO + DSO − DPO</span>`);
+  H('div', { class: 'legend-row ckey' }, host, `<span class="key"><i class="sw" style="background:var(--fg)"></i><b>DIO</b> days inventory outstanding</span><span class="key"><i class="sw" style="background:var(--fg);opacity:.5"></i><b>DSO</b> days sales outstanding</span><span class="key"><i class="sw hatch"></i><b>DPO</b> days payables outstanding (strip under the bar)</span><span class="key"><i class="sw" style="height:4px;border-radius:0;background:var(--fg)"></i><b>CCC</b> = DIO + DSO − DPO</span>`);
   const maxD = Math.max(...CO.flatMap(co => P[co].dio.map((d, i) => d + P[co].dso[i])));
   const rowH = 36, blockGap = 30, m = { l: 150, t: 40 }, barR = 720, cols = [805, 885, 965, 1040];
   const Hh = m.t + 3 * 5 * rowH + 2 * blockGap + 4, s = svg(host, WW, Hh, 'Cash conversion cycle FY21 to FY25 for each company: inventory days plus receivable days minus payable days');
   s.classList.add('wide');
-  s.insertAdjacentHTML('afterbegin', '<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="none"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--bg)" stroke-width="2.2"/></pattern></defs>');
+  s.insertAdjacentHTML('afterbegin', '<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="none"/><line x1="0" y1="0" x2="0" y2="6" stroke="#16120F" stroke-width="1.6" stroke-opacity=".7"/></pattern></defs>');
   const x = sc(0, maxD * 1.02, m.l, barR);
   [[x(0), 'start', 'Days'], [cols[0], 'end', 'DIO'], [cols[1], 'end', '+ DSO'], [cols[2], 'end', '− DPO'], [cols[3], 'end', '= CCC']]
     .forEach(([xx, a, t]) => E('text', { x: xx, y: 18, class: 'ax', 'text-anchor': a, 'font-weight': 600 }, s, t));
@@ -479,25 +479,27 @@ function f5(host) {
     yrs.forEach((yr, i) => {
       const dio = P[co].dio[i], dso = P[co].dso[i], dpo = P[co].dpo[i], ccc = D.ccc[co][i], ry = b0 + i * rowH, last = i === 4;
       E('text', { x: m.l - 12, y: ry + 14, class: last ? 'lab' : 'ax', 'text-anchor': 'end' }, s, yr);
-      tip(E('rect', { x: x(0), y: ry + 1, width: x(dio) - x(0) - 1.5, height: 18, rx: 3, fill: C[co], opacity: 0.9 }, s), `${co} ${yr}: inventory ${f(dio, 0)} days`);
-      tip(E('rect', { x: x(dio) + 1.5, y: ry + 1, width: x(dio + dso) - x(dio) - 1.5, height: 18, rx: 3, fill: C[co], opacity: 0.42 }, s), `${co} ${yr}: receivables ${f(dso, 0)} days`);
+      tip(E('rect', { x: x(0), y: ry + 1, width: x(dio) - x(0) - 1.5, height: 18, rx: 3, fill: C[co] }, s), `${co} ${yr}: inventory ${f(dio, 0)} days`);
+      tip(E('rect', { x: x(dio) + 1.5, y: ry + 1, width: x(dio + dso) - x(dio) - 1.5, height: 18, rx: 3, fill: C[co], opacity: 0.5 }, s), `${co} ${yr}: receivables ${f(dso, 0)} days`);
       const ps0 = x(dio + dso - dpo), ps1 = x(dio + dso);
-      E('rect', { x: ps0, y: ry + 1, width: ps1 - ps0, height: 18, fill: 'url(#hatch)' }, s);
-      tip(E('rect', { x: ps0, y: ry + 0.5, width: ps1 - ps0, height: 19, rx: 3, fill: 'none', stroke: 'var(--fg)', 'stroke-width': 1, 'stroke-dasharray': '3 2' }, s), `${co} ${yr}: supplier credit ${f(dpo, 0)} days`);
-      E('line', { x1: x(0), x2: x(ccc), y1: ry + 25, y2: ry + 25, stroke: 'var(--fg)', 'stroke-width': 3, 'stroke-linecap': 'round' }, s);
+      // second strip under the bar: the black CCC line, then the supplier-funded stretch (DPO), hatched
+      E('rect', { x: ps0, y: ry + 21, width: ps1 - ps0, height: 8, fill: C[co], opacity: 0.3 }, s);
+      E('rect', { x: ps0, y: ry + 21, width: ps1 - ps0, height: 8, fill: 'url(#hatch)' }, s);
+      tip(E('rect', { x: ps0, y: ry + 20.5, width: ps1 - ps0, height: 9, rx: 1, fill: 'none', stroke: 'var(--fg)', 'stroke-width': 1 }, s), `${co} ${yr}: supplier credit ${f(dpo, 0)} days`);
+      E('line', { x1: x(0), x2: x(ccc) - 2, y1: ry + 25, y2: ry + 25, stroke: 'var(--fg)', 'stroke-width': 4 }, s);
       const cl = last ? 'lab' : 'lab-m';
       // sums shaded like the bar part they measure
       const chip = (c, t, fill, op, ink, hatch) => {
         const cw = 46, cx0 = cols[c] - cw;
         E('rect', { x: cx0, y: ry, width: cw, height: 20, rx: 4, fill, opacity: op }, s);
-        if (hatch) { E('rect', { x: cx0, y: ry, width: cw, height: 20, fill: 'url(#hatch)' }, s); E('rect', { x: cx0, y: ry - 0.5, width: cw, height: 21, rx: 4, fill: 'none', stroke: 'var(--fg)', 'stroke-dasharray': '3 2' }, s); }
+        if (hatch) { E('rect', { x: cx0, y: ry, width: cw, height: 20, fill: 'url(#hatch)' }, s); E('rect', { x: cx0, y: ry - 0.5, width: cw, height: 21, rx: 4, fill: 'none', stroke: 'var(--fg)' }, s); }
         const tt = E('text', { x: cx0 + cw / 2, y: ry + 14.5, class: hatch ? 'lab' : '', 'text-anchor': 'middle', 'font-size': 13, 'font-weight': last ? 800 : 600 }, s, t);
-        if (!hatch) tt.style.fill = ink; else tt.style.strokeWidth = '3px';
+        if (!hatch) tt.style.fill = ink; else { tt.style.strokeWidth = '5px'; tt.style.stroke = '#FFFFFF'; }
       };
       const solidInk = co === 'On' ? '#16120F' : co === 'PUMA' ? '#FFFFFF' : 'var(--bg)';
-      chip(0, f(dio, 0), C[co], 0.9, solidInk);
-      chip(1, f(dso, 0), C[co], 0.42, 'var(--fg)');
-      chip(2, f(dpo, 0), C[co], 0.42, 'var(--fg)', true);
+      chip(0, f(dio, 0), C[co], 1, solidInk);
+      chip(1, f(dso, 0), C[co], 0.5, 'var(--fg)');
+      chip(2, f(dpo, 0), C[co], 0.3, 'var(--fg)', true);
       E('text', { x: cols[3], y: ry + 14.5, class: 'lab', 'text-anchor': 'end', 'font-size': last ? 15 : 13 }, s, `${f(ccc, 0)} days`);
       E('line', { x1: cols[3] - (last ? 66 : 58), x2: cols[3], y1: ry + 22, y2: ry + 22, stroke: 'var(--fg)', 'stroke-width': 3, 'stroke-linecap': 'round' }, s);
     });
