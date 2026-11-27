@@ -712,8 +712,9 @@ para("The peer median is 9.2 times EV/EBITDA and 14.5 times earnings. adidas tra
 # ------------------------------------------------------------------ 8 recommendation
 h1('8. Valuation Results and Risks')
 para("Figure {F:football} brings the methods together. Each bar shows the value range from one approach against the "
-     "share price, and Table {T:summary} sets the scenario-weighted DCF value beside the relative value.")
-figure('fig11.png', 'football', 'Value per share by method against the share price.', width=6.3)
+     "share price, except PUMA's relative value, which is a single point, and Table {T:summary} sets the scenario-weighted DCF value beside the relative value.")
+figure('fig11.png', 'football', 'Value per share by method against the share price (dotted line), in EUR for adidas and PUMA and USD '
+       'for On. PUMA\'s relative value is a single point because only its 2027 estimate supports a multiple.', width=6.3)
 para("For On, the DCF value of USD 42.84 is 36.1% above the price of USD 31.48, while the relative value of USD 22.24 "
      "is 29.3% below it. On is the only firm whose returns comfortably exceed its cost of capital, and it carries no "
      "debt. The DCF case rests on its margin targets, however, and footwear is still 93.0% of revenue. The "
