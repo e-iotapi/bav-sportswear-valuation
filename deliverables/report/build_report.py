@@ -51,12 +51,14 @@ def h1(t):
     m = re.match(r'(\d+)\.\s+(.*)', t)
     num, title = (m[1], m[2]) if m else (None, t)
     if num:
-        return T.h1(doc, num, smart(title))
+        h = T.h1(doc, num, smart(title))
+        doc.paragraphs[-2].paragraph_format.space_before = Pt(10)  # tighter than the template's 18 pt (20-page cap)
+        return h
     lab = doc.add_paragraph()  # unnumbered openers (summary, references): same rule and label, no number
     lab.paragraph_format.keep_with_next = True
     T.pborder(lab, 'top', T.INK, 6, space=10)
     T.run(lab, 'OVERVIEW' if t.startswith('Exec') else 'SOURCES', face=T.HEAD, size=7.5, bold=True, color=T.ORANGE)
-    T.spacing(lab, 18, 4, 1.0)
+    T.spacing(lab, 10, 4, 1.0)
     h = doc.add_paragraph(style='Heading 1')
     h.paragraph_format.keep_with_next = True
     T.run(h, smart(t).upper(), face=T.DOT, size=22, bold=True)
@@ -196,8 +198,7 @@ para("The five forces describe the branded athletic footwear and apparel industr
      "Figure {F:porter} sums them up.")
 para("Rivalry is the strongest force and scores 5. Nike is still the largest brand and sells 61% of its brand revenue "
      "through wholesale (Nike, Inc., 2026). ASICS, HOKA, ANTA and New Balance compete for the same running and "
-     "lifestyle shelf space. Shoes and shirts from rival brands sit side by side in the same stores, so buyers can "
-     "compare them easily. A brand that falls out of favour must discount to clear its stock. PUMA shows the cost. Its "
+     "lifestyle shelf space. A brand that falls out of favour must discount to clear its stock. PUMA shows the cost. Its "
      "sales fell 13.1% in FY2025, and management named weak brand desirability and excess stock in its sales channels "
      "as the causes (PUMA SE, 2026a). Rivals also fight through marketing and athlete contracts, which raises the "
      "fixed cost of staying in the race for every player.")
@@ -210,8 +211,7 @@ para("Buyer power is moderate and scores 3. Large sports retailers can refuse st
 para("Supplier power also scores 3. None of the firms owns its factories. Independent manufacturers, mostly in Asia, "
      "make the shoes and clothing, and materials and freight are bought in. There are many such factories, so a brand "
      "can move orders between them, which limits their power. The limit is weaker for On. Its smaller scale and "
-     "its own technology tie it more closely to a few partners (On Holding AG, 2026a). Costs set outside the supply "
-     "chain still pass through, as the US import tariffs of 2025 showed.")
+     "its own technology tie it more closely to a few partners (On Holding AG, 2026a).")
 para("The threat of new entrants scores 3. A global brand needs years of athlete deals, marketing and retail access. "
      "adidas alone had EUR 7,897m of sponsorship commitments at the end of FY2025 (adidas AG, 2026a). The barriers "
      "are not closed, though. On grew from CHF 724.6m of revenue in FY2021 to CHF 3,014.0m in FY2025 (On Holding AG, "
@@ -226,7 +226,7 @@ para("Taken together, the forces explain why returns differ so much inside one i
      "PUMA's position in 2025. On faces the same rivals but sells at full price, so the forces cost it less today. "
      "Its exposure lies in a narrow supplier base and in the chance that a new running brand repeats its own rise.")
 figure('fig12a_five_forces.png', 'porter', 'Industry five-forces scores, where 1 means weak pressure and 5 strong pressure. '
-       'Scores are based on the evidence from the filings set out in the text.', width=4.2)
+       'Scores are based on the evidence from the filings set out in the text.', width=3.9)
 para("All three firms pursue differentiation rather than cost leadership. They charge a premium for brand, design "
      "and athlete credibility, and they invest heavily in demand creation: marketing was 12.4% of sales at adidas "
      "and 12.5% at On in FY2025. PUMA does not report marketing separately: its marketing and own-retail costs "
@@ -364,7 +364,7 @@ para("ES and IS take the same score for all three firms because they describe th
      "cutting costs and repairing the balance sheet first, which is exactly what its capex cut and wholesale clean-up "
      "do (PUMA SE, 2026b).")
 figure('fig12b_space.png', 'space', 'SPACE matrix position of each company. The x-axis adds industry strength and '
-       'competitive advantage, and the y-axis adds financial strength and environmental stability.', width=3.0)
+       'competitive advantage, and the y-axis adds financial strength and environmental stability.', width=2.7)
 para("None of the firms discloses market share by product category, so a BCG plot would rest on guesses. The "
      "revenue split still shows the shape of the portfolio. On's shoes earned CHF 2,804.4m in FY2025 against CHF 169.9m from "
      "apparel, so apparel is still a small question mark next to a core star.")
@@ -432,8 +432,7 @@ para("PUMA's main issue is working capital that looks better than it is. Supplie
      "shrank, while the deferred tax write-down of EUR 216.2m was not flagged as a key audit matter. On's accounts are "
      "cleaner, with an unmodified opinion from PwC in every year and no borrowings. Its adjusted EBITDA of CHF 567.0m, "
      "though, adds back share-based pay and the foreign-exchange loss (On Holding AG, 2026a).")
-para("Before computing ratios or forecasts, we recast operating profit to remove items that will not recur. Each "
-     "adjustment rests on a disclosure in the filings. For adidas we added back EUR 350m of one-off costs in FY2022: "
+para("Before computing ratios or forecasts, we recast operating profit to remove items that will not recur. For adidas we added back EUR 350m of one-off costs in FY2022: "
      "the wind-down of the Russian business, a legal settlement, customs provisions, hyperinflation effects and "
      "restructuring. In FY2023 we added back EUR 340m, mainly about EUR 200m for the strategic review and more than "
      "EUR 140m of donations and related accruals. In the same year we removed about EUR 300m of profit from selling "
@@ -696,7 +695,7 @@ para("The peer median is 9.2 times EV/EBITDA and 14.5 times earnings. adidas tra
 h1('8. Valuation Results and Risks')
 para("Figure {F:football} brings the methods together. Each bar shows the value range from one approach against the "
      "share price, and Table {T:summary} sets the scenario-weighted DCF value beside the relative value.")
-figure('fig11_football.png', 'football', 'Value per share by method against the share price.', width=5.8)
+figure('fig11_football.png', 'football', 'Value per share by method against the share price.', width=5.5)
 para("For On, the DCF value of USD 42.84 is 36.1% above the price of USD 31.48, while the relative value of USD 22.24 "
      "is 29.3% below it. On is the only firm whose returns comfortably exceed its cost of capital, and it carries no "
      "debt. The DCF case rests on its margin targets, however, and footwear is still 93.0% of revenue. The "
