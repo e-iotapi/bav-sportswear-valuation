@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 FIG = ROOT / 'deliverables' / 'report' / 'figures'
 OUT = ROOT / 'deliverables' / 'BAV_Sportswear_Valuation_Report.docx'
 FONT = 'Times New Roman'
-BODY_PT = 10  # table body text size
+BODY_PT = 9.5  # table body text size
 
 import sys
 sys.path.insert(0, str(ROOT / 'deliverables' / 'docs'))
@@ -42,7 +42,7 @@ def smart(t):
 
 
 def para(text, **_):
-    p = T.spacing(T.body(doc, smart(text)), 0, 5, 1.17)  # template body, slightly tighter for the 20-page cap
+    p = T.spacing(T.body(doc, smart(text)), 0, 4, 1.15)  # template body, slightly tighter for the 20-page cap
     p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
     return p
 
@@ -74,7 +74,7 @@ tab_no = [0]
 def figure(fname, label, caption, width=6.2):
     fig_no[0] += 1
     assert FIGS.index(label) + 1 == fig_no[0], (label, fig_no[0])
-    T.figure(doc, FIG / fname, f'Figure {fig_no[0]}', smart(caption), width_cm=min(T.TEXT_W, width * 2.54 * 0.78))
+    T.figure(doc, FIG / fname, f'Figure {fig_no[0]}', smart(caption), width_cm=min(T.TEXT_W, width * 2.54 * 0.72))
     doc.paragraphs[-2].paragraph_format.keep_with_next = True
     doc.paragraphs[-2].alignment = WD_ALIGN_PARAGRAPH.CENTER
 
@@ -226,7 +226,7 @@ para("Taken together, the forces explain why returns differ so much inside one i
      "PUMA's position in 2025. On faces the same rivals but sells at full price, so the forces cost it less today. "
      "Its exposure lies in a narrow supplier base and in the chance that a new running brand repeats its own rise.")
 figure('fig12a_five_forces.png', 'porter', 'Industry five-forces scores, where 1 means weak pressure and 5 strong pressure. '
-       'Scores are based on the evidence from the filings set out in the text.', width=4.6)
+       'Scores are based on the evidence from the filings set out in the text.', width=4.2)
 para("All three firms pursue differentiation rather than cost leadership. They charge a premium for brand, design "
      "and athlete credibility, and they invest heavily in demand creation: marketing was 12.4% of sales at adidas "
      "and 12.5% at On in FY2025. PUMA does not report marketing separately: its marketing and own-retail costs "
@@ -364,7 +364,7 @@ para("ES and IS take the same score for all three firms because they describe th
      "cutting costs and repairing the balance sheet first, which is exactly what its capex cut and wholesale clean-up "
      "do (PUMA SE, 2026b).")
 figure('fig12b_space.png', 'space', 'SPACE matrix position of each company. The x-axis adds industry strength and '
-       'competitive advantage, and the y-axis adds financial strength and environmental stability.', width=3.6)
+       'competitive advantage, and the y-axis adds financial strength and environmental stability.', width=3.0)
 para("None of the firms discloses market share by product category, so a BCG plot would rest on guesses. The "
      "revenue split still shows the shape of the portfolio. On's shoes earned CHF 2,804.4m in FY2025 against CHF 169.9m from "
      "apparel, so apparel is still a small question mark next to a core star.")
@@ -578,8 +578,7 @@ equation(mr('WACC', True) + mr('=') + mf(mr('E'), mr('D+E')) + msub(mr('k'), mr(
 para("Risk-free rate. Each firm is valued in the currency of its cash flows, so the risk-free rate is set in the same "
      "currency. For adidas and PUMA we use the ten-year German government bond (Bund) yield of 3.33%, the benchmark "
      "euro bond with the lowest default risk. For On we use the ten-year Swiss government yield of 0.53%, because "
-     "its cash flows are modelled in Swiss francs. A ten-year bond matches the long life of the cash flows being "
-     "valued better than a short-term rate.")
+     "its cash flows are modelled in Swiss francs.")
 para("Equity risk premium. We use 3.79%, the implied premium for November 2026 (Damodaran, 2026). An implied premium "
      "is backed out of current share prices and expected cash returns, so it looks forward. A historical average "
      "depends heavily on the period chosen. The same premium applies to all three firms, since all three are listed "
@@ -675,8 +674,7 @@ table('sens', 'Gordon value per share when the margin or the WACC moves',
 para("The discount rate is therefore the input that matters most for On. Its value rests on discounting Swiss-franc "
      "cash flows at a Swiss-franc rate. Discounted instead at a US-dollar WACC of 10.17%, built on the 4.90% US "
      "Treasury yield, with 2.0% growth, the same cash flows give a Gordon value of USD 26.65, below the share price. "
-     "A dollar rate does not match franc cash flows, so the franc basis stays the base case. The gap shows how far "
-     "On's value leans on the low Swiss rate.")
+     "A dollar rate does not match franc cash flows, so the franc basis stays the base case.")
 
 # ------------------------------------------------------------------ 7 relative
 h1('7. Relative Valuation')
@@ -698,7 +696,7 @@ para("The peer median is 9.2 times EV/EBITDA and 14.5 times earnings. adidas tra
 h1('8. Valuation Results and Risks')
 para("Figure {F:football} brings the methods together. Each bar shows the value range from one approach against the "
      "share price, and Table {T:summary} sets the scenario-weighted DCF value beside the relative value.")
-figure('fig11_football.png', 'football', 'Value per share by method against the share price.', width=6.4)
+figure('fig11_football.png', 'football', 'Value per share by method against the share price.', width=5.8)
 para("For On, the DCF value of USD 42.84 is 36.1% above the price of USD 31.48, while the relative value of USD 22.24 "
      "is 29.3% below it. On is the only firm whose returns comfortably exceed its cost of capital, and it carries no "
      "debt. The DCF case rests on its margin targets, however, and footwear is still 93.0% of revenue. The "
@@ -745,10 +743,10 @@ refs = [
 for a, title, rest in refs:
     p = doc.add_paragraph()
     p.paragraph_format.left_indent, p.paragraph_format.first_line_indent = Cm(1), Cm(-1)
-    T.run(p, smart(a), size=9.5)
-    T.run(p, smart(title), size=9.5, italic=True)
-    T.run(p, smart(rest), size=9.5)
-    T.spacing(p, 0, 5, 1.2)
+    T.run(p, smart(a), size=9)
+    T.run(p, smart(title), size=9, italic=True)
+    T.run(p, smart(rest), size=9)
+    T.spacing(p, 0, 3, 1.1)
 
 doc.core_properties.author = ''
 doc.core_properties.title = 'Valuing Three Sportswear Brands'
