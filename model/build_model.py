@@ -819,23 +819,23 @@ def build_coc():
     for i, co in enumerate(CO):
         c = CL(3 + i)
         put(ws, f'{c}{r}', f'=AVERAGE({",".join(c + str(yrow[y]["wd"]) for y in YEARS)})', PCT)
-    put(ws, f'F{r}', 'D = max(0, net debt incl. leases): On is in net cash so its debt weight is floored at 0 (negative debt is not a financing weight)')
+    put(ws, f'F{r}', 'D = gross financial debt + lease liabilities (adjusted debt), cash not netted (D-070); same basis as the spot memo row')
     for k, y in enumerate(YEARS):
         ye_col = CL(2 + k); fxcol = CL(8 + k)
         q = yrow[y]
         put(ws, f'A{q["px"]}', f'FY{y} year-end close in cash-flow currency'); put(ws, f'B{q["px"]}', 'ccy')
         put(ws, f'A{q["mc"]}', f'FY{y} year-end market cap (m)'); put(ws, f'B{q["mc"]}', 'm')
-        put(ws, f'A{q["nd"]}', f'FY{y} debt = max(0, net debt incl. leases) (m)'); put(ws, f'B{q["nd"]}', 'm')
+        put(ws, f'A{q["nd"]}', f'FY{y} debt = gross financial debt + lease liabilities (m)'); put(ws, f'B{q["nd"]}', 'm')
         put(ws, f'A{q["wd"]}', f'FY{y} year-end D/(D+E)'); put(ws, f'B{q["wd"]}', '%')
         for i, co in enumerate(CO):
             c = CL(3 + i)
             fxf = f'*MarketData!${fxcol}${MD["fx"]["CHF"]}/MarketData!${fxcol}${MD["fx"]["USD"]}' if co == 'on' else ''   # USD price -> CHF at the year-end ECB rates
             put(ws, f'{c}{q["px"]}', f'=MarketData!{ye_col}{MD["ye_px"][co]}{fxf}', '0.00')
             put(ws, f'{c}{q["mc"]}', f'={c}{q["px"]}*MarketData!{ye_col}{MD["ye_sh"][co]}', NUM)
-            put(ws, f'{c}{q["nd"]}', f'=MAX(0,{rc(co,"nd_in",YC[y])})', NUM)
+            put(ws, f'{c}{q["nd"]}', f'={rc(co,"debt",YC[y])}+{rc(co,"leases",YC[y])}', NUM)
             put(ws, f'{c}{q["wd"]}', f'={c}{q["nd"]}/({c}{q["nd"]}+{c}{q["mc"]})', PCT)
         put(ws, f'F{q["px"]}', 'MarketData year-end close (Yahoo daily chart) x year-end ECB cross rate for On'); put(ws, f'F{q["mc"]}', 'x year-end shares outstanding (ledger, MarketData)')
-        put(ws, f'F{q["nd"]}', 'Recast nd_in (D-019 net debt + leases)')
+        put(ws, f'F{q["nd"]}', 'Recast financial debt + lease liabilities (gross, cash not netted; D-070)')
     r = nxt + 1
     # ---- On USD-basis sensitivity (D-037: previous result kept as a disclosed sensitivity only)
     put(ws, f'A{r}', 'On USD-basis sensitivity (alternative basis): US Treasury rf, same beta / ERP / target weights; used only on Sensitivity / Summary memo rows', font=BOLD); r += 1

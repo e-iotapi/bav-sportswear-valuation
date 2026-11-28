@@ -519,20 +519,20 @@ para("The cost of capital is both the hurdle for investment and the discount rat
      "target weights:")
 equation(msub(mr('k'), mr('e')) + mr('=') + msub(mr('r'), mr('f')) + mr('+') + mr('β') + mr('×') + mr('ERP', True), 4)
 equation(mr('WACC', True) + mr('=') + mf(mr('E'), mr('D+E')) + msub(mr('k'), mr('e')) + mr('+') + mf(mr('D'), mr('D+E')) + msub(mr('k'), mr('d')) + mr('(1−t)'), 5)
-para("Risk-free rate. Each firm uses a rate in the currency of its cash flows: the ten-year German Bund yield of 3.33% "
+para("Risk-free rate: Each firm uses a rate in the currency of its cash flows: the ten-year German Bund yield of 3.33% "
      "for adidas and PUMA, and the ten-year Swiss government yield of 0.53% for On.")
-para("Equity risk premium. We use 3.79%, the implied premium for November 2026 (Damodaran, 2026). It is backed out of "
+para("Equity risk premium: We use 3.79%, the implied premium for November 2026 (Damodaran, 2026). It is backed out of "
      "current prices, so it looks forward, and it applies to all three firms, which are listed in developed markets.")
-para("Beta. Weekly returns over two years to 24 November 2026 (96 observations) are regressed on the DAX for adidas "
+para("Beta: Weekly returns over two years to 24 November 2026 (96 observations) are regressed on the DAX for adidas "
      "and PUMA and on the S&P 500 for On, whose shares trade in New York. Two years describe the firms after the large "
      "changes of 2023 to 2025. The betas are 1.27, 1.57 and 1.39, used as estimated. R² is 0.39, 0.24 and 0.24, so "
      "each beta has a wide error band. Against the Swiss SMI, On's beta is a similar 1.34.")
-para("Cost of debt and tax. The pre-tax cost of debt is the risk-free rate plus a spread of 1.00% for adidas, 1.75% "
+para("Cost of debt and tax: The pre-tax cost of debt is the risk-free rate plus a spread of 1.00% for adidas, 1.75% "
      "for PUMA, whose net debt reached 7.4 times adjusted EBITDA in FY2025, and 1.50% for On, which has only lease "
      "debt. This gives 4.33%, 5.08% and 2.03%, close to the 3.95% and 5.57% implied by interest paid at adidas and "
      "PUMA in FY2025. Tax rates are 25% for adidas (FY2025 effective rate 24.3%), 27% for PUMA (German statutory rate "
      "27.2%) and 20% for On, between Swiss rates and the US federal rate of 21%.")
-para("Capital structure. Target weights replace the mix on the valuation date. At each year end from FY2021 to "
+para("Capital structure: Target weights replace the mix on the valuation date. At each year end from FY2021 to "
      "FY2025 we divide net debt including leases, from the filings, by net debt plus the market value of equity "
      "(year-end share price times shares outstanding), and average the five ratios. Net cash counts as zero debt, "
      "since it does not finance the firm. This gives 10.49% for adidas and 17.51% for PUMA. On's weight is 0% "
