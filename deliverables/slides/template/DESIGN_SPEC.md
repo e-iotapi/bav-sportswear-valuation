@@ -14,11 +14,11 @@
 |---|---|---|
 | paper | #FAF8F5 | Background of every content slide |
 | white | #FFFFFF | Chart panel fill |
-| ink | #16120F | Titles and body text; table header fill |
+| ink | #16120F | Headings, description and body text; table header fill |
 | muted | #5E554E | Secondary text, source line, footer |
-| rust | #B8390F | Eyebrow, page number, bullet markers, agenda numbers, neutral KPI bar |
+| rust | #B8390F | Eyebrow, page number, bullet markers, agenda numbers, description rule, dotted rule under a neutral key figure |
 | line | #E4DED7 | Panel border, table row rules, agenda rules |
-| chip | #F2EEEA | KPI tile fill on content slides |
+| chip | #F2EEEA | Spare light fill (not used for key figures) |
 | hero | #EE4B1F | Halftone background only. Never a data or company colour |
 | adidas | #16120F | Company colour (D-063) |
 | PUMA | #E0301E | Company colour (D-063) |
@@ -36,8 +36,9 @@
 | Doto cover title | 84 | Black | 0.95 | Image: `assets/cover_title.png` |
 | Doto Q&A | 150 | Black | 0.95 | Image: `assets/qa_title.png` |
 | Agenda number (Doto) | 32 | Black | 1.0 | Colour rust. If Doto is missing, use Inter Tight Bold |
-| Action title | 28 | Bold | 1.1 | Letter spacing −0.5 pt; at most 2 lines; floor 22 pt |
-| KPI value | 26 (content) / 22 (hero) | ExtraBold | 1.1 | |
+| Heading | 28 | Bold | 1.1 | Letter spacing −0.5 pt; the topic in a few words, 1 line; floor 24 pt |
+| Description | 14 | Regular | 1.25 | Ink; the finding, at most 2 lines; floor 12 pt |
+| Key figure value | 32 (content) / 22 (hero) | ExtraBold | 1.1 | |
 | Agenda heading | 18 | Bold | 1.15 | |
 | Bullets (chart layout) | 14 | Regular | 1.3 | 10 pt gap between bullets; floor 11 pt |
 | Bullets (wide layout) | 13 | Regular | 1.3 | Floor 11 pt |
@@ -58,15 +59,17 @@ These apply to every content slide (layouts 2 to 6).
 | Background | 0 | 0 | 13.333 | 7.5 | Paper, solid fill |
 | Corner motif | 11.111 | 0 | 2.222 | 2.222 | `assets/corner.png` (transparent) |
 | Eyebrow | 0.889 | 0.889 | 9.028 | 0.21 | `0X · SECTION NAME` |
-| Action title | 0.889 | 1.194 | 9.028 | 0.86 | Top-anchored; 2 lines max |
+| Heading | 0.889 | 1.167 | 9.028 | 0.43 | One line, top-anchored |
+| Description rule | 0.889 | 1.75 | 0.042 (3 pt) | 0.5 | Rust vertical bar, full height of the text |
+| Description text | 1.097 | 1.75 | 8.82 | 0.5 | 2 lines max, 0.167 in right of the rule |
 | **Content band** | 0.889 | 2.389 | 11.556 | 3.722 | Ends at y 6.111. Nothing goes outside it |
 | Source line | 0.889 | 6.278 | 11.556 | 0.21 | `Source: …`, muted, 1 line |
 | Footer left | 0.889 | 6.889 | 8.0 | 0.21 | Deck name · group name |
 | Page number | 10.444 | 6.889 | 2.0 | 0.21 | Right-aligned, `07 / 23`, Bold rust |
 
 - **Margins:** 0.889 in on the left, right and top.
-- **Line:** no rule under the title.
-- **Title width:** the title stops at 9.92 in so it never touches the corner motif.
+- **Line:** no rule under the heading; the description carries its own rust rule on the left.
+- **Heading and description width:** both stop at 9.92 in so they never touch the corner motif.
 
 ## 3. Components
 
@@ -76,10 +79,15 @@ These apply to every content slide (layouts 2 to 6).
   - Fit the PNG to the inner box keeping its aspect ratio, and centre it on both axes.
   - Charts come from `deliverables/charts/png/`. They are transparent and drawn for white.
 - **Bullets:** a square marker `■` in rust, a hanging indent of 1.1 em, ink text, and 2 to 4 per slide.
-- **KPI tile:**
-  - Fill: chip on content slides, paper on hero slides.
-  - Top bar: 0.042 in (3 pt), in the company colour for a company KPI and rust for a neutral one (a date, or a cross-company value).
-  - Padding: 0.139 in top and 0.167 in sides. The value sits above the label.
+- **Key figure** (no box, no fill):
+  - **Content slides:**
+    - Value: 32 pt ExtraBold ink.
+    - Under the value: a 3 pt round-dot line (PowerPoint dash "Round Dot") in the company colour, or rust for a neutral figure. It runs the full column width, 0.1 in below the value.
+    - Label: 12 pt muted, 0.08 in below the dotted line.
+    - Columns are split by a 1 pt #E4DED7 vertical hairline, with 0.278 in padding either side. The first column has no hairline.
+  - **Hero slides:**
+    - Value: 22 pt, in a paper chip sized to the text, with the same dotted line along the chip's bottom edge.
+    - Label: 12 pt ink, in its own paper chip below.
 - **Table:**
   - Header row: ink fill and paper text.
   - Body rows: no fill, with a 1 pt #E4DED7 bottom rule.
@@ -99,7 +107,7 @@ All coordinates below are in inches.
 | Background image `assets/cover_bg.png` | 0 | 0 | 13.333 | 7.5 |
 | Title image `assets/cover_title.png` | 1.111 | 1.639 | 11.111 | 2.222 |
 | Subtitle chip, centred on x 6.667 | — | 4.083 | ≤ 11.111 | 0.4 |
-| 4 KPI tiles, gap 0.167 | 0.889 + i × 2.931 | 5.361 | 2.764 | 0.944 |
+| 4 key figures (chips), columns, gap 0.167 | 0.889 + i × 2.931 | 5.361 | 2.764 | 0.944 |
 | Footer: group left, date right (ink) | 0.889 | 6.889 | 11.556 | 0.21 |
 
 There is no page number on this slide.
@@ -140,7 +148,7 @@ This layout is the default for any chart.
 
 | Element | x | y | w | h |
 |---|---|---|---|---|
-| 3 KPI tiles, gap 0.222 | 0.889 + i × 3.926 | 2.389 | 3.704 | 1.167 |
+| 3 key figures, columns of 3.852 split by hairlines | 0.889 + i × 3.852 | 2.389 | 3.852 | 1.0 |
 | Lede (≤ 2 lines, muted) | 0.889 | 3.861 | 11.556 | 0.6 |
 | Table | 0.889 | 4.583 | 11.556 | ≤ 1.528 |
 
@@ -153,7 +161,7 @@ The table body uses 13 pt type.
 | Background image `assets/closing_bg.png` | 0 | 0 | 13.333 | 7.5 |
 | Title image `assets/qa_title.png` | 1.111 | 1.181 | 11.111 | 2.014 |
 | Chip, centred | — | 3.472 | ≤ 11.111 | 0.45 |
-| 2 KPI tiles, gap 0.222 | 3.0 + i × 3.778 | 5.361 | 3.556 | 0.944 |
+| 2 key figures (chips), gap 0.222 | 3.0 + i × 3.778 | 5.361 | 3.556 | 0.944 |
 | Footer (ink) | 0.889 | 6.889 | 11.556 | 0.21 |
 
 There is no page number on this slide.
@@ -172,7 +180,7 @@ To regenerate the assets, re-render the matching SVG or text from `project/slide
 
 ## 6. Rules
 
-- **Company colours** are for marking companies only: chart series and KPI tile bars. Furniture uses rust and ink.
+- **Company colours** are for marking companies only: chart series and the dotted line under a key figure. Furniture uses rust and ink.
 - **No effects:** no shadows, gradients or rounded corners. Every shape is a flat rectangle, line or picture.
 - **One look per layout:**
   - Every slide of a layout uses the same boxes.

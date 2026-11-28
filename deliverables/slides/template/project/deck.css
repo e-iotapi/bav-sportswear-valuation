@@ -20,9 +20,11 @@ section { background: var(--paper); padding: 128px 128px 160px; }
 .bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; animation: bgin 900ms ease-out both; }
 .corner { position: absolute; left: 1600px; top: 0; width: 320px; height: 320px; animation: bgin 700ms ease-out both; }
 
-/* header: eyebrow + action title (max 2 lines) */
+/* header: eyebrow + clean heading (1 line) + description (max 2 lines) */
 .eyebrow { position: absolute; left: 128px; top: 128px; width: 1300px; font-size: 24px; line-height: 30px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--rust); }
-.title { position: absolute; left: 128px; top: 172px; width: 1300px; font-size: 56px; line-height: 1.1; font-weight: 700; letter-spacing: -1px; color: var(--ink); }
+.title { position: absolute; left: 128px; top: 168px; width: 1300px; font-size: 56px; line-height: 1.1; font-weight: 700; letter-spacing: -1px; color: var(--ink); }
+/* description: the finding, kept apart from the heading by a rust rule on the left */
+.desc-box { position: absolute; left: 128px; top: 252px; width: 1300px; border-left: 6px solid var(--rust); padding-left: 24px; font-size: 28px; line-height: 1.25; color: var(--ink); }
 
 /* chart + takeaways */
 .panel { position: absolute; left: 128px; top: 344px; width: 1120px; height: 536px; background: var(--white); border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; }
@@ -44,15 +46,16 @@ section { background: var(--paper); padding: 128px 128px 160px; }
 .tbl td:first-child { font-weight: 700; }
 .tbl .r { text-align: right; }
 
-/* KPI tiles */
-.tiles { position: absolute; left: 128px; top: 344px; width: 1664px; display: grid; grid-template-columns: 1fr 1fr 1fr; column-gap: 32px; }
-.tile { background: var(--chip); border-top: 6px solid var(--ink); padding: 20px 24px 24px; }
-.tile .kv { font-size: 52px; line-height: 1.1; font-weight: 800; letter-spacing: -1px; color: var(--ink); }
-.tile .kl { font-size: 24px; line-height: 1.25; color: var(--muted); margin-top: 8px; }
-.tile.adidas { border-top-color: var(--adidas); }
-.tile.puma { border-top-color: var(--puma); }
-.tile.on { border-top-color: var(--on); }
-.tile.date { border-top-color: var(--rust); }
+/* key figures: open stats, no boxes. Hairline column dividers; a dot-matrix rule in the company colour under each value */
+.tiles { position: absolute; left: 128px; top: 344px; width: 1664px; display: grid; grid-template-columns: 1fr 1fr 1fr; }
+.tile { padding: 0 40px; border-left: 2px solid var(--line); }
+.tile:first-child { padding-left: 0; border-left: none; }
+.tile .kv { font-size: 64px; line-height: 1.1; font-weight: 800; letter-spacing: -1.5px; color: var(--ink); padding-bottom: 14px; border-bottom: 6px dotted var(--rust); }
+.tile .kl { font-size: 24px; line-height: 1.25; color: var(--muted); margin-top: 12px; }
+.tile.adidas .kv { border-bottom-color: var(--adidas); }
+.tile.puma .kv { border-bottom-color: var(--puma); }
+.tile.on .kv { border-bottom-color: var(--on); }
+.tile.date .kv { border-bottom-color: var(--rust); }
 .lede { position: absolute; left: 128px; top: 556px; width: 1664px; font-size: 28px; line-height: 1.3; color: var(--muted); }
 .tbl.low { top: 660px; font-size: 26px; }
 
@@ -71,9 +74,11 @@ section { background: var(--paper); padding: 128px 128px 160px; }
 .chip span { font-size: 30px; line-height: 1.4; font-weight: 600; color: var(--ink); background: var(--paper); padding: 6px 20px; }
 .cover .chip { top: 588px; }
 .closing .chip { top: 500px; }
+/* on the halftone the figures sit in paper chips, the same idiom as the subtitle chip */
 .hero .tiles { top: 772px; grid-template-columns: repeat(4, 1fr); column-gap: 24px; }
-.hero .tile { background: var(--paper); padding: 16px 20px 20px; }
-.hero .tile .kv { font-size: 44px; }
+.hero .tile { padding: 0; border-left: none; display: flex; flex-direction: column; align-items: flex-start; }
+.hero .tile .kv { font-size: 44px; background: var(--paper); padding: 4px 16px 8px; }
+.hero .tile .kl { color: var(--ink); background: var(--paper); padding: 2px 16px; margin-top: 8px; }
 .closing .tiles { left: 432px; width: 1056px; grid-template-columns: 1fr 1fr; column-gap: 32px; }
 
 /* source line + footer band */

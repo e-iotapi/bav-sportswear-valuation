@@ -3,18 +3,19 @@ import json, sys
 from pathlib import Path
 R = Path(sys.argv[1]); P = R / 'project'; (P / 'slides').mkdir(parents=True, exist_ok=True)
 C = json.load(open('/home/eiotapi/Desktop/Acads/BAV/Assignment/deliverables/slides/content.json'))
-T2 = '[Action title: the finding in one sentence, up to two lines]'
+T2 = '[Heading: the topic in a few words]'
+D2 = '[Description: the finding in one or two lines, with the number that proves it]'
 B = ['[Takeaway with the number that proves it]', '[Second takeaway, one or two lines]', '[Third takeaway]', '[Optional fourth takeaway]']
 TBL = {'header': ['', '[Column A]', '[Column B]', '[Column C]'], 'rows': [[f'[Row {i}]', '[Cell text]', '[Cell text]', '[Cell text]'] for i in range(1, 8)]}
 NUM = {'header': ['[Company]', '[Price]', '[Value 1]', '[Value 2]'], 'rows': [['adidas', '000.00', '000.00', '000.00'], ['PUMA', '00.00', '00.00', '00.00'], ['On', '00.00', '00.00', '00.00']]}
 SRC = 'Source: [workbook tab; filing, page]'
 S = {
  'cover': {'kpis': [{'value': '[€000.00]', 'label': '[adidas KPI]'}, {'value': '[€00.00]', 'label': '[PUMA KPI]'}, {'value': '[$00.00]', 'label': '[On KPI]'}, {'value': '[Date]', 'label': '[Neutral KPI]'}]},
- 'agenda': {'eyebrow': 'Agenda', 'title': '[Agenda title]', 'bullets': [f'[Section {i}]: [what it covers, one line]' for i in range(1, 7)]},
- 'revenue-growth': {'eyebrow': '0X · [Section name]', 'title': T2, 'bullets': B, 'source': SRC},
- 'dcf-sensitivity': {'eyebrow': '0X · [Section name]', 'title': T2, 'bullets': B, 'source': SRC},
- 'pestle-swot': {'eyebrow': '0X · [Section name]', 'title': T2, 'table': TBL, 'source': SRC},
- 'conclusion': {'eyebrow': '0X · Conclusion', 'title': T2, 'kpis': [{'value': '[€000 / €000]', 'label': '[adidas: what the two values are]'}, {'value': '[€00 / €00]', 'label': '[PUMA: …]'}, {'value': '[$00 / $00]', 'label': '[On: …]'}], 'bullets': ['', '[Lede: one or two lines of context]', '[optional second sentence]'], 'table': NUM, 'source': SRC},
+ 'agenda': {'eyebrow': 'Agenda', 'title': '[Heading]', 'bullets': [f'[Section {i}]: [what it covers, one line]' for i in range(1, 7)]},
+ 'revenue-growth': {'eyebrow': '0X · [Section name]', 'title': T2, 'bullets': B, 'source': SRC, 'desc': D2},
+ 'dcf-sensitivity': {'eyebrow': '0X · [Section name]', 'title': T2, 'bullets': B, 'source': SRC, 'desc': D2},
+ 'pestle-swot': {'eyebrow': '0X · [Section name]', 'title': T2, 'table': TBL, 'source': SRC, 'desc': D2},
+ 'conclusion': {'eyebrow': '0X · Conclusion', 'title': T2, 'desc': D2, 'kpis': [{'value': '[€000 / €000]', 'label': '[adidas: what the two values are]'}, {'value': '[€00 / €00]', 'label': '[PUMA: …]'}, {'value': '[$00 / $00]', 'label': '[On: …]'}], 'bullets': ['', '[Lede: one or two lines of context]', '[optional second sentence]'], 'table': NUM, 'source': SRC},
  'closing': {'title': '[Thank-you line]', 'kpis': [{'value': '[KPI]', 'label': '[Label]'}, {'value': '[KPI]', 'label': '[Label]'}]},
 }
 FOOT = '[Footer: deck name · group name]'
@@ -42,9 +43,11 @@ section { background: var(--paper); padding: 128px 128px 160px; }
 .bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; animation: bgin 900ms ease-out both; }
 .corner { position: absolute; left: 1600px; top: 0; width: 320px; height: 320px; animation: bgin 700ms ease-out both; }
 
-/* header: eyebrow + action title (max 2 lines) */
+/* header: eyebrow + clean heading (1 line) + description (max 2 lines) */
 .eyebrow { position: absolute; left: 128px; top: 128px; width: 1300px; font-size: 24px; line-height: 30px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--rust); }
-.title { position: absolute; left: 128px; top: 172px; width: 1300px; font-size: 56px; line-height: 1.1; font-weight: 700; letter-spacing: -1px; color: var(--ink); }
+.title { position: absolute; left: 128px; top: 168px; width: 1300px; font-size: 56px; line-height: 1.1; font-weight: 700; letter-spacing: -1px; color: var(--ink); }
+/* description: the finding, kept apart from the heading by a rust rule on the left */
+.desc-box { position: absolute; left: 128px; top: 252px; width: 1300px; border-left: 6px solid var(--rust); padding-left: 24px; font-size: 28px; line-height: 1.25; color: var(--ink); }
 
 /* chart + takeaways */
 .panel { position: absolute; left: 128px; top: 344px; width: 1120px; height: 536px; background: var(--white); border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; }
@@ -66,15 +69,16 @@ section { background: var(--paper); padding: 128px 128px 160px; }
 .tbl td:first-child { font-weight: 700; }
 .tbl .r { text-align: right; }
 
-/* KPI tiles */
-.tiles { position: absolute; left: 128px; top: 344px; width: 1664px; display: grid; grid-template-columns: 1fr 1fr 1fr; column-gap: 32px; }
-.tile { background: var(--chip); border-top: 6px solid var(--ink); padding: 20px 24px 24px; }
-.tile .kv { font-size: 52px; line-height: 1.1; font-weight: 800; letter-spacing: -1px; color: var(--ink); }
-.tile .kl { font-size: 24px; line-height: 1.25; color: var(--muted); margin-top: 8px; }
-.tile.adidas { border-top-color: var(--adidas); }
-.tile.puma { border-top-color: var(--puma); }
-.tile.on { border-top-color: var(--on); }
-.tile.date { border-top-color: var(--rust); }
+/* key figures: open stats, no boxes. Hairline column dividers; a dot-matrix rule in the company colour under each value */
+.tiles { position: absolute; left: 128px; top: 344px; width: 1664px; display: grid; grid-template-columns: 1fr 1fr 1fr; }
+.tile { padding: 0 40px; border-left: 2px solid var(--line); }
+.tile:first-child { padding-left: 0; border-left: none; }
+.tile .kv { font-size: 64px; line-height: 1.1; font-weight: 800; letter-spacing: -1.5px; color: var(--ink); padding-bottom: 14px; border-bottom: 6px dotted var(--rust); }
+.tile .kl { font-size: 24px; line-height: 1.25; color: var(--muted); margin-top: 12px; }
+.tile.adidas .kv { border-bottom-color: var(--adidas); }
+.tile.puma .kv { border-bottom-color: var(--puma); }
+.tile.on .kv { border-bottom-color: var(--on); }
+.tile.date .kv { border-bottom-color: var(--rust); }
 .lede { position: absolute; left: 128px; top: 556px; width: 1664px; font-size: 28px; line-height: 1.3; color: var(--muted); }
 .tbl.low { top: 660px; font-size: 26px; }
 
@@ -93,9 +97,11 @@ section { background: var(--paper); padding: 128px 128px 160px; }
 .chip span { font-size: 30px; line-height: 1.4; font-weight: 600; color: var(--ink); background: var(--paper); padding: 6px 20px; }
 .cover .chip { top: 588px; }
 .closing .chip { top: 500px; }
+/* on the halftone the figures sit in paper chips, the same idiom as the subtitle chip */
 .hero .tiles { top: 772px; grid-template-columns: repeat(4, 1fr); column-gap: 24px; }
-.hero .tile { background: var(--paper); padding: 16px 20px 20px; }
-.hero .tile .kv { font-size: 44px; }
+.hero .tile { padding: 0; border-left: none; display: flex; flex-direction: column; align-items: flex-start; }
+.hero .tile .kv { font-size: 44px; background: var(--paper); padding: 4px 16px 8px; }
+.hero .tile .kl { color: var(--ink); background: var(--paper); padding: 2px 16px; margin-top: 8px; }
 .closing .tiles { left: 432px; width: 1056px; grid-template-columns: 1fr 1fr; column-gap: 32px; }
 
 /* source line + footer band */
@@ -134,7 +140,8 @@ def halftone(k, cy, rot, label):
             f'<ellipse cx="960" cy="{cy}" rx="1025" ry="420" fill="none" stroke="#FFE0A6" stroke-width="4" stroke-linecap="round" stroke-dasharray="0.1 14"/></g></svg>')
 
 def head(s):
-    return f'<p class="eyebrow rise">{esc(s["eyebrow"])}</p>\n<h2 class="title rise" style="--i:1">{esc(s["title"])}</h2>\n'
+    d = f'<p class="desc-box rise" style="--i:2">{esc(s["desc"])}</p>\n' if s.get('desc') else ''
+    return f'<p class="eyebrow rise">{esc(s["eyebrow"])}</p>\n<h2 class="title rise" style="--i:1">{esc(s["title"])}</h2>\n' + d
 
 def foot(n, src=''):
     out = f'<p class="source">{esc(src)}</p>\n' if src else ''
@@ -163,7 +170,7 @@ slides['cover'] = (f'<section id="cover" class="hero cover" data-transition="fad
     f'<p class="chip rise" style="--i:1"><span>{esc('[Subtitle: one line]')}</span></p>\n'
     + tiles(s['kpis'], ['adidas', 'puma', 'on', 'date'])
     + '<div class="foot"><p>[Group name]</p><p>[Presentation date]</p></div>\n'
-    '<aside>Layout 1, cover. Title in Doto (rasterised for PowerPoint), subtitle chip, four KPI tiles with a company-colour top bar. No page number.</aside>\n</section>\n')
+    '<aside>Layout 1, cover. Title in Doto (rasterised for PowerPoint), subtitle chip, four key figures in paper chips with a company-colour dotted rule under each value. No page number.</aside>\n</section>\n')
 
 s = S['agenda']
 items = ''.join(f'<div class="ag rise" style="--i:{2 + i}"><p class="num">{i + 1:02d}</p><div><h3>{esc(b.split(": ")[0])}</h3><p class="desc">{esc(b.split(": ", 1)[1])}</p></div></div>'
@@ -189,7 +196,7 @@ slides['table'] = (f'<section id="table">\n{corner("table")}\n{head(s)}' + table
 s = S['conclusion']
 slides['conclusion'] = (f'<section id="conclusion">\n{corner("conclusion")}\n{head(s)}' + tiles(s['kpis'], ['adidas', 'puma', 'on'])
     + f'<p class="lede rise" style="--i:5">{esc(s["bullets"][1])}. {esc(s["bullets"][2])}.</p>\n' + table(s['table'], 'tbl low') + foot(22, s['source'])
-    + '<aside>Layout 6, conclusion. Three company tiles, a two-line lede, then the three-row value table.</aside>\n</section>\n')
+    + '<aside>Layout 6, conclusion. Three key figures (open stats: hairline dividers, company-colour dotted rule under each value), a two-line lede, then the three-row value table.</aside>\n</section>\n')
 
 s = S['closing']
 slides['closing'] = (f'<section id="closing" class="hero closing">\n{halftone("cl", 420, 10, "Halftone running-track pattern on orange")}\n'
@@ -197,7 +204,7 @@ slides['closing'] = (f'<section id="closing" class="hero closing">\n{halftone("c
     f'<p class="chip rise" style="--i:1"><span>{esc(s["title"])}</span></p>\n'
     + tiles(s['kpis'], ['date', 'date'])
     + '<div class="foot"><p>[Group name]</p><p>[Team names]</p></div>\n'
-    '<aside>Layout 7, closing / Q&amp;A. Doto Q&amp;A, chip, two KPI tiles centred.</aside>\n</section>\n')
+    '<aside>Layout 7, closing / Q&amp;A. Doto Q&amp;A, chip, two key figures in paper chips, centred.</aside>\n</section>\n')
 
 (P / 'deck.css').write_text(CSS)
 for k, v in slides.items():

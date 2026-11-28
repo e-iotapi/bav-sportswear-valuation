@@ -404,3 +404,5 @@ Never delete an entry. To change a decision, add a new entry that says which one
   - The hero halftone stays #EE4B1F; it is decorative, never a company marker.
 - **Fonts:** Doto titles ship as PNGs, so PowerPoint does not need the font.
 - **Affects:** `deliverables/slides/template/` (project, DESIGN_SPEC.md, assets) and the Slides artifact MjhENbLY8HNSAJKU7fqND5. `build_pptx.py` is left to the Slides session.
+- 2026-11-28 update (artifact comment: the KPI boxes "read like AI"): key figures are now open stats with no box or fill. Each value has a company-colour dotted rule under it, and hairlines divide the columns. On hero slides the figures sit in paper chips, the same as the subtitle chip. DESIGN_SPEC.md is updated.
+- 2026-11-28 update (artifact comment from the user: "No Action Title, A clean Heading" plus the description kept separate): each content slide now has a 1-line heading (the topic) and, below it, a separate description (the finding, at most 2 lines) set off by a rust rule on its left. The agenda has a heading only. DESIGN_SPEC.md is updated.
