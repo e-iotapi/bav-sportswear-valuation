@@ -6,8 +6,8 @@ Jersey 15, Doto). Schema: deliverables/slides/content_schema.md.
 Run: .venv/bin/python deliverables/slides/build_pptx.py [content.json]
 
 Text is measured with the installed font files (Pillow) and fitted to its box: type shrinks to the layout's
-floor; anything still too long stops the build. Three charts are native PowerPoint charts (ROIC spread, cash
-conversion cycle, football field) so their labels stay legible; the rest are the chart-book PNGs.
+floor; anything still too long stops the build. Small chart-book figures are drawn natively (ROIC spread, cash conversion cycle,
+football field, ROE, leverage, FCF, SPACE, WACC x g sensitivity) so their labels stay legible; the rest are the chart-book PNGs.
 After saving, every shape is checked to lie inside the slide and every picture to keep its aspect ratio.
 """
 import json
@@ -139,6 +139,9 @@ def rect(slide, x, y, w, h, fill=None, line=None, lw=1.0, shape=MSO_SHAPE.RECTAN
     else:
         s.line.fill.background()
     s.shadow.inherit = False
+    st = s._element.find(qn('p:style'))  # ONLYOFFICE draws the theme's effectRef shadow despite the empty effectLst
+    if st is not None:
+        s._element.remove(st)
     return s
 
 
@@ -248,6 +251,7 @@ def bib(slide, deck, px, py):
 def panel(slide, deck, x, y, w, h, image=None, native=None):
     rect(slide, x, y, w, h, None, LINE, 1)  # no fill: charts sit on the paper
     ix, iy, iw, ih = x + 0.167, y + 0.167, w - 0.334, h - 0.334
+    native = native or (image if image in NATIVE else None)  # content may name a native chart in place of a png
     if native:
         NATIVE[native](slide, ix, iy + 0.1, iw, ih - 0.1)
     else:
@@ -578,6 +582,7 @@ def native_fcf(slide, x, y, w, h):
     series = [(co, [round(v) for v in DATA['fcf_eur'][co]]) for co in ('adidas', 'PUMA', 'On')]
     ch = _columns(slide, x, y, w, h, DATA['years'], series, '#,##0;−#,##0;0', '#,##0;−#,##0;0')
     ch.plots[0].data_labels.font.size = Pt(9)
+    ch.value_axis.major_unit = 1000
 
 
 def native_roe(slide, x, y, w, h):
@@ -605,6 +610,7 @@ def native_roe(slide, x, y, w, h):
         s.marker.format.fill.solid()
         s.marker.format.fill.fore_color.rgb = RGB(CO[co])
         s.marker.format.line.color.rgb = RGB(CO[co])
+        s.data_labels.show_value = True
         s.data_labels.font.color.rgb = RGB(CO[co])
         s.data_labels.font.size, s.data_labels.font.bold = Pt(10), True
         s.data_labels.number_format, s.data_labels.number_format_is_linked = '0.0;−0.0;0.0', False
@@ -669,7 +675,7 @@ def native_sensitivity(slide, x, y, w, h):
         text(slide, gx + 0.22, y, gw - 0.22, 0.24, [[(co, 'cond', 14, INK), (f'   price {cur}{price:.2f}', 'body', 11, MUTED)]],
              spacing=1.0, anchor=MSO_ANCHOR.MIDDLE)
         top = y + 0.32
-        text(slide, gx, top, lab_w, rh, [[('WACC ↓  g →', 'bold', 9, RUST)]], anchor=MSO_ANCHOR.MIDDLE, spacing=1.0)
+        text(slide, gx, top, lab_w, rh, [[('WACC \\ g', 'bold', 10, RUST)]], anchor=MSO_ANCHOR.MIDDLE, spacing=1.0)
         for j, g in enumerate(s['g']):
             text(slide, gx + lab_w + j * cw, top, cw, rh, [[(f'{g:.1f}%', 'bold', 11, MUTED)]],
                  align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, spacing=1.0)

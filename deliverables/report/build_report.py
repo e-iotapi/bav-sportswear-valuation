@@ -429,21 +429,20 @@ table('quality', 'Accruals and cash conversion, FY2022 to FY2025',
 # ------------------------------------------------------------------ 4 financial analysis
 h1('4. Financial Analysis')
 h2('4.1 Growth and margins')
-para("On is the only steady grower in the group. Its revenue rose 68.7%, 46.6%, 29.4% and 30.0% in FY2022 to FY2025. "
-     "adidas dipped by 4.8% in FY2023 and then recovered, while PUMA fell 13.1% in FY2025. Margins tell the same story "
-     "(Figure {F:margins}). The gross margin ladder is On at 62.8%, adidas at 51.6% and PUMA at 45.0% in FY2025, and PUMA is the "
-     "only one moving down. adidas rebuilt its adjusted EBIT margin from 1.4% in FY2023 to 8.3% in FY2025. On reached "
-     "12.5%, while PUMA's turned negative at −2.3%.")
+para("Only On grew steadily, by 68.7%, 46.6%, 29.4% and 30.0% in FY2022 to FY2025. adidas dipped 4.8% in FY2023 "
+     "and recovered, while PUMA fell 13.1% in FY2025. In margins (Figure {F:margins}), PUMA's 45.0% gross margin is "
+     "the only one falling, against 62.8% at On and 51.6% at adidas. adidas rebuilt its adjusted EBIT margin from "
+     "1.4% in FY2023 to 8.3% in FY2025, On reached 12.5% and PUMA's turned negative at −2.3%.")
 figure('fig02.png', 'margins', 'Gross margin (solid) and recast adjusted EBIT margin (dashed), FY2021 to FY2025; the shaded gap is operating costs.', width=5.8)
 
 h2('4.2 Revenue mix by region, channel and product')
-para("Revenue mix explains part of the margin gap (Table {T:mix}). adidas is the most balanced. Europe is its largest "
-     "market at 32.8% of revenue, and Greater China, at 14.6% of revenue, earned the highest segment margin at 22.1%. "
-     "North America is the weak region at 10.7%. The segments earned €4,669 M before €2,613 M of central costs and "
-     "marketing, which leaves the group operating profit of €2,056 M (adidas AG, 2026a). PUMA's regions earn far less. "
-     "Its best margin is 13.7% in Middle East, Africa and India, while North America made 3.1% on €1,315.2 M of sales. "
-     "Segment EBIT of €656.1 M, less €305.7 M of central costs and €516.0 M of central marketing, gives exactly the "
-     "adjusted loss of €165.6 M. PUMA's loss is therefore a cost-base problem as much as a regional one (PUMA SE, 2026a).")
+para("Revenue mix explains part of the margin gap (Table {T:mix}). adidas is the most balanced: Europe is its largest "
+     "market at 32.8% of revenue, Greater China (14.6%) earned the best segment margin at 22.1% and North America the "
+     "weakest at 10.7%. Its segments earned €4,669 M before €2,613 M of central costs and marketing, leaving operating "
+     "profit of €2,056 M (adidas AG, 2026a). PUMA's best margin is 13.7% in Middle East, Africa and India, and North "
+     "America made 3.1% on €1,315.2 M of sales. Segment EBIT of €656.1 M, less €305.7 M of central costs and €516.0 M "
+     "of central marketing, gives exactly the €165.6 M adjusted loss, so PUMA's loss is a cost-base problem as much "
+     "as a regional one (PUMA SE, 2026a).")
 table('mix', 'Revenue mix in FY2025 (share of revenue)',
       ['', 'adidas', 'PUMA', 'On'],
       [['Regions', 'Europe 32.8%\nNorth America 20.5%\nGreater China 14.6%\nEmerging Markets 14.1%\nLatin America 11.8%\nJapan and South Korea 5.7%',
@@ -455,50 +454,42 @@ table('mix', 'Revenue mix in FY2025 (share of revenue)',
        ['Central costs below segments', '€2,613 M', '€821.7 M', 'Not reported']],
       widths=[1.4, 1.75, 1.75, 1.5], size=9,
       note='Sources: adidas AG (2026a), PUMA SE (2026a) and On Holding AG (2026a). DTC = own retail and e-commerce.')
-para("On depends on one market and one product. The Americas bring 57.7% of its revenue and the US alone 51.4%, shoes "
-     "make up 93.0%, and its largest customer accounts for 11% of sales (On Holding AG, 2026a). All three still sell "
-     "mainly through wholesale. Own retail and e-commerce make up 41.8% at On, 40.0% at adidas and 32.4% at PUMA. "
-     "Direct sales usually carry a higher gross margin but bring store and lease costs, and PUMA's lower share fits "
-     "its lower gross margin.")
+para("On depends on one market and one product: the Americas bring 57.7% of revenue (the US 51.4%), shoes 93.0%, "
+     "and its largest customer 11% of sales (On Holding AG, 2026a). All three still sell mainly through wholesale. "
+     "Direct sales carry a higher gross margin but add store and lease costs, and PUMA's lowest direct share (32.4%) "
+     "fits its lowest gross margin.")
 
 h2('4.3 DuPont analysis of return on equity')
-para("We split return on equity into its drivers with the three-step DuPont identity, and then into five steps to "
-     "separate the tax and interest effects:")
+para("Return on equity is split with the three-step DuPont identity, then into five steps to isolate tax and interest:")
 equation(mr('ROE') + mr('=') + mf(mr('NI', True), mr('Sales', True)) + mr('×') + mf(mr('Sales', True), mr('Assets', True)) + mr('×') + mf(mr('Assets', True), mr('Equity', True)), 2)
 equation(mr('ROE') + mr('=') + mf(mr('NI', True), mr('PBT', True)) + mr('×') + mf(mr('PBT', True), mr('EBIT', True)) + mr('×') + mf(mr('EBIT', True), mr('Sales', True)) + mr('×') + mf(mr('Sales', True), mr('Assets', True)) + mr('×') + mf(mr('Assets', True), mr('Equity', True)), 3)
-para("Average assets and equity are used in the denominators. adidas earned the highest return on equity in FY2025 "
-     "at 23.1%, but much of it came from leverage. Its equity multiplier was 3.41 against 1.72 at On, while net margin "
-     "was 5.6% and asset turnover 1.21. On's 13.5% return on equity rests on margin and turnover instead, and the "
-     "five-step split explains why it is not higher. Its interest burden of 0.54 reflects the CHF 173.2m currency loss "
-     "below EBIT rather than any debt. PUMA's return on equity fell to −26.8%, and its tax and interest burdens above "
-     "one are artefacts of a pre-tax loss rather than signs of strength (Figures {F:dupont_eq} and {F:dupont_trend}).")
+para("Denominators use average assets and equity. adidas earned the highest FY2025 return on equity, 23.1%, largely "
+     "from leverage: an equity multiplier of 3.41 against 1.72 at On, with net margin of 5.6% and asset turnover of "
+     "1.21. On's 13.5% rests on margin and turnover, held down by an interest burden of 0.54 that reflects the "
+     "CHF 173.2m currency loss below EBIT, not debt. PUMA's fell to −26.8%, and its tax and interest burdens above "
+     "one are artefacts of a pre-tax loss (Figures {F:dupont_eq} and {F:dupont_trend}).")
 figure('fig03_a.png', 'dupont_eq', 'DuPont split of FY2025 return on equity: net margin times asset turnover times equity multiplier.', width=5.6)
 figure('fig03_b.png', 'dupont_trend', 'DuPont drivers and return on equity, FY2022 to FY2025.', width=5.6)
-para("Return on invested capital gives a cleaner test of value creation, because it ignores financing. Value is "
-     "created only when the return on investment beats the cost of capital. Figure {F:roic} "
-     "shows that adidas (16.0%) and On (30.7%) cleared their cost of capital in FY2025, while PUMA (−2.9%) destroyed "
-     "value.")
+para("Return on invested capital ignores financing, so it tests value creation more cleanly. In FY2025 adidas "
+     "(16.0%) and On (30.7%) cleared their cost of capital, while PUMA (−2.9%) destroyed value (Figure {F:roic}).")
 figure('fig04.png', 'roic', 'Return on invested capital against each company\'s WACC (dashed line), with the spread in percentage points under each year.', width=5.8)
 
 h2('4.4 Economic value added')
-para("Economic value added turns the gap between return and cost of capital into money. We compute it as NOPAT minus "
-     "WACC times opening invested capital, holding each firm's current WACC constant across the years (Figure {F:eva}). "
-     "On created value in every year, and the amount grew from CHF 45.9m in FY2022 to CHF 253.9m in FY2025. adidas "
-     "destroyed €618.9 M in FY2023, its weakest year, and then created €843.8 M in FY2025 as its margin recovered. "
-     "PUMA moved the other way. Its EVA fell from €221.8 M in FY2022 to minus €470.8 M in FY2025, so one bad year "
-     "more than erased what it had built.")
+para("Economic value added, NOPAT minus WACC times opening invested capital at each firm's current WACC, puts the "
+     "spread in money (Figure {F:eva}). On created value every year, rising from CHF 45.9m in FY2022 to CHF 253.9m in "
+     "FY2025. adidas destroyed €618.9 M in FY2023 and created €843.8 M in FY2025 as its margin recovered. PUMA's EVA "
+     "fell from €221.8 M in FY2022 to minus €470.8 M in FY2025, one bad year erasing what it had built.")
 figure('fig04b.png', 'eva', 'Economic value added in € M, FY2022 to FY2025, with four-year totals. On is converted from CHF at annual average rates.', width=4.6)
-para("Over the four years adidas created €408.6 M and On CHF 521.9m. On did it on a revenue base about one eighth "
-     "the size of adidas's. PUMA's four-year total was minus €19.5 M. This pattern shapes the terminal "
-     "assumptions in Section 6, where the return on new capital equals each firm's average ROIC over the same years.")
+para("Over four years adidas created €408.6 M and On CHF 521.9m, on a revenue base about one eighth of adidas's, "
+     "while PUMA's total was minus €19.5 M. Section 6 sets the return on new capital to each firm's average ROIC over "
+     "the same years.")
 
 h2('4.5 Liquidity, activity and leverage')
-para("Working capital is where the incumbents struggle (Figure {F:ccc}). adidas held 177 days of inventory at the end of "
-     "FY2025, and its cash conversion cycle widened to 128 days. PUMA's cycle jumped to 117 days. On, by contrast, cut "
-     "its cycle in each of the last three years, from 246 days in FY2022 to 123 days. PUMA's payable days need care, "
-     "since supplier finance props them up. Leverage confirms the split in Table {T:ratios} and Figure {F:leverage}. PUMA's net debt including leases "
-     "reached 7.4 times adjusted EBITDA, as current borrowings rose from €131.6 M to €929.3 M, while On holds net "
-     "cash even after its lease liabilities.")
+para("The incumbents struggle with working capital (Figure {F:ccc}). adidas held 177 days of inventory at the end of "
+     "FY2025 and its cash conversion cycle widened to 128 days. PUMA's jumped to 117 days, with payable days propped "
+     "up by supplier finance. On cut its cycle every year from 246 days in FY2022 to 123. In leverage (Table "
+     "{T:ratios}, Figure {F:leverage}), PUMA's net debt including leases reached 7.4 times adjusted EBITDA as current "
+     "borrowings rose from €131.6 M to €929.3 M, while On holds net cash even after leases.")
 figure('fig05_a.png', 'ccc', 'Cash conversion cycle in days: inventory days plus receivable days less payable days, FY2021 to FY2025.', width=5.2)
 figure('fig05_b.png', 'leverage', 'Net debt including leases over adjusted EBITDA, FY2021 to FY2025. Values below zero mean net cash.', width=4.2)
 table('ratios', 'Key ratios for FY2025',
@@ -514,18 +505,18 @@ table('ratios', 'Key ratios for FY2025',
       widths=[2.9, 1.1, 1.1, 1.3], note='Source: group valuation model (BAV_Sportswear_Model.xlsx), Ratios sheet. Year-end balances.')
 
 h2('4.6 Cash-flow analysis')
-para("Free cash flow after lease payments separates the three firms most clearly (Figure {F:fcf}). On has produced positive "
-     "free cash flow since FY2023, reaching CHF 211.0m in FY2025. adidas swings with its inventory. It produced €1,953 M "
-     "in FY2021 but minus €1,805 M in FY2022, the year it also paid €2,500 M for share buybacks and €610 M in "
-     "dividends, and minus €369 M in FY2025. PUMA burned €773.4 M in FY2025, and its earlier figures were helped by "
-     "factoring. We read the incumbents' cash flows as the main check on their reported recoveries.")
+para("Free cash flow after lease payments separates the firms most clearly (Figure {F:fcf}). On has been positive "
+     "since FY2023, reaching CHF 211.0m in FY2025. adidas swings with inventory: €1,953 M in FY2021, minus €1,805 M in "
+     "FY2022 (when it also paid €2,500 M for buybacks and €610 M in dividends) and minus €369 M in FY2025. PUMA burned "
+     "€773.4 M in FY2025, and factoring helped its earlier figures. These cash flows are the main check on the "
+     "incumbents' reported recoveries.")
 figure('fig06.png', 'fcf', 'Free cash flow after lease payments in € M, FY2021 to FY2025. On is converted from CHF at annual average rates.', width=4.6)
 
 # ------------------------------------------------------------------ 5 cost of capital
 h1('5. Cost of Capital')
-para("The cost of capital is the return investors require, so it is both the hurdle for each firm's investments and "
-     "the discount rate for its forecast cash flows. We estimate the cost of equity with the capital asset pricing "
-     "model (CAPM) and combine it with the after-tax cost of debt at target weights:")
+para("The cost of capital is both the hurdle for investment and the discount rate for forecast cash flows. The cost "
+     "of equity comes from the capital asset pricing model (CAPM) and is combined with the after-tax cost of debt at "
+     "target weights:")
 equation(msub(mr('k'), mr('e')) + mr('=') + msub(mr('r'), mr('f')) + mr('+') + mr('β') + mr('×') + mr('ERP', True), 4)
 equation(mr('WACC', True) + mr('=') + mf(mr('E'), mr('D+E')) + msub(mr('k'), mr('e')) + mr('+') + mf(mr('D'), mr('D+E')) + msub(mr('k'), mr('d')) + mr('(1−t)'), 5)
 para("Risk-free rate. Each firm uses a rate in the currency of its cash flows: the ten-year German Bund yield of 3.33% "
