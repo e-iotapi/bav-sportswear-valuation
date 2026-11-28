@@ -513,9 +513,9 @@ def build_prices():
     pw = pd.read_csv('data/processed/prices_weekly_2y_peers.csv')
     assert list(pw.week_start) == list(w.week_start)
     pcols = ['NKE', 'ASICS', 'DECK', 'LULU', 'AS', 'ANTA', 'N225', 'HSI']
+    header(ws, 4, pcols, start=15); header(ws, 4, [f'r {c}' for c in pcols], start=23)
     for j, cname in enumerate(pcols):
         pc, rcol = CL(15 + j), CL(23 + j)
-        put(ws, f'{pc}4', cname, font=BOLD); put(ws, f'{rcol}4', f'r {cname}', font=BOLD)
         for i, v in enumerate(pw[cname]):
             put(ws, f'{pc}{5+i}', float(v), '#,##0.00', BLUE)
             if i > 0: put(ws, f'{rcol}{5+i}', f'={pc}{5+i}/{pc}{4+i}-1', '0.00%')
@@ -901,6 +901,19 @@ def build_coc():
     for c in 'CDE': put(ws, f'{c}{r}', f'={c}{COC["beta_u_avg"]}*(1+(1-{c}{COC["tax"]})*{c}{COC["de_t"]})', '0.00')
     put(ws, f'F{r}', 'used in cost of equity (row above: Beta used)')
     for c in 'CDE': put(ws, f'{c}{COC["beta"]}', f'={c}{COC["beta_re"]}', '0.00')
+    # ---- peer comparables (D-071): raw regression beta, D/E on gross debt + leases at market cap, tax, unlevered beta
+    header(ws, pr0, ['Peer comparables (2y weekly vs local index, same weeks)', 'index', 'raw beta', 'D/E', 'unlevered beta', 'basis / source', 'tax rate', 'R-squared'])
+    tax = pd.read_csv('data/processed/peer_tax_rates.csv').set_index('ticker')
+    m = MD['peer_cols']
+    for (name, key, tk), row in zip(pk, prow):
+        q = MD['peer'][name]; sl, r2, ix = PR['peer_beta'][key]
+        put(ws, f'A{row}', name); put(ws, f'B{row}', ix)
+        put(ws, f'C{row}', '=' + sl, '0.00'); put(ws, f'H{row}', '=' + r2, '0.00')
+        put(ws, f'D{row}', f'=(MarketData!{m["debt_m"]}{q}+MarketData!{m["lease_m"]}{q})/(MarketData!{m["price"]}{q}*MarketData!{m["shares_m"]}{q})', '0.000')
+        put(ws, f'G{row}', float(tax.loc[tk, 'tax_rate']), '0.0%', BLUE)
+        put(ws, f'E{row}', f'=C{row}/(1+(1-G{row})*D{row})', '0.00')
+        put(ws, f'F{row}', f'gross debt + leases / market cap at latest balance sheet (MarketData); tax = Yahoo annual effective rate FY to {tax.loc[tk, "fy_end"]}')
+    for c in 'GH': ws.column_dimensions[c].width = 12
     ws.column_dimensions['A'].width = 78; ws.column_dimensions['F'].width = 70
     for c in 'CDE': ws.column_dimensions[c].width = 13
 
