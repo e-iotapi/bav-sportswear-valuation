@@ -40,7 +40,9 @@ CSS = r""":root {
   --on: #C28A00;
 }
 body { font-family: 'Barlow', Arial, sans-serif; color: var(--ink); }
-.title, .sectitle, .msg h3, .ag h3, .tile .kv, .verdicts .co { font-family: 'Barlow Condensed', 'Barlow', sans-serif; }
+/* headings: Jersey 15, a pixel face close to Doto but readable; figures stay in Barlow Condensed */
+.title, .sectitle, .msg h3, .ag h3, .verdicts .co { font-family: 'Jersey 15', 'Barlow Condensed', sans-serif; }
+.tile .kv, .split .sv { font-family: 'Barlow Condensed', 'Barlow', sans-serif; }
 section { background: var(--paper); padding: 128px 128px 160px; }
 
 /* halftone hero (cover, closing) */
@@ -50,7 +52,7 @@ section { background: var(--paper); padding: 128px 128px 160px; }
 
 /* header: eyebrow + clean heading (1 line) + description (max 2 lines) */
 .eyebrow { position: absolute; left: 128px; top: 128px; width: 1300px; font-size: 24px; line-height: 30px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--rust); }
-.title { position: absolute; left: 128px; top: 168px; width: 1300px; font-size: 64px; line-height: 1.05; font-weight: 700; letter-spacing: 0; color: var(--ink); }
+.title { position: absolute; left: 128px; top: 164px; width: 1300px; font-size: 72px; line-height: 1.0; font-weight: 400; letter-spacing: 0; color: var(--ink); }
 /* description: the finding, kept apart from the heading by a rust rule on the left */
 .desc-box { position: absolute; left: 128px; top: 250px; width: 1300px; border-left: 6px dotted var(--rust); padding-left: 24px; font-size: 30px; line-height: 1.22; font-weight: 300; color: var(--ink); }
 /* section tracker: one dot per section above the eyebrow; done = ink, current = rust, ahead = line */
@@ -70,7 +72,7 @@ section { background: var(--paper); padding: 128px 128px 160px; }
 .flag { position: absolute; left: 1880px; top: 1044px; width: 40px; height: 24px; }
 /* split time: one headline number set like a stopwatch readout */
 .split { display: flex; align-items: baseline; gap: 20px; border-top: 6px dotted var(--rust); padding-top: 14px; }
-.split .sv { font-family: 'Doto', 'Courier New', monospace; font-size: 72px; line-height: 1; font-weight: 900; color: var(--ink); }
+.split .sv { font-size: 80px; line-height: 1; font-weight: 800; color: var(--ink); }
 .split .sl { width: 360px; font-size: 24px; line-height: 1.25; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
 /* table + figure */
 .combo-t { position: absolute; left: 128px; top: 344px; width: 800px; }
@@ -118,7 +120,7 @@ section { background: var(--paper); padding: 128px 128px 160px; }
 .secbg { position: absolute; left: 960px; top: 0; width: 960px; height: 1080px; animation: bgin 900ms ease-out both; }
 .lap { position: absolute; left: 128px; top: 128px; font-size: 24px; line-height: 30px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--rust); }
 .secnum { position: absolute; left: 128px; top: 168px; font-family: 'Doto', 'Courier New', monospace; font-size: 320px; line-height: 0.9; font-weight: 900; color: var(--rust); }
-.sectitle { position: absolute; left: 128px; top: 488px; width: 1000px; font-size: 96px; line-height: 1.05; font-weight: 700; letter-spacing: -2px; color: var(--ink); }
+.sectitle { position: absolute; left: 128px; top: 488px; width: 1000px; font-size: 104px; line-height: 1.0; font-weight: 400; letter-spacing: 0; color: var(--ink); }
 .secsub { position: absolute; left: 128px; top: 610px; width: 900px; font-size: 32px; line-height: 1.3; font-weight: 300; font-style: italic; color: var(--muted); }
 .secs { position: absolute; left: 128px; top: 880px; width: 1000px; display: flex; gap: 28px; }
 .secs p { font-size: 24px; line-height: 30px; color: var(--muted); border-top: 6px dotted var(--line); padding-top: 10px; width: 100px; }
@@ -129,21 +131,24 @@ section { background: var(--paper); padding: 128px 128px 160px; }
 .msgs { position: absolute; left: 128px; top: 344px; width: 1056px; display: flex; flex-direction: column; }
 .msg { display: flex; gap: 28px; border-top: 2px solid var(--line); padding: 20px 0 22px; }
 .msg .n { font-family: 'Doto', 'Courier New', monospace; font-size: 64px; line-height: 1; font-weight: 900; color: var(--rust); width: 96px; flex: none; }
-.msg h3 { font-size: 34px; line-height: 1.15; font-weight: 700; color: var(--ink); }
+.msg h3 { font-size: 40px; line-height: 1.1; font-weight: 400; color: var(--ink); }
 .msg .tx { font-size: 26px; line-height: 1.3; color: var(--muted); margin-top: 6px; }
 .verdicts { position: absolute; left: 1248px; top: 344px; width: 544px; border-left: 2px solid var(--line); padding-left: 40px; display: flex; flex-direction: column; gap: 30px; }
 .verdicts .vh { font-size: 24px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--rust); }
 .verdicts .ln { display: flex; gap: 20px; border-bottom: 4px dotted var(--line); padding-bottom: 18px; }
 .verdicts .ln .n { font-family: 'Doto', 'Courier New', monospace; font-size: 56px; line-height: 1; font-weight: 900; color: var(--line); width: 44px; flex: none; }
-.verdicts .co { font-size: 32px; line-height: 1.2; font-weight: 700; color: var(--ink); }
+.verdicts .co { font-size: 38px; line-height: 1.15; font-weight: 400; color: var(--ink); }
 .verdicts .vt { font-size: 26px; line-height: 1.3; font-style: italic; color: var(--muted); margin-top: 6px; }
 
 /* tables */
 .tbl { position: absolute; left: 128px; top: 344px; width: 1664px; font-size: 24px; line-height: 1.25; color: var(--ink); border-collapse: collapse; }
-.tbl th { background: var(--ink); color: var(--paper); font-weight: 700; font-size: 24px; letter-spacing: 1.5px; text-transform: uppercase; text-align: left; padding: 12px 20px; }
-.tbl td { padding: 10px 20px; border-bottom: 2px solid var(--line); }
-.tbl td:first-child { font-weight: 700; }
-.tbl .r { text-align: right; }
+.tbl th { background: var(--ink); color: var(--paper); font-family: 'Jersey 15', 'Barlow Condensed', sans-serif; font-weight: 400; font-size: 30px; line-height: 1.1; letter-spacing: 0.5px; text-align: left; padding: 12px 20px 10px; border-bottom: 6px solid var(--rust); }
+.tbl th .dot { width: 20px; height: 20px; border: 3px solid var(--paper); vertical-align: -2px; }
+.tbl td { padding: 12px 20px; }
+.tbl tr:nth-child(odd) td { background: var(--chip); }
+.tbl td:first-child { font-family: 'Barlow Condensed', 'Barlow', sans-serif; font-weight: 700; font-size: 27px; letter-spacing: 0.5px; border-left: 6px dotted var(--rust); }
+.tbl tr:last-child td { border-bottom: 4px solid var(--ink); }
+.tbl .r { text-align: right; font-family: 'Barlow Condensed', 'Barlow', sans-serif; font-weight: 600; font-size: 28px; font-variant-numeric: tabular-nums; }
 
 /* key figures: open stats, no boxes. Hairline column dividers; a dot-matrix rule in the company colour under each value */
 .tiles { position: absolute; left: 128px; top: 344px; width: 1664px; display: grid; grid-template-columns: 1fr 1fr 1fr; }
@@ -162,7 +167,7 @@ section { background: var(--paper); padding: 128px 128px 160px; }
 .agenda { position: absolute; left: 128px; top: 344px; width: 1664px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 176px); grid-auto-flow: column; column-gap: 72px; }
 .ag { display: flex; gap: 32px; border-top: 2px solid var(--line); padding-top: 24px; }
 .ag .num { font-family: 'Doto', 'Courier New', monospace; font-size: 64px; line-height: 1; font-weight: 900; color: var(--rust); width: 120px; }
-.ag h3 { font-size: 36px; line-height: 1.15; font-weight: 700; color: var(--ink); }
+.ag h3 { font-size: 42px; line-height: 1.1; font-weight: 400; color: var(--ink); }
 .ag .desc { font-size: 26px; line-height: 1.3; color: var(--muted); margin-top: 6px; }
 
 /* cover + closing */
@@ -244,8 +249,8 @@ def table(t, cls='tbl'):
     import re
     right = [i > 0 and all(re.fullmatch(r'[\d.,−\-%x€$ ]+', r[i]) for r in t['rows']) for i in range(len(t['header']))]
     cl = lambda i: ' class="r"' if right[i] else ''
-    h = '<tr>' + ''.join(f'<th{cl(i)}>{esc(c)}</th>' for i, c in enumerate(t['header'])) + '</tr>'
     co = lambda c: f'<span class="dot {c.lower()}"></span>' if c in ('adidas', 'PUMA', 'On') else ''
+    h = '<tr>' + ''.join(f'<th{cl(i)}>{co(c)}{esc(c)}</th>' for i, c in enumerate(t['header'])) + '</tr>'
     rows = ''.join('<tr>' + ''.join(f'<td{cl(i)}>{co(c) if i == 0 else ""}{esc(c)}</td>' for i, c in enumerate(r)) + '</tr>' for r in t['rows'])
     return f'<table class="{cls} rise" style="--i:2">{h}{rows}</table>\n'
 
@@ -288,8 +293,8 @@ slides['summary'] = (f'<section id="summary">\n{corner("summary")}\n'
     + '<aside>Layout S, executive summary. The description line under the heading is the one-sentence summary of the whole deck. Three numbered key messages on the left, one value-vs-price verdict per company on the right.</aside>\n</section>\n')
 
 slides['section'] = ('<section id="section" data-transition="fade">\n' + secdisc('sec')
-    + '\n<p class="lap rise">Lap 03 / 08</p>\n<p class="secnum rise">03</p>\n<h2 class="sectitle rise" style="--i:1">[Section title]</h2>\n'
-    + '<p class="secsub rise" style="--i:2">[One line on what this section shows]</p>\n' + DG['shoe'] + '\n'
+    + '\n<p class="lap rise">Lap 03 / 08</p>\n<p class="secnum rise">03</p>\n<h2 class="sectitle rise" style="--i:1;top:50%;transform:translateY(-50%)">[Section title]</h2>\n'
+    + '<p class="secsub rise" style="--i:2">[One line on what this section shows]</p>\n' + DG['shoe'].replace('xmlns="http://www.w3.org/2000/svg">', 'xmlns="http://www.w3.org/2000/svg" style="top:652px;left:106px">', 1) + '\n'
     + '<div class="secs rise" style="--i:3">' + ''.join(f'<p class="{"done" if i < 3 else "now" if i == 3 else ""}">{i:02d}</p>' for i in range(1, 9)) + '</div>\n'
     + '<div class="lane"><div style="width:501px"></div></div>\n'
     + '<aside>Layout D, section title. Paper background, halftone running track bending off the right edge, a dotted sportswear graphic under the title (shoe here; ball, jersey or stopwatch for other sections), the section number in Doto, title and an italic one-liner. The strip at the bottom shows every section as lap markers: done solid ink, current solid rust, ahead dotted.</aside>\n</section>\n')
@@ -343,7 +348,7 @@ slides['closing'] = (f'<section id="closing" class="hero closing">\n{halftone("c
 for k, v in slides.items():
     (P / 'slides' / f'{k}.html').write_text(v)
 idx = json.loads((P / 'deck.json').read_text()) if (P / 'deck.json').exists() else {}
-idx['faces'] = {'doto': {'family': 'Doto', 'href': 'https://fonts.googleapis.com/css2?family=Doto:wght@100..900&display=swap'}, 'barlow': {'family': 'Barlow', 'href': 'https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap'}, 'barlow-condensed': {'family': 'Barlow Condensed', 'href': 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&display=swap'}}
+idx['faces'] = {'jersey-15': {'family': 'Jersey 15', 'href': 'https://fonts.googleapis.com/css2?family=Jersey+15&display=swap'}, 'doto': {'family': 'Doto', 'href': 'https://fonts.googleapis.com/css2?family=Doto:wght@100..900&display=swap'}, 'barlow': {'family': 'Barlow', 'href': 'https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap'}, 'barlow-condensed': {'family': 'Barlow Condensed', 'href': 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&display=swap'}}
 idx.update({'title': 'Sportswear Valuation — Slide Template', 'cover': 'cover',
             'order': ['cover', 'agenda', 'summary', 'section', 'chart', 'pair', 'wide', 'table', 'combo', 'conclusion', 'closing'],
             'sections': {'s1': {'description': 'Halftone cover with KPI tiles.', 'start': 'cover'},

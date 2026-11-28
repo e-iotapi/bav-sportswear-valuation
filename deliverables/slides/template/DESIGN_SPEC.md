@@ -28,7 +28,8 @@
 
 - **Fonts** (all on Google Fonts, so they work in Google Slides; install them for PowerPoint):
   - **Barlow** for all text, charts included. It is a DIN-based grotesk, the same type family as adidas (AdihausDIN) and PUMA (FF DIN).
-  - **Barlow Condensed** (Bold/ExtraBold) for headings, key-figure values and company names.
+  - **Jersey 15** (one weight) for all headings: slide headings 36 pt, section titles 52 pt, agenda/summary headings 20–21 pt, summary company names 19 pt. It is a pixel face close to Doto but readable.
+  - **Barlow Condensed** ExtraBold for key-figure values and the split stat (40 pt); the split stat is no longer in Doto.
   - **Doto** for the dot-matrix roles: cover and Q&A titles, section numbers, takeaway/agenda/summary numerals, page numbers, figure bibs and the split stat.
   - Wherever older notes below say "Barlow", read Barlow.
 
@@ -88,12 +89,16 @@ These apply to every content slide (layouts 2 to 6).
   - **Hero slides:**
     - Value: 22 pt, in a paper chip sized to the text, with the same dotted line along the chip's bottom edge.
     - Label: 12 pt ink, in its own paper chip below.
-- **Table:**
-  - Header row: ink fill and paper text.
-  - Body rows: no fill, with a 1 pt #E4DED7 bottom rule.
-  - Cell padding: 0.139 in on the sides and 0.07 in top and bottom.
-  - First column Bold. Fully numeric columns are right-aligned, others left.
-  - No vertical lines.
+- **Table** (league standings style):
+  - **Header row:** ink fill; text in Jersey 15, 15 pt, paper colour; a 3 pt rust bottom border.
+  - **Company columns:** a 0.139 in company dot in the header, with a 1.5 pt paper ring.
+  - **Body rows:**
+    - Odd rows are filled #F2EEEA, even rows have no fill.
+    - The first column is Barlow Condensed Bold 13.5 pt, with a 3 pt rust round-dot left border.
+    - Numeric columns are Barlow Condensed SemiBold 14 pt, right-aligned.
+  - **Last row:** 2 pt ink bottom border.
+  - **Lines:** no vertical rules.
+  - **Cell padding:** 0.139 in on the sides, 0.083 in top and bottom.
 - **Hero chip:** a paper rectangle behind 15 pt SemiBold ink text, with 0.042 / 0.139 in padding, centred.
 
 ## 4. Layouts
@@ -260,7 +265,7 @@ Each lap label is 12 pt. Above it is a 3 pt rule: solid ink for a finished secti
 
 - One headline number, set like a stopwatch readout.
 - A 3 pt rust round-dot rule above it.
-- Value in Doto 36 pt ink; label 12 pt Bold CAPS muted, beside the value on the baseline.
+- Value in Barlow Condensed ExtraBold 40 pt ink; label 12 pt Bold CAPS muted, beside the value on the baseline.
 
 ### Finish flag
 
