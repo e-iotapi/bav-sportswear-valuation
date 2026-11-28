@@ -390,3 +390,17 @@ Never delete an entry. To change a decision, add a new entry that says which one
   - **Why:** one visual language across report, deck and chart book; 20-page limit is hard.
   - **Check:** ONLYOFFICE render 20 pages (last page full). Google Doc text matches the docx (aligner: no differences); 4 comments kept; 16 figure slots in order (old images or empty centred placeholders at 3, 6, 10, 12).
   - **Affects:** deliverables/report/, deliverables/docs/make_doc_template.py, deliverables/charts/ (export timing, accent, footnote), Google Doc.
+
+## D-065 — Slide design system for the 23-slide deck (2026-11-28, slide-template)
+
+- **Request:** the Slides session asked (for the user) for the design artifact to cover the new deck in the template look. The user said: design a consistent system; the Slides session fits content to it.
+- **Decision:** 7 fixed layouts on a 13.333 × 7.5 in grid: L1 cover, L2 agenda, L3 chart + takeaways, L4 very wide chart (aspect ≥ 3), L5 table, L6 conclusion, L7 closing.
+  - Fixed furniture: eyebrow, action title (2 lines max, 28 pt), a content band from y 2.389 to 6.111 in, a source line, a footer and a page number.
+  - Content is fitted into the boxes by shrinking type to a floor, or by splitting the slide. The boxes never move.
+- **Colours:**
+  - Paper #FAF8F5 background with white chart panels.
+  - Rust #B8390F for furniture.
+  - Company colours (D-063) only on data and KPI tile bars.
+  - The hero halftone stays #EE4B1F; it is decorative, never a company marker.
+- **Fonts:** Doto titles ship as PNGs, so PowerPoint does not need the font.
+- **Affects:** `deliverables/slides/template/` (project, DESIGN_SPEC.md, assets) and the Slides artifact MjhENbLY8HNSAJKU7fqND5. `build_pptx.py` is left to the Slides session.

@@ -1,0 +1,180 @@
+# Slide design system (PowerPoint spec)
+
+- **Source of the look:** `project/deck.css` and `project/slides/*.html`, the same files as the Slides artifact https://claude.ai/artifact/MjhENbLY8HNSAJKU7fqND5.
+- **Canvas:** 13.333 × 7.5 in.
+- **Units:** the HTML uses px on a 1920 × 1080 canvas, so 1 in = 144 px and 1 pt = 2 px.
+- **What is fixed:** every box below. Content is fitted into its box; boxes don't move.
+- **How content fits:** when text doesn't fit, its type shrinks down to the floor. If it still doesn't fit, split the slide.
+
+## 1. Tokens
+
+### Colours
+
+| Token | Hex | Use |
+|---|---|---|
+| paper | #FAF8F5 | Background of every content slide |
+| white | #FFFFFF | Chart panel fill |
+| ink | #16120F | Titles and body text; table header fill |
+| muted | #5E554E | Secondary text, source line, footer |
+| rust | #B8390F | Eyebrow, page number, bullet markers, agenda numbers, neutral KPI bar |
+| line | #E4DED7 | Panel border, table row rules, agenda rules |
+| chip | #F2EEEA | KPI tile fill on content slides |
+| hero | #EE4B1F | Halftone background only. Never a data or company colour |
+| adidas | #16120F | Company colour (D-063) |
+| PUMA | #E0301E | Company colour (D-063) |
+| On | #C28A00 | Company colour (D-063) |
+
+### Type
+
+- **Fonts:**
+  - Inter Tight (fallback Arial) for all text.
+  - Doto, only for the cover and Q&A titles and the agenda numbers.
+- **Doto in PowerPoint:** use the rasterised PNGs in `assets/`, so the look holds without the font installed.
+
+| Role | pt | Weight | Line spacing | Notes |
+|---|---|---|---|---|
+| Doto cover title | 84 | Black | 0.95 | Image: `assets/cover_title.png` |
+| Doto Q&A | 150 | Black | 0.95 | Image: `assets/qa_title.png` |
+| Agenda number (Doto) | 32 | Black | 1.0 | Colour rust. If Doto is missing, use Inter Tight Bold |
+| Action title | 28 | Bold | 1.1 | Letter spacing −0.5 pt; at most 2 lines; floor 22 pt |
+| KPI value | 26 (content) / 22 (hero) | ExtraBold | 1.1 | |
+| Agenda heading | 18 | Bold | 1.15 | |
+| Bullets (chart layout) | 14 | Regular | 1.3 | 10 pt gap between bullets; floor 11 pt |
+| Bullets (wide layout) | 13 | Regular | 1.3 | Floor 11 pt |
+| Lede | 14 | Regular | 1.3 | Muted |
+| Agenda description | 13 | Regular | 1.3 | Muted |
+| Table body | 12 | Regular, first column Bold | 1.25 | Floor 9 pt |
+| Table header | 12 | SemiBold | 1.25 | Paper text on ink |
+| Eyebrow | 12 | Bold, CAPS | — | Letter spacing 1.5 pt; rust |
+| Hero chip | 15 | SemiBold | 1.4 | Ink on a paper box |
+| KPI label, source, footer, page number | 12 | Regular (page number Bold rust) | — | Muted |
+
+## 2. Fixed furniture
+
+These apply to every content slide (layouts 2 to 6).
+
+| Element | x | y | w | h | Spec |
+|---|---|---|---|---|---|
+| Background | 0 | 0 | 13.333 | 7.5 | Paper, solid fill |
+| Corner motif | 11.111 | 0 | 2.222 | 2.222 | `assets/corner.png` (transparent) |
+| Eyebrow | 0.889 | 0.889 | 9.028 | 0.21 | `0X · SECTION NAME` |
+| Action title | 0.889 | 1.194 | 9.028 | 0.86 | Top-anchored; 2 lines max |
+| **Content band** | 0.889 | 2.389 | 11.556 | 3.722 | Ends at y 6.111. Nothing goes outside it |
+| Source line | 0.889 | 6.278 | 11.556 | 0.21 | `Source: …`, muted, 1 line |
+| Footer left | 0.889 | 6.889 | 8.0 | 0.21 | Deck name · group name |
+| Page number | 10.444 | 6.889 | 2.0 | 0.21 | Right-aligned, `07 / 23`, Bold rust |
+
+- **Margins:** 0.889 in on the left, right and top.
+- **Line:** no rule under the title.
+- **Title width:** the title stops at 9.92 in so it never touches the corner motif.
+
+## 3. Components
+
+- **Chart panel:**
+  - White rectangle with a 1 pt #E4DED7 border.
+  - The chart PNG sits inside with 0.167 in padding.
+  - Fit the PNG to the inner box keeping its aspect ratio, and centre it on both axes.
+  - Charts come from `deliverables/charts/png/`. They are transparent and drawn for white.
+- **Bullets:** a square marker `■` in rust, a hanging indent of 1.1 em, ink text, and 2 to 4 per slide.
+- **KPI tile:**
+  - Fill: chip on content slides, paper on hero slides.
+  - Top bar: 0.042 in (3 pt), in the company colour for a company KPI and rust for a neutral one (a date, or a cross-company value).
+  - Padding: 0.139 in top and 0.167 in sides. The value sits above the label.
+- **Table:**
+  - Header row: ink fill and paper text.
+  - Body rows: no fill, with a 1 pt #E4DED7 bottom rule.
+  - Cell padding: 0.139 in on the sides and 0.07 in top and bottom.
+  - First column Bold. Fully numeric columns are right-aligned, others left.
+  - No vertical lines.
+- **Hero chip:** a paper rectangle behind 15 pt SemiBold ink text, with 0.042 / 0.139 in padding, centred.
+
+## 4. Layouts
+
+All coordinates below are in inches.
+
+### L1 Cover (hero)
+
+| Element | x | y | w | h |
+|---|---|---|---|---|
+| Background image `assets/cover_bg.png` | 0 | 0 | 13.333 | 7.5 |
+| Title image `assets/cover_title.png` | 1.111 | 1.639 | 11.111 | 2.222 |
+| Subtitle chip, centred on x 6.667 | — | 4.083 | ≤ 11.111 | 0.4 |
+| 4 KPI tiles, gap 0.167 | 0.889 + i × 2.931 | 5.361 | 2.764 | 0.944 |
+| Footer: group left, date right (ink) | 0.889 | 6.889 | 11.556 | 0.21 |
+
+There is no page number on this slide.
+
+### L2 Agenda
+
+- **Grid:** 2 columns of 5.528 in with a 0.5 in gap. There are 3 rows of 1.222 in each, starting at y 2.389.
+- **Order:** column-first, so 01–03 are on the left.
+- **Each row:**
+  - A 1.5 pt line rule on top.
+  - A number box of 0.833 in.
+  - A heading, then a description below it.
+
+### L3 Chart + takeaways
+
+| Element | x | y | w | h |
+|---|---|---|---|---|
+| Chart panel | 0.889 | 2.389 | 7.778 | 3.722 |
+| Image box inside it | 1.056 | 2.556 | 7.444 | 3.389 |
+| Bullets | 9.0 | 2.389 | 3.444 | 3.722 |
+
+This layout is the default for any chart.
+
+### L4 Very wide chart (PNG aspect ≥ 3)
+
+| Element | x | y | w | h |
+|---|---|---|---|---|
+| Chart panel | 0.889 | 2.389 | 11.556 | 2.583 |
+| Image box inside it | 1.056 | 2.556 | 11.222 | 2.25 |
+| Bullets, 2 × 2 grid (columns 5.5 in, gap 0.556 in), filled row-first | 0.889 | 5.167 | 11.556 | 0.944 |
+
+### L5 Table
+
+- **Table box:** x 0.889, y 2.389, w 11.556, h ≤ 3.722.
+- **Column widths:** the first (label) column takes about 15%; the rest share the remaining width equally, unless the content needs otherwise.
+
+### L6 Conclusion
+
+| Element | x | y | w | h |
+|---|---|---|---|---|
+| 3 KPI tiles, gap 0.222 | 0.889 + i × 3.926 | 2.389 | 3.704 | 1.167 |
+| Lede (≤ 2 lines, muted) | 0.889 | 3.861 | 11.556 | 0.6 |
+| Table | 0.889 | 4.583 | 11.556 | ≤ 1.528 |
+
+The table body uses 13 pt type.
+
+### L7 Closing / Q&A (hero)
+
+| Element | x | y | w | h |
+|---|---|---|---|---|
+| Background image `assets/closing_bg.png` | 0 | 0 | 13.333 | 7.5 |
+| Title image `assets/qa_title.png` | 1.111 | 1.181 | 11.111 | 2.014 |
+| Chip, centred | — | 3.472 | ≤ 11.111 | 0.45 |
+| 2 KPI tiles, gap 0.222 | 3.0 + i × 3.778 | 5.361 | 3.556 | 0.944 |
+| Footer (ink) | 0.889 | 6.889 | 11.556 | 0.21 |
+
+There is no page number on this slide.
+
+## 5. Assets (`deliverables/slides/template/assets/`, all 2×)
+
+| File | Size (px) | Background | Placement |
+|---|---|---|---|
+| `cover_bg.png` | 3840×2160 | opaque | Full bleed, L1 |
+| `closing_bg.png` | 3840×2160 | opaque | Full bleed, L7 |
+| `corner.png` | 640×640 | transparent | Top-right on every content slide |
+| `cover_title.png` | 3200×640 | transparent | L1 title box (text centred inside) |
+| `qa_title.png` | 3200×580 | transparent | L7 title box |
+
+To regenerate the assets, re-render the matching SVG or text from `project/slides/*.html`.
+
+## 6. Rules
+
+- **Company colours** are for marking companies only: chart series and KPI tile bars. Furniture uses rust and ink.
+- **No effects:** no shadows, gradients or rounded corners. Every shape is a flat rectangle, line or picture.
+- **One look per layout:**
+  - Every slide of a layout uses the same boxes.
+  - A chart never changes the panel size; only the PNG fit inside the panel changes.
+- **Slide text:** no mention of the course, AI or agents.
