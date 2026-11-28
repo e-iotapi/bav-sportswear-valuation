@@ -26,16 +26,17 @@
 
 ### Type
 
-- **Fonts:**
-  - Inter Tight (fallback Arial) for all text.
-  - Doto, only for the cover and Q&A titles and the agenda numbers.
-- **Doto in PowerPoint:** use the rasterised PNGs in `assets/`, so the look holds without the font installed.
+- **Fonts** (all on Google Fonts, so they work in Google Slides; install them for PowerPoint):
+  - **Barlow** for all text, charts included. It is a DIN-based grotesk, the same type family as adidas (AdihausDIN) and PUMA (FF DIN).
+  - **Barlow Condensed** (Bold/ExtraBold) for headings, key-figure values and company names.
+  - **Doto** for the dot-matrix roles: cover and Q&A titles, section numbers, takeaway/agenda/summary numerals, page numbers, figure bibs and the split stat.
+  - Wherever older notes below say "Barlow", read Barlow.
 
 | Role | pt | Weight | Line spacing | Notes |
 |---|---|---|---|---|
 | Doto cover title | 84 | Black | 0.95 | Image: `assets/cover_title.png` |
 | Doto Q&A | 150 | Black | 0.95 | Image: `assets/qa_title.png` |
-| Agenda number (Doto) | 32 | Black | 1.0 | Colour rust. If Doto is missing, use Inter Tight Bold |
+| Agenda number (Doto) | 32 | Black | 1.0 | Colour rust. If Doto is missing, use Barlow Bold |
 | Heading | 28 | Bold | 1.1 | Letter spacing −0.5 pt; the topic in a few words, 1 line; floor 24 pt |
 | Description | 14 | Regular | 1.25 | Ink; the finding, at most 2 lines; floor 12 pt |
 | Key figure value | 32 (content) / 22 (hero) | ExtraBold | 1.1 | |
@@ -203,7 +204,7 @@ The theme is a running track, carried by laps, lanes and a dot matrix.
 
 ### Description
 
-- Inter Tight Light, 15 pt.
+- Barlow Light, 15 pt.
 - The rule on its left is a 3 pt rust round-dot line, not solid.
 
 ### Small caps
@@ -212,7 +213,7 @@ Key-figure labels and table headers use 12 pt Bold CAPS with 0.75 pt letter spac
 
 ### Page number
 
-Doto 14 pt, rust. If Doto is missing, use Inter Tight Bold.
+Doto 14 pt, rust. If Doto is missing, use Barlow Bold.
 
 ### Company dot
 
@@ -220,7 +221,7 @@ A 0.125 in circle in the company colour goes before company names in tables and 
 
 ### Font variations
 
-Doto Black, Inter Tight ExtraBold, Bold, Regular and Light, plus Light Italic for section subtitles and verdicts.
+Doto Black, Barlow ExtraBold, Bold, Regular and Light, plus Light Italic for section subtitles and verdicts.
 
 ### LS Executive summary
 

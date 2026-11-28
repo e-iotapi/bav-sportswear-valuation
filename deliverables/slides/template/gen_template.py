@@ -39,7 +39,8 @@ CSS = r""":root {
   --puma: #E0301E;
   --on: #C28A00;
 }
-body { font-family: 'Inter Tight', Arial, sans-serif; color: var(--ink); }
+body { font-family: 'Barlow', Arial, sans-serif; color: var(--ink); }
+.title, .sectitle, .msg h3, .ag h3, .tile .kv, .verdicts .co { font-family: 'Barlow Condensed', 'Barlow', sans-serif; }
 section { background: var(--paper); padding: 128px 128px 160px; }
 
 /* halftone hero (cover, closing) */
@@ -49,7 +50,7 @@ section { background: var(--paper); padding: 128px 128px 160px; }
 
 /* header: eyebrow + clean heading (1 line) + description (max 2 lines) */
 .eyebrow { position: absolute; left: 128px; top: 128px; width: 1300px; font-size: 24px; line-height: 30px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--rust); }
-.title { position: absolute; left: 128px; top: 168px; width: 1300px; font-size: 56px; line-height: 1.1; font-weight: 700; letter-spacing: -1px; color: var(--ink); }
+.title { position: absolute; left: 128px; top: 168px; width: 1300px; font-size: 64px; line-height: 1.05; font-weight: 700; letter-spacing: 0; color: var(--ink); }
 /* description: the finding, kept apart from the heading by a rust rule on the left */
 .desc-box { position: absolute; left: 128px; top: 250px; width: 1300px; border-left: 6px dotted var(--rust); padding-left: 24px; font-size: 30px; line-height: 1.22; font-weight: 300; color: var(--ink); }
 /* section tracker: one dot per section above the eyebrow; done = ink, current = rust, ahead = line */
@@ -295,20 +296,20 @@ slides['section'] = ('<section id="section" data-transition="fade">\n' + secdisc
 
 s = S['revenue-growth']
 slides['chart'] = (f'<section id="chart">\n{corner("chart")}\n{head(s)}'
-    '<div class="panel rise" style="--i:2">' + bib(1) + '<img src="/_blob/68081bf18d91b0ccecb64be25030774f" alt="Example chart PNG (any figure from the chart book)"></div>\n'
+    '<div class="panel rise" style="--i:2">' + bib(1) + '<img src="/_blob/cf7dbc74bcc14504d8a42c07a6b4b3bd" alt="Example chart PNG (any figure from the chart book)"></div>\n'
     + ul(s['bullets']) + foot(7, s['source'])
     + '<aside>Layout 3, chart + takeaways (14 slides). White panel with a 2px line border holds the transparent chart PNG, fitted inside 24px padding and centred. 3–4 takeaways on the right, each a bold lead plus one or two supporting lines: a single visual carries more text.</aside>\n</section>\n')
 
 col = lambda src, alt, i: (f'<div class="pcol rise" style="--i:{i}"><div class="ppanel">{bib(i)}<img src="{src}" alt="{alt}"></div>'
                              '<div class="tks">' + ''.join(tk(n, b) for n, b in enumerate(B2, 1)) + '</div></div>')
 slides['pair'] = (f'<section id="pair">\n{corner("pair")}\n{head(S["revenue-growth"])}'
-    '<div class="pair">' + col('/_blob/68081bf18d91b0ccecb64be25030774f', 'Example chart PNG, left', 2) + col('/_blob/857fb9ede87a072d80d7e2d4032e732a', 'Example chart PNG, right', 3) + '</div>\n'
+    '<div class="pair">' + col('/_blob/cf7dbc74bcc14504d8a42c07a6b4b3bd', 'Example chart PNG, left', 2) + col('/_blob/00239010edc1bb8a2292132e5dd13b26', 'Example chart PNG, right', 3) + '</div>\n'
     + foot(8, SRC)
     + '<aside>Layout 3b, two visuals. Two equal panels side by side, each with two takeaways (bold lead + support) underneath. Use when two charts make one point together; never more than two visuals on a slide.</aside>\n</section>\n')
 
 s = S['dcf-sensitivity']
 slides['wide'] = (f'<section id="wide">\n{corner("wide")}\n{head(s)}'
-    '<div class="panel wide rise" style="--i:2">' + bib(9) + '<img src="/_blob/857fb9ede87a072d80d7e2d4032e732a" alt="Example very wide chart PNG"></div>\n'
+    '<div class="panel wide rise" style="--i:2">' + bib(9) + '<img src="/_blob/00239010edc1bb8a2292132e5dd13b26" alt="Example very wide chart PNG"></div>\n'
     + ul(s['bullets'], 'pts grid') + foot(19, s['source'])
     + '<aside>Layout 4, very wide chart (PNG aspect ratio 3 or more: fig03_a, fig09). Full-width panel, four takeaways (bold lead + support) in a 2 x 2 grid underneath.</aside>\n</section>\n')
 
@@ -316,7 +317,7 @@ CT = {'header': ['[Metric]', 'adidas', 'PUMA', 'On'], 'rows': [[f'[Metric {i}]',
 slides['combo'] = (f'<section id="combo">\n{corner("combo")}\n' + head({'eyebrow': '0X · [Section name]', 'title': T2, 'desc': D2})
     + '<div class="combo-t rise" style="--i:2">' + table(CT).replace('<table class="tbl rise" style="--i:2">', '<table class="tbl">') + '</div>\n'
     + '<div class="combo-k rise" style="--i:3">' + ''.join(tk(n, b) for n, b in enumerate(B2, 1)) + '</div>\n'
-    + '<div class="panel combo rise" style="--i:3">' + bib(4) + '<img src="/_blob/68081bf18d91b0ccecb64be25030774f" alt="Example chart PNG beside the table"></div>\n'
+    + '<div class="panel combo rise" style="--i:3">' + bib(4) + '<img src="/_blob/cf7dbc74bcc14504d8a42c07a6b4b3bd" alt="Example chart PNG beside the table"></div>\n'
     + '<div class="combo-s rise" style="--i:4"><div class="split"><p class="sv">[00.0%]</p><p class="sl">[Split stat: the one number this slide is about]</p></div></div>\n' + DG['stopwatch'] + '\n'
     + foot(12, SRC)
     + '<aside>Layout L5b, table + figure. Compact table on the left (up to 5 rows x 4 columns) with two takeaways under it; one chart panel on the right with a split-time stat under it. Two visuals in total, the cap.</aside>\n</section>\n')
@@ -342,6 +343,7 @@ slides['closing'] = (f'<section id="closing" class="hero closing">\n{halftone("c
 for k, v in slides.items():
     (P / 'slides' / f'{k}.html').write_text(v)
 idx = json.loads((P / 'deck.json').read_text()) if (P / 'deck.json').exists() else {}
+idx['faces'] = {'doto': {'family': 'Doto', 'href': 'https://fonts.googleapis.com/css2?family=Doto:wght@100..900&display=swap'}, 'barlow': {'family': 'Barlow', 'href': 'https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap'}, 'barlow-condensed': {'family': 'Barlow Condensed', 'href': 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&display=swap'}}
 idx.update({'title': 'Sportswear Valuation — Slide Template', 'cover': 'cover',
             'order': ['cover', 'agenda', 'summary', 'section', 'chart', 'pair', 'wide', 'table', 'combo', 'conclusion', 'closing'],
             'sections': {'s1': {'description': 'Halftone cover with KPI tiles.', 'start': 'cover'},

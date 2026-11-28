@@ -12,7 +12,8 @@
   --puma: #E0301E;
   --on: #C28A00;
 }
-body { font-family: 'Inter Tight', Arial, sans-serif; color: var(--ink); }
+body { font-family: 'Barlow', Arial, sans-serif; color: var(--ink); }
+.title, .sectitle, .msg h3, .ag h3, .tile .kv, .verdicts .co { font-family: 'Barlow Condensed', 'Barlow', sans-serif; }
 section { background: var(--paper); padding: 128px 128px 160px; }
 
 /* halftone hero (cover, closing) */
@@ -22,7 +23,7 @@ section { background: var(--paper); padding: 128px 128px 160px; }
 
 /* header: eyebrow + clean heading (1 line) + description (max 2 lines) */
 .eyebrow { position: absolute; left: 128px; top: 128px; width: 1300px; font-size: 24px; line-height: 30px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--rust); }
-.title { position: absolute; left: 128px; top: 168px; width: 1300px; font-size: 56px; line-height: 1.1; font-weight: 700; letter-spacing: -1px; color: var(--ink); }
+.title { position: absolute; left: 128px; top: 168px; width: 1300px; font-size: 64px; line-height: 1.05; font-weight: 700; letter-spacing: 0; color: var(--ink); }
 /* description: the finding, kept apart from the heading by a rust rule on the left */
 .desc-box { position: absolute; left: 128px; top: 250px; width: 1300px; border-left: 6px dotted var(--rust); padding-left: 24px; font-size: 30px; line-height: 1.22; font-weight: 300; color: var(--ink); }
 /* section tracker: one dot per section above the eyebrow; done = ink, current = rust, ahead = line */
