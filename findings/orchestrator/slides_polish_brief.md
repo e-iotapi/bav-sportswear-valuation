@@ -45,3 +45,13 @@ This is a reading deck, sent out and read on screen, not a deck for presenting. 
 - Allow full-sentence takeaways and enough detail for someone reading alone. Trim decoration (halftone graphics, oversized numerals) where it costs space or legibility.
 - High contrast; no muted grey on small text.
 - Keep generous spacing between blocks.
+
+## More user requirements (added later, also top priority)
+- **Big charts get their own slide.** Any chart that needs size to be read (football field, WACC×g sensitivity grid, scenarios, EVA, ROIC vs WACC, cash conversion cycle, DuPont, peer multiples, revenue/margins, and any other dense chart) goes on its own slide. The chart fills the slide, with the title and at most one short line of text. Takeaways go on a separate text slide before or after it. The slide count can grow, so update the page numbers and lap trackers.
+- **Look good:** consistent grid, margins and spacing; aligned edges; balanced whitespace.
+- **No AI-style typography:** no typed arrows (→, ←, ⇒, ->), no em dashes used as connectors, no decorative symbols or emoji, no "X → Y" shorthand. Write plain words ("rose from X to Y").
+- **Text:** invoke the `academic-writing` skill (Skill tool, skill "academic-writing") and follow its style rules (references/style-rules.md) for all slide text in content.json:
+  - concise, readable, plain words, banned words removed
+  - a logical flow from slide to slide: industry, then accounting, financials, forecast, cost of capital, valuation, conclusion, with each slide setting up the next
+  - keep every number unchanged and traceable
+  - run its scripts/lint_draft.py on the extracted slide text and fix what it flags
