@@ -33,11 +33,13 @@ ASSET = HERE / 'template/assets'
 DATA = json.loads((ROOT / 'deliverables/charts/chart_data.json').read_text())
 OUT = HERE / 'Valuing_the_Race.pptx'
 
-PAPER, WHITE, INK, MUTED, RUST, LINE, CHIP = '#FAF8F5', '#FFFFFF', '#16120F', '#5E554E', '#B8390F', '#E4DED7', '#F2EEEA'
+PAPER, WHITE, INK, MUTED, RUST, LINE, CHIP = '#FAF8F5', '#FFFFFF', '#16120F', '#3B3430', '#B8390F', '#E4DED7', '#F2EEEA'
 CO = {'adidas': '#16120F', 'PUMA': '#E0301E', 'On': '#C28A00', None: RUST}
 SW, SH = 13.333, 7.5
 MX, CW = 0.889, 11.556
-BAND_Y, BAND_H = 2.389, 4.167
+BAND_Y, BAND_H = 2.5, 4.056  # content band: below a two-line description, above the footer
+FIG_Y, FIG_H = 2.15, 4.55
+TABLE_END = 6.72             # tables may run to just above the source line     # chart panel on a figure slide (heading + one line above)
 DOTS = MSO_LINE_DASH_STYLE.ROUND_DOT
 RGB = lambda h: RGBColor.from_string(h.lstrip('#').upper())
 
@@ -50,7 +52,7 @@ F = {
     'light': ('Barlow', False, False, 'bav/Barlow-Regular.ttf'),
     'lightit': ('Barlow', False, True, 'bav/Barlow-Regular.ttf'),
     'cond': ('Barlow Condensed', True, False, 'bav/BarlowCondensed-Bold.ttf'),
-    'conds': ('Barlow Condensed', False, False, 'bav/BarlowCondensed-SemiBold.ttf'),
+    'conds': ('Barlow Condensed', True, False, 'bav/BarlowCondensed-Bold.ttf'),
     'condx': ('Barlow Condensed', True, False, 'bav/BarlowCondensed-ExtraBold.ttf'),
     'doto': ('Doto', True, False, 'doto/Doto-Bold.ttf'),
     'title': ('Doto', True, False, 'doto/Doto-Bold.ttf'),
@@ -215,37 +217,39 @@ def corner(slide):
     slide.shapes.add_picture(str(ASSET / 'corner.png'), Inches(11.111), Inches(0), Inches(2.222), Inches(2.222))
 
 
-def header(slide, s, deck):
+def header(slide, s, deck, figure=False):
+    """Eyebrow, Doto heading and description. Figure slides use the full width (no corner graphic) and allow one
+    description line, so the chart gets the rest of the slide."""
     tracker(slide, deck, s.get('section'))
-    text(slide, MX, 0.889, 9.028, 0.21, [[(s['eyebrow'].upper(), 'sub', 14, RUST, 1.0)]], spacing=1.0, name='eyebrow')
+    hw = CW if figure else 10.0  # stops short of the corner graphic (x 11.1)
+    text(slide, MX, 0.889, hw, 0.24, [[(s['eyebrow'].upper(), 'sub', 15, RUST, 1.0)]], spacing=1.0, name='eyebrow')
     h = s['heading']
-    size = fit(lambda p: [[(h, 'title', p)]], 9.028, 0.5, 30, 18, 1.0, what=h)
-    text(slide, MX, 1.139, 9.028, 0.5, [[(h, 'title', size, INK)]], spacing=1.0, anchor=MSO_ANCHOR.MIDDLE, name='heading')
+    size = fit(lambda p: [[(h, 'title', p)]], hw, 0.5, 30, 22, 1.0, what=h)
+    text(slide, MX, 1.139, hw, 0.5, [[(h, 'title', size, INK)]], spacing=1.0, anchor=MSO_ANCHOR.MIDDLE, name='heading')
     if s.get('description'):
         d = s['description']
-        size = fit(lambda p: [[(d, 'light', p)]], 8.82, 0.46, 15, 12, 1.22, what=d)
-        vline(slide, MX + 0.021, 1.76, 0.48, RUST, 3, DOTS)
-        text(slide, 1.097, 1.736, 8.82, 0.53, [[(d, 'light', size, INK)]], spacing=1.22, name='description')
+        dh = 0.27 if figure else 0.5
+        size = fit(lambda p: [[(d, 'body', p)]], hw - 0.21, dh, 15, 12, 1.22, what=d)
+        vline(slide, MX + 0.021, 1.76, dh - 0.02, RUST, 3, DOTS)
+        text(slide, MX + 0.208, 1.736, hw - 0.21, dh + 0.04, [[(d, 'body', size, INK)]], spacing=1.22, name='description')
 
 
 def footer(slide, s, n, deck):
     if s.get('source'):
         src = s['source']
-        size = fit(lambda p: [[(src, 'body', p)]], 9.4, 0.21, 12, 9, 1.0, what=src)
-        text(slide, MX, 6.889, 9.4, 0.21, [[(src, 'body', size, MUTED)]], spacing=1.0, name='source')
-    text(slide, 10.444, 6.875, 2.0, 0.24, [[(f'{n:02d} / {deck.total:02d}', 'doto', 14, RUST)]],
+        size = fit(lambda p: [[(src, 'body', p)]], 9.6, 0.21, 12, 10, 1.0, what=src)
+        text(slide, MX, 6.889, 9.6, 0.21, [[(src, 'body', size, MUTED)]], spacing=1.0, name='source')
+    text(slide, 10.444, 6.875, 2.0, 0.24, [[(f'{n:02d} / {deck.total:02d}', 'cond', 14, RUST)]],
          align=PP_ALIGN.RIGHT, spacing=1.0, name='page')
 
 
 def bib(slide, deck, px, py):
     deck.fig += 1
-    label = f'FIG {deck.fig:02d}'
-    w = width_in(label, 'doto', 12, 1) + 0.46
-    x0, y0 = px + 0.139, py - 0.139
+    label = f'FIGURE {deck.fig:02d}'
+    w = width_in(label, 'cond', 12, 1) + 0.3
+    x0, y0 = px + 0.139, py - 0.125
     rect(slide, x0, y0, w, 0.25, INK)
-    dot(slide, x0 + 0.11, y0 + 0.125, 0.056, PAPER)
-    dot(slide, x0 + w - 0.11, y0 + 0.125, 0.056, PAPER)
-    text(slide, x0 + 0.17, y0, w - 0.34, 0.25, [[(label, 'doto', 12, PAPER, 1)]],
+    text(slide, x0, y0, w, 0.25, [[(label, 'cond', 12, PAPER, 1)]],
          align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, spacing=1.0)
 
 
@@ -260,23 +264,26 @@ def panel(slide, deck, x, y, w, h, image=None, native=None):
     bib(slide, deck, x, y)
 
 
-def takeaways(slide, items, x, y, w, h, start, floor, num_pt, gap=0.15, numbers=None):
-    """Numbered takeaways: Doto numeral, hairline above each, bold ink lead + muted support."""
+def takeaways(slide, items, x, y, w, h, start, floor, num_pt, gap=0.15, numbers=None, max_gap=0):
+    """Numbered takeaways: numeral, hairline above each, Jersey 20 lead + Barlow support (both dark).
+    Gaps between items stretch up to max_gap so short lists do not bunch at the top."""
     if not items:
         return
     numbers = numbers or range(1, len(items) + 1)
-    nw = 0.389 if num_pt >= 18 else 0.333
+    nw = 0.5 if num_pt >= 18 else 0.4
     tx, tw = x + nw + 0.139, w - nw - 0.139
-    pad = 0.09
+    pad = 0.12
     avail = h - len(items) * pad - gap * (len(items) - 1)
-    size = fit(lambda p: [[(t['lead'] + ' ', 'sub', p + 2), (t['support'], 'body', p)] for t in items],
+    size = fit(lambda p: [[(t['lead'] + ' ', 'sub', p + 3), (t['support'], 'body', p)] for t in items],
                tw, avail, start, floor, 1.3, what=items[0]['lead'])
+    hs = [para_h([(t['lead'] + ' ', 'sub', size + 3), (t['support'], 'body', size)], tw, 1.3) for t in items]
+    if max_gap:
+        gap = max(gap, min(max_gap, (h - sum(hs) - len(items) * pad) / max(1, len(items) - 1)))
     yy = y
-    for t, no in zip(items, numbers):
-        runs = [(t['lead'] + ' ', 'sub', size + 2, INK), (t['support'], 'body', size, MUTED)]
-        ph = para_h([r[:3] for r in runs], tw, 1.3)
+    for t, no, ph in zip(items, numbers, hs):
+        runs = [(t['lead'] + ' ', 'sub', size + 3, INK), (t['support'], 'body', size, MUTED)]
         hline(slide, x, yy, w, LINE, 1)
-        text(slide, x, yy + pad, nw, 0.3, [[(f'{no:02d}', 'doto', num_pt, RUST)]], spacing=1.0)
+        text(slide, x, yy + pad, nw, 0.35, [[(f'{no:02d}', 'cond', num_pt, RUST)]], spacing=1.0)
         text(slide, tx, yy + pad, tw, ph + 0.02, [runs], spacing=1.3)
         yy += pad + ph + gap
 
@@ -316,7 +323,7 @@ def table(slide, tbl, x, y, w, max_h, body_pt=12, floor=9):
     rows = [(r + [''] * ncol)[:ncol] for r in rows]
     companies = [c if c in ('adidas', 'PUMA', 'On') else None for c in head]
     num = [c > 0 and all(is_num(r[c]) or r[c] in ('', '–', 'n/a', 'n.m.') for r in rows) for c in range(ncol)]
-    pad_x, pad_y = 0.139, 0.083
+    pad_x, pad_y = 0.139, 0.062
 
     def cell_font(c, i, pt):
         if i == 0:
@@ -331,11 +338,14 @@ def table(slide, tbl, x, y, w, max_h, body_pt=12, floor=9):
         for c in range(ncol):
             longest = max(width_in(wd, *cell_font(c, i, pt)) for i, r in enumerate(grid) for wd in (r[c].split() or ['']))
             full = max(width_in(r[c], *cell_font(c, i, pt)) for i, r in enumerate(grid))
-            extra = 0.22 if companies[c] else 0
+            extra = 0
             need.append((longest + 2 * pad_x + extra, full + 2 * pad_x + extra))
         mins = [a for a, _ in need]
         wants = [max(a, min(b, w * 0.42)) for a, b in need]
-        if sum(wants) <= w:
+        fulls = [b_ for _, b_ in need]
+        if sum(fulls) <= w:  # every cell fits on one line: share the spare width in proportion
+            widths = [f + (w - sum(fulls)) * f / sum(fulls) for f in fulls]
+        elif sum(wants) <= w:
             widths = [wv + (w - sum(wants)) * wv / sum(wants) for wv in wants]
         else:
             flex = sum(wv - mv for wv, mv in zip(wants, mins)) or 1
@@ -343,9 +353,9 @@ def table(slide, tbl, x, y, w, max_h, body_pt=12, floor=9):
             widths = [wv - over * (wv - mv) / flex for wv, mv in zip(wants, mins)]
         hs = []
         for i, r in enumerate(grid):
-            nl = max(lines_for([(r[c], *cell_font(c, i, pt))], widths[c] - 2 * pad_x - (0.22 if companies[c] and i == 0 else 0))
+            nl = max(lines_for([(r[c], *cell_font(c, i, pt))], widths[c] - 2 * pad_x )
                      for c in range(ncol))
-            hs.append(nl * max(cell_font(c, i, pt)[1] for c in range(ncol)) * 1.18 / 72 + 2 * pad_y + 0.03)
+            hs.append(nl * max(cell_font(c, i, pt)[1] for c in range(ncol)) * 1.18 / 72 + 2 * pad_y + 0.02)
         return widths, hs
 
     pt = body_pt
@@ -384,18 +394,14 @@ def table(slide, tbl, x, y, w, max_h, body_pt=12, floor=9):
             p = tf.paragraphs[0]
             p.alignment = PP_ALIGN.RIGHT if num[c] else PP_ALIGN.LEFT
             p.line_spacing = Pt(size_for_row * 1.18)
-            if i == 0 and companies[c]:
-                d = p.add_run()
-                d.text = '○ ' if val == 'adidas' else '● '  # ink dot would vanish on the ink header
-                style(d, 'body', pt + 3, PAPER if val == 'adidas' else CO[val])
             role, size = cell_font(c, i, pt)
             run = p.add_run()
             run.text = val
             style(run, role, size, PAPER if i == 0 else INK)
             for side in ('lnL', 'lnR', 'lnT', 'lnB'):
                 set_border(cell, side)
-            if i == 0:
-                set_border(cell, 'lnB', RUST, 3)
+            if i == 0:  # company columns carry the company colour on the header rule
+                set_border(cell, 'lnB', CO[companies[c]] if companies[c] else RUST, 4)
             elif i == len(rows):
                 set_border(cell, 'lnB', INK, 2)
             if c == 0 and i > 0:
@@ -461,21 +467,22 @@ def _no_fill(cs):
 def _chart(slide, kind, x, y, w, h, cd, legend=True):
     ch = slide.shapes.add_chart(kind, Inches(x), Inches(y), Inches(w), Inches(h), cd).chart
     _no_fill(ch._chartSpace)
-    ch.font.name, ch.font.size = 'Barlow', Pt(11)
-    ch.font.color.rgb = RGB(MUTED)
+    ch.font.name, ch.font.size = 'Barlow', Pt(13)
+    ch.font.color.rgb = RGB(INK)
     ch.has_legend = legend
     if legend:
         ch.legend.position = XL_LEGEND_POSITION.TOP
         ch.legend.include_in_layout = False
-        ch.legend.font.size = Pt(11)
+        ch.legend.horz_offset = 0
+        ch.legend.font.size = Pt(14)
     va, ca = ch.value_axis, ch.category_axis
     va.has_major_gridlines = True
     va.major_gridlines.format.line.color.rgb = RGB(LINE)
     va.major_gridlines.format.line.width = Pt(0.75)
     va.format.line.fill.background()
-    va.tick_labels.font.size = Pt(10)
+    va.tick_labels.font.size = Pt(13)
     ca.format.line.color.rgb = RGB(INK)
-    ca.tick_labels.font.size = Pt(11)
+    ca.tick_labels.font.size = Pt(14)
     ca.tick_label_position = XL_TICK_LABEL_POSITION.LOW
     return ch
 
@@ -494,7 +501,7 @@ def _columns(slide, x, y, w, h, cats, series, fmt_axis, fmt_label):
     dl = plot.data_labels
     dl.number_format, dl.number_format_is_linked = fmt_label, False
     dl.position = XL_LABEL_POSITION.OUTSIDE_END
-    dl.font.size, dl.font.bold = Pt(10), True
+    dl.font.size, dl.font.bold = Pt(13), True
     dl.font.color.rgb = RGB(INK)
     for s, (co, _) in zip(plot.series, series):
         s.format.fill.solid()
@@ -528,7 +535,7 @@ def native_football(slide, x, y, w, h):
             name = next(v for k, v in short if m['method'].startswith(k))
             point = abs(m['hi'] - m['lo']) < 1e-9
             rng = f'{cur}{m["lo"]:.2f} point' if point else f'{cur}{m["lo"]:.0f}–{m["hi"]:.0f}'
-            cats.append(f'{co} · {name}  {rng}')
+            cats.append(f'{co}: {name} ({rng})')
             lo, hi = m['lo'] / p * 100, m['hi'] / p * 100
             base.append(round(lo, 1))
             span.append(round(max(hi - lo, 1.5), 1))
@@ -544,7 +551,7 @@ def native_football(slide, x, y, w, h):
     va.minimum_scale, va.maximum_scale, va.major_unit = 0, top, 25 if top <= 225 else 50
     va.tick_labels.number_format, va.tick_labels.number_format_is_linked = '0"%"', False
     ca.reverse_order = True
-    ca.tick_labels.font.size = Pt(10)
+    ca.tick_labels.font.size = Pt(13)
     ca.format.line.fill.background()
     va.tick_label_position = XL_TICK_LABEL_POSITION.HIGH  # categories reversed: keep % labels at the bottom
     plot = ch.plots[0]
@@ -556,21 +563,11 @@ def native_football(slide, x, y, w, h):
         pt_.format.fill.solid()
         pt_.format.fill.fore_color.rgb = RGB(c)
     # fix the inner plot area so the price line (100%) can be drawn exactly over it
-    lx, ly, lw, lh = 0.40, 0.03, 0.58, 0.88
-    pa = ch._chartSpace.find('.//' + qn('c:plotArea'))
-    lay = pa.find(qn('c:layout'))
-    if lay is None:
-        lay = etree.Element(qn('c:layout'))
-        pa.insert(0, lay)
-    for old in lay.findall(qn('c:manualLayout')):
-        lay.remove(old)
-    ml = etree.SubElement(lay, qn('c:manualLayout'))
-    for tag, val in (('layoutTarget', 'inner'), ('xMode', 'edge'), ('yMode', 'edge'),
-                     ('x', lx), ('y', ly), ('w', lw), ('h', lh)):
-        etree.SubElement(ml, qn(f'c:{tag}'), val=str(val))
+    lx, ly, lw, lh = 0.33, 0.04, 0.65, 0.86
+    _plot_box(ch, lx, ly, lw, lh)
     px = x + w * (lx + lw * 100 / top)
     vline(slide, px, y + h * ly, h * lh, RUST, 1.5, MSO_LINE_DASH_STYLE.DASH)
-    text(slide, px - 0.7, y - 0.1, 1.4, 0.16, [[('SHARE PRICE = 100%', 'bold', 9, RUST, 0.5)]],
+    text(slide, px - 1.2, y - 0.16, 2.4, 0.22, [[('Share price = 100%', 'bold', 13, RUST)]],
          align=PP_ALIGN.CENTER, spacing=1.0)
 
 
@@ -578,14 +575,14 @@ def native_leverage(slide, x, y, w, h):
     """Net debt incl. leases / adj. EBITDA (x), FY21-FY25 (chart_data leverage; On FY21 not available)."""
     series = [(co, [None if v is None else round(v, 1) for v in DATA['leverage'][co]]) for co in ('adidas', 'PUMA', 'On')]
     ch = _columns(slide, x, y, w, h, DATA['years'], series, '0.0"x";−0.0"x";0', '0.0;−0.0;0.0')
-    ch.plots[0].data_labels.font.size = Pt(9)
+    ch.plots[0].data_labels.font.size = Pt(12)
 
 
 def native_fcf(slide, x, y, w, h):
     """Free cash flow after leases, EUR m (On converted at the year's rate), FY21-FY25 (chart_data fcf_eur)."""
     series = [(co, [round(v) for v in DATA['fcf_eur'][co]]) for co in ('adidas', 'PUMA', 'On')]
     ch = _columns(slide, x, y, w, h, DATA['years'], series, '#,##0;−#,##0;0', '#,##0;−#,##0;0')
-    ch.plots[0].data_labels.font.size = Pt(9)
+    ch.plots[0].data_labels.font.size = Pt(12)
     ch.value_axis.major_unit = 1000
 
 
@@ -604,7 +601,7 @@ def native_roe(slide, x, y, w, h):
     dl = plot.data_labels
     dl.number_format, dl.number_format_is_linked = '0.0;−0.0;0.0', False
     dl.position = XL_LABEL_POSITION.ABOVE
-    dl.font.size, dl.font.bold = Pt(10), True
+    dl.font.size, dl.font.bold = Pt(13), True
     for s, co in zip(plot.series, cos):
         s.smooth = False
         s.format.line.color.rgb = RGB(CO[co])
@@ -616,17 +613,17 @@ def native_roe(slide, x, y, w, h):
         s.marker.format.line.color.rgb = RGB(CO[co])
         s.data_labels.show_value = True
         s.data_labels.font.color.rgb = RGB(CO[co])
-        s.data_labels.font.size, s.data_labels.font.bold = Pt(10), True
+        s.data_labels.font.size, s.data_labels.font.bold = Pt(13), True
         s.data_labels.number_format, s.data_labels.number_format_is_linked = '0.0;−0.0;0.0', False
         for i, pt_ in enumerate(s.points):  # place each label away from the other lines
             dl_ = pt_.data_label
             dl_.position = POS_ROE[co][i]
-            dl_.font.size, dl_.font.bold = Pt(10), True
+            dl_.font.size, dl_.font.bold = Pt(13), True
             dl_.font.color.rgb = RGB(CO[co])
 
 
 A, B, R = XL_LABEL_POSITION.ABOVE, XL_LABEL_POSITION.BELOW, XL_LABEL_POSITION.RIGHT
-POS_ROE = {'adidas': [A, B, R, A], 'PUMA': [A, A, B, B], 'On': [B, A, A, A]}  # ponytail: fixed to FY22-25 data; revisit if ROE moves
+POS_ROE = {'adidas': [A, B, XL_LABEL_POSITION.LEFT, A], 'PUMA': [A, A, B, B], 'On': [B, A, A, A]}  # ponytail: fixed to FY22-25 data; revisit if ROE moves
 
 
 def native_space(slide, x, y, w, h):
@@ -640,15 +637,15 @@ def native_space(slide, x, y, w, h):
         if k:
             hline(slide, px, Y(k), side, LINE, 1, DOTS)
             vline(slide, X(k), py, side, LINE, 1, DOTS)
-        text(slide, X(k) - 0.2, py + side + 0.04, 0.4, 0.18, [[(f'{k}'.replace('-', '−'), 'body', 10, MUTED)]],
+        text(slide, X(k) - 0.2, py + side + 0.04, 0.4, 0.18, [[(f'{k}'.replace('-', '−'), 'body', 13, MUTED)]],
              align=PP_ALIGN.CENTER, spacing=1.0)
-        text(slide, px - 0.36, Y(k) - 0.09, 0.3, 0.18, [[(f'{k}'.replace('-', '−'), 'body', 10, MUTED)]],
+        text(slide, px - 0.36, Y(k) - 0.09, 0.3, 0.18, [[(f'{k}'.replace('-', '−'), 'body', 13, MUTED)]],
              align=PP_ALIGN.RIGHT, spacing=1.0)
     hline(slide, px, Y(0), side, INK, 1.25)
     vline(slide, X(0), py, side, INK, 1.25)
     for qx, qy, q in ((2, 3.4, 'AGGRESSIVE'), (-2, 3.4, 'CONSERVATIVE'), (-2, -3.4, 'DEFENSIVE'), (2, -3.4, 'COMPETITIVE')):
-        text(slide, X(qx) - 1.0, Y(qy) - 0.1, 2.0, 0.2, [[(q, 'bold', 11, MUTED, 1.5)]], align=PP_ALIGN.CENTER, spacing=1.0)
-    text(slide, px, py + side + 0.27, side, 0.2, [[('Industry strength + competitive advantage', 'body', 10, MUTED)]],
+        text(slide, X(qx) - 1.0, Y(qy) - 0.1, 2.0, 0.2, [[(q, 'bold', 12, MUTED, 1.0)]], align=PP_ALIGN.CENTER, spacing=1.0)
+    text(slide, px, py + side + 0.27, side, 0.2, [[('Industry strength + competitive advantage', 'body', 12, MUTED)]],
          align=PP_ALIGN.CENTER, spacing=1.0)
     lab = slide.shapes.add_textbox(Inches(px - 0.75 - side / 2 + 0.1), Inches(py + side / 2 - 0.1), Inches(side), Inches(0.2))
     lab.rotation = 270
@@ -658,7 +655,7 @@ def native_space(slide, x, y, w, h):
     p.alignment = PP_ALIGN.CENTER
     r = p.add_run()
     r.text = 'Financial strength + environmental stability'
-    style(r, 'body', 10, MUTED)
+    style(r, 'body', 12, MUTED)
     points = {}
     for co, (sx, sy) in DATA['space'].items():
         points.setdefault((sx, sy), []).append(co)
@@ -667,8 +664,8 @@ def native_space(slide, x, y, w, h):
         n = len(cos)
         for i, co in enumerate(cos):
             dot(slide, X(sx) + (i - (n - 1) / 2) * d * 0.8, Y(sy), d, CO[co])
-        label = f'{" · ".join(cos)}  ({sx}, {sy})'.replace('-', '−')
-        text(slide, X(sx) + (n - 1) * d * 0.4 + d / 2 + 0.08, Y(sy) - 0.11, 2.4, 0.22, [[(label, 'bold', 12, INK)]],
+        label = f'{" and ".join(cos)} ({sx}, {sy})'.replace('-', '−')
+        text(slide, X(sx) + (n - 1) * d * 0.4 + d / 2 + 0.08, Y(sy) - 0.11, 2.4, 0.22, [[(label, 'bold', 13, INK)]],
              spacing=1.0)
 
 
@@ -677,24 +674,24 @@ def native_sensitivity(slide, x, y, w, h):
     Shaded cells are at or above the share price; the base case is outlined in rust."""
     gap = 0.3
     gw = (w - 2 * gap) / 3
-    lab_w = 0.62
+    lab_w = 0.95
     cw = (gw - lab_w) / 5
-    rh = (h - 0.62) / 6
+    rh = (h - 0.75) / 6
     for k, co in enumerate(('adidas', 'PUMA', 'On')):
         s, price, cur = DATA['sensitivity'][co], DATA['price'][co], '$' if co == 'On' else '€'
         gx = x + k * (gw + gap)
-        dot(slide, gx + 0.08, y + 0.11, 0.15, CO[co])
-        text(slide, gx + 0.22, y, gw - 0.22, 0.24, [[(co, 'cond', 14, INK), (f'   price {cur}{price:.2f}', 'body', 11, MUTED)]],
+        dot(slide, gx + 0.09, y + 0.15, 0.17, CO[co])
+        text(slide, gx + 0.26, y, gw - 0.26, 0.3, [[(co, 'sub', 20, INK), (f'   price {cur}{price:.2f}', 'body', 14, MUTED)]],
              spacing=1.0, anchor=MSO_ANCHOR.MIDDLE)
-        top = y + 0.32
-        text(slide, gx, top, lab_w, rh, [[('WACC \\ g', 'bold', 10, RUST)]], anchor=MSO_ANCHOR.MIDDLE, spacing=1.0)
+        top = y + 0.42
+        text(slide, gx, top, lab_w, rh, [[('WACC \\ g', 'bold', 13, RUST)]], anchor=MSO_ANCHOR.MIDDLE, spacing=1.0)
         for j, g in enumerate(s['g']):
-            text(slide, gx + lab_w + j * cw, top, cw, rh, [[(f'{g:.1f}%', 'bold', 11, MUTED)]],
+            text(slide, gx + lab_w + j * cw, top, cw, rh, [[(f'{g:.1f}%', 'bold', 14, MUTED)]],
                  align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, spacing=1.0)
         hline(slide, gx, top + rh, gw, INK, 1)
         for i, wc in enumerate(s['wacc']):
             ry = top + (i + 1) * rh
-            text(slide, gx, ry, lab_w, rh, [[(f'{wc:.2f}%', 'bold', 11, MUTED)]], anchor=MSO_ANCHOR.MIDDLE, spacing=1.0)
+            text(slide, gx, ry, lab_w, rh, [[(f'{wc:.2f}%', 'bold', 14, MUTED)]], anchor=MSO_ANCHOR.MIDDLE, spacing=1.0)
             for j, v in enumerate(s['value'][i]):
                 cx = gx + lab_w + j * cw
                 above = v >= price
@@ -702,23 +699,246 @@ def native_sensitivity(slide, x, y, w, h):
                 if above or base:
                     rect(slide, cx + 0.02, ry + 0.02, cw - 0.04, rh - 0.04, CHIP if above else None,
                          RUST if base else None, 2 if base else 1)
-                text(slide, cx, ry, cw, rh, [[(f'{v:.1f}', 'conds' if not above else 'cond', 13, INK if above or base else MUTED)]],
+                text(slide, cx, ry, cw, rh, [[(f'{v:.1f}', 'body' if not above else 'cond', 16, INK)]],
                      align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, spacing=1.0)
-    ly = y + h - 0.2
-    rect(slide, x, ly + 0.03, 0.26, 0.15, CHIP)
-    rect(slide, x + 3.15, ly + 0.03, 0.26, 0.15, None, RUST, 2)
-    text(slide, x + 0.34, ly, 2.8, 0.2, [[('at or above the share price', 'body', 10, MUTED)]], spacing=1.0)
-    text(slide, x + 3.49, ly, 3.5, 0.2, [[('base case (Gordon growth, value per share)', 'body', 10, MUTED)]], spacing=1.0)
+    ly = y + h - 0.24
+    rect(slide, x, ly + 0.03, 0.3, 0.18, CHIP)
+    rect(slide, x + 4.0, ly + 0.03, 0.3, 0.18, None, RUST, 2)
+    text(slide, x + 0.4, ly, 3.5, 0.24, [[('Bold on grey: at or above the share price', 'body', 13, INK)]], spacing=1.0)
+    text(slide, x + 4.4, ly, 5.0, 0.24, [[('Outlined: base case (Gordon growth, value per share)', 'body', 13, INK)]], spacing=1.0)
+
+
+def _plot_box(ch, lx, ly, lw, lh):
+    """Fix the inner plot area (fractions of the chart frame) so lines can be drawn exactly over it."""
+    pa = ch._chartSpace.find('.//' + qn('c:plotArea'))
+    lay = pa.find(qn('c:layout'))
+    if lay is None:
+        lay = etree.Element(qn('c:layout'))
+        pa.insert(0, lay)
+    for old in lay.findall(qn('c:manualLayout')):
+        lay.remove(old)
+    ml = etree.SubElement(lay, qn('c:manualLayout'))
+    for tag, val in (('layoutTarget', 'inner'), ('xMode', 'edge'), ('yMode', 'edge'),
+                     ('x', lx), ('y', ly), ('w', lw), ('h', lh)):
+        etree.SubElement(ml, qn(f'c:{tag}'), val=str(val))
+
+
+def _label(pt_, txt, pos, color, size=13):
+    """Custom text data label on one point."""
+    dl = pt_.data_label
+    dl.has_text_frame = True
+    dl.text_frame.text = txt
+    dl.position = pos
+    f = dl.text_frame.paragraphs[0].runs[0].font
+    f.size, f.bold, f.name = Pt(size), True, 'Barlow'
+    f.color.rgb = RGB(color)
+
+
+def _lines(slide, x, y, w, h, cats, series, fmt_axis, label_last, pos=None):
+    """One line per company; values labelled at the last point only (label_last(v) -> text)."""
+    cd = CategoryChartData()
+    cd.categories = cats
+    for co, vals in series:
+        cd.add_series(co, vals)
+    ch = _chart(slide, XL_CHART_TYPE.LINE_MARKERS, x, y, w, h, cd)
+    va = ch.value_axis
+    va.tick_labels.number_format, va.tick_labels.number_format_is_linked = fmt_axis, False
+    for sr, (co, vals) in zip(ch.plots[0].series, series):
+        sr.smooth = False
+        sr.format.line.color.rgb = RGB(CO[co])
+        sr.format.line.width = Pt(3)
+        sr.marker.style, sr.marker.size = 8, 8
+        sr.marker.format.fill.solid()
+        sr.marker.format.fill.fore_color.rgb = RGB(CO[co])
+        sr.marker.format.line.color.rgb = RGB(CO[co])
+        _label(sr.points[len(vals) - 1], label_last(vals[-1]), (pos or {}).get(co, XL_LABEL_POSITION.RIGHT), CO[co], 14)
+    return ch
+
+
+def native_revenue(slide, x, y, w, h):
+    """Revenue in EUR indexed to FY21 = 100, FY21-FY25 (chart_data revenue_index)."""
+    series = [(co, [round(v, 1) for v in DATA['revenue_index'][co]]) for co in ('adidas', 'PUMA', 'On')]
+    ch = _lines(slide, x, y, w, h, DATA['years'], series, '0', lambda v: f'{v:.0f}',
+                {'adidas': XL_LABEL_POSITION.ABOVE, 'PUMA': XL_LABEL_POSITION.BELOW})  # FY25 117 vs 107 sit close
+    ch.value_axis.minimum_scale, ch.value_axis.maximum_scale, ch.value_axis.major_unit = 0, 500, 100
+
+
+def native_margins(slide, x, y, w, h):
+    """Gross margin and recast EBIT margin, % of revenue, FY21-FY25, side by side (chart_data gross_margin, ebit_margin)."""
+    gap = 0.4
+    cw = (w - gap) / 2
+    for k, (key, title, lo, hi, step) in enumerate((('gross_margin', 'Gross margin', 40, 65, 5),
+                                                     ('ebit_margin', 'Recast EBIT margin', -20, 15, 5))):
+        cx = x + k * (cw + gap)
+        text(slide, cx, y, cw, 0.32, [[(title, 'sub', 20, INK)]], spacing=1.0, name=f'chart title {k + 1}')
+        series = [(co, [round(v, 1) for v in DATA[key][co]]) for co in ('adidas', 'PUMA', 'On')]
+        ch = _lines(slide, cx, y + 0.38, cw, h - 0.38, DATA['years'], series, '0"%";−0"%";0"%"',
+                    lambda v: f'{v:.1f}%'.replace('-', '−'))
+        ch.value_axis.minimum_scale, ch.value_axis.maximum_scale, ch.value_axis.major_unit = lo, hi, step
+
+
+def native_eva(slide, x, y, w, h):
+    """Economic value added, EUR m (On converted from CHF at each year's rate), FY22-FY25 (chart_data eva_eur)."""
+    series = [(co, [round(v) for v in DATA['eva_eur'][co]]) for co in ('adidas', 'PUMA', 'On')]
+    _columns(slide, x, y, w, h, DATA['years'][1:], series, '#,##0;−#,##0;0', '#,##0;−#,##0;0')
+
+
+def native_scenarios(slide, x, y, w, h):
+    """Downside, base, upside and 25/50/25 weighted DCF value per share as % of the share price, with the
+    value per share as the label (chart_data scenarios, price); dashed line = share price."""
+    cases = (('down', 'Downside', '#CFC6BD'), ('base', 'Base', '#8C8178'), ('up', 'Upside', INK), ('weighted', 'Weighted', RUST))
+    cos = ('adidas', 'PUMA', 'On')
+    cur = {'adidas': '€', 'PUMA': '€', 'On': '$'}
+    cd = CategoryChartData()
+    cd.categories = [f'{co} (price {cur[co]}{DATA["price"][co]:.2f})' for co in cos]
+    for key, name, _ in cases:
+        cd.add_series(name, [round(DATA['scenarios'][co][key] / DATA['price'][co] * 100, 1) for co in cos])
+    lx, ly, lw, lh = 0.07, 0.1, 0.92, 0.78
+    top = 25 * -(-max(DATA['scenarios'][co][k] / DATA['price'][co] * 100 for co in cos for k, _, _ in cases) // 25) + 25
+    py = y + h * (ly + lh * (1 - 100 / top))
+    hline(slide, x + w * lx, py, w * lw, RUST, 2, MSO_LINE_DASH_STYLE.DASH)  # under the chart: bars and labels stay on top
+    text(slide, x + w - 3.2, y + 0.02, 3.2, 0.26, [[('Dashed line: share price = 100%', 'bold', 13, RUST)]],
+         align=PP_ALIGN.RIGHT, spacing=1.0)
+    ch = _chart(slide, XL_CHART_TYPE.COLUMN_CLUSTERED, x, y, w, h, cd)
+    va = ch.value_axis
+    va.minimum_scale, va.maximum_scale, va.major_unit = 0, top, 25
+    va.tick_labels.number_format, va.tick_labels.number_format_is_linked = '0"%"', False
+    plot = ch.plots[0]
+    plot.gap_width, plot.overlap = 45, 0
+    for sr, (key, _, col) in zip(plot.series, cases):
+        sr.format.fill.solid()
+        sr.format.fill.fore_color.rgb = RGB(col)
+        for pt_, co in zip(sr.points, cos):
+            _label(pt_, f'{cur[co]}{DATA["scenarios"][co][key]:.2f}', XL_LABEL_POSITION.OUTSIDE_END, INK, 13)
+    _plot_box(ch, lx, ly, lw, lh)
+
+
+def native_dupont(slide, x, y, w, h):
+    """FY25 three-step DuPont, one row per company: net margin x asset turnover x equity multiplier = ROE, each
+    value with a bar scaled to the largest absolute value in its column (chart_data dupont_fy25)."""
+    cols = (('net_margin', 'Net profit margin', lambda v: f'{v:.1f}%'), ('asset_turnover', 'Asset turnover', lambda v: f'{v:.2f}x'),
+            ('equity_multiplier', 'Equity multiplier', lambda v: f'{v:.2f}x'), ('roe', 'Return on equity', lambda v: f'{v:.1f}%'))
+    cos = ('adidas', 'PUMA', 'On')
+    d = DATA['dupont_fy25']
+    name_w, op_w = 1.6, 0.55
+    cw = (w - name_w - 3 * op_w) / 4
+    rh = (h - 0.6) / 3
+    for j, (key, title, _) in enumerate(cols):
+        cx = x + name_w + j * (cw + op_w)
+        text(slide, cx, y, cw, 0.32, [[(title, 'sub', 20, INK)]], spacing=1.0)
+    hline(slide, x, y + 0.5, w, INK, 1.25)
+    for i, co in enumerate(cos):
+        ry = y + 0.6 + i * rh
+        if i:
+            hline(slide, x, ry, w, LINE, 1)
+        dot(slide, x + 0.1, ry + rh / 2, 0.18, CO[co])
+        text(slide, x + 0.3, ry, name_w - 0.3, rh, [[(co, 'sub', 24, INK)]], anchor=MSO_ANCHOR.MIDDLE, spacing=1.0)
+        for j, (key, _, f) in enumerate(cols):
+            cx = x + name_w + j * (cw + op_w)
+            v = d[co][key]
+            top = max(abs(d[c][key]) for c in cos)
+            text(slide, cx, ry + 0.15, cw, 0.5, [[(f(v).replace('-', '−'), 'condx', 30, INK)]], spacing=1.0)
+            bw = cw - 0.3
+            rect(slide, cx, ry + 0.78, bw, 0.1, LINE)
+            rect(slide, cx, ry + 0.78, bw * abs(v) / top, 0.1, CO[co] if v >= 0 else '#8C8178')
+            if j < 3:
+                text(slide, cx + cw, ry, op_w, rh, [[('×' if j < 2 else '=', 'body', 26, MUTED)]],
+                     align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, spacing=1.0)
+    text(slide, x, y + h - 0.26, w, 0.26, [[('Grey bar: negative value. Bars are scaled to the largest value in each column.', 'body', 13, INK)]],
+         spacing=1.0)
+
+
+def native_peers(slide, x, y, w, h):
+    """2026E EV/EBITDA and P/E: six peers plus adidas and On, sorted high to low, dotted peer median (chart_data peers).
+    PUMA is left out because its 2026E multiples are not meaningful."""
+    P = DATA['peers']
+    gap = 0.6
+    cw = (w - gap) / 2
+    for k, (key, title, med) in enumerate((('ev_ebitda', 'EV/EBITDA', P['median_ev_ebitda']), ('pe', 'P/E', P['median_pe']))):
+        rows = list(zip(P['names'], P[key])) + [('adidas', P[f'adidas_{key}']), ('On', P[f'on_{key}'])]
+        rows.sort(key=lambda r: -r[1])
+        cx = x + k * (cw + gap)
+        text(slide, cx, y, cw, 0.32, [[(title, 'sub', 20, INK), (f'   peer median {med:.1f}x', 'bold', 14, RUST)]], spacing=1.0)
+        cd = CategoryChartData()
+        cd.categories = [n for n, _ in rows]
+        cd.add_series(title, [round(v, 1) for _, v in rows])
+        cy, chh = y + 0.4, h - 0.75
+        top = 5 * -(-max(v for _, v in rows) // 5)
+        lx, ly, lw, lh = 0.27, 0.02, 0.66, 0.86
+        ch = _chart(slide, XL_CHART_TYPE.BAR_CLUSTERED, cx, cy, cw, chh, cd, legend=False)
+        va, ca = ch.value_axis, ch.category_axis
+        va.minimum_scale, va.maximum_scale, va.major_unit = 0, top, 5
+        va.tick_labels.number_format, va.tick_labels.number_format_is_linked = '0"x"', False
+        ca.reverse_order = True
+        ca.format.line.fill.background()
+        va.tick_label_position = XL_TICK_LABEL_POSITION.HIGH
+        plot = ch.plots[0]
+        plot.gap_width = 45
+        plot.has_data_labels = True
+        dl = plot.data_labels
+        dl.number_format, dl.number_format_is_linked = '0.0"x"', False
+        dl.position = XL_LABEL_POSITION.OUTSIDE_END
+        dl.font.size, dl.font.bold = Pt(13), True
+        for pt_, (n, _) in zip(plot.series[0].points, rows):
+            pt_.format.fill.solid()
+            pt_.format.fill.fore_color.rgb = RGB(CO.get(n, '#B5ACA4') if n in ('adidas', 'On') else '#B5ACA4')
+        _plot_box(ch, lx, ly, lw, lh)
+        mx = cx + cw * (lx + lw * med / top)
+        vline(slide, mx, cy + chh * ly, chh * lh, RUST, 2, DOTS)
+    text(slide, x, y + h - 0.26, w, 0.26, [[('Grey: peers. PUMA is left out because its 2026E multiples are not meaningful.', 'body', 13, INK)]],
+         spacing=1.0)
+
+
+def native_wacc(slide, x, y, w, h):
+    """CAPM build per company: risk-free rate + beta x ERP = cost of equity, with WACC marked (chart_data wacc_build)."""
+    B_ = DATA['wacc_build']
+    lab_w, top = 1.7, 10.0
+    pw = w - lab_w - 1.9
+    X = lambda v: x + lab_w + pw * v / top
+    rh = (h - 0.9) / 3
+    for t in range(0, 11, 2):
+        vline(slide, X(t), y, 3 * rh, LINE, 1, DOTS)
+        text(slide, X(t) - 0.4, y + 3 * rh + 0.06, 0.8, 0.24, [[(f'{t}%', 'body', 13, MUTED)]], align=PP_ALIGN.CENTER, spacing=1.0)
+    for i, co in enumerate(('adidas', 'PUMA', 'On')):
+        b = B_[co]
+        ry = y + i * rh
+        cur = DATA['currency'][co]
+        text(slide, x, ry + 0.2, lab_w, 0.36, [[(co, 'sub', 24, INK)]], spacing=1.0)
+        text(slide, x, ry + 0.58, lab_w, 0.26, [[(f'{cur}, beta {b["beta"]:.2f}', 'body', 13, MUTED)]], spacing=1.0)
+        by, bh = ry + 0.22, 0.5
+        rect(slide, X(0), by, X(b['rf']) - X(0), bh, '#CFC6BD')
+        rect(slide, X(b['rf']), by, X(b['ke']) - X(b['rf']), bh, CO[co])
+        text(slide, X(b['ke']) + 0.12, by, 1.9, bh, [[(f'Cost of equity {b["ke"]:.2f}%', 'bold', 14, INK)]],
+             anchor=MSO_ANCHOR.MIDDLE, spacing=1.0)
+        vline(slide, X(b['wacc']), by - 0.1, bh + 0.2, RUST, 3)
+        text(slide, X(b['wacc']) - 1.0, by + bh + 0.1, 2.0, 0.26, [[(f'WACC {b["wacc"]:.2f}%', 'bold', 14, RUST)]],
+             align=PP_ALIGN.CENTER, spacing=1.0)
+    ly = y + h - 0.28
+    rect(slide, x, ly + 0.04, 0.3, 0.18, '#CFC6BD')
+    text(slide, x + 0.4, ly, 2.2, 0.26, [[('Risk-free rate', 'body', 13, INK)]], spacing=1.0)
+    rect(slide, x + 2.4, ly + 0.04, 0.3, 0.18, INK)
+    text(slide, x + 2.8, ly, 4.2, 0.26, [[('Beta × equity risk premium (3.79%)', 'body', 13, INK)]], spacing=1.0)
+    vline(slide, x + 6.6, ly + 0.01, 0.24, RUST, 3)
+    text(slide, x + 6.75, ly, 3.0, 0.26, [[('WACC', 'body', 13, INK)]], spacing=1.0)
 
 
 NATIVE = {'roic_spread': native_roic, 'ccc': native_ccc, 'football': native_football, 'leverage': native_leverage,
-          'fcf': native_fcf, 'roe': native_roe, 'space': native_space, 'sensitivity': native_sensitivity}
+          'fcf': native_fcf, 'roe': native_roe, 'space': native_space, 'sensitivity': native_sensitivity,
+          'revenue': native_revenue, 'margins': native_margins, 'eva': native_eva, 'scenarios': native_scenarios,
+          'dupont': native_dupont, 'peers': native_peers, 'wacc': native_wacc}
 
 
 # ---------- layouts ----------
+def big_title(slide, lines, y, h):
+    """Cover and closing title set in Doto, centred, as live text (Google Slides keeps it editable)."""
+    size = fit(lambda p: [[(ln, 'title', p)] for ln in lines], 10.5, h, 96, 40, 1.0, what=lines[0])
+    text(slide, 1.111, y, 11.111, h, [[(ln, 'title', size, INK)] for ln in lines], align=PP_ALIGN.CENTER,
+         anchor=MSO_ANCHOR.MIDDLE, spacing=1.0, name='title')
+
+
 def L_cover(slide, s, deck, n):
     slide.shapes.add_picture(str(ASSET / 'cover_bg.png'), 0, 0, Inches(SW), Inches(SH))
-    slide.shapes.add_picture(str(ASSET / 'cover_title.png'), Inches(1.111), Inches(1.639), Inches(11.111), Inches(2.222))
+    big_title(slide, ['VALUING', 'THE RACE'], 1.639, 2.222)
     chip(slide, deck.meta['subtitle'], 4.083)
     figures_hero(slide, s['figures'][:4], [MX + i * 2.931 for i in range(4)], 5.361, 2.764)
     text(slide, MX, 6.889, CW, 0.21, [[(deck.meta['date'], 'body', 12, INK)]], align=PP_ALIGN.RIGHT, spacing=1.0)
@@ -726,32 +946,33 @@ def L_cover(slide, s, deck, n):
 
 def L_closing(slide, s, deck, n):
     slide.shapes.add_picture(str(ASSET / 'closing_bg.png'), 0, 0, Inches(SW), Inches(SH))
-    slide.shapes.add_picture(str(ASSET / 'qa_title.png'), Inches(1.111), Inches(1.181), Inches(11.111), Inches(2.014))
+    big_title(slide, ['Q&A'], 1.181, 2.014)
     chip(slide, s['chip'], 3.472)
     figures_hero(slide, s['figures'][:2], [3.0 + i * 3.778 for i in range(2)], 5.361, 3.556)
     text(slide, MX, 6.889, CW, 0.21, [[(deck.meta['team'], 'body', 12, INK)]], align=PP_ALIGN.RIGHT, spacing=1.0)
 
 
-def frame(slide, s, deck, n):
+def frame(slide, s, deck, n, figure=False):
     bg(slide)
-    corner(slide)
-    header(slide, s, deck)
+    if not figure:  # the halftone corner would sit over a full-width chart
+        corner(slide)
+    header(slide, s, deck, figure)
     footer(slide, s, n, deck)
     lane(slide, n, deck.total, flag=s['layout'] == 'conclusion')
 
 
 def L_agenda(slide, s, deck, n):
     frame(slide, s, deck, n)
-    colw, rowh = 5.528, 1.222
+    colw, rowh = 5.528, 1.25
     tw = colw - 1.055
     for i, sec in enumerate(deck.sections[:6]):
-        x, y = MX + (i // 3) * (colw + 0.5), BAND_Y + (i % 3) * rowh
+        x, y = MX + (i // 3) * (colw + 0.5), BAND_Y - 0.25 + (i % 3) * rowh
         hline(slide, x, y, colw, LINE, 1.5)
         text(slide, x, y + 0.167, 0.833, 0.5, [[(f'{i + 1:02d}', 'doto', 32, RUST)]], spacing=1.0)
-        text(slide, x + 1.055, y + 0.167, tw, 0.35, [[(sec['name'], 'sub', 21, INK)]], spacing=1.1)
+        text(slide, x + 1.055, y + 0.167, tw, 0.35, [[(sec['name'], 'sub', 22, INK)]], spacing=1.1)
         d = sec['agenda']
-        size = fit(lambda p: [[(d, 'body', p)]], tw, 0.55, 13, 11, 1.3, what=d)
-        text(slide, x + 1.055, y + 0.53, tw, 0.6, [[(d, 'body', size, MUTED)]], spacing=1.3)
+        size = fit(lambda p: [[(d, 'body', p)]], tw, 0.56, 14, 12, 1.3, what=d)
+        text(slide, x + 1.055, y + 0.56, tw, 0.6, [[(d, 'body', size, MUTED)]], spacing=1.3)
 
 
 def L_summary(slide, s, deck, n):
@@ -763,24 +984,23 @@ def L_summary(slide, s, deck, n):
         hline(slide, MX, y, w, LINE, 1)
         text(slide, MX, y + 0.139, 0.667, 0.5, [[(f'{i + 1:02d}', 'doto', 32, RUST)]], spacing=1.0)
         lead, sup = m['lead'], m['support']
-        ls = fit(lambda p: [[(lead, 'sub', p)]], tw, 0.34, 20, 15, 1.1, what=lead)
-        text(slide, MX + 0.861, y + 0.139, tw, 0.34, [[(lead, 'sub', ls, INK)]], spacing=1.1)
-        ss = fit(lambda p: [[(sup, 'body', p)]], tw, rowh - 0.62, 13, 11, 1.3, what=sup)
-        text(slide, MX + 0.861, y + 0.52, tw, rowh - 0.6, [[(sup, 'body', ss, MUTED)]], spacing=1.3)
+        ls = fit(lambda p: [[(lead, 'sub', p)]], tw, 0.34, 22, 16, 1.1, what=lead)
+        text(slide, MX + 0.861, y + 0.139, tw, 0.36, [[(lead, 'sub', ls, INK)]], spacing=1.1)
+        ss = fit(lambda p: [[(sup, 'body', p)]], tw, rowh - 0.62, 14, 12, 1.3, what=sup)
+        text(slide, MX + 0.861, y + 0.54, tw, rowh - 0.6, [[(sup, 'body', ss, MUTED)]], spacing=1.3)
     vx = 8.667
     vline(slide, vx, BAND_Y, BAND_H, LINE, 1)
-    x, vw = vx + 0.278, 3.778 - 0.278
-    text(slide, x, BAND_Y, vw, 0.21, [[('VALUE VS PRICE, BY LANE', 'bold', 12, RUST, 1.5)]], spacing=1.0)
-    lh = (BAND_H - 0.4) / 3
+    x, vw = vx + 0.278, SW - MX - vx - 0.278
+    text(slide, x, BAND_Y, vw, 0.3, [[('Final value against price', 'sub', 18, RUST)]], spacing=1.0)
+    lh = (BAND_H - 0.45) / 3
     for i, ln in enumerate(s['lanes'][:3]):
-        y = BAND_Y + 0.42 + i * lh
-        text(slide, x, y, 0.35, 0.45, [[(str(i + 1), 'doto', 28, LINE)]], spacing=1.0)
-        dot(slide, x + 0.52, y + 0.18, 0.125, CO[ln['company']])
-        text(slide, x + 0.66, y + 0.02, vw - 0.66, 0.34, [[(ln['company'], 'sub', 19, INK)]], spacing=1.1)
+        y = BAND_Y + 0.45 + i * lh
+        hline(slide, x, y, vw, LINE, 1)
+        dot(slide, x + 0.09, y + 0.27, 0.15, CO[ln['company']])
+        text(slide, x + 0.27, y + 0.1, vw - 0.27, 0.34, [[(ln['company'], 'sub', 20, INK)]], spacing=1.1)
         v = ln['verdict']
-        vs = fit(lambda p: [[(v, 'lightit', p)]], vw - 0.45, lh - 0.6, 13, 11, 1.3, what=v)
-        text(slide, x + 0.45, y + 0.42, vw - 0.45, lh - 0.55, [[(v, 'lightit', vs, MUTED)]], spacing=1.3)
-        hline(slide, x, y + lh - 0.1, vw, LINE, 2, DOTS)
+        vs = fit(lambda p: [[(v, 'body', p)]], vw, lh - 0.55, 14, 12, 1.3, what=v)
+        text(slide, x, y + 0.5, vw, lh - 0.5, [[(v, 'body', vs, MUTED)]], spacing=1.3)
 
 
 GRAPHICS = ['dots_shoe.png', 'dots_ball.png', 'dots_jersey.png', 'dots_stopwatch.png']
@@ -791,84 +1011,66 @@ def L_section(slide, s, deck, n):
     k, total = s['section'], len(deck.sections)
     sec = deck.sections[k - 1]
     slide.shapes.add_picture(str(ASSET / 'section_track.png'), Inches(6.667), 0, Inches(SW - 6.667), Inches(SH))
-    text(slide, MX, 0.889, 6, 0.21, [[(f'LAP {k:02d} / {total:02d}', 'bold', 12, RUST, 1.5)]], spacing=1.0)
+    text(slide, MX, 0.889, 6, 0.26, [[(f'LAP {k:02d} / {total:02d}', 'sub', 18, RUST)]], spacing=1.0)
     text(slide, MX, 1.3, 5, 2.0, [[(f'{k:02d}', 'doto', 150, RUST)]], spacing=0.9)
     name, one = sec['name'], sec['oneliner']
-    ts = fit(lambda p: [[(name, 'title', p)]], 6.944, 0.8, 44, 24, 1.0, what=name)
-    text(slide, MX, 3.35, 6.944, 0.8, [[(name, 'title', ts, INK)]], spacing=1.0, anchor=MSO_ANCHOR.MIDDLE)
-    os_ = fit(lambda p: [[(one, 'lightit', p)]], 6.25, 0.5, 16, 12, 1.3, what=one)
-    text(slide, MX, 4.236, 6.25, 0.5, [[(one, 'lightit', os_, MUTED)]], spacing=1.3)
+    ts = fit(lambda p: [[(name, 'title', p)]], 5.3, 0.8, 44, 24, 1.0, what=name)  # Doto renders wider than measured
+    text(slide, MX, 3.35, 6.0, 0.8, [[(name, 'title', ts, INK)]], spacing=1.0, anchor=MSO_ANCHOR.MIDDLE)
+    os_ = fit(lambda p: [[(one, 'body', p)]], 5.6, 0.62, 18, 14, 1.3, what=one)
+    text(slide, MX, 4.25, 5.6, 0.62, [[(one, 'body', os_, MUTED)]], spacing=1.3)
     g = ASSET / GRAPHICS[(k - 1) % 4]
     iw, ih = Image.open(g).size
-    gh = 1.2
-    slide.shapes.add_picture(str(g), Inches(0.736), Inches(4.75), Inches(gh * iw / ih), Inches(gh))
+    gh = 1.0
+    slide.shapes.add_picture(str(g), Inches(MX), Inches(4.95), Inches(gh * iw / ih), Inches(gh))
     for i in range(total):
         x = MX + i * (0.694 + 0.194)
         state = 'done' if i + 1 < k else 'now' if i + 1 == k else 'ahead'
         hline(slide, x, 6.111, 0.694, {'done': INK, 'now': RUST, 'ahead': LINE}[state], 3,
               DOTS if state == 'ahead' else None)
-        text(slide, x, 6.19, 0.694, 0.22, [[(f'{i + 1:02d}', 'bold' if state == 'now' else 'body', 12,
+        text(slide, x, 6.19, 0.694, 0.24, [[(f'{i + 1:02d}', 'bold' if state == 'now' else 'body', 13,
                                                INK if state == 'now' else MUTED)]], spacing=1.0)
     lane(slide, n, deck.total)
 
 
 def L_chart(slide, s, deck, n):
+    """Small chart with its takeaways beside it (five forces, SPACE)."""
     frame(slide, s, deck, n)
-    panel(slide, deck, MX, BAND_Y, 6.667, BAND_H, s.get('image'), s.get('native'))
-    takeaways(slide, s['takeaways'][:4], 7.889, BAND_Y, 4.556, BAND_H, 13, 11, 18)
+    panel(slide, deck, MX, BAND_Y, 6.4, BAND_H, s.get('image'), s.get('native'))
+    takeaways(slide, s['takeaways'][:4], 7.6, BAND_Y, SW - MX - 7.6, BAND_H, 14, 12, 18, gap=0.12)
 
 
-def L_pair(slide, s, deck, n):
+def L_figure(slide, s, deck, n):
+    """A chart that needs size: full content width, heading and one line above it."""
+    frame(slide, s, deck, n, figure=True)
+    panel(slide, deck, MX, FIG_Y, CW, FIG_H, s.get('image'), s.get('native'))
+
+
+def L_points(slide, s, deck, n):
+    """Takeaways for the figure before it, as full sentences in one readable column."""
     frame(slide, s, deck, n)
-    for i, (img, tks) in enumerate(zip(s['images'], s['takeaways'])):
-        x = MX + i * (5.611 + 0.333)
-        panel(slide, deck, x, BAND_Y, 5.611, 2.639, img)
-        takeaways(slide, tks[:2], x, 5.167, 5.611, 1.389, 12, 10, 15, gap=0.08)
-
-
-def L_wide(slide, s, deck, n):
-    frame(slide, s, deck, n)
-    panel(slide, deck, MX, BAND_Y, CW, 2.5, s['image'])
-    tks = s['takeaways'][:4]
-    for c in range(2):  # row-first numbering: 01 02 / 03 04
-        col = tks[c::2]
-        takeaways(slide, col, MX + c * (5.5 + 0.556), 5.111, 5.5, 1.444, 12, 10, 15, gap=0.08,
-                  numbers=[c + 1 + 2 * r for r in range(len(col))])
+    takeaways(slide, s['takeaways'][:5], MX, BAND_Y, 10.0, BAND_H, 17, 13, 20, gap=0.2, max_gap=0.45)
 
 
 def L_table(slide, s, deck, n):
     frame(slide, s, deck, n)
-    table(slide, s['table'], MX, BAND_Y, CW, BAND_H, 12, 9)
-
-
-def L_combo(slide, s, deck, n):
-    frame(slide, s, deck, n)
-    table(slide, s['table'], MX, BAND_Y, 5.556, 2.4, 12, 9)
-    takeaways(slide, s['takeaways'][:2], MX, 5.194, 5.556, 1.36, 12, 10, 15, gap=0.08)
-    panel(slide, deck, 6.778, BAND_Y, 5.667, 2.917, s['image'])
-    st = s['stat']
-    hline(slide, 6.778, 5.556, 5.667, RUST, 3, DOTS)
-    vw = width_in(st['value'], 'condx', 40) + 0.1
-    text(slide, 6.778, 5.66, vw, 0.66, [[(st['value'], 'condx', 40, INK)]], spacing=1.0)
-    lab = st['label'].upper()
-    lw = 11.55 - (6.778 + vw + 0.2)
-    ls = fit(lambda p: [[(lab, 'bold', p)]], lw, 0.6, 12, 9, 1.25, what=lab)
-    text(slide, 6.778 + vw + 0.2, 5.74, lw, 0.6, [[(lab, 'bold', ls, MUTED, 0.75)]], spacing=1.25)
-    picture_fit(slide, ASSET / 'dots_stopwatch.png', 11.681, 5.736, 0.764, 0.840)
+    if s.get('takeaways'):  # table on the left, takeaways on the right
+        table(slide, s['table'], MX, BAND_Y, 6.2, BAND_H, 14, 12)
+        takeaways(slide, s['takeaways'][:4], 7.5, BAND_Y, SW - MX - 7.5, BAND_H, 15, 12, 18, gap=0.15, max_gap=0.3)
+    else:
+        table(slide, s['table'], MX, BAND_Y, CW, TABLE_END - BAND_Y, 13, 12)
 
 
 def L_conclusion(slide, s, deck, n):
     frame(slide, s, deck, n)
     figures_open(slide, s['figures'][:3], BAND_Y, CW / 3)
     lede = s['lede']
-    size = fit(lambda p: [[(lede, 'body', p)]], CW, 0.6, 14, 12, 1.3, what=lede)
-    text(slide, MX, 3.861, CW, 0.6, [[(lede, 'body', size, MUTED)]], spacing=1.3)
-    table(slide, s['table'], MX, 4.583, CW, 1.972, 13, 10)
+    size = fit(lambda p: [[(lede, 'body', p)]], CW, 0.75, 15, 12, 1.3, what=lede)
+    text(slide, MX, 3.72, CW, 0.78, [[(lede, 'body', size, INK)]], spacing=1.3)
+    table(slide, s['table'], MX, 4.65, CW, 1.9, 14, 11)
 
 
 LAYOUTS = {'cover': L_cover, 'closing': L_closing, 'agenda': L_agenda, 'summary': L_summary, 'section': L_section,
-           'chart': L_chart, 'pair': L_pair, 'wide': L_wide, 'table': L_table, 'combo': L_combo,
-           'conclusion': L_conclusion}
+           'chart': L_chart, 'figure': L_figure, 'points': L_points, 'table': L_table, 'conclusion': L_conclusion}
 
 
 def build(path):
@@ -896,7 +1098,7 @@ def check(path=OUT):
                 iw, ih = sh.image.size
                 if abs(sh.width / sh.height - iw / ih) > 0.01 * iw / ih:
                     bad.append(f'slide {n}: {sh.name} aspect distorted')
-            if sh.has_table and sh.top + sh.height > Inches(BAND_Y + BAND_H) + 1:
+            if sh.has_table and sh.top + sh.height > Inches(TABLE_END) + 1:
                 bad.append(f'slide {n}: table runs below the content band')
     return len(prs.slides), bad
 
