@@ -46,14 +46,15 @@ FONTS = Path.home() / '.local/share/fonts'
 F = {
     'body': ('Barlow', False, False, 'bav/Barlow-Regular.ttf'),
     'bold': ('Barlow', True, False, 'bav/Barlow-Bold.ttf'),
-    'semi': ('Barlow SemiBold', False, False, 'bav/Barlow-SemiBold.ttf'),
-    'light': ('Barlow Light', False, False, 'bav/Barlow-Light.ttf'),
-    'lightit': ('Barlow Light', False, True, 'bav/Barlow-LightItalic.ttf'),
-    'head': ('Jersey 15', False, False, 'bav/Jersey15-Regular.ttf'),
+    'semi': ('Barlow', True, False, 'bav/Barlow-Bold.ttf'),  # Google Slides maps only base families
+    'light': ('Barlow', False, False, 'bav/Barlow-Regular.ttf'),
+    'lightit': ('Barlow', False, True, 'bav/Barlow-Regular.ttf'),
     'cond': ('Barlow Condensed', True, False, 'bav/BarlowCondensed-Bold.ttf'),
-    'conds': ('Barlow Condensed SemiBold', False, False, 'bav/BarlowCondensed-SemiBold.ttf'),
-    'condx': ('Barlow Condensed ExtraBold', False, False, 'bav/BarlowCondensed-ExtraBold.ttf'),
+    'conds': ('Barlow Condensed', False, False, 'bav/BarlowCondensed-SemiBold.ttf'),
+    'condx': ('Barlow Condensed', True, False, 'bav/BarlowCondensed-ExtraBold.ttf'),
     'doto': ('Doto', True, False, 'doto/Doto-Bold.ttf'),
+    'title': ('Doto', True, False, 'doto/Doto-Bold.ttf'),
+    'sub': ('Jersey 20', False, False, 'bav/Jersey20-Regular.ttf'),
 }
 _fonts = {}
 
@@ -216,10 +217,10 @@ def corner(slide):
 
 def header(slide, s, deck):
     tracker(slide, deck, s.get('section'))
-    text(slide, MX, 0.889, 9.028, 0.21, [[(s['eyebrow'].upper(), 'bold', 12, RUST, 1.5)]], name='eyebrow')
+    text(slide, MX, 0.889, 9.028, 0.21, [[(s['eyebrow'].upper(), 'sub', 14, RUST, 1.0)]], spacing=1.0, name='eyebrow')
     h = s['heading']
-    size = fit(lambda p: [[(h, 'head', p)]], 9.028, 0.5, 36, 28, 1.0, what=h)
-    text(slide, MX, 1.139, 9.028, 0.5, [[(h, 'head', size, INK)]], spacing=1.0, name='heading')
+    size = fit(lambda p: [[(h, 'title', p)]], 9.028, 0.5, 30, 18, 1.0, what=h)
+    text(slide, MX, 1.139, 9.028, 0.5, [[(h, 'title', size, INK)]], spacing=1.0, anchor=MSO_ANCHOR.MIDDLE, name='heading')
     if s.get('description'):
         d = s['description']
         size = fit(lambda p: [[(d, 'light', p)]], 8.82, 0.46, 15, 12, 1.22, what=d)
@@ -268,11 +269,11 @@ def takeaways(slide, items, x, y, w, h, start, floor, num_pt, gap=0.15, numbers=
     tx, tw = x + nw + 0.139, w - nw - 0.139
     pad = 0.09
     avail = h - len(items) * pad - gap * (len(items) - 1)
-    size = fit(lambda p: [[(t['lead'] + ' ', 'bold', p), (t['support'], 'body', p)] for t in items],
+    size = fit(lambda p: [[(t['lead'] + ' ', 'sub', p + 2), (t['support'], 'body', p)] for t in items],
                tw, avail, start, floor, 1.3, what=items[0]['lead'])
     yy = y
     for t, no in zip(items, numbers):
-        runs = [(t['lead'] + ' ', 'bold', size, INK), (t['support'], 'body', size, MUTED)]
+        runs = [(t['lead'] + ' ', 'sub', size + 2, INK), (t['support'], 'body', size, MUTED)]
         ph = para_h([r[:3] for r in runs], tw, 1.3)
         hline(slide, x, yy, w, LINE, 1)
         text(slide, x, yy + pad, nw, 0.3, [[(f'{no:02d}', 'doto', num_pt, RUST)]], spacing=1.0)
@@ -319,7 +320,7 @@ def table(slide, tbl, x, y, w, max_h, body_pt=12, floor=9):
 
     def cell_font(c, i, pt):
         if i == 0:
-            return 'head', pt + 3
+            return 'sub', pt + 3
         if c == 0:
             return 'cond', pt + 1.5
         return ('conds', pt + 2) if num[c] else ('body', pt)
@@ -747,7 +748,7 @@ def L_agenda(slide, s, deck, n):
         x, y = MX + (i // 3) * (colw + 0.5), BAND_Y + (i % 3) * rowh
         hline(slide, x, y, colw, LINE, 1.5)
         text(slide, x, y + 0.167, 0.833, 0.5, [[(f'{i + 1:02d}', 'doto', 32, RUST)]], spacing=1.0)
-        text(slide, x + 1.055, y + 0.167, tw, 0.35, [[(sec['name'], 'head', 21, INK)]], spacing=1.1)
+        text(slide, x + 1.055, y + 0.167, tw, 0.35, [[(sec['name'], 'sub', 21, INK)]], spacing=1.1)
         d = sec['agenda']
         size = fit(lambda p: [[(d, 'body', p)]], tw, 0.55, 13, 11, 1.3, what=d)
         text(slide, x + 1.055, y + 0.53, tw, 0.6, [[(d, 'body', size, MUTED)]], spacing=1.3)
@@ -762,8 +763,8 @@ def L_summary(slide, s, deck, n):
         hline(slide, MX, y, w, LINE, 1)
         text(slide, MX, y + 0.139, 0.667, 0.5, [[(f'{i + 1:02d}', 'doto', 32, RUST)]], spacing=1.0)
         lead, sup = m['lead'], m['support']
-        ls = fit(lambda p: [[(lead, 'head', p)]], tw, 0.34, 20, 15, 1.1, what=lead)
-        text(slide, MX + 0.861, y + 0.139, tw, 0.34, [[(lead, 'head', ls, INK)]], spacing=1.1)
+        ls = fit(lambda p: [[(lead, 'sub', p)]], tw, 0.34, 20, 15, 1.1, what=lead)
+        text(slide, MX + 0.861, y + 0.139, tw, 0.34, [[(lead, 'sub', ls, INK)]], spacing=1.1)
         ss = fit(lambda p: [[(sup, 'body', p)]], tw, rowh - 0.62, 13, 11, 1.3, what=sup)
         text(slide, MX + 0.861, y + 0.52, tw, rowh - 0.6, [[(sup, 'body', ss, MUTED)]], spacing=1.3)
     vx = 8.667
@@ -775,7 +776,7 @@ def L_summary(slide, s, deck, n):
         y = BAND_Y + 0.42 + i * lh
         text(slide, x, y, 0.35, 0.45, [[(str(i + 1), 'doto', 28, LINE)]], spacing=1.0)
         dot(slide, x + 0.52, y + 0.18, 0.125, CO[ln['company']])
-        text(slide, x + 0.66, y + 0.02, vw - 0.66, 0.34, [[(ln['company'], 'head', 19, INK)]], spacing=1.1)
+        text(slide, x + 0.66, y + 0.02, vw - 0.66, 0.34, [[(ln['company'], 'sub', 19, INK)]], spacing=1.1)
         v = ln['verdict']
         vs = fit(lambda p: [[(v, 'lightit', p)]], vw - 0.45, lh - 0.6, 13, 11, 1.3, what=v)
         text(slide, x + 0.45, y + 0.42, vw - 0.45, lh - 0.55, [[(v, 'lightit', vs, MUTED)]], spacing=1.3)
@@ -793,8 +794,8 @@ def L_section(slide, s, deck, n):
     text(slide, MX, 0.889, 6, 0.21, [[(f'LAP {k:02d} / {total:02d}', 'bold', 12, RUST, 1.5)]], spacing=1.0)
     text(slide, MX, 1.3, 5, 2.0, [[(f'{k:02d}', 'doto', 150, RUST)]], spacing=0.9)
     name, one = sec['name'], sec['oneliner']
-    ts = fit(lambda p: [[(name, 'head', p)]], 6.944, 0.8, 52, 36, 1.0, what=name)
-    text(slide, MX, 3.35, 6.944, 0.8, [[(name, 'head', ts, INK)]], spacing=1.0, anchor=MSO_ANCHOR.MIDDLE)
+    ts = fit(lambda p: [[(name, 'title', p)]], 6.944, 0.8, 44, 24, 1.0, what=name)
+    text(slide, MX, 3.35, 6.944, 0.8, [[(name, 'title', ts, INK)]], spacing=1.0, anchor=MSO_ANCHOR.MIDDLE)
     os_ = fit(lambda p: [[(one, 'lightit', p)]], 6.25, 0.5, 16, 12, 1.3, what=one)
     text(slide, MX, 4.236, 6.25, 0.5, [[(one, 'lightit', os_, MUTED)]], spacing=1.3)
     g = ASSET / GRAPHICS[(k - 1) % 4]
