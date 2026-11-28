@@ -413,3 +413,16 @@ Never delete an entry. To change a decision, add a new entry that says which one
 - 2026-11-28 v15 fonts (user: no "Claude fonts" such as Inter Tight; use a sportswear branding font; keep Doto). Brand fonts (AdihausDIN, FF DIN, Futura) are proprietary, so the free DIN-based Barlow family is used instead: Barlow for text and charts, Barlow Condensed for headings, Doto kept for dot-matrix numerals and titles. The chart book `--sans` is now Barlow. All 16 chart PNGs were re-exported, so report figures that use them will pick up Barlow on the next rebuild.
 - 2026-11-28 v18 (artifact comment: the split stat was unreadable in Doto; headings should be close to Doto but not Doto): headings now use Jersey 15, a pixel face; the split stat uses Barlow Condensed ExtraBold. Doto is kept for titles, numerals and page numbers. The user's manual edit on the section slide (title centred, shoe moved) is kept.
 - 2026-11-28 v19 (artifact comment: "rizz up the tables"): tables restyled as league standings, with an ink header in Jersey 15 and a rust underline, company dots in the header, banded rows, a bold first column with a dotted rust lane line, Barlow Condensed numerals and a heavy closing rule.
+
+## D-066 — Deck rebuilt to the slide design system v19 (2026-11-28, slides)
+- **Builder:** deliverables/slides/build_pptx.py was rewritten to template/DESIGN_SPEC.md and covers all 11 layouts (cover, agenda, executive summary, section, chart, pair, wide, table, table + figure, conclusion, closing). Text is measured with the real font files and shrinks to each layout's floor; the build stops if anything still doesn't fit. Line spacing is exact points, matching the CSS line-height. The content schema is in deliverables/slides/content_schema.md.
+- **Deck:** 28 slides in 6 sections (laps), 16 numbered figures. All 16 chart-book PNGs are used except fig04, fig05_a and fig11.
+- **Native charts:** those three were illegible at slide size (about 5 pt text) and are now native PowerPoint charts drawn from chart_data.json:
+  - ROIC minus WACC in pp, FY22–FY25, using the current WACC for every year;
+  - cash conversion cycle in days, FY21–FY25;
+  - football field with each range shown as % of the 24 Nov 2026 close, so all three companies share one axis; the range values are in the row labels.
+- **Pairings:** two-chart slides pair revenue with margins, and leverage with free cash flow.
+- **Transparent charts (user request):** chart panels have no fill, and native chart and plot areas have no fill; the 1 pt border and the FIG tag stay. The chart-book PNGs keep their own internal highlight bands (e.g. the "Total" column).
+- **Fonts:** Barlow, Barlow Condensed and Jersey 15 were installed from google/fonts into ~/.local/share/fonts/bav for rendering checks.
+- **Unchanged:** the conclusion keeps "DCF value vs price; method TBD". The closing footer keeps the "[Team names]" placeholder.
+- **Checks:** every slide was reviewed in an ONLYOFFICE render; validate.py passes; every number traces to model/chart_data/facts/findings. Contact sheet: deliverables/slides/contact_sheet.png.
