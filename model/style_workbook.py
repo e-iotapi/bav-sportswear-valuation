@@ -208,7 +208,8 @@ BASIS = {'D-003': 'ECB rates: annual average for P&L, year-end for balance sheet
          'D-039': "Company's own FY21-24 normalised history", 'D-040': 'Relative fallback order',
          'D-041': 'Damodaran implied ERP, Nov-2026', 'D-043': 'Swiss 10y for On (CHF basis)',
          'D-044': 'Forecast driver: guidance, consensus or own history',
-         'D-046': 'Margin anchor: published target, else own history', 'D-058': 'Raw regression beta'}
+         'D-046': 'Margin anchor: published target, else own history', 'D-058': 'Raw regression beta',
+         'D-059': 'Interest actually paid / average debt + leases', 'D-060': 'Bottom-up beta relevered at target D/E'}
 DCODE = re.compile(r'D-\d{3}')
 
 

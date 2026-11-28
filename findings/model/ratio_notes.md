@@ -38,7 +38,7 @@ Source: `model/BAV_Sportswear_Model.xlsx` sheet `Ratios` (native currency; ratio
 - **Limitation:** FCF deducts lease principal; the CF D&A line can include impairment. [model: Ratios!G49]
 
 ## EVA and CVA
-- **Observation:** FY25 EVA (native m): adidas 844 [model: Ratios!G53]; PUMA -471 [model: Ratios!G104]; On 254 [model: Ratios!G155]; CVA: adidas -902 [model: Ratios!G54]; PUMA -1,036 [model: Ratios!G105]; On 180 [model: Ratios!G156]
+- **Observation:** FY25 EVA (native m): adidas 800 [model: Ratios!G53]; PUMA -465 [model: Ratios!G104]; On 256 [model: Ratios!G155]; CVA: adidas -946 [model: Ratios!G54]; PUMA -1,030 [model: Ratios!G105]; On 183 [model: Ratios!G156]
 - **Suggestion:** Compare EVA and CVA with ROIC and free cash flow. [model: Ratios!G104] [model: Ratios!G105]
 - **Limitation:** A single current WACC is applied to all years; CVA is a simplified cash surplus. [model: Ratios!G105] [model: CostOfCapital!D26]
 

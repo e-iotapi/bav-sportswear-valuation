@@ -566,7 +566,135 @@ def native_football(slide, x, y, w, h):
          align=PP_ALIGN.CENTER, spacing=1.0)
 
 
-NATIVE = {'roic_spread': native_roic, 'ccc': native_ccc, 'football': native_football}
+def native_leverage(slide, x, y, w, h):
+    """Net debt incl. leases / adj. EBITDA (x), FY21-FY25 (chart_data leverage; On FY21 not available)."""
+    series = [(co, [None if v is None else round(v, 1) for v in DATA['leverage'][co]]) for co in ('adidas', 'PUMA', 'On')]
+    ch = _columns(slide, x, y, w, h, DATA['years'], series, '0.0"x";−0.0"x";0', '0.0;−0.0;0.0')
+    ch.plots[0].data_labels.font.size = Pt(9)
+
+
+def native_fcf(slide, x, y, w, h):
+    """Free cash flow after leases, EUR m (On converted at the year's rate), FY21-FY25 (chart_data fcf_eur)."""
+    series = [(co, [round(v) for v in DATA['fcf_eur'][co]]) for co in ('adidas', 'PUMA', 'On')]
+    ch = _columns(slide, x, y, w, h, DATA['years'], series, '#,##0;−#,##0;0', '#,##0;−#,##0;0')
+    ch.plots[0].data_labels.font.size = Pt(9)
+
+
+def native_roe(slide, x, y, w, h):
+    """Return on equity, %, FY22-FY25 (chart_data roe)."""
+    cd = CategoryChartData()
+    cd.categories = DATA['years'][1:]
+    cos = ('adidas', 'PUMA', 'On')
+    for co in cos:
+        cd.add_series(co, [round(v, 1) for v in DATA['roe'][co]])
+    ch = _chart(slide, XL_CHART_TYPE.LINE_MARKERS, x, y, w, h, cd)
+    va = ch.value_axis
+    va.tick_labels.number_format, va.tick_labels.number_format_is_linked = '0"%";−0"%";0"%"', False
+    plot = ch.plots[0]
+    plot.has_data_labels = True
+    dl = plot.data_labels
+    dl.number_format, dl.number_format_is_linked = '0.0;−0.0;0.0', False
+    dl.position = XL_LABEL_POSITION.ABOVE
+    dl.font.size, dl.font.bold = Pt(10), True
+    for s, co in zip(plot.series, cos):
+        s.smooth = False
+        s.format.line.color.rgb = RGB(CO[co])
+        s.format.line.width = Pt(2.5)
+        s.marker.style = 8  # circle
+        s.marker.size = 7
+        s.marker.format.fill.solid()
+        s.marker.format.fill.fore_color.rgb = RGB(CO[co])
+        s.marker.format.line.color.rgb = RGB(CO[co])
+        s.data_labels.font.color.rgb = RGB(CO[co])
+        s.data_labels.font.size, s.data_labels.font.bold = Pt(10), True
+        s.data_labels.number_format, s.data_labels.number_format_is_linked = '0.0;−0.0;0.0', False
+        s.data_labels.position = XL_LABEL_POSITION.ABOVE if co != 'PUMA' else XL_LABEL_POSITION.BELOW
+
+
+def native_space(slide, x, y, w, h):
+    """SPACE matrix drawn with shapes: -4..4 on both axes, quadrant names, one dot per company (chart_data space)."""
+    side = min(h - 0.55, w - 0.9)
+    px, py = x + 0.75 + (w - 0.9 - side) / 2, y + 0.05
+    u = side / 8
+    X = lambda v: px + (v + 4) * u
+    Y = lambda v: py + (4 - v) * u
+    for k in range(-4, 5):
+        if k:
+            hline(slide, px, Y(k), side, LINE, 1, DOTS)
+            vline(slide, X(k), py, side, LINE, 1, DOTS)
+        text(slide, X(k) - 0.2, py + side + 0.04, 0.4, 0.18, [[(f'{k}'.replace('-', '−'), 'body', 10, MUTED)]],
+             align=PP_ALIGN.CENTER, spacing=1.0)
+        text(slide, px - 0.36, Y(k) - 0.09, 0.3, 0.18, [[(f'{k}'.replace('-', '−'), 'body', 10, MUTED)]],
+             align=PP_ALIGN.RIGHT, spacing=1.0)
+    hline(slide, px, Y(0), side, INK, 1.25)
+    vline(slide, X(0), py, side, INK, 1.25)
+    for qx, qy, q in ((2, 3.4, 'AGGRESSIVE'), (-2, 3.4, 'CONSERVATIVE'), (-2, -3.4, 'DEFENSIVE'), (2, -3.4, 'COMPETITIVE')):
+        text(slide, X(qx) - 1.0, Y(qy) - 0.1, 2.0, 0.2, [[(q, 'bold', 11, MUTED, 1.5)]], align=PP_ALIGN.CENTER, spacing=1.0)
+    text(slide, px, py + side + 0.27, side, 0.2, [[('Industry strength + competitive advantage', 'body', 10, MUTED)]],
+         align=PP_ALIGN.CENTER, spacing=1.0)
+    lab = slide.shapes.add_textbox(Inches(px - 0.75 - side / 2 + 0.1), Inches(py + side / 2 - 0.1), Inches(side), Inches(0.2))
+    lab.rotation = 270
+    tf = lab.text_frame
+    tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+    p = tf.paragraphs[0]
+    p.alignment = PP_ALIGN.CENTER
+    r = p.add_run()
+    r.text = 'Financial strength + environmental stability'
+    style(r, 'body', 10, MUTED)
+    points = {}
+    for co, (sx, sy) in DATA['space'].items():
+        points.setdefault((sx, sy), []).append(co)
+    d = 0.24
+    for (sx, sy), cos in points.items():
+        n = len(cos)
+        for i, co in enumerate(cos):
+            dot(slide, X(sx) + (i - (n - 1) / 2) * d * 0.8, Y(sy), d, CO[co])
+        label = f'{" · ".join(cos)}  ({sx}, {sy})'.replace('-', '−')
+        text(slide, X(sx) + (n - 1) * d * 0.4 + d / 2 + 0.08, Y(sy) - 0.11, 2.4, 0.22, [[(label, 'bold', 12, INK)]],
+             spacing=1.0)
+
+
+def native_sensitivity(slide, x, y, w, h):
+    """Gordon value per share, WACC (rows) x terminal growth (columns), one grid per company (chart_data sensitivity).
+    Shaded cells are at or above the share price; the base case is outlined in rust."""
+    gap = 0.3
+    gw = (w - 2 * gap) / 3
+    lab_w = 0.62
+    cw = (gw - lab_w) / 5
+    rh = (h - 0.62) / 6
+    for k, co in enumerate(('adidas', 'PUMA', 'On')):
+        s, price, cur = DATA['sensitivity'][co], DATA['price'][co], '$' if co == 'On' else '€'
+        gx = x + k * (gw + gap)
+        dot(slide, gx + 0.08, y + 0.11, 0.15, CO[co])
+        text(slide, gx + 0.22, y, gw - 0.22, 0.24, [[(co, 'cond', 14, INK), (f'   price {cur}{price:.2f}', 'body', 11, MUTED)]],
+             spacing=1.0, anchor=MSO_ANCHOR.MIDDLE)
+        top = y + 0.32
+        text(slide, gx, top, lab_w, rh, [[('WACC ↓  g →', 'bold', 9, RUST)]], anchor=MSO_ANCHOR.MIDDLE, spacing=1.0)
+        for j, g in enumerate(s['g']):
+            text(slide, gx + lab_w + j * cw, top, cw, rh, [[(f'{g:.1f}%', 'bold', 11, MUTED)]],
+                 align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, spacing=1.0)
+        hline(slide, gx, top + rh, gw, INK, 1)
+        for i, wc in enumerate(s['wacc']):
+            ry = top + (i + 1) * rh
+            text(slide, gx, ry, lab_w, rh, [[(f'{wc:.2f}%', 'bold', 11, MUTED)]], anchor=MSO_ANCHOR.MIDDLE, spacing=1.0)
+            for j, v in enumerate(s['value'][i]):
+                cx = gx + lab_w + j * cw
+                above = v >= price
+                base = i == 2 and j == 2
+                if above or base:
+                    rect(slide, cx + 0.02, ry + 0.02, cw - 0.04, rh - 0.04, CHIP if above else None,
+                         RUST if base else None, 2 if base else 1)
+                text(slide, cx, ry, cw, rh, [[(f'{v:.1f}', 'conds' if not above else 'cond', 13, INK if above or base else MUTED)]],
+                     align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, spacing=1.0)
+    ly = y + h - 0.2
+    rect(slide, x, ly + 0.03, 0.26, 0.15, CHIP)
+    rect(slide, x + 3.15, ly + 0.03, 0.26, 0.15, None, RUST, 2)
+    text(slide, x + 0.34, ly, 2.8, 0.2, [[('at or above the share price', 'body', 10, MUTED)]], spacing=1.0)
+    text(slide, x + 3.49, ly, 3.5, 0.2, [[('base case (Gordon growth, value per share)', 'body', 10, MUTED)]], spacing=1.0)
+
+
+NATIVE = {'roic_spread': native_roic, 'ccc': native_ccc, 'football': native_football, 'leverage': native_leverage,
+          'fcf': native_fcf, 'roe': native_roe, 'space': native_space, 'sensitivity': native_sensitivity}
 
 
 # ---------- layouts ----------

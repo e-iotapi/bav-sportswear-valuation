@@ -530,7 +530,7 @@ def define_assumptions():
     # ---- cost of capital
     areg('rf', 'Risk-free rate (10y government, currency of cash flows)', {'adidas': '=' + MD['macro']['rf_EUR'] + '/100', 'puma': '=' + MD['macro']['rf_EUR'] + '/100', 'on': '=' + MD['macro']['rf_CHF'] + '/100'}, 'D-037 / D-043', 'Bund 3.33% / Bund 3.33% / Swiss 10y 0.53% (CHF cash flows at CHF WACC). SNB October 30 cross-check 0.505%, not a valuation-date print', '0.00%')
     areg('erp', 'Equity risk premium (mature market)', '=' + MD['macro']['erp_mature'] + '/100', 'D-041', 'Damodaran implied ERP (T12m), start of month Nov-2026 (Damodaran ERP-by-month file, Nov-2026)', '0.00%')
-    areg('spread', 'Credit spread over risk-free (pre-tax cost of debt)', {'adidas': 0.010, 'puma': 0.0175, 'on': 0.015}, 'D-028', 'judgement: adidas A-/BBB+ type, PUMA BBB-, On has no bank debt (lease-driven); spread added to the Swiss rf for On', '0.00%')
+    areg('spread', 'Memo: credit spread over risk-free (no longer used; cost of debt = interest actually paid)', {'adidas': 0.010, 'puma': 0.0175, 'on': 0.015}, 'D-028', 'judgement: adidas A-/BBB+ type, PUMA BBB-, On has no bank debt (lease-driven); spread added to the Swiss rf for On', '0.00%')
     areg('tax', 'Marginal / normalised tax rate (NOPAT, tax shield)', {'adidas': 0.25, 'puma': 0.27, 'on': 0.20}, 'D-028', 'adidas FY25 ETR 24.3%; PUMA German statutory 27.2%; On between Swiss (~15-20%) and US 21%', '0.0%')
     areg('wacc_floor', 'Minimum WACC - terminal growth spread (sanity floor)', 0.02, 'D-044', 'model sanity threshold, not a value driver: Checks fail if WACC - g is below 2 pp (Gordon TV explodes as the spread -> 0); not anchored to a company figure', '0.0%')
     areg('imp_flag', 'Impairment-test WACC cross-check: flag if gap exceeds (pp)', 0.015, 'D-038', 'flag on CostOfCapital and Summary', '0.0%')
@@ -768,22 +768,22 @@ def build_compare():
 def build_coc():
     ws = S['CostOfCapital']
     title(ws, 'CostOfCapital - WACC per company in its own cash-flow currency (adidas, PUMA: EUR; On: CHF, D-037).',
-          'Beta by regression (2y weekly, Prices sheet) against DAX (German stocks) / S&P 500 (On), raw regression beta (D-058). Weights = TARGET structure: average FY21-25 year-end market D/(D+E) (D-038). ERP: Damodaran Nov-2026 (D-041).')
+          'Beta: 2y weekly regressions (Prices sheet) against DAX (adidas, PUMA) / S&P 500 (On), unlevered, averaged and relevered at each target D/E (D-060). Kd = interest actually paid (D-059). Weights = TARGET structure: average FY21-25 year-end market D/(D+E) (D-038). ERP: Damodaran Nov-2026 (D-041).')
     header(ws, 4, ['item', 'unit', 'adidas', 'PUMA', 'On', 'basis / source'])
     rows = [
         ('idx', 'Regression index', None, lambda co: PR['beta'][co][2], None, 'D-027'),
         ('nobs', 'Observations (weekly returns)', None, lambda co: PR['n'] - 1, '0', ''),
-        ('beta_raw', 'Raw beta (SLOPE of stock on index weekly returns)', 'x', lambda co: '=' + PR['beta'][co][0], '0.00', 'Prices sheet'),
+        ('beta_raw', 'Memo: raw regression beta (SLOPE of stock on index weekly returns)', 'x', lambda co: '=' + PR['beta'][co][0], '0.00', 'Prices sheet'),
         ('r2', 'R-squared', '', lambda co: '=' + PR['beta'][co][1], '0.00', 'Prices sheet'),
-        ('beta', 'Beta used = raw regression beta', 'x', lambda co: '={c}{beta_raw}', '0.00', 'D-058'),
+        ('beta', 'Beta used = bottom-up beta relevered at target D/E (block below)', 'x', lambda co: '={c}{beta_raw}', '0.00', 'D-060'),
         ('rf', 'Risk-free rate (10y govt, currency of cash flows)', '%', lambda co: f'={a("rf",co)}', '0.00%', 'Bund (adidas, PUMA) / Swiss Confederation 10y (On, CHF basis, D-037)'),
         ('erp', 'Equity risk premium', '%', lambda co: f'={a("erp",co)}', '0.00%', 'Damodaran implied ERP, Nov-2026 (D-041)'),
         ('ke', 'Cost of equity = rf + beta x ERP', '%', lambda co: '={c}{rf}+{c}{beta}*{c}{erp}', '0.00%', 'CAPM'),
-        ('spread', 'Credit spread', '%', lambda co: f'={a("spread",co)}', '0.00%', 'D-028'),
-        ('kd', 'Pre-tax cost of debt = rf + spread', '%', lambda co: '={c}{rf}+{c}{spread}', '0.00%', ''),
+        ('spread', 'Memo: credit spread (not used)', '%', lambda co: f'={a("spread",co)}', '0.00%', 'D-028'),
+        ('kd', 'Pre-tax cost of debt = FY25 interest paid / avg FY24-25 (debt + leases)', '%', lambda co: '={c}{kd_chk}', '0.00%', 'D-059: rate actually paid (row below)'),
         ('tax', 'Tax rate', '%', lambda co: f'={a("tax",co)}', '0.0%', ''),
         ('kd_at', 'After-tax cost of debt', '%', lambda co: '={c}{kd}*(1-{c}{tax})', '0.00%', ''),
-        ('kd_chk', 'Cross-check: FY25 interest paid / avg FY24-25 (debt + leases)', '%', lambda co: f'={rc(co,"int_paid","G")}/AVERAGE({rc(co,"debt","F")}+{rc(co,"leases","F")},{rc(co,"debt","G")}+{rc(co,"leases","G")})', '0.00%', 'ledger (interest paid incl. lease interest)'),
+        ('kd_chk', 'FY25 interest paid / avg FY24-25 (debt + leases)', '%', lambda co: f'={rc(co,"int_paid","G")}/AVERAGE({rc(co,"debt","F")}+{rc(co,"leases","F")},{rc(co,"debt","G")}+{rc(co,"leases","G")})', '0.00%', 'ledger (interest paid incl. lease interest)'),
         ('price', 'Share price, listing currency (24-Nov-26)', 'ccy', lambda co: f'={MD["price"][co]}', '0.00', 'D-010'),
         ('shares', 'Shares for market cap (m; On = A + B/10)', 'm', lambda co: f'={MD["sh"][co]}', '0.000', 'D-011'),
         ('fxlc', 'Cash-flow ccy per 1 unit of listing ccy (On: CHF per USD)', 'x', lambda co: ('=MarketData!$G$%d/MarketData!$G$%d' % (MD['fx']['CHF'], MD['fx']['USD'])) if co == 'on' else '=MarketData!$G$%d/MarketData!$G$%d' % (MD['fx']['EUR'], MD['fx']['EUR']), '0.0000', 'ECB spot 24-Nov-26'),
@@ -841,7 +841,7 @@ def build_coc():
     put(ws, f'A{r}', 'On USD-basis sensitivity (alternative basis): US Treasury rf, same beta / ERP / target weights; used only on Sensitivity / Summary memo rows', font=BOLD); r += 1
     COC['usd_rf'] = r; put(ws, f'A{r}', 'UST 10y (24-Nov-26)'); put(ws, f'E{r}', '=' + MD['macro']['rf_USD'] + '/100', '0.00%'); r += 1
     COC['usd_ke'] = r; put(ws, f'A{r}', 'Cost of equity, USD basis'); put(ws, f'E{r}', f'=E{COC["usd_rf"]}+E{COC["beta"]}*E{COC["erp"]}', '0.00%'); r += 1
-    COC['usd_kd'] = r; put(ws, f'A{r}', 'After-tax cost of debt, USD basis'); put(ws, f'E{r}', f'=(E{COC["usd_rf"]}+E{COC["spread"]})*(1-E{COC["tax"]})', '0.00%'); r += 1
+    COC['usd_kd'] = r; put(ws, f'A{r}', 'After-tax cost of debt, USD basis'); put(ws, f'E{r}', f'=E{COC["kd"]}*(1-E{COC["tax"]})', '0.00%'); r += 1
     COC['usd_wacc'] = r; put(ws, f'A{r}', 'WACC, USD basis (memo)'); put(ws, f'E{r}', f'=E{COC["we"]}*E{COC["usd_ke"]}+E{COC["wd"]}*E{COC["usd_kd"]}', '0.00%'); r += 2
     put(ws, f'A{r}', 'Cross-checks (not used in valuation)', font=BOLD); r += 1
     put(ws, f'A{r}', 'Alt. beta: ONON vs S&P is primary; ONON vs SMI (weekly, SLOPE)'); put(ws, f'E{r}', '=' + PR['beta_alt']['on'], '0.00'); r += 1
@@ -867,6 +867,22 @@ def build_coc():
     r += 1
     COC['imp_flag'] = r; put(ws, f'A{r}', 'Flag (|gap| > threshold)')
     for c in 'CDE': put(ws, f'{c}{r}', f'=IF(ISNUMBER({c}{COC["imp_gap"]}),IF(ABS({c}{COC["imp_gap"]})>{a_all("imp_flag")},"FLAG","ok"),"n/a (not disclosed)")')
+    r += 2
+    # ---- bottom-up beta (D-060): unlever each regression beta at its D/E, average, relever at each target D/E
+    put(ws, f'A{r}', 'Bottom-up beta (D-060): unlever, average, relever at target D/E', font=BOLD); r += 1
+    COC['de_t'] = r; put(ws, f'A{r}', 'Target D/E = Wd / (1 - Wd)'); put(ws, f'B{r}', 'x')
+    for c in 'CDE': put(ws, f'{c}{r}', f'={c}{COC["wd_t"]}/(1-{c}{COC["wd_t"]})', '0.000')
+    put(ws, f'F{r}', 'target weights block above'); r += 1
+    COC['beta_u'] = r; put(ws, f'A{r}', 'Unlevered beta = raw beta / [1 + (1 - t) x D/E]'); put(ws, f'B{r}', 'x')
+    for c in 'CDE': put(ws, f'{c}{r}', f'={c}{COC["beta_raw"]}/(1+(1-{c}{COC["tax"]})*{c}{COC["de_t"]})', '0.00')
+    put(ws, f'F{r}', 'Hamada; regression beta and target D/E of each company'); r += 1
+    COC['beta_u_avg'] = r; put(ws, f'A{r}', 'Average unlevered beta (adidas, PUMA, On)'); put(ws, f'B{r}', 'x')
+    for c in 'CDE': put(ws, f'{c}{r}', f'=AVERAGE($C${COC["beta_u"]}:$E${COC["beta_u"]})', '0.00')
+    put(ws, f'F{r}', 'peer regressions not included: peer weekly price series not available at build'); r += 1
+    COC['beta_re'] = r; put(ws, f'A{r}', 'Relevered beta = average unlevered beta x [1 + (1 - t) x target D/E]'); put(ws, f'B{r}', 'x')
+    for c in 'CDE': put(ws, f'{c}{r}', f'={c}{COC["beta_u_avg"]}*(1+(1-{c}{COC["tax"]})*{c}{COC["de_t"]})', '0.00')
+    put(ws, f'F{r}', 'used in cost of equity (row above: Beta used)')
+    for c in 'CDE': put(ws, f'{c}{COC["beta"]}', f'={c}{COC["beta_re"]}', '0.00')
     ws.column_dimensions['A'].width = 78; ws.column_dimensions['F'].width = 70
     for c in 'CDE': ws.column_dimensions[c].width = 13
 
@@ -932,7 +948,7 @@ def build_relative_subjects():
         put(ws, f'P{r}', f'=IF(H{r}<=0,"n.m.",IF($L${REL["median"]}*H{r}-E{r}<=0,"n.m.",($L${REL["median"]}*H{r}-E{r})/{sh}))', '#,##0.00')
         put(ws, f'Q{r}', f'=IF(I{r}<=0,"n.m.",$M${REL["median"]}*I{r}/{sh})', '#,##0.00')
         put(ws, f'R{r}', f'=IFERROR(AVERAGE(P{r}:Q{r}),"n.m.")', '#,##0.00')
-        put(ws, f'S{r}', f'=IFERROR(MIN(P{r}:Q{r}),"n.m.")', '#,##0.00'); put(ws, f'T{r}', f'=IFERROR(MAX(P{r}:Q{r}),"n.m.")', '#,##0.00')
+        put(ws, f'S{r}', f'=IF(COUNT(P{r}:Q{r})=0,"n.m.",MIN(P{r}:Q{r}))', '#,##0.00'); put(ws, f'T{r}', f'=IF(COUNT(P{r}:Q{r})=0,"n.m.",MAX(P{r}:Q{r}))', '#,##0.00')
         # D-040 fallback order when the 2026E EV/EBITDA and P/E are not meaningful: (1) 2027E EV/EBITDA, (2) EV/Sales adjusted for the margin gap; never drop the leg silently
         put(ws, f'U{r}', f'={b["sheet"]}!E{b["ebitda_al"]}', NUM)
         put(ws, f'V{r}', f'=IF(U{r}<=0,"n.m.",IF($L${REL["median"]}*U{r}-E{r}<=0,"n.m.",($L${REL["median"]}*U{r}-E{r})/{sh}))', '#,##0.00')
