@@ -171,12 +171,12 @@
      "support": "Financial strength is +4 for adidas, +1 for PUMA and +4 for On, with net debt of 1.2x and 7.4x EBITDA and net cash."
     },
     {
-     "lead": "PUMA's brand gap is the widest.",
+     "lead": "PUMA’s brand gap is the widest.",
      "support": "Competitive advantage is −2, −4 and −2, with gross margins of 51.6%, 45.0% and 62.8% in the same order."
     }
    ],
    "source": "Source: group analysis, valuation workbook (tab Ratios), company annual reports FY2025",
-   "notes": "x is industry strength plus competitive advantage. Y is financial strength plus environmental stability. Industry strength (+4) and instability (−3) are shared by all three. PUMA's weak balance sheet and brand pull it down."
+   "notes": "x is industry strength plus competitive advantage. Y is financial strength plus environmental stability. Industry strength (+4) and instability (−3) are shared by all three. PUMA’s weak balance sheet and brand pull it down."
   },
   {
    "id": "pestle-swot",
@@ -227,7 +227,7 @@
      [
       "Opportunity",
       "Running and full-price DTC (40.0% of sales)",
-      "Channel reset, ANTA's China know-how",
+      "Channel reset, ANTA’s China know-how",
       "2029 target: sales above CHF 5.6bn"
      ],
      [
@@ -239,7 +239,7 @@
     ]
    },
    "source": "Source: group analysis, workbook tabs Ratios and Recast, annual reports FY2025, Q3 2026 releases",
-   "notes": "Tariff refunds are stripped from run-rate margins for all three. On the social side, adidas is second in the teen footwear survey at 14% against Nike's 46%, and PUMA is not in the top three. None of the three quantifies environmental costs, so no adjustment is made."
+   "notes": "Tariff refunds are stripped from run-rate margins for all three. On the social side, adidas is second in the teen footwear survey at 14% against Nike’s 46%, and PUMA is not in the top three. None of the three quantifies environmental costs, so no adjustment is made."
   },
   {
    "id": "section-2",
@@ -321,7 +321,7 @@
     ]
    },
    "source": "Source: valuation workbook, tabs Recast and Inputs, annual reports FY2021–FY2025, Q3 2026 releases",
-   "notes": "On's share-based pay stays as a cost, although the company's adjusted EBITDA adds it back. Sponsorship commitments of €7,897m, €2,731.6m and CHF 112.7m are shown as a memo item, not capitalised."
+   "notes": "On’s share-based pay stays as a cost, although the company’s adjusted EBITDA adds it back. Sponsorship commitments of €7,897m, €2,731.6m and CHF 112.7m are shown as a memo item, not capitalised."
   },
   {
    "id": "revenue-fig",
@@ -329,7 +329,7 @@
    "section": 2,
    "eyebrow": "Part 2: Accounting analysis",
    "heading": "Revenue growth, FY21 to FY25",
-   "description": "Revenue in euros, indexed to FY21 = 100. On grew more than fourfold.",
+   "description": "Revenue in euros, indexed to 100 in FY21. On grew more than fourfold.",
    "native": "revenue",
    "source": "Source: valuation workbook, tabs Compare_EUR and Ratios"
   },
@@ -349,11 +349,11 @@
    "section": 2,
    "eyebrow": "Part 2: Accounting analysis",
    "heading": "On grew fastest and earns the most",
-   "description": "On's revenue grew 42.8% a year from FY21 to FY25. Its 12.5% recast EBIT margin is ahead of adidas at 8.3% and PUMA at −2.3%.",
+   "description": "On’s revenue grew 42.8% a year from FY21 to FY25. Its 12.5% recast EBIT margin is ahead of adidas at 8.3% and PUMA at −2.3%.",
    "takeaways": [
     {
      "lead": "On grew more than fourfold.",
-     "support": "Revenue rose from CHF 724.6m to CHF 3,014.0m, or 42.8% a year. In euros the index reached 480 (FY21 = 100)."
+     "support": "Revenue rose from CHF 724.6m to CHF 3,014.0m, or 42.8% a year. In euros the index reached 480 (100 in FY21)."
     },
     {
      "lead": "PUMA shrank in its reset.",
@@ -365,11 +365,11 @@
     },
     {
      "lead": "adidas rebuilt its EBIT margin.",
-     "support": "Its recast EBIT margin rose from 1.4% in FY23 to 8.3% in FY25. PUMA's fell to −2.3%."
+     "support": "Its recast EBIT margin rose from 1.4% in FY23 to 8.3% in FY25. PUMA’s fell to −2.3%."
     }
    ],
    "source": "Source: valuation workbook, tabs Compare_EUR, Ratios and Recast, annual reports FY2021–FY2025",
-   "notes": "Revenue is indexed in euro so the three are comparable. Part of On's lead is the stronger franc. PUMA's FY24 base is restated to €8,398.0m excluding the discontinued PUMA United. Its gross margin fell while inventory allowances rose from €111.4m to €205.9m."
+   "notes": "Revenue is indexed in euro so the three are comparable. Part of On’s lead is the stronger franc. PUMA’s FY24 base is restated to €8,398.0m excluding the discontinued PUMA United. Its gross margin fell while inventory allowances rose from €111.4m to €205.9m."
   },
   {
    "id": "section-3",
@@ -394,7 +394,7 @@
    "section": 3,
    "eyebrow": "Part 3: Financial analysis",
    "heading": "adidas leans on leverage, On on margin",
-   "description": "adidas's 23.1% ROE rests on a 3.41 equity multiplier. On's 13.5% comes from margin with little debt, and PUMA's ROE is −26.8%.",
+   "description": "adidas’s 23.1% ROE rests on a 3.41 equity multiplier. On’s 13.5% comes from margin with little debt, and PUMA’s ROE is −26.8%.",
    "takeaways": [
     {
      "lead": "adidas leans on leverage.",
@@ -405,7 +405,7 @@
      "support": "ROE of 13.5% equals 6.8% times 1.16 times 1.72."
     },
     {
-     "lead": "PUMA's margin turned negative.",
+     "lead": "PUMA’s margin turned negative.",
      "support": "ROE fell to −26.8% on a −8.4% net margin, while its equity multiplier rose to 2.96."
     },
     {
@@ -414,7 +414,7 @@
     }
    ],
    "source": "Source: valuation workbook, tab Ratios (FY2025, average balances)",
-   "notes": "Three-step DuPont on FY2025. On's net margin is held down by a CHF 173.2m currency loss below EBIT, not by debt. Its EBIT rose 78% while net income fell."
+   "notes": "Three-step DuPont on FY2025. On’s net margin is held down by a CHF 173.2m currency loss below EBIT, not by debt. Its EBIT rose 78% while net income fell."
   },
   {
    "id": "roe-fig",
@@ -432,14 +432,14 @@
    "section": 3,
    "eyebrow": "Part 3: Financial analysis",
    "heading": "ROE paths split after FY22",
-   "description": "adidas's ROE rose from −0.3% in FY23 to 23.1% in FY25. PUMA's fell from 17.6% in FY22 to −26.8%, and On's peaked at 19.6% in FY24.",
+   "description": "adidas’s ROE rose from −0.3% in FY23 to 23.1% in FY25. PUMA’s fell from 17.6% in FY22 to −26.8%, and On’s peaked at 19.6% in FY24.",
    "takeaways": [
     {
      "lead": "adidas recovered within two years.",
      "support": "ROE climbed from −0.3% in FY23 to 23.1% in FY25 as net margin rose to 5.6%."
     },
     {
-     "lead": "PUMA's slide began before FY25.",
+     "lead": "PUMA’s slide began before FY25.",
      "support": "Net margin eased from 5.0% to 4.1% over FY22 to FY24, and asset turnover fell from 1.35 to 1.07."
     },
     {
@@ -448,7 +448,7 @@
     }
    ],
    "source": "Source: valuation workbook, tab Ratios (FY2022–FY2025)",
-   "notes": "adidas's equity multiplier has stayed above 3.2 throughout, after buybacks of €1.0bn in FY21 and €2.5bn in FY22. PUMA's decline was gradual until FY25, when the loss turned ROE sharply negative."
+   "notes": "adidas’s equity multiplier has stayed above 3.2 throughout, after buybacks of €1.0bn in FY21 and €2.5bn in FY22. PUMA’s decline was gradual until FY25, when the loss turned ROE sharply negative."
   },
   {
    "id": "roic-fig",
@@ -456,9 +456,9 @@
    "section": 3,
    "eyebrow": "Part 3: Financial analysis",
    "heading": "ROIC minus WACC, FY22 to FY25",
-   "description": "Spread in percentage points, against each company's current WACC.",
+   "description": "Spread in percentage points, against each company’s current WACC.",
    "native": "roic_spread",
-   "source": "Source: valuation workbook, tabs Ratios and CostOfCapital (spread = ROIC − current WACC)"
+   "source": "Source: valuation workbook, tabs Ratios and CostOfCapital (spread is ROIC minus current WACC)"
   },
   {
    "id": "roic-spread",
@@ -466,10 +466,10 @@
    "section": 3,
    "eyebrow": "Part 3: Financial analysis",
    "heading": "On and adidas earn above WACC",
-   "description": "On's spread widened to +26.2pp in FY25 and adidas's to +8.9pp. PUMA's fell to −10.1pp as its ROIC turned negative.",
+   "description": "On’s spread widened to +26.2pp in FY25 and adidas’s to +8.9pp. PUMA’s fell to −10.1pp as its ROIC turned negative.",
    "takeaways": [
     {
-     "lead": "On's spread keeps widening.",
+     "lead": "On’s spread keeps widening.",
      "support": "It rose from +7.3pp in FY22 to +26.2pp in FY25, with ROIC of 30.7% against a 4.53% WACC."
     },
     {
@@ -477,12 +477,12 @@
      "support": "Its spread moved from −4.8pp in FY23 to +8.9pp in FY25, with ROIC of 16.0% against a 7.06% WACC."
     },
     {
-     "lead": "PUMA's spread turned negative.",
+     "lead": "PUMA’s spread turned negative.",
      "support": "It fell from +7.0pp in FY22 to −10.1pp in FY25, with ROIC of −2.9% against a 7.18% WACC."
     }
    ],
-   "source": "Source: valuation workbook, tabs Ratios and CostOfCapital (spread = ROIC − current WACC)",
-   "notes": "ROIC is recast NOPAT over average invested capital, leases included. Value is created only when ROIC beats WACC. On's spread is widest because it combines the highest return with the lowest hurdle."
+   "source": "Source: valuation workbook, tabs Ratios and CostOfCapital (spread is ROIC minus current WACC)",
+   "notes": "ROIC is recast NOPAT over average invested capital, leases included. Value is created only when ROIC beats WACC. On’s spread is widest because it combines the highest return with the lowest hurdle."
   },
   {
    "id": "eva-fig",
@@ -490,7 +490,7 @@
    "section": 3,
    "eyebrow": "Part 3: Financial analysis",
    "heading": "Economic value added, FY22 to FY25",
-   "description": "EUR m. On's EVA is converted from CHF at each year's rate.",
+   "description": "EUR m. On’s EVA is converted from CHF at each year’s rate.",
    "native": "eva",
    "source": "Source: valuation workbook, tabs Ratios, CostOfCapital and Compare_EUR"
   },
@@ -507,7 +507,7 @@
      "support": "FY25 EVA of €897.0m comes from its larger capital base, up from −€554.2m in FY23."
     },
     {
-     "lead": "On's EVA rose every year.",
+     "lead": "On’s EVA rose every year.",
      "support": "It grew from CHF 50.8m in FY22 to CHF 264.3m in FY25."
     },
     {
@@ -516,7 +516,7 @@
     }
    ],
    "source": "Source: valuation workbook, tabs Ratios and CostOfCapital (On in CHF)",
-   "notes": "EVA is the ROIC–WACC spread times invested capital. adidas leads in euros because of its much larger capital base, even though On's spread is wider."
+   "notes": "EVA is the ROIC–WACC spread times invested capital. adidas leads in euros because of its much larger capital base, even though On’s spread is wider."
   },
   {
    "id": "ccc-fig",
@@ -533,8 +533,8 @@
    "layout": "points",
    "section": 3,
    "eyebrow": "Part 3: Financial analysis",
-   "heading": "PUMA's cash cycle nearly doubled",
-   "description": "FY25 cycles were 128 days at adidas, 123 at On and 117 at PUMA. PUMA's rose from 64 days, while On's fell from 246 in FY22.",
+   "heading": "PUMA’s cash cycle nearly doubled",
+   "description": "FY25 cycles were 128 days at adidas, 123 at On and 117 at PUMA. PUMA’s rose from 64 days, while On’s fell from 246 in FY22.",
    "takeaways": [
     {
      "lead": "PUMA lost supplier credit.",
@@ -554,7 +554,7 @@
     }
    ],
    "source": "Source: valuation workbook, tab Ratios, PUMA annual report FY2025",
-   "notes": "Cycle is inventory days plus receivable days minus payable days. PUMA's low FY24 cycle was flattered by supplier finance and factoring of €269.7m, which unwound to €59.7m. adidas's inventory grew 17% on sales growth of 5% in FY25."
+   "notes": "Cycle is inventory days plus receivable days minus payable days. PUMA’s low FY24 cycle was flattered by supplier finance and factoring of €269.7m, which unwound to €59.7m. adidas’s inventory grew 17% on sales growth of 5% in FY25."
   },
   {
    "id": "leverage-fig",
@@ -572,9 +572,9 @@
    "section": 3,
    "eyebrow": "Part 3: Financial analysis",
    "heading": "Free cash flow after leases",
-   "description": "EUR m, FY21 to FY25. On is converted from CHF at each year's rate.",
+   "description": "EUR m, FY21 to FY25. On is converted from CHF at each year’s rate.",
    "native": "fcf",
-   "source": "Source: valuation workbook, tabs Ratios and Compare_EUR (FCF = CFO − capex − lease principal)"
+   "source": "Source: valuation workbook, tabs Ratios and Compare_EUR (FCF is operating cash flow minus capex and lease principal)"
   },
   {
    "id": "leverage-fcf",
@@ -582,10 +582,10 @@
    "section": 3,
    "eyebrow": "Part 3: Financial analysis",
    "heading": "Leverage and free cash flow",
-   "description": "PUMA's net debt reached 7.4x adjusted EBITDA, with FY25 free cash flow of −€773.4m. On holds net cash and was the only one with positive free cash flow.",
+   "description": "PUMA’s net debt reached 7.4x adjusted EBITDA, with FY25 free cash flow of −€773.4m. On holds net cash and was the only one with positive free cash flow.",
    "takeaways": [
     {
-     "lead": "PUMA's leverage jumped.",
+     "lead": "PUMA’s leverage jumped.",
      "support": "Net debt including leases rose from 1.44x adjusted EBITDA in FY24 to 7.41x in FY25."
     },
     {
@@ -597,12 +597,12 @@
      "support": "FY25 free cash flow after leases was €225.2m at On, −€369m at adidas and −€773.4m at PUMA."
     },
     {
-     "lead": "adidas's gap is working capital.",
+     "lead": "adidas’s gap is working capital.",
      "support": "FY25 operating cash flow of €751m compares with net income of €1,385m."
     }
    ],
    "source": "Source: valuation workbook, tabs Ratios, Recast and Compare_EUR",
-   "notes": "Leases count as debt for all three. PUMA's borrowings rose to €1,353.5m, €929.3m of it current, and interest cover fell to −0.7x. On has no borrowings and an undrawn CHF 700m credit line."
+   "notes": "Leases count as debt for all three. PUMA’s borrowings rose to €1,353.5m, €929.3m of it current, and interest cover fell to −0.7x. On has no borrowings and an undrawn CHF 700m credit line."
   },
   {
    "id": "section-4",
@@ -678,7 +678,7 @@
     ]
    },
    "source": "Source: valuation workbook, tab Assumptions, Q3 2026 releases of adidas, PUMA and On, On investor day 2026",
-   "notes": "2026E margins exclude tariff refunds, so adidas sits near €2.3bn of operating profit and PUMA inside its guided loss range. Growth glides to the terminal rate by 2031 and margins reach the anchor in 2030. On's anchor converts its 22%+ EBITDA target for 2029 to EBIT using FY25 D&A of 4.2% of sales."
+   "notes": "2026E margins exclude tariff refunds, so adidas sits near €2.3bn of operating profit and PUMA inside its guided loss range. Growth glides to the terminal rate by 2031 and margins reach the anchor in 2030. On’s anchor converts its 22%+ EBITDA target for 2029 to EBIT using FY25 D&A of 4.2% of sales."
   },
   {
    "id": "cost-of-capital",
@@ -730,8 +730,8 @@
    },
    "takeaways": [
     {
-     "lead": "Swiss rates lower On's hurdle.",
-     "support": "The Swiss 10-year yield is 0.53% against 3.33% for the Bund, and On's target debt weight is only 2.8%."
+     "lead": "Swiss rates lower On’s hurdle.",
+     "support": "The Swiss 10-year yield is 0.53% against 3.33% for the Bund, and On’s target debt weight is only 2.8%."
     },
     {
      "lead": "One industry beta, relevered.",
@@ -743,7 +743,7 @@
     }
    ],
    "source": "Source: valuation workbook, tabs CostOfCapital, Prices and MarketData, Damodaran implied ERP (November 2026)",
-   "notes": "Bottom-up beta: each regression beta (adidas, PUMA, On and six peers: Nike, ASICS, Deckers, Lululemon, Amer Sports, ANTA) is unlevered, the nine are averaged (1.04) and the average is relevered at each company's target debt-to-equity. The raw betas were 1.27, 1.57 and 1.39. Cost of debt is FY25 interest paid over average debt plus leases. Weights are the FY21–25 average year-end market weights, gross debt plus leases. PUMA's 7.18% is below the 8.9–9.6% used in its own impairment test."
+   "notes": "Bottom-up beta: the regression betas of adidas, PUMA, On and six peers (Nike, ASICS, Deckers, Lululemon, Amer Sports, ANTA) are unlevered. The nine are averaged (1.04), and the average is relevered at each company’s target debt-to-equity. The raw betas were 1.27, 1.57 and 1.39. Cost of debt is FY25 interest paid over average debt plus leases. Weights are the FY21–25 average year-end market weights, gross debt plus leases. PUMA’s 7.18% is below the 8.9–9.6% used in its own impairment test."
   },
   {
    "id": "wacc-fig",
@@ -785,11 +785,11 @@
      "support": "Downside €104.15, base €153.43 and upside €208.59 give a weighted €154.90."
     },
     {
-     "lead": "PUMA's range is the widest relative to price.",
+     "lead": "PUMA’s range is the widest relative to price.",
      "support": "€11.49, €24.33 and €38.78 give a weighted €24.73, against a €23.05 price."
     },
     {
-     "lead": "All of On's cases exceed the price.",
+     "lead": "All of On’s cases exceed the price.",
      "support": "$40.62, $52.08 and $66.13 give a weighted $52.73, against a $31.48 price."
     },
     {
@@ -816,7 +816,7 @@
    "section": 5,
    "eyebrow": "Part 5: Valuation",
    "heading": "Where the grid meets the price",
-   "description": "adidas reaches its price only at the lowest WACCs, and PUMA only below 7.18%. No cell in On's grid falls to $31.48.",
+   "description": "adidas reaches its price only at the lowest WACCs, and PUMA only below 7.18%. No cell in On’s grid falls to $31.48.",
    "takeaways": [
     {
      "lead": "Base cells anchor the grid.",
@@ -844,7 +844,7 @@
    "section": 5,
    "eyebrow": "Part 5: Valuation",
    "heading": "Peer multiples: EV/EBITDA and P/E",
-   "description": "2026E multiples for adidas and On against six peers. The dotted line marks the peer median.",
+   "description": "adidas and On on 2026E, six peers on trailing figures. The dotted line marks the peer median.",
    "native": "peers",
    "source": "Source: valuation workbook, tab Relative (EV excludes leases)"
   },
@@ -861,7 +861,7 @@
      "support": "Nike, ASICS, Deckers, Lululemon, Amer Sports and ANTA give medians of 9.2x EV/EBITDA and 14.5x P/E (trailing)."
     },
     {
-     "lead": "PUMA's 2026E multiple is unusable.",
+     "lead": "PUMA’s 2026E multiple is unusable.",
      "support": "Thin EBITDA puts its 2026E EV/EBITDA at 334x, so 2027E is used. That gives a peer value of €11.74."
     },
     {
@@ -869,12 +869,12 @@
      "support": "adidas comes to €133.53 (the average of EV/EBITDA and P/E) and On to $22.24."
     },
     {
-     "lead": "On's PEG matches its peers.",
-     "support": "On's PEG is 0.41, against a peer median of 0.40."
+     "lead": "On’s PEG matches its peers.",
+     "support": "On’s PEG is 0.41, against a peer median of 0.40."
     }
    ],
    "source": "Source: valuation workbook, tab Relative (EV excludes leases)",
-   "notes": "Peer P&L is trailing while the three subjects are on 2026E, a known limitation. On's peers grow far more slowly, which drags its peer value down. PUMA's peer value is a single 2027E fallback point."
+   "notes": "Peer P&L is trailing while the three subjects are on 2026E, a known limitation. On’s peers grow far more slowly, which drags its peer value down. PUMA’s peer value is a single 2027E fallback point."
   },
   {
    "id": "football-fig",
@@ -882,7 +882,7 @@
    "section": 5,
    "eyebrow": "Part 5: Valuation",
    "heading": "Football field against share price",
-   "description": "Each method's range as % of the 24 November 2026 close. The dashed line is the share price.",
+   "description": "Each method’s range as % of the 24 November 2026 close. The dashed line is the share price.",
    "native": "football",
    "source": "Source: valuation workbook, tab Summary (football field block)"
   },
@@ -892,7 +892,7 @@
    "section": 5,
    "eyebrow": "Part 5: Valuation",
    "heading": "Value ranges against price",
-   "description": "adidas's ranges sit mostly below its price. PUMA's DCF ranges straddle its price, and On's sit above it, with peers at 67–74%.",
+   "description": "adidas’s ranges sit mostly below its price. PUMA’s DCF ranges straddle its price, and On’s sit above it, with peers at 67–74%.",
    "takeaways": [
     {
      "lead": "adidas: most methods sit below price.",
@@ -912,7 +912,7 @@
     }
    ],
    "source": "Source: valuation workbook, tab Summary (football field block, bars as % of the 24 November 2026 close)",
-   "notes": "Bars show DCF Gordon (WACC and g ±0.5pp), exit multiple (±20%), scenario range, peer multiples and the two-year trading range, each divided by the current share price. PUMA's peer bar is a single point because only the 2027E EV/EBITDA fallback is meaningful."
+   "notes": "Bars show DCF Gordon (WACC and g ±0.5pp), exit multiple (±20%), scenario range, peer multiples and the two-year trading range, each divided by the current share price. PUMA’s peer bar is a single point because only the 2027E EV/EBITDA fallback is meaningful."
   },
   {
    "id": "section-6",
@@ -945,7 +945,7 @@
      "company": "On"
     }
    ],
-   "lede": "Peer multiples are the cross-check, not part of the value. Scenario ranges are €104.15–208.59 for adidas, €11.49–38.78 for PUMA and $40.62–66.13 for On. Key risks are PUMA's margin recovery, adidas's working capital and On's growth fade.",
+   "lede": "Peer multiples are the cross-check, not part of the value. Scenario ranges are €104.15–208.59 for adidas, €11.49–38.78 for PUMA and $40.62–66.13 for On. Key risks are PUMA’s margin recovery, adidas’s working capital and On’s growth fade.",
    "table": {
     "header": [
      "Company",
@@ -976,7 +976,7 @@
     ]
    },
    "source": "Source: valuation workbook, tabs Summary, Scenarios and Relative",
-   "notes": "The DCF carries the company-specific forecast and the cost of capital. The peer set is small and mixed, and PUMA's multiples are not meaningful for 2026E, so peers serve as a check rather than a weight. Peer values sit below price for all three. Key risks are PUMA's margin recovery, adidas's working capital and On's growth fade."
+   "notes": "The DCF carries the company-specific forecast and the cost of capital. The peer set is small and mixed, and PUMA’s multiples are not meaningful for 2026E, so peers serve as a check rather than a weight. Peer values sit below price for all three. Key risks are PUMA’s margin recovery, adidas’s working capital and On’s growth fade."
   },
   {
    "id": "closing",
@@ -996,7 +996,7 @@
     }
    ],
    "source": "Source: valuation workbook, tabs CostOfCapital and Ratios",
-   "notes": "Likely questions: why a bottom-up beta, why On is valued in CHF, and why PUMA's peer value uses 2027E. Backup material is the sensitivity grid and the forecast table."
+   "notes": "Likely questions: why a bottom-up beta, why On is valued in CHF, and why PUMA’s peer value uses 2027E. Backup material is the sensitivity grid and the forecast table."
   }
  ]
 }

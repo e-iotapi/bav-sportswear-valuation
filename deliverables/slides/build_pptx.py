@@ -699,7 +699,7 @@ def native_sensitivity(slide, x, y, w, h):
                 if above or base:
                     rect(slide, cx + 0.02, ry + 0.02, cw - 0.04, rh - 0.04, CHIP if above else None,
                          RUST if base else None, 2 if base else 1)
-                text(slide, cx, ry, cw, rh, [[(f'{v:.1f}', 'body' if not above else 'cond', 16, INK)]],
+                text(slide, cx, ry, cw, rh, [[(f'{v:.1f}', 'body' if not above else 'cond', 15, INK)]],
                      align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, spacing=1.0)
     ly = y + h - 0.24
     rect(slide, x, ly + 0.03, 0.3, 0.18, CHIP)
@@ -822,7 +822,7 @@ def native_dupont(slide, x, y, w, h):
     d = DATA['dupont_fy25']
     name_w, op_w = 1.6, 0.55
     cw = (w - name_w - 3 * op_w) / 4
-    rh = (h - 0.6) / 3
+    rh = (h - 1.0) / 3
     for j, (key, title, _) in enumerate(cols):
         cx = x + name_w + j * (cw + op_w)
         text(slide, cx, y, cw, 0.32, [[(title, 'sub', 20, INK)]], spacing=1.0)
@@ -917,9 +917,9 @@ def native_wacc(slide, x, y, w, h):
     rect(slide, x, ly + 0.04, 0.3, 0.18, '#CFC6BD')
     text(slide, x + 0.4, ly, 2.2, 0.26, [[('Risk-free rate', 'body', 13, INK)]], spacing=1.0)
     rect(slide, x + 2.4, ly + 0.04, 0.3, 0.18, INK)
-    text(slide, x + 2.8, ly, 4.2, 0.26, [[('Beta × equity risk premium (3.79%)', 'body', 13, INK)]], spacing=1.0)
-    vline(slide, x + 6.6, ly + 0.01, 0.24, RUST, 3)
-    text(slide, x + 6.75, ly, 3.0, 0.26, [[('WACC', 'body', 13, INK)]], spacing=1.0)
+    text(slide, x + 2.8, ly, 4.2, 0.26, [[('Beta × equity risk premium (3.79%), in company colour', 'body', 13, INK)]], spacing=1.0)
+    vline(slide, x + 7.9, ly + 0.01, 0.24, RUST, 3)
+    text(slide, x + 8.05, ly, 3.0, 0.26, [[('WACC', 'body', 13, INK)]], spacing=1.0)
 
 
 NATIVE = {'roic_spread': native_roic, 'ccc': native_ccc, 'football': native_football, 'leverage': native_leverage,
@@ -1014,8 +1014,8 @@ def L_section(slide, s, deck, n):
     text(slide, MX, 0.889, 6, 0.26, [[(f'LAP {k:02d} / {total:02d}', 'sub', 18, RUST)]], spacing=1.0)
     text(slide, MX, 1.3, 5, 2.0, [[(f'{k:02d}', 'doto', 150, RUST)]], spacing=0.9)
     name, one = sec['name'], sec['oneliner']
-    ts = fit(lambda p: [[(name, 'title', p)]], 5.3, 0.8, 44, 24, 1.0, what=name)  # Doto renders wider than measured
-    text(slide, MX, 3.35, 6.0, 0.8, [[(name, 'title', ts, INK)]], spacing=1.0, anchor=MSO_ANCHOR.MIDDLE)
+    ts = fit(lambda p: [[(name, 'title', p)]], 5.75, 0.45, 44, 22, 1.0, what=name)  # one line, clear of the track graphic
+    text(slide, MX, 3.35, 5.8, 0.8, [[(name, 'title', ts, INK)]], spacing=1.0, anchor=MSO_ANCHOR.MIDDLE)
     os_ = fit(lambda p: [[(one, 'body', p)]], 5.6, 0.62, 18, 14, 1.3, what=one)
     text(slide, MX, 4.25, 5.6, 0.62, [[(one, 'body', os_, MUTED)]], spacing=1.3)
     g = ASSET / GRAPHICS[(k - 1) % 4]
