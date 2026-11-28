@@ -22,7 +22,7 @@ GROUPS = [  # (tab colour, label, [(sheet, what it holds)])
     (AMBER, 'Inputs', [('Assumptions', 'Every judgement input (blue), with its basis'),
                        ('Inputs', 'Reported figures by company and year, with page citations'),
                        ('MarketData', 'Prices, shares, FX, rates and peer data at 24 Nov 2026'),
-                       ('Prices', 'Weekly closes and returns for the beta regressions')]),
+                       ('Prices', 'Weekly closes and returns for the beta regressions (three companies, six peers)')]),
     (INK, 'Analysis', [('Recast', 'Standardised and recast statements'),
                        ('Ratios', 'Growth, margins, DuPont, ROIC, working capital, leverage'),
                        ('Compare_EUR', 'Cross-company lines converted to EUR'),

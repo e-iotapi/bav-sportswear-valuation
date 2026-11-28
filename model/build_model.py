@@ -782,7 +782,7 @@ def build_compare():
 def build_coc():
     ws = S['CostOfCapital']
     title(ws, 'CostOfCapital - WACC per company in its own cash-flow currency (adidas, PUMA: EUR; On: CHF, D-037).',
-          'Beta: 2y weekly regressions (Prices sheet) against DAX (adidas, PUMA) / S&P 500 (On), unlevered, averaged and relevered at each target D/E (D-069). Kd = interest actually paid (D-068). Weights = TARGET structure: average FY21-25 year-end market D/(D+E) (D-038). ERP: Damodaran Nov-2026 (D-041).')
+          'Beta: bottom-up. 2y weekly regressions (Prices sheet) for the three companies (DAX / S&P 500) and six peers (local index), unlevered at each D/E, averaged over nine and relevered at each target D/E (D-069, D-072). Kd = interest actually paid (D-068). Weights = TARGET structure: average FY21-25 year-end market D/(D+E), D = gross financial debt + leases (D-070). ERP: Damodaran Nov-2026 (D-041).')
     header(ws, 4, ['item', 'unit', 'adidas', 'PUMA', 'On', 'basis / source'])
     rows = [
         ('idx', 'Regression index', None, lambda co: PR['beta'][co][2], None, 'D-027'),
@@ -823,7 +823,7 @@ def build_coc():
             put(ws, f'{c}{row}', v, fmt)
         put(ws, f'F{row}', src)
     # ---- target capital structure block (D-038)
-    header(ws, tb0, ['Target weights (D-038): year-end market values, cash-flow currency m', 'unit', 'adidas', 'PUMA', 'On', 'basis / source'])
+    header(ws, tb0, ['Target weights (D-070): year-end market values, D = gross financial debt + leases, cash-flow currency m', 'unit', 'adidas', 'PUMA', 'On', 'basis / source'])
     r = tb0 + 1
     put(ws, f'A{r}', 'Target debt weight = average of the five year-end D/(D+E)', font=BOLD); put(ws, f'B{r}', '%')
     yrow = {}
@@ -1224,8 +1224,8 @@ def build_summary():
     row('Listing currency', lambda co: LIST_CCY[co], None, key='ccy')
     row('Market cap (EUR m)', lambda co: f'=Compare_EUR!D{CMP[("mcap",co)]}', NUM, 'shares x price; On Class B at 1/10', key='mcap')
     row('WACC', lambda co: f'=CostOfCapital!{ACOL[co]}{COC["wacc"]}', '0.00%', key='wacc')
-    row('Beta used', lambda co: f'=CostOfCapital!{ACOL[co]}{COC["beta"]}', '0.00', key='beta')
-    row('Target debt weight D/(D+E) (avg FY21-25 year-end market, D-038)', lambda co: f'=CostOfCapital!{ACOL[co]}{COC["wd"]}', PCT, key='wd')
+    row('Beta used', lambda co: f'=CostOfCapital!{ACOL[co]}{COC["beta"]}', '0.00', note='bottom-up: average unlevered beta of nine comparables, relevered at target D/E', key='beta')
+    row('Target debt weight D/(D+E) (avg FY21-25 year-end market, D-070)', lambda co: f'=CostOfCapital!{ACOL[co]}{COC["wd"]}', PCT, note='D = gross financial debt + lease liabilities', key='wd')
     row('Impairment-test WACC cross-check: model minus company rate (adidas pre-tax proxy, PUMA post-tax)', lambda co: f'=CostOfCapital!{ACOL[co]}{COC["imp_gap"]}', '0.00%', 'On: not disclosed', key='imp_gap')
     row('  flag (|gap| > 1.5 pp)', lambda co: f'=CostOfCapital!{ACOL[co]}{COC["imp_flag"]}', None, 'threshold on Assumptions', key='imp_flag')
     row('DCF (Gordon, base)', lambda co: f'=DCF!C{BLOCK[(co,"base")]["ps_g"]}', key='dcf_g')
@@ -1319,7 +1319,7 @@ def build_checks():
             c = YC[y]
             chk('DuPont 3-step ROE = NI / avg equity', co, y, f'=Ratios!{c}{RR[(co,"roe3")]}', f'=Ratios!{c}{RR[(co,"roe")]}', '0.000001')
             chk('DuPont 5-step ROE = NI / avg equity', co, y, f'=Ratios!{c}{RR[(co,"roe5")]}', f'=Ratios!{c}{RR[(co,"roe")]}', '0.000001')
-    chk('Beta regression uses all weekly observations (count = rows)', 'all', 2026, f'=MIN(0,COUNT({PR["rng"]("H")})-{PR["n"]-1})', '=0', '0')
+    chk('Beta regressions use all weekly observations (own and peer series; count = rows)', 'all', 2026, f'=MIN(0,COUNT({PR["rng"]("H")})-{PR["n"]-1})+MIN(0,COUNT(Prices!$W${PR["first"]}:$AD${PR["last"]})-{8*(PR["n"]-1)})', '=0', '0')
     r += 1
     put(ws, f'A{r}', 'ALL CHECKS PASS', font=BOLD); put(ws, f'H{r}', f'=AND(H{CHK[0]}:H{CHK[-1]})', font=BOLD, fill=GOOD)
     CHK.append(r)

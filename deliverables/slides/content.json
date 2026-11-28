@@ -22,7 +22,7 @@
       {
         "name": "Forecast & cost of capital",
         "oneliner": "Guidance-anchored forecasts and CAPM hurdle rates",
-        "agenda": "Growth and margin paths to 2030E; CAPM with raw regression betas"
+        "agenda": "Growth and margin paths to 2030E; CAPM with a bottom-up industry beta"
       },
       {
         "name": "Valuation",
@@ -81,37 +81,37 @@
       "section": null,
       "eyebrow": "Executive summary",
       "heading": "Three brands, three different stories",
-      "description": "FY25 ROIC: On 30.7% on a 5.80% WACC, adidas 16.0% on 7.64%, PUMA −2.9% on 8.32%.",
+      "description": "FY25 ROIC: On 30.7% on a 4.53% WACC, adidas 16.0% on 7.06%, PUMA −2.9% on 7.18%.",
       "messages": [
         {
           "lead": "On compounds above its hurdle.",
-          "support": "FY25 ROIC 30.7% vs WACC 5.80%; revenue grew from CHF 724.6m (FY21) to CHF 3,014.0m (FY25)."
+          "support": "FY25 ROIC 30.7% vs WACC 4.53%; revenue grew from CHF 724.6m (FY21) to CHF 3,014.0m (FY25)."
         },
         {
           "lead": "adidas is back above WACC.",
-          "support": "ROIC rose from 2.3% (FY23) to 16.0% (FY25) vs a 7.64% WACC; FY25 EVA €843.8m."
+          "support": "ROIC rose from 2.3% (FY23) to 16.0% (FY25) vs a 7.06% WACC; FY25 EVA €897.0m."
         },
         {
           "lead": "PUMA is in a reset year.",
-          "support": "FY25 ROIC −2.9% vs WACC 8.32%; net debt 7.4x adj. EBITDA; 2026 EBIT loss of €80–130m guided."
+          "support": "FY25 ROIC −2.9% vs WACC 7.18%; net debt 7.4x adj. EBITDA; 2026 EBIT loss of €80–130m guided."
         }
       ],
       "lanes": [
         {
           "company": "adidas",
-          "verdict": "DCF €143.86 and peers €133.53, both below €168.15"
+          "verdict": "DCF €154.90 and peers €133.53, both below €168.15"
         },
         {
           "company": "PUMA",
-          "verdict": "DCF €20.07 and peers €11.74, both below €23.05"
+          "verdict": "DCF €24.73 above €23.05; peers €11.74 below it"
         },
         {
           "company": "On",
-          "verdict": "DCF $42.84 above $31.48; peers $22.24 below it"
+          "verdict": "DCF $52.73 above $31.48; peers $22.24 below it"
         }
       ],
       "source": "Source: valuation workbook, tabs Summary, Ratios, CostOfCapital, Scenarios, Relative",
-      "notes": "Each lane sets the scenario-weighted DCF value and the peer value against the 24 November close. For adidas and PUMA both methods sit below the price; for On the two methods point in opposite directions. How the two are combined is still open."
+      "notes": "Each lane sets the scenario-weighted DCF value and the peer value against the 24 November close. For adidas both methods sit below the price; for PUMA and On the two methods point in opposite directions. How the two are combined is still open."
     },
     {
       "id": "section-1",
@@ -214,7 +214,7 @@
           ],
           [
             "Strength",
-            "Franchises; ROIC 16.0% vs WACC 7.64%",
+            "Franchises; ROIC 16.0% vs WACC 7.06%",
             "Football heritage; ANTA 29.06% anchor",
             "Gross margin 62.8%; ROIC 30.7%; net cash"
           ],
@@ -426,20 +426,20 @@
       "section": 3,
       "eyebrow": "03 · Financial analysis",
       "heading": "ROIC minus WACC, FY22–FY25",
-      "description": "On's spread widened to +24.9pp in FY25 and adidas's to +8.3pp, while PUMA's fell to −11.2pp as its ROIC turned negative.",
+      "description": "On's spread widened to +26.2pp in FY25 and adidas's to +8.9pp, while PUMA's fell to −10.1pp as its ROIC turned negative.",
       "native": "roic_spread",
       "takeaways": [
         {
           "lead": "On's spread keeps widening.",
-          "support": "+6.1pp (FY22) to +24.9pp (FY25): ROIC 30.7% against a 5.80% WACC."
+          "support": "+7.3pp (FY22) to +26.2pp (FY25): ROIC 30.7% against a 4.53% WACC."
         },
         {
           "lead": "adidas crossed back above WACC.",
-          "support": "−5.4pp in FY23 to +8.3pp in FY25: ROIC 16.0% against a 7.64% WACC."
+          "support": "−4.8pp in FY23 to +8.9pp in FY25: ROIC 16.0% against a 7.06% WACC."
         },
         {
           "lead": "PUMA's spread turned negative.",
-          "support": "+5.8pp (FY22) to −11.2pp (FY25): ROIC −2.9% against an 8.32% WACC."
+          "support": "+7.0pp (FY22) to −10.1pp (FY25): ROIC −2.9% against a 7.18% WACC."
         }
       ],
       "source": "Source: valuation workbook, tabs Ratios, CostOfCapital; spread = ROIC − current WACC",
@@ -451,23 +451,23 @@
       "section": 3,
       "eyebrow": "03 · Financial analysis",
       "heading": "EVA: adidas leads, PUMA negative",
-      "description": "FY25 EVA: adidas €843.8m, On €270.9m, PUMA −€470.8m; adidas swung from −€618.9m in FY23.",
+      "description": "FY25 EVA: adidas €897.0m, PUMA −€423.1m, On CHF 264.3m; adidas swung from −€554.2m in FY23.",
       "image": "fig04b.png",
       "takeaways": [
         {
           "lead": "adidas leads in euros.",
-          "support": "FY25 EVA €843.8m on its larger capital base, up from −€618.9m in FY23."
+          "support": "FY25 EVA €897.0m on its larger capital base, up from −€554.2m in FY23."
         },
         {
           "lead": "On's EVA rose every year.",
-          "support": "€45.7m (FY22) to €270.9m (FY25), or CHF 253.9m."
+          "support": "CHF 50.8m (FY22) to CHF 264.3m (FY25)."
         },
         {
           "lead": "PUMA destroyed value in FY25.",
-          "support": "EVA −€470.8m, down from €221.8m in FY22."
+          "support": "EVA −€423.1m, down from €255.3m in FY22."
         }
       ],
-      "source": "Source: valuation workbook, tabs Ratios, CostOfCapital, Compare_EUR; On at annual-average CHF/EUR",
+      "source": "Source: valuation workbook, tabs Ratios, CostOfCapital; On in CHF",
       "notes": "EVA is the ROIC–WACC spread times invested capital. adidas leads in euros because of its much larger capital base, even though On's spread is wider."
     },
     {
@@ -617,7 +617,7 @@
       "section": 4,
       "eyebrow": "04 · Forecast & cost of capital",
       "heading": "Cost of capital: the CAPM build",
-      "description": "Raw betas of 1.27, 1.57 and 1.39 give WACC of 7.64% for adidas, 8.32% for PUMA and 5.80% for On, which is valued in CHF.",
+      "description": "A bottom-up beta relevered to 1.17, 1.24 and 1.06 gives WACC of 7.06% for adidas, 7.18% for PUMA and 4.53% for On, valued in CHF.",
       "table": {
         "header": [
           "",
@@ -634,48 +634,48 @@
             "0.53%"
           ],
           [
-            "Raw beta",
-            "1.27",
-            "1.57",
-            "1.39"
-          ],
-          [
-            "Equity risk premium",
-            "3.79%",
-            "3.79%",
-            "3.79%"
+            "Beta (bottom-up)",
+            "1.17",
+            "1.24",
+            "1.06"
           ],
           [
             "Cost of equity",
-            "8.15%",
-            "9.30%",
-            "5.80%"
+            "7.76%",
+            "8.04%",
+            "4.54%"
+          ],
+          [
+            "Cost of debt, pre-tax",
+            "3.95%",
+            "5.57%",
+            "4.95%"
           ],
           [
             "WACC",
-            "7.64%",
-            "8.32%",
-            "5.80%"
+            "7.06%",
+            "7.18%",
+            "4.53%"
           ]
         ]
       },
       "image": "fig07.png",
       "stat": {
-        "value": "5.80%–8.32%",
+        "value": "4.53%–7.18%",
         "label": "WACC range across the three"
       },
       "takeaways": [
         {
           "lead": "Swiss rates lower On's hurdle.",
-          "support": "Swiss 10-year 0.53% vs Bund 3.33%; with a 0% target debt weight, On's WACC equals its cost of equity."
+          "support": "Swiss 10-year 0.53% vs Bund 3.33%; On's target debt weight is only 2.8%."
         },
         {
-          "lead": "PUMA's beta sets the highest bar.",
-          "support": "Beta 1.57 on 96 weekly returns; target debt weight 17.5% vs 10.5% for adidas."
+          "lead": "One industry beta, relevered.",
+          "support": "Nine unlevered betas average 1.04; relevered at debt weights 14.7%, 21.5% and 2.8%."
         }
       ],
-      "source": "Source: valuation workbook, tabs CostOfCapital, Prices, Assumptions; Damodaran implied ERP (Nov 2026)",
-      "notes": "CAPM with the raw two-year weekly beta; R² is 0.39, 0.24 and 0.24. Pre-tax cost of debt is the risk-free rate plus a spread: 4.33%, 5.08% and 2.03%. PUMA's 8.32% is below the 8.9–9.6% used in its own impairment test."
+      "source": "Source: valuation workbook, tabs CostOfCapital, Prices, MarketData; Damodaran implied ERP 3.79% (Nov 2026)",
+      "notes": "Bottom-up beta: each regression beta (adidas, PUMA, On and six peers: Nike, ASICS, Deckers, Lululemon, Amer Sports, ANTA) is unlevered, the nine are averaged (1.04) and the average is relevered at each company's target debt-to-equity. The raw betas were 1.27, 1.57 and 1.39. Cost of debt is FY25 interest paid over average debt plus leases. Weights are the FY21–25 average year-end market weights, gross debt plus leases. PUMA's 7.18% is below the 8.9–9.6% used in its own impairment test."
     },
     {
       "id": "section-5",
@@ -690,20 +690,20 @@
       "section": 5,
       "eyebrow": "05 · Valuation",
       "heading": "DCF scenarios weighted 25/50/25",
-      "description": "Weighting bear, base and bull 25/50/25 gives DCF values of €143.86 for adidas, €20.07 for PUMA and $42.84 for On.",
+      "description": "Weighting bear, base and bull 25/50/25 gives DCF values of €154.90 for adidas, €24.73 for PUMA and $52.73 for On.",
       "image": "fig08.png",
       "takeaways": [
         {
-          "lead": "adidas spans €97 to €193.",
-          "support": "€97.12 bear, €142.65 base, €193.02 bull → €143.86 weighted."
+          "lead": "adidas spans €104 to €209.",
+          "support": "€104.15 bear, €153.43 base, €208.59 bull → €154.90 weighted."
         },
         {
           "lead": "PUMA's range is widest relatively.",
-          "support": "€8.60 / €19.78 / €32.13 → €20.07 weighted."
+          "support": "€11.49 / €24.33 / €38.78 → €24.73 weighted, against a €23.05 price."
         },
         {
           "lead": "On's scenarios all exceed price.",
-          "support": "$34.12 / $42.55 / $52.17 → $42.84 weighted, against a $31.48 price."
+          "support": "$40.62 / $52.08 / $66.13 → $52.73 weighted, against a $31.48 price."
         },
         {
           "lead": "Scenarios flex growth and margin.",
@@ -711,7 +711,7 @@
         }
       ],
       "source": "Source: valuation workbook, tabs Scenarios, DCF, Summary",
-      "notes": "FCFF DCF from the 30 September 2026 balance sheet; the base value blends Gordon growth and exit-multiple terminal values 50/50. Terminal value is 77.4%, 89.9% and 86.2% of EV on the Gordon base, so the long-run margin matters most. On is valued in CHF and converted to USD at spot."
+      "notes": "FCFF DCF from the 30 September 2026 balance sheet; the base value blends Gordon growth and exit-multiple terminal values 50/50. Terminal value is 79.4%, 91.6% and 89.6% of EV on the Gordon base, so the long-run margin matters most. On is valued in CHF and converted to USD at spot."
     },
     {
       "id": "dcf-sensitivity",
@@ -719,28 +719,28 @@
       "section": 5,
       "eyebrow": "05 · Valuation",
       "heading": "WACC and growth sensitivity",
-      "description": "Only a low WACC lifts adidas to its price; PUMA's grid never reaches €23.05, and On's never falls to $31.48.",
+      "description": "adidas reaches its price only at the lowest WACCs and PUMA only below 7.18%; On's grid never falls to $31.48.",
       "image": "sensitivity",
       "takeaways": [
         {
           "lead": "Base cells anchor the grid.",
-          "support": "Gordon base: adidas €128.76, PUMA €13.26, On $48.28."
+          "support": "Gordon base: adidas €146.36, PUMA €20.47, On $65.63."
         },
         {
           "lead": "adidas needs a low WACC.",
-          "support": "€104.53–176.53; above €168.15 only at WACC 6.64% and g ≥ 2.5%."
+          "support": "€115.52–213.74; above €168.15 at WACC 6.06%, or 6.56% with g ≥ 2.5%."
         },
         {
-          "lead": "PUMA never reaches price.",
-          "support": "Grid tops out at €20.95, below the €23.05 price."
+          "lead": "PUMA needs a lower WACC.",
+          "support": "€13.64–35.07; above €23.05 only at WACC 6.68% or below."
         },
         {
           "lead": "On never falls to price.",
-          "support": "Grid $36.41–76.71: every cell above the $31.48 price."
+          "support": "Grid $44.86–140.00: every cell above the $31.48 price."
         }
       ],
       "source": "Source: valuation workbook, tabs Sensitivity, AnchorSens; Gordon-growth value per share",
-      "notes": "WACC and terminal growth each move ±1pp around the base. The 2030E margin anchor is the assumption to challenge first: ±1pp moves the blended value to €126.73–158.58 for adidas, €15.63–23.93 for PUMA and $40.56–44.54 for On."
+      "notes": "WACC and terminal growth each move ±1pp around the base. The 2030E margin anchor is the assumption to challenge first: ±1pp moves the blended value to €136.29–170.58 for adidas, €19.60–29.07 for PUMA and $49.57–54.59 for On."
     },
     {
       "id": "peer-multiples",
@@ -777,20 +777,20 @@
       "section": 5,
       "eyebrow": "05 · Valuation",
       "heading": "Football field vs share price",
-      "description": "Most ranges sit below price for adidas and PUMA; for On every DCF range sits above it, while peers sit at 67–74% of price.",
+      "description": "adidas's ranges sit mostly below price; PUMA's DCF ranges straddle it; On's DCF ranges sit above it, peers at 67–74%.",
       "native": "football",
       "takeaways": [
         {
           "lead": "adidas: most methods below price.",
-          "support": "Gordon 68–88% and peers 75–84% of €168.15; only exit multiple and bull reach above."
+          "support": "Gordon 76–102% and peers 75–84% of €168.15; exit multiple and bull reach above."
         },
         {
-          "lead": "PUMA: Gordon and peers well below.",
-          "support": "Gordon 47–71% and peer point 51% of €23.05; exit multiple 86–142%."
+          "lead": "PUMA: DCF straddles price, peers below.",
+          "support": "Gordon 72–113%, exit multiple 93–152% of €23.05; peer point 51%."
         },
         {
           "lead": "On: DCF ranges above price.",
-          "support": "Gordon 131–187%, exit multiple 101–133%, scenarios 108–166% of $31.48; peers 67–74%."
+          "support": "Gordon 168–280%, exit multiple 106–139%, scenarios 129–210% of $31.48; peers 67–74%."
         },
         {
           "lead": "Two-year trading ranges are wide.",
@@ -813,25 +813,25 @@
       "section": 6,
       "eyebrow": "06 · Conclusion",
       "heading": "DCF and peer values vs price",
-      "description": "Both values sit below price for adidas and PUMA; for On the DCF value is above price and the peer value below.",
+      "description": "For adidas both values sit below price; for PUMA and On the DCF value is above price and the peer value below.",
       "figures": [
         {
-          "value": "€143.86 / €133.53",
+          "value": "€154.90 / €133.53",
           "label": "DCF / peer value vs price €168.15",
           "company": "adidas"
         },
         {
-          "value": "€20.07 / €11.74",
+          "value": "€24.73 / €11.74",
           "label": "DCF / peer value vs price €23.05",
           "company": "PUMA"
         },
         {
-          "value": "$42.84 / $22.24",
+          "value": "$52.73 / $22.24",
           "label": "DCF / peer value vs price $31.48",
           "company": "On"
         }
       ],
-      "lede": "DCF value vs price; method TBD. Scenario ranges: adidas €97.12–193.02, PUMA €8.60–32.13, On $34.12–52.17.",
+      "lede": "DCF value vs price; method TBD. Scenario ranges: adidas €104.15–208.59, PUMA €11.49–38.78, On $40.62–66.13.",
       "table": {
         "header": [
           "Company",
@@ -844,19 +844,19 @@
           [
             "adidas (EUR)",
             "168.15",
-            "143.86",
+            "154.90",
             "133.53"
           ],
           [
             "PUMA (EUR)",
             "23.05",
-            "20.07",
+            "24.73",
             "11.74"
           ],
           [
             "On (USD)",
             "31.48",
-            "42.84",
+            "52.73",
             "22.24"
           ]
         ]
@@ -871,7 +871,7 @@
       "chip": "Thank you — questions welcome",
       "figures": [
         {
-          "value": "7.64% / 8.32% / 5.80%",
+          "value": "7.06% / 7.18% / 4.53%",
           "label": "WACC adidas / PUMA / On",
           "company": null
         },
@@ -882,7 +882,7 @@
         }
       ],
       "source": "Source: valuation workbook, tabs CostOfCapital, Ratios",
-      "notes": "Likely questions: why raw betas, why On is valued in CHF, and why PUMA's peer value uses 2027E. Backup material is the sensitivity grid and the forecast table."
+      "notes": "Likely questions: why a bottom-up beta, why On is valued in CHF, and why PUMA's peer value uses 2027E. Backup material is the sensitivity grid and the forecast table."
     }
   ]
 }
