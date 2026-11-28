@@ -522,6 +522,8 @@ def native_football(slide, x, y, w, h):
     for co in ('adidas', 'PUMA', 'On'):
         p, cur = DATA['price'][co], '$' if co == 'On' else '€'
         for m in DATA['football'][co]:
+            if not all(isinstance(m[k], (int, float)) for k in ('lo', 'hi')):
+                continue  # "n.m." ranges are not plotted
             name = next(v for k, v in short if m['method'].startswith(k))
             point = abs(m['hi'] - m['lo']) < 1e-9
             rng = f'{cur}{m["lo"]:.2f} point' if point else f'{cur}{m["lo"]:.0f}–{m["hi"]:.0f}'
