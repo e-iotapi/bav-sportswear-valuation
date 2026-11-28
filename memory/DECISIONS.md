@@ -492,7 +492,7 @@ Never delete an entry. To change a decision, add a new entry that says which one
   - chart_data.json spot-checked against model/.vals.pkl (WACC, scenarios, EVA, sensitivity base cells, football, CAPM build): all match.
   - **Affects:** deliverables/slides/content.json, content_schema.md, Valuing_the_Race.pptx, contact_sheet.png.
 
-- **D-073** | 2026-11-28 | doc (report session; orchestrator relay of D-072)
+- **D-076** | 2026-11-28 | doc (report session; orchestrator relay of D-072)
   - **Decision:** report, chart book and master Google Doc refreshed to the final D-072 model (nine-firm bottom-up beta): β 1.17 / 1.24 / 1.06, Ke 7.76 / 8.04 / 4.54%, WACC 7.06 / 7.18 / 4.53%, scenario DCF 154.90 / 24.73 / 52.73 (PUMA DCF now 7.3% above price), base 153.43 / 24.33 / 52.08, sensitivity, EVA (totals €635.5 M / €146.9 M / CHF 557.1m), USD memo 8.78% / $31.97.
     - Section 5 beta paragraph lists the six peer raw and unlevered betas and the effective-tax proxy; "three firms only" caveat removed from section 5 and the limitations.
     - Impairment-test cross-check stated as a limitation in section 5: PUMA 7.18% vs 9.25% (−2.1 pp), adidas pre-tax 9.41% vs 11.85% (−2.4 pp), both beyond the 1.5 pp tolerance; DCF values read as upper estimates.
@@ -500,3 +500,8 @@ Never delete an entry. To change a decision, add a new entry that says which one
   - **Checks:** 19 pages (ONLYOFFICE); Doc text aligned with the docx except cover spacing; 4 comments open; 16 image slots in caption order.
   - **Open:** hand swap of 6 images in the Doc (Figures 7, 8, 12, 13, 14, 16) plus optional label-only refresh of Figures 4 and 6.
   - **Affects:** deliverables/report/build_report.py, the docx, deliverables/charts (data, html, PNGs), the master Google Doc.
+
+- **D-077** | 2026-11-28 | doc (report session; applies D-073)
+  - **Decision:** report text states final value = scenario-weighted DCF, peers a cross-check (not averaged). Edited exec summary para 2, Table 1 row labels ("Final value (scenario-weighted DCF)", "Relative value (cross-check)", "Final value against price"), section 8 football-field para (why peers sit lower: slower-growing, mixed-GAAP peer set; PUMA 2026 multiples n.m. → single 2027E EV/EBITDA point) and the three company paras ("final value"). No buy/sell wording added. Also fixed a stale Limitations figure: terminal value share "77% to 90%" → "79% to 92%" (base case 79.4 / 91.6 / 89.6%). Renumbered the earlier doc entry D-073 → D-076 (number clash).
+  - **Checks:** fig11 already handles Summary C45:D45 = "n.m." (v() returns None/NaN; PUMA row uses the C31 point €11.74); no chart change needed. Report 19 pages; Google Doc synced in place (20 requests, 17 images kept, 4 comments still open).
+  - **Affects:** deliverables/BAV_Sportswear_Valuation_Report.docx, master Google Doc.

@@ -158,16 +158,17 @@ para("We value three listed sportswear companies that report under IFRS with a D
      "CHF 724.6m to CHF 3,014.0m. adidas grew 4.0% a year as it recovered from the end of its Yeezy partnership. "
      "PUMA grew 1.8% a year until its 2025 reset, when revenue fell 13.1% and adjusted EBIT was a loss of €165.6 M "
      "(adidas AG, 2026a; On Holding AG, 2026a; PUMA SE, 2026a).")
-para("Each company is valued with a free-cash-flow-to-firm (FCFF) model weighted across three scenarios and checked "
-     "against peer multiples (Table {T:summary}). The DCF puts On at $52.73, 67.5% above its price, adidas at €154.90, "
-     "7.9% below, and PUMA at €24.73, 7.3% above. Peer multiples give lower values for all three. PUMA's value "
-     "hangs on a margin recovery that has not yet happened. Figure {F:revenue} shows how far revenue has split since 2021.")
+para("Each company is valued with a free-cash-flow-to-firm (FCFF) model weighted across three scenarios. This "
+     "scenario-weighted DCF is the final value per share, and peer multiples serve only as a cross-check "
+     "(Table {T:summary}). The final value puts On at $52.73, 67.5% above its price, adidas at €154.90, 7.9% below, "
+     "and PUMA at €24.73, 7.3% above. Peer multiples give lower values for all three, since the peers grow more "
+     "slowly and PUMA's loss leaves only one multiple. PUMA's value hangs on a margin recovery that has not yet happened. Figure {F:revenue} shows how far revenue has split since 2021.")
 table('summary', 'Valuation summary at the 24 November 2026 close',
       ['', 'adidas (€)', 'PUMA (€)', 'On ($)'],
       [['Share price', '168.15', '23.05', '31.48'],
-       ['Scenario-weighted DCF value', '154.90', '24.73', '52.73'],
-       ['Relative value (peer multiples)', '133.53', '11.74', '22.24'],
-       ['DCF value against price', '−7.9%', '+7.3%', '+67.5%'],
+       ['Final value (scenario-weighted DCF)', '154.90', '24.73', '52.73'],
+       ['Relative value (cross-check)', '133.53', '11.74', '22.24'],
+       ['Final value against price', '−7.9%', '+7.3%', '+67.5%'],
        ['Relative value against price', '−20.6%', '−49.1%', '−29.3%'],
        ['WACC', '7.06%', '7.18%', '4.53% (CHF)']],
       widths=[2.6, 1.2, 1.2, 1.2],
@@ -632,25 +633,29 @@ para("The peer median is 9.2 times EV/EBITDA and 14.5 times earnings. adidas tra
 # ------------------------------------------------------------------ 8 recommendation
 h1('8. Valuation Results and Risks')
 para("Figure {F:football} brings the methods together. Each bar shows the value range from one approach against the "
-     "share price, except PUMA's relative value, which is a single point. Table {T:summary} sets the scenario-weighted DCF value beside the relative value.")
+     "share price, except PUMA's relative value, which is a single point. The final value per share is the "
+     "scenario-weighted DCF, since it carries each firm's own forecast and cost of capital. The multiples are kept as "
+     "a cross-check and are not averaged in (Table {T:summary}). They sit lower because the six peers grow far more "
+     "slowly and mix accounting rules. PUMA's 2026 multiples are also not meaningful, which leaves a single 2027 "
+     "EV/EBITDA point.")
 figure('fig11.png', 'football', 'Value per share by method against the share price. PUMA\'s relative value is a single 2027 EV/EBITDA point, since it made a loss.', width=6.0)
-para("For On, the DCF value of $52.73 is 67.5% above the $31.48 price and the relative value of $22.24 is 29.3% "
+para("For On, the final value of $52.73 is 67.5% above the $31.48 price and the relative value of $22.24 is 29.3% "
      "below it. On alone earns well above its cost of capital, and it carries no debt. But the DCF rests on its margin "
      "targets, and footwear is 93.0% of revenue. The CHF 52.6m third-quarter tariff refund flatters 2026 (On Holding AG, "
      "2026c) and founders control the votes.")
-para("For adidas, the DCF value of €154.90 is 7.9% below the price and the relative value of €133.53 is 20.6% "
+para("For adidas, the final value of €154.90 is 7.9% below the price and the relative value of €133.53 is 20.6% "
      "below. The turnaround is real, with revenue up 9.9% in the first nine months of 2026 (adidas AG, 2026b). Yet "
      "only a steady-state margin about one point above the FY2025 level of 8.3% brings the Gordon value close to the "
      "price (Table {T:sens}). Cash conversion lags profit and €7,897 M of sponsorship commitments sit off the balance "
      "sheet. Reaching the low double-digit margin management mentions for 2028 would lift the value towards the price.")
-para("For PUMA, the DCF value of €24.73 is 7.3% above the price and the relative value of €11.74 is 49.1% below. "
+para("For PUMA, the final value of €24.73 is 7.3% above the price and the relative value of €11.74 is 49.1% below. "
      "Leverage, loss-making 2026 guidance and reliance on a margin recovery that its own plan puts only slightly "
      "above mid-single digits weigh on value (PUMA SE, 2026a). ANTA's 29.06% stake gives a strategic floor, and the "
      "scenario range of €11.49 to €38.78 is wide. Two quarters of margin repair would be the first sign of recovery.")
 
 # ------------------------------------------------------------------ 9 limitations
 h1('9. Limitations')
-para("Steady-state margins and terminal growth are judgements, and terminal value is 77% to 90% of enterprise "
+para("Steady-state margins and terminal growth are judgements, and terminal value is 79% to 92% of enterprise "
      "value. The betas rest on two years of weekly data, with R² of 0.24 to 0.39. Peer multiples are trailing and span "
      "accounting regimes. The 2026 consensus for adidas and PUMA predates their third-quarter results, and neither "
      "published third-quarter cash flows. The Swiss risk-free rate is a market quote of 25 November 2026, since the "
