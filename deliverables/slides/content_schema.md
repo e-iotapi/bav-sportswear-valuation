@@ -35,5 +35,5 @@ Layouts:
 | closing | `chip`: one line; `figures`: 2 × {value, label, company} |
 
 Rules: every number traces to model/.vals.pkl, deliverables/charts/chart_data.json, data/facts.csv or findings/. No final value, no
-buy/hold/sell, no upside %, no reverse DCF, no Blume beta. Conclusion keeps "DCF value vs price; method TBD". No mention of course,
+buy/hold/sell, no upside %, no reverse DCF, no Blume beta. Final value = scenario-weighted DCF, peers as a cross-check (D-073); upside % vs price allowed on slides 3 and 27. No mention of course,
 modules, AI, agents or decision codes.

@@ -31,7 +31,7 @@
       },
       {
         "name": "Conclusion",
-        "oneliner": "DCF and peer values set against the share price",
+        "oneliner": "Final DCF value against the share price, peers as a check",
         "agenda": "Values vs price, key risks, questions"
       }
     ]
@@ -99,19 +99,19 @@
       "lanes": [
         {
           "company": "adidas",
-          "verdict": "DCF €154.90 and peers €133.53, both below €168.15"
+          "verdict": "Final value €154.90, 7.9% below €168.15; peers €133.53"
         },
         {
           "company": "PUMA",
-          "verdict": "DCF €24.73 above €23.05; peers €11.74 below it"
+          "verdict": "Final value €24.73, 7.3% above €23.05; peers €11.74"
         },
         {
           "company": "On",
-          "verdict": "DCF $52.73 above $31.48; peers $22.24 below it"
+          "verdict": "Final value $52.73, 67.5% above $31.48; peers $22.24"
         }
       ],
       "source": "Source: valuation workbook, tabs Summary, Ratios, CostOfCapital, Scenarios, Relative",
-      "notes": "Each lane sets the scenario-weighted DCF value and the peer value against the 24 November close. For adidas both methods sit below the price; for PUMA and On the two methods point in opposite directions. How the two are combined is still open."
+      "notes": "The final value is the scenario-weighted DCF; peer multiples are a cross-check and are not averaged in. Against the 24 November close, adidas sits below its price and PUMA and On above it. Peers sit below price for all three, mostly because the peer set grows more slowly."
     },
     {
       "id": "section-1",
@@ -812,32 +812,32 @@
       "layout": "conclusion",
       "section": 6,
       "eyebrow": "06 · Conclusion",
-      "heading": "DCF and peer values vs price",
-      "description": "For adidas both values sit below price; for PUMA and On the DCF value is above price and the peer value below.",
+      "heading": "Final value: the DCF vs price",
+      "description": "Final value is the scenario-weighted DCF: adidas 7.9% below price, PUMA 7.3% above, On 67.5% above; peers are the check.",
       "figures": [
         {
-          "value": "€154.90 / €133.53",
-          "label": "DCF / peer value vs price €168.15",
+          "value": "€154.90",
+          "label": "7.9% below price €168.15",
           "company": "adidas"
         },
         {
-          "value": "€24.73 / €11.74",
-          "label": "DCF / peer value vs price €23.05",
+          "value": "€24.73",
+          "label": "7.3% above price €23.05",
           "company": "PUMA"
         },
         {
-          "value": "$52.73 / $22.24",
-          "label": "DCF / peer value vs price $31.48",
+          "value": "$52.73",
+          "label": "67.5% above price $31.48",
           "company": "On"
         }
       ],
-      "lede": "DCF value vs price; method TBD. Scenario ranges: adidas €104.15–208.59, PUMA €11.49–38.78, On $40.62–66.13.",
+      "lede": "Final value = scenario-weighted DCF; peer multiples are the cross-check. Scenario ranges: adidas €104.15–208.59, PUMA €11.49–38.78, On $40.62–66.13.",
       "table": {
         "header": [
           "Company",
           "Share price (24 Nov 2026)",
-          "DCF, scenario-weighted",
-          "Peer (relative) value"
+          "Final value (DCF)",
+          "Peer check"
         ],
         "company_cols": false,
         "rows": [
@@ -862,7 +862,7 @@
         ]
       },
       "source": "Source: valuation workbook, tabs Summary, Scenarios, Relative",
-      "notes": "Both values are shown side by side against the price; how they are combined is still to be decided. The DCF is driven by the 2030E margin anchors and the peer value by slower-growing peers. Key risks are PUMA's margin recovery, adidas's working capital and On's growth fade."
+      "notes": "The DCF carries the company-specific forecast and the cost of capital; the peer set is small and mixed, and PUMA's multiples are not meaningful for 2026E, so peers serve as a check rather than a weight. Peer values sit below price for all three. Key risks are PUMA's margin recovery, adidas's working capital and On's growth fade."
     },
     {
       "id": "closing",
