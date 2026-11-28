@@ -509,7 +509,7 @@ def build_prices():
                   'on': (f'SLOPE({rng("J")},{rng("L")})', f'CORREL({rng("J")},{rng("L")})^2', 'S&P 500')}
     PR['beta_alt'] = {'on': f'SLOPE({rng("J")},{rng("M")})'}
     PR['rng'] = rng
-    # ---- peer comparables for the bottom-up beta (D-071): columns O-V prices, W-AD returns, same rows as ours
+    # ---- peer comparables for the bottom-up beta (D-072): columns O-V prices, W-AD returns, same rows as ours
     pw = pd.read_csv('data/processed/prices_weekly_2y_peers.csv')
     assert list(pw.week_start) == list(w.week_start)
     pcols = ['NKE', 'ASICS', 'DECK', 'LULU', 'AS', 'ANTA', 'N225', 'HSI']
@@ -901,7 +901,7 @@ def build_coc():
     for c in 'CDE': put(ws, f'{c}{r}', f'={c}{COC["beta_u_avg"]}*(1+(1-{c}{COC["tax"]})*{c}{COC["de_t"]})', '0.00')
     put(ws, f'F{r}', 'used in cost of equity (row above: Beta used)')
     for c in 'CDE': put(ws, f'{c}{COC["beta"]}', f'={c}{COC["beta_re"]}', '0.00')
-    # ---- peer comparables (D-071): raw regression beta, D/E on gross debt + leases at market cap, tax, unlevered beta
+    # ---- peer comparables (D-072): raw regression beta, D/E on gross debt + leases at market cap, tax, unlevered beta
     header(ws, pr0, ['Peer comparables (2y weekly vs local index, same weeks)', 'index', 'raw beta', 'D/E', 'unlevered beta', 'basis / source', 'tax rate', 'R-squared'])
     tax = pd.read_csv('data/processed/peer_tax_rates.csv').set_index('ticker')
     m = MD['peer_cols']

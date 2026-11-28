@@ -19,7 +19,7 @@ w = w[w.index <= VAL]
 w.index.name = 'week_start'
 w.round(4).to_csv(f'{P}/prices_weekly_2y.csv')
 
-# --- peer weekly prices for the bottom-up beta (D-071): same 97 week-starts as ours; the last week is pinned
+# --- peer weekly prices for the bottom-up beta (D-072): same 97 week-starts as ours; the last week is pinned
 #     to the 24-Nov daily close, as our own series are (the weekly bar fetched later runs past the valuation date)
 pw = {'NKE': 'peer-NKE', 'ASICS': 'peer-7936.T', 'DECK': 'peer-DECK', 'LULU': 'peer-LULU', 'AS': 'peer-AS', 'ANTA': 'peer-2020.HK',
       'N225': 'idx-N225', 'HSI': 'idx-HSI'}

@@ -211,7 +211,7 @@ BASIS = {'D-003': 'ECB rates: annual average for P&L, year-end for balance sheet
          'D-046': 'Margin anchor: published target, else own history', 'D-058': 'Raw regression beta',
          'D-068': 'Interest actually paid / average debt + leases', 'D-069': 'Bottom-up beta relevered at target D/E',
          'D-070': 'Gross debt + leases (adjusted debt)',
-         'D-071': 'Bottom-up beta from nine comparables'}
+         'D-072': 'Bottom-up beta from nine comparables'}
 DCODE = re.compile(r'D-\d{3}')
 
 
