@@ -178,6 +178,76 @@ The table body uses 13 pt type.
 
 There is no page number on this slide.
 
+## 4b. Sports graphics, type variations and new layouts (v12)
+
+The theme is a running track, carried by laps, lanes and a dot matrix.
+
+### Section tracker (laps)
+
+- One dot per section sits at x 0.889, y 0.667.
+- Dots are 0.097 in across with a 0.069 in gap.
+- Finished sections are ink, sections still ahead are #E4DED7, and the current one is a rust pill 0.278 in wide.
+- It is drawn as flat ellipses and one rounded rectangle.
+- The agenda and executive summary slides show no current dot.
+
+### Lane strip (deck progress)
+
+- Two 1 pt #E4DED7 lane lines run across the full width at y 7.264 and 7.403.
+- Between them sits a rust bar at y 7.306, 0.042 in tall, starting at x 0. Its width is 13.333 × slide number ÷ total slides.
+- It appears on every content slide and on section slides.
+
+### Takeaway numerals
+
+- Doto 18 pt (15 pt in L3b/L4) in rust: 01, 02, …
+- Each takeaway has a 1 pt #E4DED7 rule above it. Square bullets are no longer used.
+
+### Description
+
+- Inter Tight Light, 15 pt.
+- The rule on its left is a 3 pt rust round-dot line, not solid.
+
+### Small caps
+
+Key-figure labels and table headers use 12 pt Bold CAPS with 0.75 pt letter spacing.
+
+### Page number
+
+Doto 14 pt, rust. If Doto is missing, use Inter Tight Bold.
+
+### Company dot
+
+A 0.125 in circle in the company colour goes before company names in tables and in the summary.
+
+### Font variations
+
+Doto Black, Inter Tight ExtraBold, Bold, Regular and Light, plus Light Italic for section subtitles and verdicts.
+
+### LS Executive summary
+
+| Element | x | y | w | h |
+|---|---|---|---|---|
+| Heading (`Executive summary` eyebrow) | furniture | | | |
+| **Summary line** (one sentence: value vs price for each company) | description slot | | | |
+| 3 key messages (rows separated by 1 pt rules) | 0.889 | 2.389 | 7.333 | 4.167 |
+| Verdict column (1 pt rule on its left) | 8.667 | 2.389 | 3.778 | 4.167 |
+
+- **Key messages:** each row has a Doto 32 pt rust numeral, a 17 pt Bold lead, then 13 pt muted support.
+- **Verdict column:** under the header `VALUE VS PRICE, BY LANE`, one lane per company. Each lane has a Doto lane number (#E4DED7, 28 pt), the company dot and name (16 pt Bold), and an italic verdict (13 pt). A 2 pt #E4DED7 round-dot lane line runs under each lane.
+
+### LD Section title (paper background)
+
+| Element | x | y | w | h |
+|---|---|---|---|---|
+| `assets/section_track.png` | 6.667 | 0 | 6.667 | 7.5 |
+| `LAP 03 / 08` (12 pt Bold CAPS rust) | 0.889 | 0.889 | 6 | 0.21 |
+| Section number (Doto 160 pt rust, rasterise with the installed Doto, `~/.local/share/fonts/doto/Doto-Bold.ttf`) | 0.889 | 1.167 | 5 | 2.0 |
+| Section title (48 pt Bold) | 0.889 | 3.389 | 6.944 | 0.8 |
+| One-liner (16 pt Light Italic muted) | 0.889 | 4.236 | 6.25 | 0.5 |
+| Lap strip: 8 labels 0.694 in wide with a 0.194 in gap | 0.889 | 6.111 | 6.944 | 0.4 |
+| Lane strip | as on content slides | | | |
+
+Each lap label is 12 pt. Above it is a 3 pt rule: solid ink for a finished section, solid rust for the current one, and #E4DED7 round-dot for sections ahead.
+
 ## 5. Assets (`deliverables/slides/template/assets/`, all 2×)
 
 | File | Size (px) | Background | Placement |
@@ -187,6 +257,7 @@ There is no page number on this slide.
 | `corner.png` | 640×640 | transparent | Top-right on every content slide |
 | `cover_title.png` | 3200×640 | transparent | L1 title box (text centred inside) |
 | `qa_title.png` | 3200×580 | transparent | L7 title box |
+| `section_track.png` | 1920×2160 | transparent (inner field paper) | LD, right half |
 
 To regenerate the assets, re-render the matching SVG or text from `project/slides/*.html`.
 

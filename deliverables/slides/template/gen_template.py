@@ -51,35 +51,70 @@ section { background: var(--paper); padding: 128px 128px 160px; }
 .eyebrow { position: absolute; left: 128px; top: 128px; width: 1300px; font-size: 24px; line-height: 30px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--rust); }
 .title { position: absolute; left: 128px; top: 168px; width: 1300px; font-size: 56px; line-height: 1.1; font-weight: 700; letter-spacing: -1px; color: var(--ink); }
 /* description: the finding, kept apart from the heading by a rust rule on the left */
-.desc-box { position: absolute; left: 128px; top: 252px; width: 1300px; border-left: 6px solid var(--rust); padding-left: 24px; font-size: 28px; line-height: 1.25; color: var(--ink); }
+.desc-box { position: absolute; left: 128px; top: 250px; width: 1300px; border-left: 6px dotted var(--rust); padding-left: 24px; font-size: 30px; line-height: 1.22; font-weight: 300; color: var(--ink); }
+/* section tracker: one dot per section above the eyebrow; done = ink, current = rust, ahead = line */
+.track { position: absolute; left: 128px; top: 96px; display: flex; gap: 10px; }
+.track div { width: 14px; height: 14px; border-radius: 7px; background: var(--line); }
+.track .done { background: var(--ink); }
+.track .now { background: var(--rust); width: 40px; }
+/* lane strip: two lane lines along the bottom edge; the rust bar is how far through the race (deck) we are */
+.lane { position: absolute; left: 0; top: 1046px; width: 1920px; height: 20px; border-top: 2px solid var(--line); border-bottom: 2px solid var(--line); }
+.lane div { position: absolute; left: 0; top: 6px; height: 6px; background: var(--rust); }
+/* company dot used before company names */
+.dot { display: inline-block; width: 18px; height: 18px; border-radius: 9px; margin-right: 12px; }
+.dot.adidas { background: var(--adidas); } .dot.puma { background: var(--puma); } .dot.on { background: var(--on); }
 
 /* chart + takeaways */
 .panel { position: absolute; left: 128px; top: 344px; width: 960px; height: 600px; background: var(--white); border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; }
 .panel img { width: 912px; height: 552px; object-fit: contain; }
-.pts { position: absolute; left: 1136px; top: 344px; width: 656px; font-size: 26px; line-height: 1.3; color: var(--muted); padding-left: 30px; list-style: square; }
-.pts li { margin-bottom: 18px; }
-.pts b { color: var(--ink); font-weight: 700; }
+.pts { position: absolute; left: 1136px; top: 344px; width: 656px; display: flex; flex-direction: column; gap: 22px; }
+.tk { display: flex; gap: 20px; border-top: 2px solid var(--line); padding-top: 14px; }
+.tk .n { font-family: 'Doto', 'Courier New', monospace; font-size: 36px; line-height: 1; font-weight: 900; color: var(--rust); width: 56px; flex: none; }
+.tk .tx { font-size: 26px; line-height: 1.3; color: var(--muted); }
+.tk b { color: var(--ink); font-weight: 700; }
 .pts li::marker { color: var(--rust); }
 
 /* very wide chart (aspect >= 3): full width, takeaways in a 2 x 2 grid below */
 .panel.wide { width: 1664px; height: 360px; }
 .panel.wide img { width: 1616px; height: 312px; }
-.pts.grid { left: 128px; top: 736px; width: 1664px; font-size: 24px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 80px; row-gap: 12px; }
-.pts.grid li { margin-bottom: 0; }
+.pts.grid { left: 128px; top: 736px; width: 1664px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; row-gap: 14px; }
+.pts.grid .tx, .pcol .tx { font-size: 24px; }
+.pts.grid .n, .pcol .n { font-size: 30px; width: 48px; }
 
 /* two visuals: two panels side by side, each with its own takeaways underneath */
 .pair { position: absolute; left: 128px; top: 344px; width: 1664px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
 .pcol { display: flex; flex-direction: column; }
 .ppanel { height: 380px; background: var(--white); border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; }
 .ppanel img { width: 760px; height: 332px; object-fit: contain; }
-.pcol ul { font-size: 24px; line-height: 1.3; color: var(--muted); padding-left: 28px; margin-top: 20px; list-style: square; }
-.pcol li { margin-bottom: 10px; }
-.pcol li::marker { color: var(--rust); }
-.pcol b { color: var(--ink); font-weight: 700; }
+.pcol .tks { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+
+/* section title slide: paper, big halftone disc on the right, Doto number, all-sections strip */
+.secbg { position: absolute; left: 960px; top: 0; width: 960px; height: 1080px; animation: bgin 900ms ease-out both; }
+.lap { position: absolute; left: 128px; top: 128px; font-size: 24px; line-height: 30px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--rust); }
+.secnum { position: absolute; left: 128px; top: 168px; font-family: 'Doto', 'Courier New', monospace; font-size: 320px; line-height: 0.9; font-weight: 900; color: var(--rust); }
+.sectitle { position: absolute; left: 128px; top: 488px; width: 1000px; font-size: 96px; line-height: 1.05; font-weight: 700; letter-spacing: -2px; color: var(--ink); }
+.secsub { position: absolute; left: 128px; top: 610px; width: 900px; font-size: 32px; line-height: 1.3; font-weight: 300; font-style: italic; color: var(--muted); }
+.secs { position: absolute; left: 128px; top: 880px; width: 1000px; display: flex; gap: 28px; }
+.secs p { font-size: 24px; line-height: 30px; color: var(--muted); border-top: 6px dotted var(--line); padding-top: 10px; width: 100px; }
+.secs .done { border-top-style: solid; border-top-color: var(--ink); }
+.secs .now { color: var(--ink); font-weight: 700; border-top-style: solid; border-top-color: var(--rust); }
+
+/* executive summary: three key messages left, one verdict per company right */
+.msgs { position: absolute; left: 128px; top: 344px; width: 1056px; display: flex; flex-direction: column; }
+.msg { display: flex; gap: 28px; border-top: 2px solid var(--line); padding: 20px 0 22px; }
+.msg .n { font-family: 'Doto', 'Courier New', monospace; font-size: 64px; line-height: 1; font-weight: 900; color: var(--rust); width: 96px; flex: none; }
+.msg h3 { font-size: 34px; line-height: 1.15; font-weight: 700; color: var(--ink); }
+.msg .tx { font-size: 26px; line-height: 1.3; color: var(--muted); margin-top: 6px; }
+.verdicts { position: absolute; left: 1248px; top: 344px; width: 544px; border-left: 2px solid var(--line); padding-left: 40px; display: flex; flex-direction: column; gap: 30px; }
+.verdicts .vh { font-size: 24px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--rust); }
+.verdicts .ln { display: flex; gap: 20px; border-bottom: 4px dotted var(--line); padding-bottom: 18px; }
+.verdicts .ln .n { font-family: 'Doto', 'Courier New', monospace; font-size: 56px; line-height: 1; font-weight: 900; color: var(--line); width: 44px; flex: none; }
+.verdicts .co { font-size: 32px; line-height: 1.2; font-weight: 700; color: var(--ink); }
+.verdicts .vt { font-size: 26px; line-height: 1.3; font-style: italic; color: var(--muted); margin-top: 6px; }
 
 /* tables */
 .tbl { position: absolute; left: 128px; top: 344px; width: 1664px; font-size: 24px; line-height: 1.25; color: var(--ink); border-collapse: collapse; }
-.tbl th { background: var(--ink); color: var(--paper); font-weight: 600; text-align: left; padding: 12px 20px; }
+.tbl th { background: var(--ink); color: var(--paper); font-weight: 700; font-size: 24px; letter-spacing: 1.5px; text-transform: uppercase; text-align: left; padding: 12px 20px; }
 .tbl td { padding: 10px 20px; border-bottom: 2px solid var(--line); }
 .tbl td:first-child { font-weight: 700; }
 .tbl .r { text-align: right; }
@@ -89,7 +124,7 @@ section { background: var(--paper); padding: 128px 128px 160px; }
 .tile { padding: 0 40px; border-left: 2px solid var(--line); }
 .tile:first-child { padding-left: 0; border-left: none; }
 .tile .kv { font-size: 64px; line-height: 1.1; font-weight: 800; letter-spacing: -1.5px; color: var(--ink); padding-bottom: 14px; border-bottom: 6px dotted var(--rust); }
-.tile .kl { font-size: 24px; line-height: 1.25; color: var(--muted); margin-top: 12px; }
+.tile .kl { font-size: 24px; line-height: 1.25; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-top: 12px; }
 .tile.adidas .kv { border-bottom-color: var(--adidas); }
 .tile.puma .kv { border-bottom-color: var(--puma); }
 .tile.on .kv { border-bottom-color: var(--on); }
@@ -122,7 +157,7 @@ section { background: var(--paper); padding: 128px 128px 160px; }
 /* footer band: source left, page number right */
 .foot { position: absolute; left: 128px; top: 992px; width: 1664px; display: flex; justify-content: space-between; }
 .foot p { font-size: 24px; line-height: 30px; color: var(--muted); }
-.foot .pg { font-weight: 700; color: var(--rust); }
+.foot .pg { font-family: 'Doto', 'Courier New', monospace; font-size: 28px; font-weight: 900; color: var(--rust); }
 .hero .foot p { color: var(--ink); }
 
 /* motion */
@@ -153,25 +188,30 @@ def halftone(k, cy, rot, label):
             f'<ellipse cx="960" cy="{cy}" rx="845" ry="328" fill="none" stroke="#FFE0A6" stroke-width="4" stroke-linecap="round" stroke-dasharray="0.1 14"/>'
             f'<ellipse cx="960" cy="{cy}" rx="1025" ry="420" fill="none" stroke="#FFE0A6" stroke-width="4" stroke-linecap="round" stroke-dasharray="0.1 14"/></g></svg>')
 
-def head(s):
+NSEC, CUR = 8, 3   # placeholder: 8 sections, this slide sits in section 3
+def track(cur=CUR):
+    return '<div class="track rise">' + ''.join(f'<div class="{"done" if i < cur else "now" if i == cur else ""}"></div>' for i in range(1, NSEC + 1)) + '</div>\n'
+
+def head(s, cur=CUR):
     d = f'<p class="desc-box rise" style="--i:2">{esc(s["desc"])}</p>\n' if s.get('desc') else ''
-    return f'<p class="eyebrow rise">{esc(s["eyebrow"])}</p>\n<h2 class="title rise" style="--i:1">{esc(s["title"])}</h2>\n' + d
+    return track(cur) + f'<p class="eyebrow rise">{esc(s["eyebrow"])}</p>\n<h2 class="title rise" style="--i:1">{esc(s["title"])}</h2>\n' + d
 
 def foot(n, src=''):
-    return f'<div class="foot"><p>{esc(src)}</p><p class="pg">{n:02d} / NN</p></div>\n'
+    return f'<div class="foot"><p>{esc(src)}</p><p class="pg">{n:02d} / NN</p></div>\n' + f'<div class="lane"><div style="width:{round(1920 * n / 23)}px"></div></div>\n'
 
-def li(b):
-    return f'<li><b>{esc(b[0])}</b> {esc(b[1])}</li>' if isinstance(b, tuple) else f'<li>{esc(b)}</li>'
+def tk(i, b):
+    return f'<div class="tk"><p class="n">{i:02d}</p><p class="tx"><b>{esc(b[0])}</b> {esc(b[1])}</p></div>'
 
 def ul(items, cls='pts'):
-    return f'<ul class="{cls} rise" style="--i:3">' + ''.join(li(b) for b in items) + '</ul>\n'
+    return f'<div class="{cls} rise" style="--i:3">' + ''.join(tk(i, b) for i, b in enumerate(items, 1)) + '</div>\n'
 
 def table(t, cls='tbl'):
     import re
     right = [i > 0 and all(re.fullmatch(r'[\d.,−\-%x€$ ]+', r[i]) for r in t['rows']) for i in range(len(t['header']))]
     cl = lambda i: ' class="r"' if right[i] else ''
     h = '<tr>' + ''.join(f'<th{cl(i)}>{esc(c)}</th>' for i, c in enumerate(t['header'])) + '</tr>'
-    rows = ''.join('<tr>' + ''.join(f'<td{cl(i)}>{esc(c)}</td>' for i, c in enumerate(r)) + '</tr>' for r in t['rows'])
+    co = lambda c: f'<span class="dot {c.lower()}"></span>' if c in ('adidas', 'PUMA', 'On') else ''
+    rows = ''.join('<tr>' + ''.join(f'<td{cl(i)}>{co(c) if i == 0 else ""}{esc(c)}</td>' for i, c in enumerate(r)) + '</tr>' for r in t['rows'])
     return f'<table class="{cls} rise" style="--i:2">{h}{rows}</table>\n'
 
 def tiles(kpis, classes):
@@ -191,7 +231,33 @@ slides['cover'] = (f'<section id="cover" class="hero cover" data-transition="fad
 s = S['agenda']
 items = ''.join(f'<div class="ag rise" style="--i:{2 + i}"><p class="num">{i + 1:02d}</p><div><h3>{esc(b.split(": ")[0])}</h3><p class="desc">{esc(b.split(": ", 1)[1])}</p></div></div>'
                 for i, b in enumerate(s['bullets']))
-slides['agenda'] = f'<section id="agenda">\n{corner("agenda")}\n{head(s)}<div class="agenda">{items}</div>\n{foot(2)}<aside>Layout 2, agenda. Six sections, column-first: 01–03 left, 04–06 right. Each bullet splits at the colon into a heading and a description.</aside>\n</section>\n'
+slides['agenda'] = f'<section id="agenda">\n{corner("agenda")}\n{head(s, 0)}<div class="agenda">{items}</div>\n{foot(2)}<aside>Layout 2, agenda. Six sections, column-first: 01–03 left, 04–06 right. Each bullet splits at the colon into a heading and a description.</aside>\n</section>\n'
+
+def secdisc(k):
+    return (f'<svg class="secbg" aria-label="Halftone running track bending off the right edge" width="960" height="1080" viewBox="0 0 960 1080" xmlns="http://www.w3.org/2000/svg"><defs>'
+            f'<pattern id="{k}-1" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="2.2" fill="#E45AA9"/></pattern>'
+            f'<pattern id="{k}-2" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="5" fill="#EE4B1F"/></pattern>'
+            f'<pattern id="{k}-3" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="8.4" fill="#EE4B1F"/></pattern></defs>'
+            f'<g transform="rotate(-14 900 540)">'
+            f'<ellipse cx="900" cy="540" rx="700" ry="460" fill="url(#{k}-1)"/><ellipse cx="900" cy="540" rx="600" ry="380" fill="url(#{k}-2)"/>'
+            f'<ellipse cx="900" cy="540" rx="520" ry="315" fill="url(#{k}-3)"/><ellipse cx="900" cy="540" rx="420" ry="235" fill="#FAF8F5"/>'
+            f'<ellipse cx="900" cy="540" rx="560" ry="348" fill="none" stroke="#FAF8F5" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 16"/>'
+            f'<ellipse cx="900" cy="540" rx="650" ry="420" fill="none" stroke="#FAF8F5" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 16"/></g></svg>')
+
+slides['summary'] = (f'<section id="summary">\n{corner("summary")}\n'
+    + head({'eyebrow': 'Executive summary', 'title': '[Heading: the answer in a few words]', 'desc': '[Summary line: the whole valuation in one sentence, value vs price for each company]'}, 0)
+    + '<div class="msgs">' + ''.join(f'<div class="msg rise" style="--i:{2 + i}"><p class="n">{i:02d}</p><div><h3>[Key message {i}]</h3><p class="tx">[One or two supporting lines with the number that proves it]</p></div></div>' for i in (1, 2, 3)) + '</div>\n'
+    + '<div class="verdicts rise" style="--i:5"><p class="vh">Value vs price, by lane</p>'
+    + ''.join(f'<div class="ln"><p class="n">{i}</p><div><p class="co"><span class="dot {c}"></span>{n}</p><p class="vt">[Verdict: value vs price, one line]</p></div></div>' for i, (c, n) in enumerate((('adidas', 'adidas'), ('puma', 'PUMA'), ('on', 'On')), 1)) + '</div>\n'
+    + foot(3, SRC)
+    + '<aside>Layout S, executive summary. The description line under the heading is the one-sentence summary of the whole deck. Three numbered key messages on the left, one value-vs-price verdict per company on the right.</aside>\n</section>\n')
+
+slides['section'] = ('<section id="section" data-transition="fade">\n' + secdisc('sec')
+    + '\n<p class="lap rise">Lap 03 / 08</p>\n<p class="secnum rise">03</p>\n<h2 class="sectitle rise" style="--i:1">[Section title]</h2>\n'
+    + '<p class="secsub rise" style="--i:2">[One line on what this section shows]</p>\n'
+    + '<div class="secs rise" style="--i:3">' + ''.join(f'<p class="{"done" if i < 3 else "now" if i == 3 else ""}">{i:02d}</p>' for i in range(1, 9)) + '</div>\n'
+    + '<div class="lane"><div style="width:501px"></div></div>\n'
+    + '<aside>Layout D, section title. Paper background, halftone disc bleeding off the right edge, the section number in Doto, title and an italic one-liner. The strip at the bottom shows every section as lap markers: done solid ink, current solid rust, ahead dotted.</aside>\n</section>\n')
 
 s = S['revenue-growth']
 slides['chart'] = (f'<section id="chart">\n{corner("chart")}\n{head(s)}'
@@ -200,7 +266,7 @@ slides['chart'] = (f'<section id="chart">\n{corner("chart")}\n{head(s)}'
     + '<aside>Layout 3, chart + takeaways (14 slides). White panel with a 2px line border holds the transparent chart PNG, fitted inside 24px padding and centred. 3–4 takeaways on the right, each a bold lead plus one or two supporting lines: a single visual carries more text.</aside>\n</section>\n')
 
 col = lambda src, alt, i: (f'<div class="pcol rise" style="--i:{i}"><div class="ppanel"><img src="{src}" alt="{alt}"></div>'
-                             '<ul>' + ''.join(li(b) for b in B2) + '</ul></div>')
+                             '<div class="tks">' + ''.join(tk(n, b) for n, b in enumerate(B2, 1)) + '</div></div>')
 slides['pair'] = (f'<section id="pair">\n{corner("pair")}\n{head(S["revenue-growth"])}'
     '<div class="pair">' + col('/_blob/68081bf18d91b0ccecb64be25030774f', 'Example chart PNG, left', 2) + col('/_blob/857fb9ede87a072d80d7e2d4032e732a', 'Example chart PNG, right', 3) + '</div>\n'
     + foot(8, SRC)
@@ -234,9 +300,9 @@ for k, v in slides.items():
     (P / 'slides' / f'{k}.html').write_text(v)
 idx = json.loads((P / 'deck.json').read_text()) if (P / 'deck.json').exists() else {}
 idx.update({'title': 'Sportswear Valuation — Slide Template', 'cover': 'cover',
-            'order': ['cover', 'agenda', 'chart', 'pair', 'wide', 'table', 'conclusion', 'closing'],
+            'order': ['cover', 'agenda', 'summary', 'section', 'chart', 'pair', 'wide', 'table', 'conclusion', 'closing'],
             'sections': {'s1': {'description': 'Halftone cover with KPI tiles.', 'start': 'cover'},
-                         's2': {'description': 'Content layouts: agenda, one chart + takeaways, two charts, wide chart, table, conclusion.', 'start': 'agenda'},
+                         's2': {'description': 'Opening: agenda and executive summary.', 'start': 'agenda'}, 's4': {'description': 'Section title, then content layouts: one chart, two charts, wide chart, table, conclusion.', 'start': 'section'},
                          's3': {'description': 'Closing Q&A slide.', 'start': 'closing'}}})
 (P / 'deck.json').write_text(json.dumps(idx, ensure_ascii=False, separators=(',', ':')))
 print(sorted(p.name for p in (P / 'slides').iterdir()))
