@@ -426,3 +426,13 @@ Never delete an entry. To change a decision, add a new entry that says which one
 - **Fonts:** Barlow, Barlow Condensed and Jersey 15 were installed from google/fonts into ~/.local/share/fonts/bav for rendering checks.
 - **Unchanged:** the conclusion keeps "DCF value vs price; method TBD". The closing footer keeps the "[Team names]" placeholder.
 - **Checks:** every slide was reviewed in an ONLYOFFICE render; validate.py passes; every number traces to model/chart_data/facts/findings. Contact sheet: deliverables/slides/contact_sheet.png.
+
+## D-067
+- **Date / agent:** 2026-11-28 / slides
+- **Decision:** four more small chart-book figures drawn natively in the deck (orchestrator request: legibility), all from deliverables/charts/chart_data.json so they refresh with the model.
+  - Slide 6 SPACE: shapes, −4..4 axes, quadrant names, one dot per company; shared points labelled "adidas · On (2, 1)".
+  - Slide 13 ROE FY22–25: line chart, per-point label positions (fixed for the current data; recheck after the model rebuild).
+  - Slide 17 leverage (x) and FCF after leases (€m, On at the yearly CHF/EUR rate): clustered columns.
+  - Slide 23 WACC × g grid: three 5×5 grids, values to 1 dp; shaded = at or above share price, rust outline = base case. Replaces the red–green heat scale (off-palette).
+- Rect shapes drop their theme style so ONLYOFFICE stops drawing a grey shadow.
+- **Affects:** build_pptx.py (native_space/roe/leverage/fcf/sensitivity; panel accepts a native name in `image`/`images`), content.json slides space, dupont-trend, leverage-fcf, dcf-sensitivity. Numbers unchanged; a model refresh still pending (WACC/beta change).

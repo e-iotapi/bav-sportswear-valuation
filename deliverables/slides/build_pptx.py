@@ -614,7 +614,15 @@ def native_roe(slide, x, y, w, h):
         s.data_labels.font.color.rgb = RGB(CO[co])
         s.data_labels.font.size, s.data_labels.font.bold = Pt(10), True
         s.data_labels.number_format, s.data_labels.number_format_is_linked = '0.0;−0.0;0.0', False
-        s.data_labels.position = XL_LABEL_POSITION.ABOVE if co != 'PUMA' else XL_LABEL_POSITION.BELOW
+        for i, pt_ in enumerate(s.points):  # place each label away from the other lines
+            dl_ = pt_.data_label
+            dl_.position = POS_ROE[co][i]
+            dl_.font.size, dl_.font.bold = Pt(10), True
+            dl_.font.color.rgb = RGB(CO[co])
+
+
+A, B, R = XL_LABEL_POSITION.ABOVE, XL_LABEL_POSITION.BELOW, XL_LABEL_POSITION.RIGHT
+POS_ROE = {'adidas': [A, B, R, A], 'PUMA': [A, A, B, B], 'On': [B, A, A, A]}  # ponytail: fixed to FY22-25 data; revisit if ROE moves
 
 
 def native_space(slide, x, y, w, h):

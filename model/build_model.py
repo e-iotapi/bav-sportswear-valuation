@@ -768,19 +768,19 @@ def build_compare():
 def build_coc():
     ws = S['CostOfCapital']
     title(ws, 'CostOfCapital - WACC per company in its own cash-flow currency (adidas, PUMA: EUR; On: CHF, D-037).',
-          'Beta: 2y weekly regressions (Prices sheet) against DAX (adidas, PUMA) / S&P 500 (On), unlevered, averaged and relevered at each target D/E (D-060). Kd = interest actually paid (D-059). Weights = TARGET structure: average FY21-25 year-end market D/(D+E) (D-038). ERP: Damodaran Nov-2026 (D-041).')
+          'Beta: 2y weekly regressions (Prices sheet) against DAX (adidas, PUMA) / S&P 500 (On), unlevered, averaged and relevered at each target D/E (D-068). Kd = interest actually paid (D-067). Weights = TARGET structure: average FY21-25 year-end market D/(D+E) (D-038). ERP: Damodaran Nov-2026 (D-041).')
     header(ws, 4, ['item', 'unit', 'adidas', 'PUMA', 'On', 'basis / source'])
     rows = [
         ('idx', 'Regression index', None, lambda co: PR['beta'][co][2], None, 'D-027'),
         ('nobs', 'Observations (weekly returns)', None, lambda co: PR['n'] - 1, '0', ''),
         ('beta_raw', 'Memo: raw regression beta (SLOPE of stock on index weekly returns)', 'x', lambda co: '=' + PR['beta'][co][0], '0.00', 'Prices sheet'),
         ('r2', 'R-squared', '', lambda co: '=' + PR['beta'][co][1], '0.00', 'Prices sheet'),
-        ('beta', 'Beta used = bottom-up beta relevered at target D/E (block below)', 'x', lambda co: '={c}{beta_raw}', '0.00', 'D-060'),
+        ('beta', 'Beta used = bottom-up beta relevered at target D/E (block below)', 'x', lambda co: '={c}{beta_raw}', '0.00', 'D-068'),
         ('rf', 'Risk-free rate (10y govt, currency of cash flows)', '%', lambda co: f'={a("rf",co)}', '0.00%', 'Bund (adidas, PUMA) / Swiss Confederation 10y (On, CHF basis, D-037)'),
         ('erp', 'Equity risk premium', '%', lambda co: f'={a("erp",co)}', '0.00%', 'Damodaran implied ERP, Nov-2026 (D-041)'),
         ('ke', 'Cost of equity = rf + beta x ERP', '%', lambda co: '={c}{rf}+{c}{beta}*{c}{erp}', '0.00%', 'CAPM'),
         ('spread', 'Memo: credit spread (not used)', '%', lambda co: f'={a("spread",co)}', '0.00%', 'D-028'),
-        ('kd', 'Pre-tax cost of debt = FY25 interest paid / avg FY24-25 (debt + leases)', '%', lambda co: '={c}{kd_chk}', '0.00%', 'D-059: rate actually paid (row below)'),
+        ('kd', 'Pre-tax cost of debt = FY25 interest paid / avg FY24-25 (debt + leases)', '%', lambda co: '={c}{kd_chk}', '0.00%', 'D-067: rate actually paid (row below)'),
         ('tax', 'Tax rate', '%', lambda co: f'={a("tax",co)}', '0.0%', ''),
         ('kd_at', 'After-tax cost of debt', '%', lambda co: '={c}{kd}*(1-{c}{tax})', '0.00%', ''),
         ('kd_chk', 'FY25 interest paid / avg FY24-25 (debt + leases)', '%', lambda co: f'={rc(co,"int_paid","G")}/AVERAGE({rc(co,"debt","F")}+{rc(co,"leases","F")},{rc(co,"debt","G")}+{rc(co,"leases","G")})', '0.00%', 'ledger (interest paid incl. lease interest)'),
@@ -868,8 +868,8 @@ def build_coc():
     COC['imp_flag'] = r; put(ws, f'A{r}', 'Flag (|gap| > threshold)')
     for c in 'CDE': put(ws, f'{c}{r}', f'=IF(ISNUMBER({c}{COC["imp_gap"]}),IF(ABS({c}{COC["imp_gap"]})>{a_all("imp_flag")},"FLAG","ok"),"n/a (not disclosed)")')
     r += 2
-    # ---- bottom-up beta (D-060): unlever each regression beta at its D/E, average, relever at each target D/E
-    put(ws, f'A{r}', 'Bottom-up beta (D-060): unlever, average, relever at target D/E', font=BOLD); r += 1
+    # ---- bottom-up beta (D-068): unlever each regression beta at its D/E, average, relever at each target D/E
+    put(ws, f'A{r}', 'Bottom-up beta (D-068): unlever, average, relever at target D/E', font=BOLD); r += 1
     COC['de_t'] = r; put(ws, f'A{r}', 'Target D/E = Wd / (1 - Wd)'); put(ws, f'B{r}', 'x')
     for c in 'CDE': put(ws, f'{c}{r}', f'={c}{COC["wd_t"]}/(1-{c}{COC["wd_t"]})', '0.000')
     put(ws, f'F{r}', 'target weights block above'); r += 1

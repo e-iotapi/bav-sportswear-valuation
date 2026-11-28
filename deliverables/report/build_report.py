@@ -532,10 +532,14 @@ para("Cost of debt and tax. The pre-tax cost of debt is the risk-free rate plus 
      "debt. This gives 4.33%, 5.08% and 2.03%, close to the 3.95% and 5.57% implied by interest paid at adidas and "
      "PUMA in FY2025. Tax rates are 25% for adidas (FY2025 effective rate 24.3%), 27% for PUMA (German statutory rate "
      "27.2%) and 20% for On, between Swiss rates and the US federal rate of 21%.")
-para("Capital structure. The weights are targets: the average market debt weight, including leases, at the FY2021 to "
-     "FY2025 year ends. This gives 10.49% for adidas, 17.51% for PUMA and 0% for On, which held net cash in every "
-     "year. Spot weights on 24 November 2026 would be 17.1%, 43.5% and 7.7%, but PUMA's is high only because its share "
-     "price has fallen. Table {T:coc} and Figure {F:wacc} show the result.")
+para("Capital structure. Target weights replace the mix on the valuation date. At each year end from FY2021 to "
+     "FY2025 we divide net debt including leases, from the filings, by net debt plus the market value of equity "
+     "(year-end share price times shares outstanding), and average the five ratios. Net cash counts as zero debt, "
+     "since it does not finance the firm. This gives 10.49% for adidas and 17.51% for PUMA. On's weight is 0% "
+     "because its cash exceeded its leases at every year end, as it has no bank borrowings. Measured instead on "
+     "gross debt and leases at 24 November 2026, the weights would be 17.1%, 43.5% and 7.7%. PUMA's spot weight is "
+     "high only because its share price has fallen, so it should not set the long-run mix. Table {T:coc} and "
+     "Figure {F:wacc} show the result.")
 table('coc', 'Cost of capital inputs',
       ['Input', 'adidas', 'PUMA', 'On'],
       [['Beta (R²), 96 weekly returns', '1.27 (0.39)', '1.57 (0.24)', '1.39 (0.24)'],
@@ -546,9 +550,9 @@ table('coc', 'Cost of capital inputs',
        ['WACC', '7.64%', '8.32%', '5.80%']],
       widths=[2.4, 1.3, 1.3, 1.3], note='Source: group valuation model (BAV_Sportswear_Model.xlsx), CostOfCapital sheet, and Damodaran (2026).')
 figure('fig07.png', 'wacc', 'Cost of equity build-up: risk-free rate (grey) plus beta times ERP (colour); the black tick is the WACC. On is in CHF.', width=4.8)
-para("PUMA's WACC of 8.32% sits 0.6 to 1.3 percentage points below the 8.9% to 9.6% it uses in its own impairment test (PUMA "
-     "SE, 2026a). We keep the market-based estimate but treat the gap as a reason for caution. On's low WACC reflects "
-     "low Swiss interest rates, and it is matched by a low terminal growth rate of 1.0% in Swiss francs.")
+para("PUMA's WACC of 8.32% sits 0.6 to 1.3 points below the 8.9% to 9.6% of its own impairment test (PUMA SE, "
+     "2026a), a gap we keep as a reason for caution. On's low WACC reflects Swiss rates and is matched by terminal "
+     "growth of only 1.0% in francs.")
 
 # ------------------------------------------------------------------ 6 DCF
 h1('6. Discounted Cash Flow Valuation')
@@ -556,13 +560,12 @@ h2('6.1 Forecast and free cash flow')
 para("We forecast from the balance sheet of 30 September 2026, with a fourth-quarter stub and explicit years from "
      "2027 to 2030. Free cash flow to the firm is defined as:")
 equation(mr('FCFF', True) + mr('=') + mr('EBIT', True) + mr('(1−T)') + mr('−') + mr('(Capex−Depreciation)', True) + mr('−') + mr('ΔNoncash WC', True), 6)
-para("Lease payments are also deducted, since leases count as debt. The 2026 figures come from company guidance and "
-     "published consensus. adidas guides to an operating profit of about €2.5 B, from which we remove the tariff "
-     "refund (adidas AG, 2026b). PUMA's 2026 and 2027 figures follow its published analyst consensus, and On's 2026 "
-     "sales of CHF 3,515m are the midpoint of its guidance (On Holding AG, 2026c). After 2027, growth fades towards the "
-     "terminal rate and margins glide to a steady-state level (Table {T:forecast}). For adidas this is its FY2025 margin of 8.29%. "
-     "For PUMA it is its pre-reset FY2021 to FY2024 average of 7.38%. For On it is the 22% adjusted EBITDA target "
-     "from its Investor Day less its depreciation ratio, which gives 17.77% (On Holding AG, 2026b).")
+para("Lease payments are also deducted, since leases count as debt. For 2026, adidas's guided operating profit of "
+     "about €2.5 B is used less the tariff refund (adidas AG, 2026b), PUMA's 2026 and 2027 figures follow its "
+     "published analyst consensus, and On's sales of CHF 3,515m are the midpoint of its guidance (On Holding AG, "
+     "2026c). After 2027 growth fades towards the terminal rate and margins glide to a steady state (Table "
+     "{T:forecast}): adidas's FY2025 margin of 8.29%, PUMA's pre-reset FY2021 to FY2024 average of 7.38%, and for On "
+     "its 22% adjusted EBITDA target less its depreciation ratio, 17.77% (On Holding AG, 2026b).")
 table('forecast', 'Forecast drivers (base case)',
       ['Driver', 'FY25A', '2026E', '2027E', '2028E', '2029E', '2030E'],
       [['adidas revenue growth', '4.8%', '8.8%', '7.0%', '5.8%', '4.5%', '3.3%'],
@@ -574,28 +577,26 @@ table('forecast', 'Forecast drivers (base case)',
       widths=[1.9, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7], size=9, note='Source: group valuation model (BAV_Sportswear_Model.xlsx), DCF sheet.')
 para("Growth in the terminal period must be paid for by reinvestment. The two are linked through the identity")
 equation(mr('g') + mr('=') + mr('Reinvestment rate', True) + mr('×') + mr('Return on capital', True), 7)
-para("We set the return on new capital equal to each firm's average return on invested capital for FY2022 to FY2025: "
-     "8.73% for adidas, 8.31% for PUMA and 20.40% for On. With terminal growth of 2.0%, 2.0% and 1.0%, the implied "
-     "reinvestment rates are about 23%, 24% and 5% of after-tax operating profit. The terminal value blends a Gordon "
-     "growth value and an exit EV/EBITDA multiple in equal parts.")
+para("Return on new capital equals each firm's FY2022 to FY2025 average ROIC: 8.73% for adidas, 8.31% for PUMA and "
+     "20.40% for On. With terminal growth of 2.0%, 2.0% and 1.0%, reinvestment is about 23%, 24% and 5% of after-tax "
+     "operating profit. The terminal value blends a Gordon growth value and an exit EV/EBITDA multiple equally.")
 
 h2('6.2 Results, scenarios and sensitivity')
-para("The base-case value per share is €142.65 for adidas, €19.78 for PUMA and $42.55 for On. The terminal "
-     "value carries a large share of enterprise value: 77.4% for adidas, 86.2% for On and 89.8% for PUMA, whose near-term "
-     "cash flows are weak. Because of this dependence, we ran downside, base and upside scenarios with weights of 25%, "
-     "50% and 25%, and Figure {F:scenarios} shows the results. On's downside value of $34.12 is still above its price. adidas "
-     "reaches the price only in the upside case, and PUMA's range runs from €8.60 to €32.13.")
+para("Base-case values per share are €142.65 for adidas, €19.78 for PUMA and $42.55 for On. Terminal value is "
+     "77.4% of enterprise value for adidas, 86.2% for On and 89.8% for PUMA, whose near-term cash flows are weak. We "
+     "therefore weight downside, base and upside scenarios 25%, 50% and 25% (Figure {F:scenarios}). On's downside of $34.12 is "
+     "still above its price, adidas reaches the price only in the upside case, and PUMA's range runs from €8.60 to "
+     "€32.13.")
 figure('fig08.png', 'scenarios', 'DCF value per share against the share price: bars run from downside to upside, the dot is the base case and the diamond the 25/50/25 weighted value. On in USD.', width=5.4)
-para("Figure {F:sens} varies the two inputs that move value most. Across WACC of plus or minus one point and terminal growth "
-     "of 1% to 3%, the adidas Gordon value ranges from €105 to €177. A one-point change in the steady-state margin moves its blended value "
-     "between €126.73 and €158.58. For PUMA the same margin test gives €15.63 to 23.93, which spans the price. "
-     "The PUMA value rests on the margin assumption more than on any other input.")
+para("Figure {F:sens} varies the two inputs that move value most. Across WACC plus or minus one point and terminal "
+     "growth of 1% to 3%, the adidas Gordon value ranges from €105 to €177. A one-point change in steady-state margin "
+     "moves its blended value between €126.73 and €158.58, and PUMA's between €15.63 and 23.93, a range that spans "
+     "the price.")
 figure('fig09.png', 'sens', 'Gordon-growth value per share by WACC and terminal growth; the outlined cell is the base case.', width=6.0)
-para("Table {T:sens} widens the test to the operating margin, shifted in every forecast year and in the terminal year, "
-     "next to a one-point change in WACC. Each point of margin is worth about €19.34 per share for adidas, roughly 15% "
-     "of its Gordon value. For PUMA it is worth €4.82, more than a third of its value, which is why the margin path "
-     "decides the PUMA case. On behaves differently. A point of margin moves its value by only about $2.70, while a "
-     "one-point fall in WACC lifts it from $48.28 to $61.00.")
+para("Table {T:sens} shifts the operating margin in every forecast and terminal year, beside a one-point change in "
+     "WACC. A point of margin is worth about €19.34 per share for adidas, roughly 15% of its Gordon value. For PUMA it "
+     "is worth €4.82, more than a third of its value, so the margin path decides the PUMA case. For On a point of margin "
+     "moves value by only about $2.70, while a one-point fall in WACC lifts it from $48.28 to $61.00.")
 table('sens', 'Gordon value per share when the margin or the WACC moves',
       ['Company', 'Margin −2 pp', 'Margin −1 pp', 'Base', 'Margin +1 pp', 'Margin +2 pp', 'WACC −1 pp', 'WACC +1 pp'],
       [['adidas (€)', '90.09', '109.42', '128.76', '148.10', '167.44', '161.75', '105.68'],
@@ -603,57 +604,51 @@ table('sens', 'Gordon value per share when the margin or the WACC moves',
        ['On ($)', '42.86', '45.57', '48.28', '50.98', '53.69', '61.00', '39.96']],
       widths=[1.1, 0.75, 0.75, 0.7, 0.75, 0.75, 0.75, 0.75], size=9,
       note='Margin shifts apply to every forecast year and the terminal year at the base WACC. Source: group valuation model (BAV_Sportswear_Model.xlsx), Sensitivity sheet.')
-para("The discount rate is therefore the input that matters most for On. Its value rests on discounting Swiss-franc "
-     "cash flows at a Swiss-franc rate. Discounted instead at a US-dollar WACC of 10.17%, built on the 4.90% US "
-     "Treasury yield, with 2.0% growth, the same cash flows give a Gordon value of $26.65, below the share price. "
-     "A dollar rate does not match franc cash flows, so the franc basis stays the base case.")
+para("For On, then, the discount rate matters most. At a US-dollar WACC of 10.17%, built on the 4.90% US Treasury "
+     "yield, with 2.0% growth, the same cash flows give a Gordon value of $26.65, below the price. A dollar rate does "
+     "not match franc cash flows, so the franc basis stays the base case.")
 
 # ------------------------------------------------------------------ 7 relative
 h1('7. Relative Valuation')
-para("We cross-check the DCF against six listed peers: Nike, ASICS, Deckers, Lululemon, Amer Sports and ANTA (Nike, "
-     "Inc., 2026). Four tests guide the choice of multiples. Enterprise-value multiples are used for "
-     "firm values and price multiples for equity, leases are excluded from both sides, and the median limits the pull "
-     "of outliers. Forward consensus for the peers is not freely available, so peer multiples are trailing while our "
-     "subjects use 2026 estimates. That mismatch, and mixed US GAAP and IFRS bases, weaken the test.")
+para("The DCF is cross-checked against six listed peers: Nike, ASICS, Deckers, Lululemon, Amer Sports and ANTA (Nike, "
+     "Inc., 2026). Enterprise-value multiples price the firm and price multiples the equity, leases are excluded from "
+     "both sides, and the median limits outliers. Peer forward consensus is not freely available, so peer multiples "
+     "are trailing while our subjects use 2026 estimates. That mismatch and mixed US GAAP and IFRS bases weaken the test.")
 figure('fig10.png', 'peers', 'Peer EV/EBITDA and P/E with adidas and On on 2026 estimates; the dotted line is the peer median.', width=4.6)
 para("The peer median is 9.2 times EV/EBITDA and 14.5 times earnings. adidas trades above both at 10.9 and 19.3 times, "
      "and On at 13.3 and 21.6 times, so the relative values fall below the market prices: €133.53 for adidas and "
-     "$22.24 for On. On's PEG ratio of 0.41 suggests its premium is earned by growth, although PEG "
-     "does not fully control for growth. PUMA's 2026 EBITDA is too small for a meaningful multiple, so we apply the "
-     "peer median to its 2027 estimate, which gives €11.74. The two methods disagree for On. The DCF credits its "
-     "growth and cash generation, while peers that grow far more slowly anchor the multiples, and the relative "
-     "valuation assumes the market prices those peers correctly.")
+     "$22.24 for On. On's PEG ratio of 0.41 suggests growth earns its premium, though PEG does not fully control for "
+     "growth. PUMA's 2026 EBITDA is too small for a meaningful multiple, so the peer median is applied to its 2027 "
+     "estimate, giving €11.74. For On the methods disagree: the DCF credits its growth and cash generation, while "
+     "much slower peers anchor the multiples, assuming the market prices them correctly.")
 
 # ------------------------------------------------------------------ 8 recommendation
 h1('8. Valuation Results and Risks')
 para("Figure {F:football} brings the methods together. Each bar shows the value range from one approach against the "
-     "share price, except PUMA's relative value, which is a single point, and Table {T:summary} sets the scenario-weighted DCF value beside the relative value.")
+     "share price, except PUMA's relative value, which is a single point. Table {T:summary} sets the scenario-weighted DCF value beside the relative value.")
 figure('fig11.png', 'football', 'Value per share by method against the share price. PUMA\'s relative value is a single 2027 EV/EBITDA point, since it made a loss.', width=6.0)
-para("For On, the DCF value of $42.84 is 36.1% above the price of $31.48, while the relative value of $22.24 "
-     "is 29.3% below it. On is the only firm whose returns comfortably exceed its cost of capital, and it carries no "
-     "debt. The DCF case rests on its margin targets, however, and footwear is still 93.0% of revenue. The "
-     "third-quarter tariff refund of CHF 52.6m also flatters 2026 (On Holding AG, 2026c), and founders control the votes.")
+para("For On, the DCF value of $42.84 is 36.1% above the $31.48 price and the relative value of $22.24 is 29.3% "
+     "below it. On alone earns well above its cost of capital, and it carries no debt. But the DCF rests on its margin "
+     "targets, and footwear is 93.0% of revenue. The CHF 52.6m third-quarter tariff refund flatters 2026 (On Holding AG, "
+     "2026c) and founders control the votes.")
 para("For adidas, the DCF value of €143.86 is 14.4% below the price and the relative value of €133.53 is 20.6% "
-     "below it. The turnaround is real, and revenue grew 9.9% in the first nine months of 2026 (adidas AG, 2026b). "
-     "Even so, only a steady-state margin about two points above the FY2025 level of 8.3% brings the Gordon value "
-     "close to the price (Table {T:sens}). Cash conversion also lags profit, and €7,897 M of sponsorship commitments "
-     "sit off the balance sheet. If management reaches the low double-digit margin it mentions for 2028, the value "
-     "would rise towards the price.")
-para("For PUMA, the DCF value of €20.07 is 12.9% below the price and the relative value of €11.74 is 49.1% below "
-     "it. Its leverage, its loss-making 2026 guidance and its dependence on a margin recovery that its own plan places "
-     "only slightly above mid-single digits all weigh on value (PUMA SE, 2026a). ANTA's 29.06% stake gives a "
-     "strategic floor, and the scenario range of €8.60 to €32.13 is wide. Two quarters of margin repair would "
-     "be the first sign that the recovery has started.")
+     "below. The turnaround is real, with revenue up 9.9% in the first nine months of 2026 (adidas AG, 2026b). Yet "
+     "only a steady-state margin about two points above the FY2025 level of 8.3% brings the Gordon value close to the "
+     "price (Table {T:sens}). Cash conversion lags profit and €7,897 M of sponsorship commitments sit off the balance "
+     "sheet. Reaching the low double-digit margin management mentions for 2028 would lift the value towards the price.")
+para("For PUMA, the DCF value of €20.07 is 12.9% below the price and the relative value of €11.74 is 49.1% below. "
+     "Leverage, loss-making 2026 guidance and reliance on a margin recovery that its own plan puts only slightly "
+     "above mid-single digits weigh on value (PUMA SE, 2026a). ANTA's 29.06% stake gives a strategic floor, and the "
+     "scenario range of €8.60 to €32.13 is wide. Two quarters of margin repair would be the first sign of recovery.")
 
 # ------------------------------------------------------------------ 9 limitations
 h1('9. Limitations')
-para("Several limits apply. The steady-state margins and terminal growth rates are judgements, and terminal value "
-     "makes up between 77% and 90% of enterprise value. The betas rest on two years of weekly data, with R² between "
-     "0.24 and 0.39. Peer multiples are trailing and drawn from different accounting regimes. The 2026 consensus "
-     "figures for adidas and PUMA predate their third-quarter results, and neither company published third-quarter "
-     "cash flows. The Swiss risk-free rate comes from a market quote of 25 November 2026, since the central bank series "
-     "has no observation for the valuation date. The brand survey covers US teenagers only. Finally, PUMA's "
-     "revenue series breaks in FY2024 because of the discontinued PUMA United business, so its five-year growth rate "
+para("Steady-state margins and terminal growth are judgements, and terminal value is 77% to 90% of enterprise "
+     "value. The betas rest on two years of weekly data, with R² of 0.24 to 0.39. Peer multiples are trailing and span "
+     "accounting regimes. The 2026 consensus for adidas and PUMA predates their third-quarter results, and neither "
+     "published third-quarter cash flows. The Swiss risk-free rate is a market quote of 25 November 2026, since the "
+     "central bank series has no observation for the valuation date. The brand survey covers US teenagers only. "
+     "PUMA's revenue series breaks in FY2024 with the discontinued PUMA United business, so its five-year growth "
      "mixes two bases.")
 
 # ------------------------------------------------------------------ references
