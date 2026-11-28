@@ -436,3 +436,15 @@ Never delete an entry. To change a decision, add a new entry that says which one
   - Slide 23 WACC × g grid: three 5×5 grids, values to 1 dp; shaded = at or above share price, rust outline = base case. Replaces the red–green heat scale (off-palette).
 - Rect shapes drop their theme style so ONLYOFFICE stops drawing a grey shadow.
 - **Affects:** build_pptx.py (native_space/roe/leverage/fcf/sensitivity; panel accepts a native name in `image`/`images`), content.json slides space, dupont-trend, leverage-fcf, dcf-sensitivity. Numbers unchanged; a model refresh still pending (WACC/beta change).
+
+- **D-068** | 2026-11-28 | model-builder (Excel session; user request relayed by the orchestrator, from Doc comments on section 5)
+  - **Decision:** pre-tax cost of debt = the rate each company actually pays: FY25 interest paid / average FY24-25 (financial debt + lease liabilities) (CostOfCapital row 14 = row 17). Supersedes the rf + spread route of D-028; the spreads stay as a memo row (row 13, Assumptions B12 "no longer used").
+  - **Result:** adidas 3.95%, PUMA 5.57%, On 4.95%. On has no bank debt, so its rate is lease interest over lease liabilities. On's target debt weight is 0%, so its Kd does not enter its WACC (checked: only beta moved On's WACC). The On USD-basis memo Kd now uses the same rate (row 54).
+  - **Affects:** CostOfCapital, WACC, every DCF value.
+
+- **D-069** | 2026-11-28 | model-builder (Excel session; user request relayed by the orchestrator)
+  - **Decision:** bottom-up beta. Each regression beta is unlevered at its target D/E (Hamada: bU = bL / [1 + (1 - t) D/E]), the unlevered betas are averaged, and the average is relevered at each company's target D/E and tax rate (CostOfCapital rows 72-76; row 9 = row 76). Raw regression betas stay visible as a memo (row 7). Supersedes the raw-beta choice of D-058.
+  - **Comparables: only adidas, PUMA and On.** Peer weekly prices (Nike, ASICS, Deckers, Lululemon, Amer Sports, Anta, plus Nikkei 225 and Hang Seng) could not be fetched: Yahoo returned "Too Many Requests" on 2026-11-28 and Stooq requires a browser check. No peer beta was invented, so the stated fallback applies (average of our three unlevered betas). Adding peers later only needs their price series and a wider average range.
+  - **Result:** unlevered 1.17 / 1.36 / 1.39, average 1.31; relevered 1.42 / 1.51 / 1.31. WACC 8.12% / 8.18% / 5.48%.
+  - **Also fixed:** Relative S/T (football-field relative range) returns "n.m." when both multiples are n.m.; PUMA Summary C45:D45 now shows n.m. instead of 0.00.
+  - **Verified:** 152/152 checks TRUE; no existing cell moved (new rows appended at CostOfCapital 72-76); Google Sheets master updated cell by cell and recalculates to the same values.
