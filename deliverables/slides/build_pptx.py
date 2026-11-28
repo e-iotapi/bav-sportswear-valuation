@@ -175,6 +175,17 @@ def table(slide, tbl, x, y, w, h):
     grid = [header_row] + rows
     weights = [min(40, max(6, max(len(r[c]) for r in grid))) for c in range(ncol)]
     widths = [w * wt / sum(weights) for wt in weights]
+    # a column must hold its longest word on one line at 13pt bold (~0.6 em per glyph)
+    need = [max(len(wd) for r in grid for wd in (r[c].split() or [''])) * 13 * 0.7 / 72 + 0.3 for c in range(ncol)]
+    short = [c for c in range(ncol) if widths[c] < need[c]]
+    if short:
+        extra = sum(need[c] - widths[c] for c in short)
+        rest = [c for c in range(ncol) if c not in short]
+        pool = sum(widths[c] for c in rest)
+        for c in short:
+            widths[c] = need[c]
+        for c in rest:
+            widths[c] -= extra * widths[c] / pool
     pad_x, pad_y = 0.08, 0.03
 
     def heights(size):
@@ -255,13 +266,13 @@ def agenda(slide, s, all_slides):
 def chart(slide, s):
     header(slide, s)
     path = PNG / s['image']
-    bw, bh = CW * 0.62, BOTTOM - TOP
+    bw, bh = CW * 0.66, BOTTOM - TOP
     iw, ih = Image.open(path).size
-    if iw / ih > 2.3:  # wide chart: full width on top, takeaways underneath
-        h = min(CW * ih / iw, bh * 0.62)
+    if iw / ih > 3.0:  # very wide chart: full width on top, takeaways underneath
+        h = min(CW * ih / iw, bh - 1.6)
         w = h * iw / ih
         slide.shapes.add_picture(str(path), Inches(MX + (CW - w) / 2), Inches(TOP), Inches(w), Inches(h))
-        bullets(slide, s.get('bullets'), MX, TOP + h + 0.25, CW, bh - h - 0.25, 16, 11)
+        bullets(slide, s.get('bullets'), MX, TOP + h + 0.3, CW, bh - h - 0.3, 16, 12)
         return
     k = min(bw / iw, bh / ih)
     w, h = iw * k, ih * k
@@ -272,7 +283,7 @@ def chart(slide, s):
 
 def table_slide(slide, s):
     header(slide, s)
-    y = TOP
+    y = kpi_row(slide, s.get('kpis'), TOP)
     if s.get('bullets'):  # optional lede above the table
         lede = s['bullets'][:2]
         size = fit(lede, CW, 0.7, 14, 11, 1.2, 4)
@@ -312,7 +323,7 @@ def build(content_path):
     for n, s in enumerate(slides, 1):
         slide = prs.slides.add_slide(blank)
         layout = s['layout']
-        if layout == 'cover':
+        if layout in ('cover', 'closing'):
             cover(slide, s, meta)
         else:
             bg(slide, WHITE)

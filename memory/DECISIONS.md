@@ -375,6 +375,12 @@ Never delete an entry. To change a decision, add a new entry that says which one
 - Every number on the slides was traced to model/.vals.pkl, chart_data.json, data/facts.csv or findings. One label was fixed: PUMA FY25 one-offs now read as a €150.2m cost programme plus €41.4m goodwill impairment.
 - Conclusion slide shows the DCF scenario-weighted value and the peer value against the price ("DCF value vs price; method TBD"). It has no final value and no signal.
 - fig12a crop fixed upstream (2026-11-28); PNGs re-exported and the deck rebuilt. The ONLYOFFICE render shows all five forces. Wide-chart threshold set to an aspect ratio of 2.3.
+- Layout fixes after the full-size review (2026-11-28):
+  - Table columns are never narrower than their longest word.
+  - Charts with an aspect ratio of 3 or more go full width; all other charts sit at 66% width beside the bullets.
+  - The table layout keeps its KPI tiles, and the conclusion has DCF / peer vs price tiles taken from the Summary values.
+  - The closing slide uses the dark cover style.
+  - Contact sheet saved at deliverables/slides/contact_sheet.png.
 - The Google Slides import stays a manual step. The Slides API needs a public image URL, and Drive tools cannot replace a file's contents. Making images public or overwriting the master was rejected.
 
 - **D-064** | 2026-11-28 | doc session (orchestrator request; user chose option A for the page limit)

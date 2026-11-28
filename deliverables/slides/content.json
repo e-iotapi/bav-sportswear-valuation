@@ -15,10 +15,22 @@
       "bullets": [],
       "table": null,
       "kpis": [
-        {"label": "adidas share price", "value": "€168.15"},
-        {"label": "PUMA share price", "value": "€23.05"},
-        {"label": "On share price", "value": "$31.48"},
-        {"label": "Valuation date", "value": "25 Nov 2026"}
+        {
+          "label": "adidas share price",
+          "value": "€168.15"
+        },
+        {
+          "label": "PUMA share price",
+          "value": "€23.05"
+        },
+        {
+          "label": "On share price",
+          "value": "$31.48"
+        },
+        {
+          "label": "Valuation date",
+          "value": "25 Nov 2026"
+        }
       ],
       "source": "Source: valuation workbook, tab Summary (24 Nov 2026 closes)",
       "notes": "Two German incumbents (Xetra) and one Swiss challenger (NYSE). All three report under IFRS with a 31 December year end. Prices are the 24 November 2026 closes; On is quoted in USD but reports in CHF."
@@ -88,15 +100,55 @@
       "image": null,
       "bullets": [],
       "table": {
-        "header": ["", "adidas", "PUMA", "On"],
+        "header": [
+          "",
+          "adidas",
+          "PUMA",
+          "On"
+        ],
         "rows": [
-          ["Political", "US tariffs; ~€200m refund in 2026", "Refunds €45.2m in 2026 (H1 + Q3)", "CHF 52.6m refund lifts Q3 GM to 72.6%"],
-          ["Economic", "9M 2026 sales +11% c.n.; Europe +2%", "FY25 sales −8.1% c.a.; 2026 decline guided", "CHF 173.2m FX loss FY25; USD functional 2026"],
-          ["Legal", "German customs provision €228m", "No material quantified case", "Founders 56.1% of votes (dual class)"],
-          ["Strength", "Franchises; ROIC 16.0% vs WACC 7.64%", "Football heritage; ANTA 29.06% anchor", "Gross margin 62.8%; ROIC 30.7%; net cash"],
-          ["Weakness", "CFO €751m vs net income €1,385m", "Net debt 7.4x adj. EBITDA", "Shoes 93.0% of revenue"],
-          ["Opportunity", "Running and full-price DTC (40.0%)", "Channel reset; ANTA China know-how", "2029 target: sales > CHF 5.6bn"],
-          ["Threat", "Sponsorship commitments €7,897m", "EBIT loss €80–130m guided for 2026", "HOKA, ASICS, Nike chase the same runner"]
+          [
+            "Political",
+            "US tariffs; ~€200m refund in 2026",
+            "Refunds €45.2m in 2026 (H1 + Q3)",
+            "CHF 52.6m refund lifts Q3 GM to 72.6%"
+          ],
+          [
+            "Economic",
+            "9M 2026 sales +11% c.n.; Europe +2%",
+            "FY25 sales −8.1% c.a.; 2026 decline guided",
+            "CHF 173.2m FX loss FY25; USD functional 2026"
+          ],
+          [
+            "Legal",
+            "German customs provision €228m",
+            "No material quantified case",
+            "Founders 56.1% of votes (dual class)"
+          ],
+          [
+            "Strength",
+            "Franchises; ROIC 16.0% vs WACC 7.64%",
+            "Football heritage; ANTA 29.06% anchor",
+            "Gross margin 62.8%; ROIC 30.7%; net cash"
+          ],
+          [
+            "Weakness",
+            "CFO €751m vs net income €1,385m",
+            "Net debt 7.4x adj. EBITDA",
+            "Shoes 93.0% of revenue"
+          ],
+          [
+            "Opportunity",
+            "Running and full-price DTC (40.0%)",
+            "Channel reset; ANTA China know-how",
+            "2029 target: sales > CHF 5.6bn"
+          ],
+          [
+            "Threat",
+            "Sponsorship commitments €7,897m",
+            "EBIT loss €80–130m guided for 2026",
+            "HOKA, ASICS, Nike chase the same runner"
+          ]
         ]
       },
       "kpis": null,
@@ -112,17 +164,67 @@
       "image": null,
       "bullets": [],
       "table": {
-        "header": ["Company", "Adjustment to EBIT", "Amount", "Reason"],
+        "header": [
+          "Company",
+          "Adjustment to EBIT",
+          "Amount",
+          "Reason"
+        ],
         "rows": [
-          ["adidas", "FY22 one-off costs added back", "+€350m", "Management-identified non-recurring costs"],
-          ["adidas", "FY23 one-offs added, Yeezy profit removed", "+€340m / −€300m", "Yeezy sell-off is not repeatable"],
-          ["adidas", "FY24 Yeezy profit removed", "−€200m", "Last year of the Yeezy wind-down"],
-          ["adidas", "2026 US tariff refund removed", "−€200m", "One-off credit in Q3 2026 gross profit"],
-          ["PUMA", "FY25 one-time effects added back", "+€191.6m", "Cost programme €150.2m + goodwill impairment €41.4m"],
-          ["PUMA", "2026: one-offs added, refund removed", "+€35.5m / −€29.8m", "Keep the 9M run-rate clean"],
-          ["On", "FY21 IPO costs added back", "+CHF 7.2m", "Listing cost, non-recurring"],
-          ["On", "2026 US tariff refund removed", "−CHF 52.6m", "Q3 gross margin 72.6% with it, 66.9% without"],
-          ["All", "Leases treated as debt (FY25)", "€2,913m / €1,228.8m / CHF 521.5m", "Debt-like; in net debt and the EV bridge"]
+          [
+            "adidas",
+            "FY22 one-off costs added back",
+            "+€350m",
+            "Management-identified non-recurring costs"
+          ],
+          [
+            "adidas",
+            "FY23 one-offs added, Yeezy profit removed",
+            "+€340m / −€300m",
+            "Yeezy sell-off is not repeatable"
+          ],
+          [
+            "adidas",
+            "FY24 Yeezy profit removed",
+            "−€200m",
+            "Last year of the Yeezy wind-down"
+          ],
+          [
+            "adidas",
+            "2026 US tariff refund removed",
+            "−€200m",
+            "One-off credit in Q3 2026 gross profit"
+          ],
+          [
+            "PUMA",
+            "FY25 one-time effects added back",
+            "+€191.6m",
+            "Cost programme €150.2m + goodwill impairment €41.4m"
+          ],
+          [
+            "PUMA",
+            "2026: one-offs added, refund removed",
+            "+€35.5m / −€29.8m",
+            "Keep the 9M run-rate clean"
+          ],
+          [
+            "On",
+            "FY21 IPO costs added back",
+            "+CHF 7.2m",
+            "Listing cost, non-recurring"
+          ],
+          [
+            "On",
+            "2026 US tariff refund removed",
+            "−CHF 52.6m",
+            "Q3 gross margin 72.6% with it, 66.9% without"
+          ],
+          [
+            "All",
+            "Leases treated as debt (FY25)",
+            "€2,913m / €1,228.8m / CHF 521.5m",
+            "Debt-like; in net debt and the EV bridge"
+          ]
         ]
       },
       "kpis": null,
@@ -298,15 +400,55 @@
       "image": null,
       "bullets": [],
       "table": {
-        "header": ["Driver", "adidas", "PUMA", "On"],
+        "header": [
+          "Driver",
+          "adidas",
+          "PUMA",
+          "On"
+        ],
         "rows": [
-          ["Latest 2026 guidance", "Sales +9–10% c.n.; OP c.€2.5bn incl. ~€200m refund", "Sales down low–mid single digit; EBIT loss €80–130m", "Sales up low-20s% cc (CHF 3.47–3.56bn); adj. EBITDA 19.5–20.0%"],
-          ["Revenue growth 2026E / 2027E", "8.8% / 7.0%", "−5.3% / 5.3%", "16.6% / 14.0%"],
-          ["Revenue growth 2030E", "3.3%", "2.8%", "4.3%"],
-          ["Adj. EBIT margin 2026E / 2027E", "8.5% / 9.2%", "−1.4% / 2.6%", "14.5% / 15.0%"],
-          ["Margin anchor 2030E", "8.3% (FY25 recast)", "7.4% (FY21–24 average)", "17.8% (22%+ EBITDA target, 2029)"],
-          ["Capex / trade NWC, % revenue", "2.2% / 22.4%", "3.2% / 23.3%", "2.7% / 18.9%"],
-          ["Terminal growth", "2.0% (EUR)", "2.0% (EUR)", "1.0% (CHF)"]
+          [
+            "Latest 2026 guidance",
+            "Sales +9–10% c.n.; OP c.€2.5bn incl. ~€200m refund",
+            "Sales down low–mid single digit; EBIT loss €80–130m",
+            "Sales up low-20s% cc (CHF 3.47–3.56bn); adj. EBITDA 19.5–20.0%"
+          ],
+          [
+            "Revenue growth 2026E / 2027E",
+            "8.8% / 7.0%",
+            "−5.3% / 5.3%",
+            "16.6% / 14.0%"
+          ],
+          [
+            "Revenue growth 2030E",
+            "3.3%",
+            "2.8%",
+            "4.3%"
+          ],
+          [
+            "Adj. EBIT margin 2026E / 2027E",
+            "8.5% / 9.2%",
+            "−1.4% / 2.6%",
+            "14.5% / 15.0%"
+          ],
+          [
+            "Margin anchor 2030E",
+            "8.3% (FY25 recast)",
+            "7.4% (FY21–24 average)",
+            "17.8% (22%+ EBITDA target, 2029)"
+          ],
+          [
+            "Capex / trade NWC, % revenue",
+            "2.2% / 22.4%",
+            "3.2% / 23.3%",
+            "2.7% / 18.9%"
+          ],
+          [
+            "Terminal growth",
+            "2.0% (EUR)",
+            "2.0% (EUR)",
+            "1.0% (CHF)"
+          ]
         ]
       },
       "kpis": null,
@@ -416,14 +558,47 @@
         "PUMA peer value is a 2027E fallback point (2026E multiples n.m.)"
       ],
       "table": {
-        "header": ["Company", "Share price (24 Nov 2026)", "DCF, scenario-weighted", "Peer (relative) value"],
+        "header": [
+          "Company",
+          "Share price (24 Nov 2026)",
+          "DCF, scenario-weighted",
+          "Peer (relative) value"
+        ],
         "rows": [
-          ["adidas (EUR)", "168.15", "143.86", "133.53"],
-          ["PUMA (EUR)", "23.05", "20.07", "11.74"],
-          ["On (USD)", "31.48", "42.84", "22.24"]
+          [
+            "adidas (EUR)",
+            "168.15",
+            "143.86",
+            "133.53"
+          ],
+          [
+            "PUMA (EUR)",
+            "23.05",
+            "20.07",
+            "11.74"
+          ],
+          [
+            "On (USD)",
+            "31.48",
+            "42.84",
+            "22.24"
+          ]
         ]
       },
-      "kpis": null,
+      "kpis": [
+        {
+          "label": "adidas: DCF / peer value vs price €168.15",
+          "value": "€143.86 / €133.53"
+        },
+        {
+          "label": "PUMA: DCF / peer value vs price €23.05",
+          "value": "€20.07 / €11.74"
+        },
+        {
+          "label": "On: DCF / peer value vs price $31.48",
+          "value": "$42.84 / $22.24"
+        }
+      ],
       "source": "Source: valuation workbook, tabs Summary, Scenarios, Relative",
       "notes": "Both values are shown side by side against the price; how they are combined is still to be decided. The DCF is driven by the 2030E margin anchors; the peer value by slower-growing peers. Key risks: PUMA’s margin recovery, adidas’s working capital, On’s growth fade."
     },
@@ -437,8 +612,14 @@
       "bullets": [],
       "table": null,
       "kpis": [
-        {"label": "WACC adidas / PUMA / On", "value": "7.64% / 8.32% / 5.80%"},
-        {"label": "FY25 ROIC adidas / PUMA / On", "value": "16.0% / −2.9% / 30.7%"}
+        {
+          "label": "WACC adidas / PUMA / On",
+          "value": "7.64% / 8.32% / 5.80%"
+        },
+        {
+          "label": "FY25 ROIC adidas / PUMA / On",
+          "value": "16.0% / −2.9% / 30.7%"
+        }
       ],
       "source": "Source: valuation workbook, tabs CostOfCapital, Ratios",
       "notes": "Likely questions: why raw rather than adjusted betas, why On is valued in CHF, and why PUMA’s peer value uses 2027E. Backup: sensitivity grid and forecast table."
