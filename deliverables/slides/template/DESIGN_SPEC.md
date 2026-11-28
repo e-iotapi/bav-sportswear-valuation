@@ -40,8 +40,8 @@
 | Description | 14 | Regular | 1.25 | Ink; the finding, at most 2 lines; floor 12 pt |
 | Key figure value | 32 (content) / 22 (hero) | ExtraBold | 1.1 | |
 | Agenda heading | 18 | Bold | 1.15 | |
-| Bullets (chart layout) | 14 | Regular | 1.3 | 10 pt gap between bullets; floor 11 pt |
-| Bullets (wide layout) | 13 | Regular | 1.3 | Floor 11 pt |
+| Takeaways (L3) | 13 | lead Bold ink + support Regular muted | 1.3 | 9 pt gap between items; floor 11 pt |
+| Takeaways (L3b, L4) | 12 | lead Bold ink + support Regular muted | 1.3 | Floor 10 pt |
 | Lede | 14 | Regular | 1.3 | Muted |
 | Agenda description | 13 | Regular | 1.3 | Muted |
 | Table body | 12 | Regular, first column Bold | 1.25 | Floor 9 pt |
@@ -62,9 +62,8 @@ These apply to every content slide (layouts 2 to 6).
 | Heading | 0.889 | 1.167 | 9.028 | 0.43 | One line, top-anchored |
 | Description rule | 0.889 | 1.75 | 0.042 (3 pt) | 0.5 | Rust vertical bar, full height of the text |
 | Description text | 1.097 | 1.75 | 8.82 | 0.5 | 2 lines max, 0.167 in right of the rule |
-| **Content band** | 0.889 | 2.389 | 11.556 | 3.722 | Ends at y 6.111. Nothing goes outside it |
-| Source line | 0.889 | 6.278 | 11.556 | 0.21 | `Source: …`, muted, 1 line |
-| Footer left | 0.889 | 6.889 | 8.0 | 0.21 | Deck name · group name |
+| **Content band** | 0.889 | 2.389 | 11.556 | 4.167 | Ends at y 6.556. Nothing goes outside it |
+| Footer left: source | 0.889 | 6.889 | 9.4 | 0.21 | `Source: …`, 12 pt muted, 1 line. No deck or group name |
 | Page number | 10.444 | 6.889 | 2.0 | 0.21 | Right-aligned, `07 / 23`, Bold rust |
 
 - **Margins:** 0.889 in on the left, right and top.
@@ -108,7 +107,7 @@ All coordinates below are in inches.
 | Title image `assets/cover_title.png` | 1.111 | 1.639 | 11.111 | 2.222 |
 | Subtitle chip, centred on x 6.667 | — | 4.083 | ≤ 11.111 | 0.4 |
 | 4 key figures (chips), columns, gap 0.167 | 0.889 + i × 2.931 | 5.361 | 2.764 | 0.944 |
-| Footer: group left, date right (ink) | 0.889 | 6.889 | 11.556 | 0.21 |
+| Footer: date right (ink) | 0.889 | 6.889 | 11.556 | 0.21 |
 
 There is no page number on this slide.
 
@@ -125,9 +124,22 @@ There is no page number on this slide.
 
 | Element | x | y | w | h |
 |---|---|---|---|---|
-| Chart panel | 0.889 | 2.389 | 7.778 | 3.722 |
-| Image box inside it | 1.056 | 2.556 | 7.444 | 3.389 |
-| Bullets | 9.0 | 2.389 | 3.444 | 3.722 |
+| Chart panel | 0.889 | 2.389 | 6.667 | 4.167 |
+| Image box inside it | 1.056 | 2.556 | 6.333 | 3.833 |
+| Takeaways | 7.889 | 2.389 | 4.556 | 4.167 |
+
+One visual means more text: 3–4 takeaways, each a **bold ink lead** (a few words) followed by one or two supporting lines in muted 13 pt.
+
+### L3b Two visuals (never more than two per slide)
+
+| Element | x | y | w | h |
+|---|---|---|---|---|
+| Left panel | 0.889 | 2.389 | 5.611 | 2.639 |
+| Right panel | 6.833 | 2.389 | 5.611 | 2.639 |
+| Image box in each | panel + 0.167 | panel + 0.167 | 5.278 | 2.306 |
+| Takeaways under each panel | panel x | 5.167 | 5.611 | 1.389 |
+
+Each panel gets 2 takeaways (bold lead + support, 12 pt). Use this when two charts make one point together.
 
 This layout is the default for any chart.
 
@@ -135,13 +147,13 @@ This layout is the default for any chart.
 
 | Element | x | y | w | h |
 |---|---|---|---|---|
-| Chart panel | 0.889 | 2.389 | 11.556 | 2.583 |
-| Image box inside it | 1.056 | 2.556 | 11.222 | 2.25 |
-| Bullets, 2 × 2 grid (columns 5.5 in, gap 0.556 in), filled row-first | 0.889 | 5.167 | 11.556 | 0.944 |
+| Chart panel | 0.889 | 2.389 | 11.556 | 2.5 |
+| Image box inside it | 1.056 | 2.556 | 11.222 | 2.167 |
+| Takeaways, 2 × 2 grid (columns 5.5 in, gap 0.556 in), filled row-first; bold lead + support, 12 pt | 0.889 | 5.111 | 11.556 | 1.444 |
 
 ### L5 Table
 
-- **Table box:** x 0.889, y 2.389, w 11.556, h ≤ 3.722.
+- **Table box:** x 0.889, y 2.389, w 11.556, h ≤ 4.167.
 - **Column widths:** the first (label) column takes about 15%; the rest share the remaining width equally, unless the content needs otherwise.
 
 ### L6 Conclusion
@@ -150,7 +162,7 @@ This layout is the default for any chart.
 |---|---|---|---|---|
 | 3 key figures, columns of 3.852 split by hairlines | 0.889 + i × 3.852 | 2.389 | 3.852 | 1.0 |
 | Lede (≤ 2 lines, muted) | 0.889 | 3.861 | 11.556 | 0.6 |
-| Table | 0.889 | 4.583 | 11.556 | ≤ 1.528 |
+| Table | 0.889 | 4.583 | 11.556 | ≤ 1.972 |
 
 The table body uses 13 pt type.
 
@@ -162,7 +174,7 @@ The table body uses 13 pt type.
 | Title image `assets/qa_title.png` | 1.111 | 1.181 | 11.111 | 2.014 |
 | Chip, centred | — | 3.472 | ≤ 11.111 | 0.45 |
 | 2 key figures (chips), gap 0.222 | 3.0 + i × 3.778 | 5.361 | 3.556 | 0.944 |
-| Footer (ink) | 0.889 | 6.889 | 11.556 | 0.21 |
+| Footer: team names right (ink) | 0.889 | 6.889 | 11.556 | 0.21 |
 
 There is no page number on this slide.
 

@@ -27,17 +27,28 @@ section { background: var(--paper); padding: 128px 128px 160px; }
 .desc-box { position: absolute; left: 128px; top: 252px; width: 1300px; border-left: 6px solid var(--rust); padding-left: 24px; font-size: 28px; line-height: 1.25; color: var(--ink); }
 
 /* chart + takeaways */
-.panel { position: absolute; left: 128px; top: 344px; width: 1120px; height: 536px; background: var(--white); border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; }
-.panel img { width: 1072px; height: 488px; object-fit: contain; }
-.pts { position: absolute; left: 1296px; top: 344px; width: 496px; font-size: 28px; line-height: 1.3; color: var(--ink); padding-left: 32px; list-style: square; }
-.pts li { margin-bottom: 20px; }
+.panel { position: absolute; left: 128px; top: 344px; width: 960px; height: 600px; background: var(--white); border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; }
+.panel img { width: 912px; height: 552px; object-fit: contain; }
+.pts { position: absolute; left: 1136px; top: 344px; width: 656px; font-size: 26px; line-height: 1.3; color: var(--muted); padding-left: 30px; list-style: square; }
+.pts li { margin-bottom: 18px; }
+.pts b { color: var(--ink); font-weight: 700; }
 .pts li::marker { color: var(--rust); }
 
 /* very wide chart (aspect >= 3): full width, takeaways in a 2 x 2 grid below */
-.panel.wide { width: 1664px; height: 372px; }
-.panel.wide img { width: 1616px; height: 324px; }
-.pts.grid { left: 128px; top: 744px; width: 1664px; font-size: 26px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 80px; row-gap: 12px; }
+.panel.wide { width: 1664px; height: 360px; }
+.panel.wide img { width: 1616px; height: 312px; }
+.pts.grid { left: 128px; top: 736px; width: 1664px; font-size: 24px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 80px; row-gap: 12px; }
 .pts.grid li { margin-bottom: 0; }
+
+/* two visuals: two panels side by side, each with its own takeaways underneath */
+.pair { position: absolute; left: 128px; top: 344px; width: 1664px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
+.pcol { display: flex; flex-direction: column; }
+.ppanel { height: 380px; background: var(--white); border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; }
+.ppanel img { width: 760px; height: 332px; object-fit: contain; }
+.pcol ul { font-size: 24px; line-height: 1.3; color: var(--muted); padding-left: 28px; margin-top: 20px; list-style: square; }
+.pcol li { margin-bottom: 10px; }
+.pcol li::marker { color: var(--rust); }
+.pcol b { color: var(--ink); font-weight: 700; }
 
 /* tables */
 .tbl { position: absolute; left: 128px; top: 344px; width: 1664px; font-size: 24px; line-height: 1.25; color: var(--ink); border-collapse: collapse; }
@@ -81,8 +92,7 @@ section { background: var(--paper); padding: 128px 128px 160px; }
 .hero .tile .kl { color: var(--ink); background: var(--paper); padding: 2px 16px; margin-top: 8px; }
 .closing .tiles { left: 432px; width: 1056px; grid-template-columns: 1fr 1fr; column-gap: 32px; }
 
-/* source line + footer band */
-.source { position: absolute; left: 128px; top: 904px; width: 1664px; font-size: 24px; line-height: 30px; color: var(--muted); }
+/* footer band: source left, page number right */
 .foot { position: absolute; left: 128px; top: 992px; width: 1664px; display: flex; justify-content: space-between; }
 .foot p { font-size: 24px; line-height: 30px; color: var(--muted); }
 .foot .pg { font-weight: 700; color: var(--rust); }

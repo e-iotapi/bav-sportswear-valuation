@@ -5,7 +5,11 @@ R = Path(sys.argv[1]); P = R / 'project'; (P / 'slides').mkdir(parents=True, exi
 C = json.load(open('/home/eiotapi/Desktop/Acads/BAV/Assignment/deliverables/slides/content.json'))
 T2 = '[Heading: the topic in a few words]'
 D2 = '[Description: the finding in one or two lines, with the number that proves it]'
-B = ['[Takeaway with the number that proves it]', '[Second takeaway, one or two lines]', '[Third takeaway]', '[Optional fourth takeaway]']
+B = [('[Lead point.]', '[Support: one or two lines with the number that proves it, and what it means for the valuation.]'),
+     ('[Second lead.]', '[Support: driver behind the movement, year and size.]'),
+     ('[Third lead.]', '[Support: comparison with the other two companies.]'),
+     ('[Fourth lead.]', '[Support: implication or caveat.]')]
+B2 = B[:2]
 TBL = {'header': ['', '[Column A]', '[Column B]', '[Column C]'], 'rows': [[f'[Row {i}]', '[Cell text]', '[Cell text]', '[Cell text]'] for i in range(1, 8)]}
 NUM = {'header': ['[Company]', '[Price]', '[Value 1]', '[Value 2]'], 'rows': [['adidas', '000.00', '000.00', '000.00'], ['PUMA', '00.00', '00.00', '00.00'], ['On', '00.00', '00.00', '00.00']]}
 SRC = 'Source: [workbook tab; filing, page]'
@@ -50,17 +54,28 @@ section { background: var(--paper); padding: 128px 128px 160px; }
 .desc-box { position: absolute; left: 128px; top: 252px; width: 1300px; border-left: 6px solid var(--rust); padding-left: 24px; font-size: 28px; line-height: 1.25; color: var(--ink); }
 
 /* chart + takeaways */
-.panel { position: absolute; left: 128px; top: 344px; width: 1120px; height: 536px; background: var(--white); border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; }
-.panel img { width: 1072px; height: 488px; object-fit: contain; }
-.pts { position: absolute; left: 1296px; top: 344px; width: 496px; font-size: 28px; line-height: 1.3; color: var(--ink); padding-left: 32px; list-style: square; }
-.pts li { margin-bottom: 20px; }
+.panel { position: absolute; left: 128px; top: 344px; width: 960px; height: 600px; background: var(--white); border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; }
+.panel img { width: 912px; height: 552px; object-fit: contain; }
+.pts { position: absolute; left: 1136px; top: 344px; width: 656px; font-size: 26px; line-height: 1.3; color: var(--muted); padding-left: 30px; list-style: square; }
+.pts li { margin-bottom: 18px; }
+.pts b { color: var(--ink); font-weight: 700; }
 .pts li::marker { color: var(--rust); }
 
 /* very wide chart (aspect >= 3): full width, takeaways in a 2 x 2 grid below */
-.panel.wide { width: 1664px; height: 372px; }
-.panel.wide img { width: 1616px; height: 324px; }
-.pts.grid { left: 128px; top: 744px; width: 1664px; font-size: 26px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 80px; row-gap: 12px; }
+.panel.wide { width: 1664px; height: 360px; }
+.panel.wide img { width: 1616px; height: 312px; }
+.pts.grid { left: 128px; top: 736px; width: 1664px; font-size: 24px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 80px; row-gap: 12px; }
 .pts.grid li { margin-bottom: 0; }
+
+/* two visuals: two panels side by side, each with its own takeaways underneath */
+.pair { position: absolute; left: 128px; top: 344px; width: 1664px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
+.pcol { display: flex; flex-direction: column; }
+.ppanel { height: 380px; background: var(--white); border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; }
+.ppanel img { width: 760px; height: 332px; object-fit: contain; }
+.pcol ul { font-size: 24px; line-height: 1.3; color: var(--muted); padding-left: 28px; margin-top: 20px; list-style: square; }
+.pcol li { margin-bottom: 10px; }
+.pcol li::marker { color: var(--rust); }
+.pcol b { color: var(--ink); font-weight: 700; }
 
 /* tables */
 .tbl { position: absolute; left: 128px; top: 344px; width: 1664px; font-size: 24px; line-height: 1.25; color: var(--ink); border-collapse: collapse; }
@@ -104,8 +119,7 @@ section { background: var(--paper); padding: 128px 128px 160px; }
 .hero .tile .kl { color: var(--ink); background: var(--paper); padding: 2px 16px; margin-top: 8px; }
 .closing .tiles { left: 432px; width: 1056px; grid-template-columns: 1fr 1fr; column-gap: 32px; }
 
-/* source line + footer band */
-.source { position: absolute; left: 128px; top: 904px; width: 1664px; font-size: 24px; line-height: 30px; color: var(--muted); }
+/* footer band: source left, page number right */
 .foot { position: absolute; left: 128px; top: 992px; width: 1664px; display: flex; justify-content: space-between; }
 .foot p { font-size: 24px; line-height: 30px; color: var(--muted); }
 .foot .pg { font-weight: 700; color: var(--rust); }
@@ -144,11 +158,13 @@ def head(s):
     return f'<p class="eyebrow rise">{esc(s["eyebrow"])}</p>\n<h2 class="title rise" style="--i:1">{esc(s["title"])}</h2>\n' + d
 
 def foot(n, src=''):
-    out = f'<p class="source">{esc(src)}</p>\n' if src else ''
-    return out + f'<div class="foot"><p>{esc(FOOT)}</p><p class="pg">{n:02d} / NN</p></div>\n'
+    return f'<div class="foot"><p>{esc(src)}</p><p class="pg">{n:02d} / NN</p></div>\n'
+
+def li(b):
+    return f'<li><b>{esc(b[0])}</b> {esc(b[1])}</li>' if isinstance(b, tuple) else f'<li>{esc(b)}</li>'
 
 def ul(items, cls='pts'):
-    return f'<ul class="{cls} rise" style="--i:3">' + ''.join(f'<li>{esc(b)}</li>' for b in items) + '</ul>\n'
+    return f'<ul class="{cls} rise" style="--i:3">' + ''.join(li(b) for b in items) + '</ul>\n'
 
 def table(t, cls='tbl'):
     import re
@@ -169,7 +185,7 @@ slides['cover'] = (f'<section id="cover" class="hero cover" data-transition="fad
     '<h1 class="mega rise">VALUING<br>THE RACE*</h1>\n'
     f'<p class="chip rise" style="--i:1"><span>{esc('[Subtitle: one line]')}</span></p>\n'
     + tiles(s['kpis'], ['adidas', 'puma', 'on', 'date'])
-    + '<div class="foot"><p>[Group name]</p><p>[Presentation date]</p></div>\n'
+    + '<div class="foot"><p></p><p>[Presentation date]</p></div>\n'
     '<aside>Layout 1, cover. Title in Doto (rasterised for PowerPoint), subtitle chip, four key figures in paper chips with a company-colour dotted rule under each value. No page number.</aside>\n</section>\n')
 
 s = S['agenda']
@@ -181,13 +197,20 @@ s = S['revenue-growth']
 slides['chart'] = (f'<section id="chart">\n{corner("chart")}\n{head(s)}'
     '<div class="panel rise" style="--i:2"><img src="/_blob/68081bf18d91b0ccecb64be25030774f" alt="Example chart PNG (any figure from the chart book)"></div>\n'
     + ul(s['bullets']) + foot(7, s['source'])
-    + '<aside>Layout 3, chart + takeaways (14 slides). White panel with a 2px line border holds the transparent chart PNG, fitted inside 24px padding and centred. 2–4 takeaways on the right.</aside>\n</section>\n')
+    + '<aside>Layout 3, chart + takeaways (14 slides). White panel with a 2px line border holds the transparent chart PNG, fitted inside 24px padding and centred. 3–4 takeaways on the right, each a bold lead plus one or two supporting lines: a single visual carries more text.</aside>\n</section>\n')
+
+col = lambda src, alt, i: (f'<div class="pcol rise" style="--i:{i}"><div class="ppanel"><img src="{src}" alt="{alt}"></div>'
+                             '<ul>' + ''.join(li(b) for b in B2) + '</ul></div>')
+slides['pair'] = (f'<section id="pair">\n{corner("pair")}\n{head(S["revenue-growth"])}'
+    '<div class="pair">' + col('/_blob/68081bf18d91b0ccecb64be25030774f', 'Example chart PNG, left', 2) + col('/_blob/857fb9ede87a072d80d7e2d4032e732a', 'Example chart PNG, right', 3) + '</div>\n'
+    + foot(8, SRC)
+    + '<aside>Layout 3b, two visuals. Two equal panels side by side, each with two takeaways (bold lead + support) underneath. Use when two charts make one point together; never more than two visuals on a slide.</aside>\n</section>\n')
 
 s = S['dcf-sensitivity']
 slides['wide'] = (f'<section id="wide">\n{corner("wide")}\n{head(s)}'
     '<div class="panel wide rise" style="--i:2"><img src="/_blob/857fb9ede87a072d80d7e2d4032e732a" alt="Example very wide chart PNG"></div>\n'
     + ul(s['bullets'], 'pts grid') + foot(19, s['source'])
-    + '<aside>Layout 4, very wide chart (PNG aspect ratio 3 or more: fig03_a, fig09). Full-width panel, takeaways in a 2 x 2 grid underneath.</aside>\n</section>\n')
+    + '<aside>Layout 4, very wide chart (PNG aspect ratio 3 or more: fig03_a, fig09). Full-width panel, four takeaways (bold lead + support) in a 2 x 2 grid underneath.</aside>\n</section>\n')
 
 s = S['pestle-swot']
 slides['table'] = (f'<section id="table">\n{corner("table")}\n{head(s)}' + table(s['table']) + foot(5, s['source'])
@@ -203,7 +226,7 @@ slides['closing'] = (f'<section id="closing" class="hero closing">\n{halftone("c
     '<h1 class="mega rise">Q&amp;A*</h1>\n'
     f'<p class="chip rise" style="--i:1"><span>{esc(s["title"])}</span></p>\n'
     + tiles(s['kpis'], ['date', 'date'])
-    + '<div class="foot"><p>[Group name]</p><p>[Team names]</p></div>\n'
+    + '<div class="foot"><p></p><p>[Team names]</p></div>\n'
     '<aside>Layout 7, closing / Q&amp;A. Doto Q&amp;A, chip, two key figures in paper chips, centred.</aside>\n</section>\n')
 
 (P / 'deck.css').write_text(CSS)
@@ -211,9 +234,9 @@ for k, v in slides.items():
     (P / 'slides' / f'{k}.html').write_text(v)
 idx = json.loads((P / 'deck.json').read_text()) if (P / 'deck.json').exists() else {}
 idx.update({'title': 'Sportswear Valuation — Slide Template', 'cover': 'cover',
-            'order': ['cover', 'agenda', 'chart', 'wide', 'table', 'conclusion', 'closing'],
+            'order': ['cover', 'agenda', 'chart', 'pair', 'wide', 'table', 'conclusion', 'closing'],
             'sections': {'s1': {'description': 'Halftone cover with KPI tiles.', 'start': 'cover'},
-                         's2': {'description': 'Content layouts used by the 23-slide deck: agenda, chart + takeaways, wide chart, table, conclusion.', 'start': 'agenda'},
+                         's2': {'description': 'Content layouts: agenda, one chart + takeaways, two charts, wide chart, table, conclusion.', 'start': 'agenda'},
                          's3': {'description': 'Closing Q&A slide.', 'start': 'closing'}}})
 (P / 'deck.json').write_text(json.dumps(idx, ensure_ascii=False, separators=(',', ':')))
 print(sorted(p.name for p in (P / 'slides').iterdir()))
