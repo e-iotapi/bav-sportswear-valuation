@@ -10,6 +10,8 @@ This document explains *how the analysis was done*: the companies chosen, how th
 **Valuation date:** 25 November 2026, using closing prices of 24 November 2026.
 **Analysis window:** FY2021–FY2025 actuals, plus the 2026 half-year and Q3 interim results.
 
+**The results:** [valuation workbook](model/BAV_Sportswear_Model.xlsx) · [report](deliverables/BAV_Sportswear_Valuation_Report.docx) · [slide deck](deliverables/slides/Valuing_the_Race.pptx) · [charts](deliverables/charts/png/). New to the workbook? Start with [How to read the Excel model](#14-how-to-read-the-excel-model).
+
 ---
 
 ## 1. Why these three companies
@@ -23,18 +25,20 @@ This document explains *how the analysis was done*: the companies chosen, how th
 
 ## 2. Ground rules for the numbers
 
-- **Every number traces to a source.** Each figure used anywhere sits in a single fact ledger with the document and page it came from: annual reports, the 20-F, interim reports, IR releases and market data. Nothing is estimated where a reported figure exists. Where something could not be found, it is marked "not found" rather than guessed.
+- **Every number traces to a source.** Each figure used anywhere sits in a single fact ledger, [data/facts.csv](data/facts.csv), with the document and page it came from: annual reports, the 20-F, interim reports, IR releases and market data. Nothing is estimated where a reported figure exists. Where something could not be found, it is marked "not found" rather than guessed. Every document is listed, with its link, in the [source register](data/SOURCES.md). The ledger's `source_id` column points to an entry there, and the `page` column gives the page.
 - **Restatements:** the latest restated figure is used, and the original is kept alongside for reference. Example: PUMA's FY2024 was restated for the discontinued PUMA United business.
 - **Non-IFRS measures** (adjusted EBIT, EBITDA, currency-neutral growth) are always shown next to their IFRS equivalent.
 - **Currency:**
   - Each company is analysed in its own reporting currency: EUR for adidas and PUMA, CHF for On.
   - For side-by-side comparison, On is converted to EUR. The P&L and cash flow use the ECB annual average rate, and the balance sheet uses the year-end rate.
   - On's share price is in USD, so its CHF value per share is converted to USD at the valuation-date rate before it is compared with the price.
-- **Every judgement call is logged** with its date, reasoning and what it affects: WACC inputs, margin anchors, peer choices and so on. Superseded decisions are kept, so the reasoning can be followed.
+- **Every judgement call is logged** in the [decision log](memory/DECISIONS.md) (D-001 onwards) with its date, reasoning and what it affects: WACC inputs, margin anchors, peer choices and so on. Superseded decisions are kept, so the reasoning can be followed.
 
 ## 3. Industry and strategy analysis
 
 The strategy work sets up the forecast. It explains *why* margins and growth should move the way the model assumes.
+
+Working notes: [industry and competitor analysis](findings/market_ir/industry.md), management narratives ([adidas](findings/market_ir/narrative_adidas.md), [PUMA](findings/market_ir/narrative_puma.md), [On](findings/market_ir/narrative_on.md)) and the [evidence pack, section 1](findings/SYNTHESIS.md#1-industry-and-strategy-module-2).
 
 - **Porter's five forces** were scored for branded sportswear as a whole, from 1 (low pressure) to 5 (high):
   - Rivalry scored **5**: Nike, ASICS, HOKA and ANTA chase the same running and lifestyle shelf.
@@ -48,13 +52,13 @@ The strategy work sets up the forecast. It explains *why* margins and growth sho
   - PUMA plots at (0, −2), in the defensive quadrant, held down by its balance sheet and brand gap.
   - The scores are explicit analyst judgements and are labelled as such.
 - **Management guidance and market view:**
-  - 2026 guidance was tracked against delivery.
-  - Analyst consensus was used to anchor the first forecast years.
-  - Online sentiment evidence was gathered as supporting colour only.
+  - 2026 guidance was tracked against delivery: [adidas](findings/market_ir/guidance_adidas.md), [PUMA](findings/market_ir/guidance_puma.md), [On](findings/market_ir/guidance_on.md).
+  - [Analyst consensus](findings/market_ir/consensus.md) was used to anchor the first forecast years.
+  - Online sentiment evidence ([adidas](findings/sentiment/adidas.md), [PUMA](findings/sentiment/puma.md), [On](findings/sentiment/on.md)) was gathered as supporting colour only.
 
 ## 4. Accounting analysis: making the numbers comparable
 
-Before any ratio is computed, each company's reported profit is **recast** to show the recurring business.
+Before any ratio is computed, each company's reported profit is **recast** to show the recurring business. In the workbook this is the **Recast** tab. The note-by-note reading of each annual report is in the accounting summaries ([adidas](findings/filings/adidas_accounting_summary.md), [PUMA](findings/filings/puma_accounting_summary.md), [On](findings/filings/on_accounting_summary.md)), with one file per company and year in [findings/filings](findings/filings/), for example [adidas FY2025](findings/filings/adidas_FY2025.md).
 
 | Adjustment | adidas | PUMA | On |
 |---|---|---|---|
@@ -72,7 +76,7 @@ Before any ratio is computed, each company's reported profit is **recast** to sh
 
 ## 5. Financial analysis
 
-All ratios are computed on the recast figures, mostly on average balances, for FY2021–FY2025.
+All ratios are computed on the recast figures, mostly on average balances, for FY2021–FY2025. They are in the **Ratios** tab, with EUR side-by-side figures in **Compare_EUR**. Definitions are in the [ratio notes](findings/model/ratio_notes.md), and the tables in the [evidence pack, section 3](findings/SYNTHESIS.md#3-financial-analysis-module-5).
 
 - **Growth:** revenue indexed to FY21 = 100. By FY25, On reached 416 in CHF (480 in EUR), a 42.8% compound annual rate. adidas reached 117 (4.0% a year), and PUMA 107, after shrinking 13.1% in FY25.
 - **Margins:**
@@ -96,7 +100,7 @@ All ratios are computed on the recast figures, mostly on average balances, for F
 
 ## 6. Forecast
 
-The model forecasts a **Q4-2026 stub, then 2027E–2030E**. The valuation base is the latest balance sheet (30 September 2026).
+The model forecasts a **Q4-2026 stub, then 2027E–2030E**. Every driver below is on the **Assumptions** tab, with its source next to it. The valuation base is the latest balance sheet (30 September 2026).
 
 1. **2026E–2027E** are anchored on company guidance and analyst consensus, with the 2026 one-offs stripped out.
 2. **2028E–2030E**: the EBIT margin glides in a straight line to a documented **steady-state anchor** for 2030E, chosen in this order:
@@ -112,7 +116,7 @@ Every forecast driver is a labelled input, with its source or reasoning recorded
 
 ## 7. Cost of capital
 
-WACC follows the course method:
+WACC follows the course method: Module 6, summarised in the [course method notes](references/syllabus_report.md). Workbook tab: **CostOfCapital**. Market inputs come from [macro inputs](data/processed/macro_inputs.csv), [weekly prices](data/processed/prices_weekly_2y.csv), [peer weekly prices](data/processed/prices_weekly_2y_peers.csv), [peer data](data/processed/peers_2026-11-24.csv) and [peer tax rates](data/processed/peer_tax_rates.csv). The reasoning is in decisions D-068 to D-072 of the [decision log](memory/DECISIONS.md).
 
 | | adidas | PUMA | On |
 |---|---|---|---|
@@ -141,6 +145,8 @@ WACC follows the course method:
 ## 8. Valuation
 
 ### Discounted cash flow (main method)
+Workbook tabs: **DCF** (base case), **Scenarios**, **Sensitivity** and **AnchorSens**.
+
 - **Free cash flow to the firm** = NOPAT − net capital expenditure − change in working capital − lease repayments, discounted at WACC.
 - **Terminal value** is a 50/50 blend:
   - a Gordon growth value (value-driver form)
@@ -163,6 +169,8 @@ WACC follows the course method:
 - **Sensitivity:** each value is re-run over a grid of WACC (±0.5 pp steps) against terminal growth, and of margin (±1 pp) against WACC. The tables show which assumptions the conclusion depends on.
 
 ### Relative valuation (cross-check)
+Workbook tab: **Relative**. Peer inputs: [peers_2026-11-24.csv](data/processed/peers_2026-11-24.csv).
+
 - **Peer set:** Nike, ASICS, Deckers, Lululemon, Amer Sports and Anta, on trailing multiples. The peer medians are 9.2× EV/EBITDA and 14.5× P/E.
 - These are applied to each subject's 2026E EBITDA and earnings. For comparability, EBITDA is taken *after* lease costs and enterprise value excludes leases.
 - Where a subject's multiple is not meaningful, the next one in a fixed order is used. PUMA's 2026E earnings are a trough, so it falls back to 2027E EV/EBITDA.
@@ -170,11 +178,12 @@ WACC follows the course method:
 - Peers value all three below price, mainly because the peer set grows more slowly and reports under mixed accounting rules.
 
 ### Football field
+See the [football field chart](deliverables/charts/png/fig11.png) and the Summary tab's football-field block.
 All methods are shown side by side against the share price: Gordon, exit multiple, scenarios, peer multiples and the two-year trading range.
 
 ## 9. Final value
 
-The **final value is the scenario-weighted DCF**. Peer multiples are reported as a cross-check and are not averaged in. No buy/sell rating is given.
+The **final value is the scenario-weighted DCF** (decision D-073). It is on the **Summary** tab, row 16, with the gap to price in row 53. Peer multiples are reported as a cross-check and are not averaged in. No buy/sell rating is given.
 
 | | Share price (24 Nov 2026) | Final value (DCF) | Gap to price | Peer cross-check |
 |---|---|---|---|---|
@@ -213,7 +222,8 @@ The model was reviewed several times, and the main changes are recorded in the d
   - WACC exceeds terminal growth by a safe margin
   - every beta regression uses the full sample
   - every sensitivity grid's centre cell matches the base DCF
-- **Independent verification:** facts were re-traced to their source pages, and the model inputs and formulas were audited, after each phase.
+- These are on the **Checks** tab: each row shows the check, its value, the target and TRUE/FALSE.
+- **Independent verification:** facts were re-traced to their source pages, and the model inputs and formulas were audited, after each phase. See the [verification reports](findings/verification/), for example the [final re-check](findings/verification/phase5_recheck_2026-11-26.md).
 
 ## 12. Limitations
 
@@ -228,11 +238,42 @@ The model was reviewed several times, and the main changes are recorded in the d
 
 | What | Where |
 |---|---|
-| Valuation workbook: inputs, recast, ratios, cost of capital, DCF, scenarios, sensitivity, peers, summary, checks | `model/BAV_Sportswear_Model.xlsx` |
-| Report (20 pages maximum) | `deliverables/BAV_Sportswear_Valuation_Report.docx` |
-| Slide deck | `deliverables/slides/Valuing_the_Race.pptx` |
-| Charts | `deliverables/charts/png/` |
-| Every number with its source and page | `data/facts.csv` (source register: `data/SOURCES.md`) |
-| Every judgement call and its reasoning | `memory/DECISIONS.md` |
-| Evidence pack by topic | `findings/SYNTHESIS.md` and `findings/` |
-| Course method notes | `references/` |
+| Valuation workbook: inputs, recast, ratios, cost of capital, DCF, scenarios, sensitivity, peers, summary, checks | [BAV_Sportswear_Model.xlsx](model/BAV_Sportswear_Model.xlsx) |
+| Report (20 pages maximum) | [BAV_Sportswear_Valuation_Report.docx](deliverables/BAV_Sportswear_Valuation_Report.docx) |
+| Slide deck | [Valuing_the_Race.pptx](deliverables/slides/Valuing_the_Race.pptx) |
+| Charts used in the report and deck | [deliverables/charts/png](deliverables/charts/png/) |
+| Every number with its source and page | [data/facts.csv](data/facts.csv) |
+| Every source document, with its link | [data/SOURCES.md](data/SOURCES.md) |
+| Market data used (prices, FX, rates, peers) | [data/processed](data/processed/) |
+| Every judgement call and its reasoning | [memory/DECISIONS.md](memory/DECISIONS.md) |
+| Evidence pack by topic | [findings/SYNTHESIS.md](findings/SYNTHESIS.md) |
+| Annual-report notes per company and year | [findings/filings](findings/filings/) |
+| Strategy, guidance, consensus and narrative notes | [findings/market_ir](findings/market_ir/) |
+| Independent verification reports | [findings/verification](findings/verification/) |
+| Course method notes | [references/syllabus_report.md](references/syllabus_report.md) |
+
+## 14. How to read the Excel model
+
+Open [BAV_Sportswear_Model.xlsx](model/BAV_Sportswear_Model.xlsx). The tabs run in the order the analysis does, so each tab reads from the ones before it. Blue numbers are hard inputs taken from a source; black numbers are formulas. Most rows carry a source or decision reference in their last column.
+
+| Tab | What it holds | How to use it |
+|---|---|---|
+| **Contents** | A map of every tab | Start here |
+| **Summary** | The answer: price, WACC, beta, DCF values (Gordon, exit, base, scenario-weighted), peer values, the final value (row 16), the gap to price (row 53), and the football-field ranges | Read this first. Columns B, C and D are adidas, PUMA and On. On's values per share are in USD. |
+| **Assumptions** | Every forecast and valuation driver: guidance, growth and margin paths, margin anchors, terminal growth, scenario shifts, sensitivity steps | Change a driver here to see its effect everywhere |
+| **Inputs** | FY2021–FY2025 and 2026 interim financial statements for each company, exactly as reported | Each value comes from [data/facts.csv](data/facts.csv), with the source shown |
+| **MarketData** | Share prices, share counts, FX rates, risk-free rates, ERP and the peer table | The market side of the inputs |
+| **Prices** | Two years of weekly prices and returns for the three companies, six peers and their indices | The data behind every beta regression |
+| **Recast** | Reported to recurring profit: one-offs removed, adjusted EBIT and EBITDA, net debt with and without leases | Section 4 of this README |
+| **Ratios** | Growth, margins, five-step DuPont, ROIC and ROCE, working capital days, leverage, cash flow, EVA | Section 5 |
+| **Compare_EUR** | The three companies side by side in EUR, plus revenue indices | For cross-company charts |
+| **CostOfCapital** | Risk-free rate, ERP, bottom-up beta (unlever, average, relever), cost of equity, cost of debt, target weights, WACC, and the impairment-test cross-check | Section 7 |
+| **DCF** | Base-case forecast: revenue, EBIT, NOPAT, reinvestment, free cash flow, discounting, terminal value, the enterprise-to-equity bridge and value per share | Section 8 |
+| **Scenarios** | Downside, base and upside cases and their 25/50/25 weighted value | Section 8 |
+| **Sensitivity** | Value per share across WACC × terminal growth, and margin × WACC | Shows which assumptions the conclusion depends on |
+| **AnchorSens** | The base DCF with the 2030 margin anchor moved down and up | Tests the most important forecast assumption |
+| **Relative** | The peer multiples, their medians, and the implied value for each company | Section 8, peer cross-check |
+| **Checks** | 152 integrity checks, all TRUE | If any reads FALSE, something upstream is wrong |
+| **Notes** | Method notes and conventions | Background |
+
+**To trace any number back to its source:** find it on its tab, follow the formula to the **Inputs** or **MarketData** row, and look that metric up in [data/facts.csv](data/facts.csv). The `source_id` column points to the document in [data/SOURCES.md](data/SOURCES.md), and the `page` column gives the page.
