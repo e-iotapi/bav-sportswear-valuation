@@ -509,6 +509,20 @@ def build_prices():
                   'on': (f'SLOPE({rng("J")},{rng("L")})', f'CORREL({rng("J")},{rng("L")})^2', 'S&P 500')}
     PR['beta_alt'] = {'on': f'SLOPE({rng("J")},{rng("M")})'}
     PR['rng'] = rng
+    # ---- peer comparables for the bottom-up beta (D-071): columns O-V prices, W-AD returns, same rows as ours
+    pw = pd.read_csv('data/processed/prices_weekly_2y_peers.csv')
+    assert list(pw.week_start) == list(w.week_start)
+    pcols = ['NKE', 'ASICS', 'DECK', 'LULU', 'AS', 'ANTA', 'N225', 'HSI']
+    for j, cname in enumerate(pcols):
+        pc, rcol = CL(15 + j), CL(23 + j)
+        put(ws, f'{pc}4', cname, font=BOLD); put(ws, f'{rcol}4', f'r {cname}', font=BOLD)
+        for i, v in enumerate(pw[cname]):
+            put(ws, f'{pc}{5+i}', float(v), '#,##0.00', BLUE)
+            if i > 0: put(ws, f'{rcol}{5+i}', f'={pc}{5+i}/{pc}{4+i}-1', '0.00%')
+    rc_ = {c: CL(23 + j) for j, c in enumerate(pcols)}
+    idx = {'NKE': 'L', 'DECK': 'L', 'LULU': 'L', 'AS': 'L', 'ASICS': rc_['N225'], 'ANTA': rc_['HSI']}
+    iname = {'L': 'S&P 500', rc_['N225']: 'Nikkei 225', rc_['HSI']: 'Hang Seng'}
+    PR['peer_beta'] = {k: (f'SLOPE({rng(rc_[k])},{rng(idx[k])})', f'CORREL({rng(rc_[k])},{rng(idx[k])})^2', iname[idx[k]]) for k in idx}
     r = 6 + n
     put(ws, f'A{r}', '2y weekly close: low / high', font=BOLD)
     PR['lohi'] = {}
@@ -876,9 +890,13 @@ def build_coc():
     COC['beta_u'] = r; put(ws, f'A{r}', 'Unlevered beta = raw beta / [1 + (1 - t) x D/E]'); put(ws, f'B{r}', 'x')
     for c in 'CDE': put(ws, f'{c}{r}', f'={c}{COC["beta_raw"]}/(1+(1-{c}{COC["tax"]})*{c}{COC["de_t"]})', '0.00')
     put(ws, f'F{r}', 'Hamada; regression beta and target D/E of each company'); r += 1
-    COC['beta_u_avg'] = r; put(ws, f'A{r}', 'Average unlevered beta (adidas, PUMA, On)'); put(ws, f'B{r}', 'x')
-    for c in 'CDE': put(ws, f'{c}{r}', f'=AVERAGE($C${COC["beta_u"]}:$E${COC["beta_u"]})', '0.00')
-    put(ws, f'F{r}', 'peer regressions not included: peer weekly price series not available at build'); r += 1
+    COC['beta_u_avg'] = r; pr0 = r + 4          # peer table header sits 2 rows below the relevered row
+    pk = [('Nike', 'NKE', 'NKE'), ('ASICS', 'ASICS', '7936.T'), ('Deckers', 'DECK', 'DECK'), ('Lululemon', 'LULU', 'LULU'),
+          ('Amer Sports', 'AS', 'AS'), ('Anta Sports', 'ANTA', '2020.HK')]
+    prow = range(pr0 + 1, pr0 + 1 + len(pk))
+    put(ws, f'A{r}', 'Average unlevered beta (adidas, PUMA, On + six peers)'); put(ws, f'B{r}', 'x')
+    for c in 'CDE': put(ws, f'{c}{r}', f'=AVERAGE($C${COC["beta_u"]}:$E${COC["beta_u"]},$E${prow[0]}:$E${prow[-1]})', '0.00')
+    put(ws, f'F{r}', 'simple average of nine unlevered betas (peer table below)'); r += 1
     COC['beta_re'] = r; put(ws, f'A{r}', 'Relevered beta = average unlevered beta x [1 + (1 - t) x target D/E]'); put(ws, f'B{r}', 'x')
     for c in 'CDE': put(ws, f'{c}{r}', f'={c}{COC["beta_u_avg"]}*(1+(1-{c}{COC["tax"]})*{c}{COC["de_t"]})', '0.00')
     put(ws, f'F{r}', 'used in cost of equity (row above: Beta used)')

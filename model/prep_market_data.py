@@ -19,6 +19,25 @@ w = w[w.index <= VAL]
 w.index.name = 'week_start'
 w.round(4).to_csv(f'{P}/prices_weekly_2y.csv')
 
+# --- peer weekly prices for the bottom-up beta (D-071): same 97 week-starts as ours; the last week is pinned
+#     to the 24-Nov daily close, as our own series are (the weekly bar fetched later runs past the valuation date)
+pw = {'NKE': 'peer-NKE', 'ASICS': 'peer-7936.T', 'DECK': 'peer-DECK', 'LULU': 'peer-LULU', 'AS': 'peer-AS', 'ANTA': 'peer-2020.HK',
+      'N225': 'idx-N225', 'HSI': 'idx-HSI'}
+# match on ISO week: Yahoo stamps weeks with a fixed UTC offset, so a DST shift can move the label to the Sunday before
+isowk = lambda d: (dt.date.fromisoformat(d) + dt.timedelta(days=1)).isocalendar()[:2]
+def by_week(s): s = s.copy(); s.index = [isowk(d) for d in s.index]; return s[~s.index.duplicated(keep='last')]
+p = pd.concat({k: by_week(chart(f'{R}/industry/{v}-yahoo-weekly-2y-2026-11-24.json')[0]) for k, v in pw.items()}, axis=1)
+p = p.reindex([isowk(d) for d in w.index]); p.index = w.index
+last = {k: chart(f'{R}/industry/peer-{t}-yahoo-2026-11-24.json')[0][VAL] for k, t in
+        [('NKE', 'NKE'), ('ASICS', 'ASICS'), ('DECK', 'DECK'), ('LULU', 'LULU'), ('AS', 'AS'), ('ANTA', '2020.HK')]}
+last.update({k: chart(f'{R}/industry/idx-{k}-yahoo-daily-2026-11.json')[0][VAL] for k in ['N225', 'HSI']})
+p.iloc[-1] = pd.Series(last)
+assert p.notna().all().all(), 'peer weekly series has gaps on our week grid'
+p.round(4).to_csv(f'{P}/prices_weekly_2y_peers.csv')
+tx = json.load(open(f'{R}/industry/peertax-yahoo-annualTaxRateForCalcs-2026-11-28.json'))
+pd.DataFrame([(t, tx[t][-1][0], tx[t][-1][2]) for t in ['NKE', '7936.T', 'DECK', 'LULU', 'AS', '2020.HK']],
+             columns=['ticker', 'fy_end', 'tax_rate']).to_csv(f'{P}/peer_tax_rates.csv', index=False)
+
 # --- FX (ECB): CHF and USD per 1 EUR
 rows = []
 for ccy in ['CHF', 'USD']:
@@ -131,10 +150,12 @@ URLS = {'rf-CHF10Y-tradingeconomics': 'https://tradingeconomics.com/switzerland/
         'macro-CH-fred-CPALTT01': 'https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPALTT01CHA659N',
         'erp-damodaran': 'https://pages.stern.nyu.edu/~adamodar/pc/implprem/ERPbymonth.xlsx',
         'fx-HKDCNY-yahoo': 'https://query1.finance.yahoo.com/v8/finance/chart/HKDCNY=X',
-        'peer-AS-yahoo': 'https://query1.finance.yahoo.com/v8/finance/chart/AS', 'peerfund-AS-yahoo': 'https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/AS'}
+        'peer-AS-yahoo': 'https://query1.finance.yahoo.com/v8/finance/chart/AS', 'peerfund-AS-yahoo': 'https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/AS',
+        'idx-N225': 'https://query1.finance.yahoo.com/v8/finance/chart/%5EN225', 'idx-HSI': 'https://query1.finance.yahoo.com/v8/finance/chart/%5EHSI',
+        'peertax-yahoo': 'https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/<ticker>?type=annualTaxRateForCalcs'}
 src = open('data/SOURCES.md').read()
 add = []
-for f in sorted(glob.glob(f'{R}/*/*weekly-2y*') + glob.glob(f'{R}/*/*daily-2021*') + glob.glob(f'{R}/industry/*')):
+for f in sorted(set(glob.glob(f'{R}/*/*weekly-2y*') + glob.glob(f'{R}/*/*daily-2021*') + glob.glob(f'{R}/industry/*'))):
     b = os.path.basename(f)
     if not b.startswith(('idx-', 'peer', 'fx-', 'rf-', 'macro-', 'erp-')) and 'weekly-2y' not in b and 'daily-2021' not in b: continue
     if f in src: continue

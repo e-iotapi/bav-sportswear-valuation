@@ -455,3 +455,12 @@ Never delete an entry. To change a decision, add a new entry that says which one
   - **Peers still excluded from the beta average:** Yahoo still returns "Too Many Requests" (single retry 2026-11-28 afternoon); a browser fetch was refused by the session permission check. Fallback stays: average of the three firms' unlevered betas.
   - **Result:** target Wd 14.7% / 21.5% / 2.8% (On now carries a lease-driven debt weight); bU 1.13 / 1.31 / 1.36, average 1.27; relevered beta 1.43 / 1.52 / 1.29; Ke 8.75% / 9.08% / 5.44%; WACC 7.89% / 8.00% / 5.40%.
   - **Verified:** 152/152 checks TRUE; no cell moved; Google Sheets master updated and recalculates to the same values.
+
+- **D-071** | 2026-11-28 | doc (report session; user requests from the new Doc comments)
+  - **Decision:** report rewrite and refresh, synced in place to the master Google Doc.
+    - Currency format: "€123 M" / "€1.7 B" for EUR, "$123 M" / "$42.84" for USD, CHF unchanged ("CHF 52.6m"). Applies to text and tables in build_report.py and the Doc (Aayush comment).
+    - Prose tightened with the academic-writing skill: same numbers, methods and citations; repeated or set-up sentences cut; PESTLE, SWOT and guidance paragraphs merged. 19 pages (ONLYOFFICE).
+    - Section 5 now describes the D-068 to D-070 model: Kd = rate actually paid (3.95% / 5.57% / 4.95%), bottom-up beta (unlevered 1.13 / 1.31 / 1.36, average 1.27, relevered 1.43 / 1.52 / 1.29), gross-debt target weights (14.74% / 21.49% / 2.81%), WACC 7.89% / 8.00% / 5.40%. All WACC-dependent numbers refreshed from model/.vals.pkl (DCF 139.55 / 21.21 / 45.38, base 138.43 / 20.89 / 45.01, scenarios, sensitivity table, EVA, USD memo 9.65% / $28.43).
+    - Doc-side edits by teammates kept: cover title "Business Analysis & Valuation · Sportswear", "Professor Mohit Kumar", group names, bold run-in labels with colons in section 5 (build_report.py now uses colons too).
+  - **Not done:** chart-book PNGs (figs 7, 8, 12 to 14, 16: ROIC vs WACC, EVA, WACC build-up, scenarios, sensitivity, football field) still show pre-D-068 values; they need export_chart_data.py + export_pngs.py and a hand swap in the Doc. Rayyan's three comments and Aayush's currency comment are addressed in the text but left open.
+  - **Affects:** deliverables/report/build_report.py, the docx, the master Google Doc.
