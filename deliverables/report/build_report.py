@@ -31,7 +31,7 @@ import make_doc_template as T  # noqa: E402  design template (D-056): fonts, col
 doc = T.new_doc()
 T.header_footer(doc, 'adidas · PUMA · On', 'Equity valuation')
 
-FIGS = ['revenue', 'porter', 'space', 'margins', 'dupont_eq', 'dupont_trend', 'roic', 'eva', 'ccc', 'leverage', 'fcf', 'wacc', 'scenarios', 'sens', 'peers', 'football']
+FIGS = ['revenue', 'porter', 'space', 'margins', 'dupont_trend', 'roic', 'eva', 'ccc', 'fcf', 'scenarios', 'sens', 'peers', 'football']
 TABS = ['summary', 'pestle', 'swot', 'space', 'guidance', 'acct', 'quality', 'mix', 'ratios', 'coc', 'forecast', 'sens']
 
 
@@ -522,9 +522,7 @@ para("Average assets and equity are used in the denominators. adidas earned the 
      "was 5.6% and asset turnover 1.21. On's 13.5% return on equity rests on margin and turnover instead, and the "
      "five-step split explains why it is not higher. Its interest burden of 0.54 reflects the CHF 173.2m currency loss "
      "below EBIT rather than any debt. PUMA's return on equity fell to −26.8%, and its tax and interest burdens above "
-     "one are artefacts of a pre-tax loss rather than signs of strength (Figures {F:dupont_eq} and {F:dupont_trend}).")
-figure('fig03_a.png', 'dupont_eq', 'Three-step DuPont split of return on equity in FY2025: net profit margin times asset turnover '
-       'times equity multiplier. Grey bars mark negative values.', width=5.6)
+     "one are artefacts of a pre-tax loss rather than signs of strength (Figure {F:dupont_trend}).")
 figure('fig03_b.png', 'dupont_trend', 'Net profit margin, asset turnover, equity multiplier and return on equity, FY2022 to FY2025, '
        'one panel per measure.', width=5.6)
 para("Return on invested capital gives a cleaner test of value creation, because it ignores financing. Value is "
@@ -552,13 +550,11 @@ h2('4.5 Liquidity, activity and leverage')
 para("Working capital is where the incumbents struggle (Figure {F:ccc}). adidas held 177 days of inventory at the end of "
      "FY2025, and its cash conversion cycle widened to 128 days. PUMA's cycle jumped to 117 days. On, by contrast, cut "
      "its cycle in each of the last three years, from 246 days in FY2022 to 123 days. PUMA's payable days need care, "
-     "since supplier finance props them up. Leverage confirms the split in Table {T:ratios} and Figure {F:leverage}. PUMA's net debt including leases "
+     "since supplier finance props them up. Leverage confirms the split in Table {T:ratios}. PUMA's net debt including leases "
      "reached 7.4 times adjusted EBITDA, as current borrowings rose from EUR 131.6m to EUR 929.3m, while On holds net "
      "cash even after its lease liabilities.")
 figure('fig05_a.png', 'ccc', 'Cash conversion cycle in days, FY2021 to FY2025: inventory days plus receivable days less payable days. '
        'Hatched segments are payable days, and the components and the resulting cycle are listed at the right of each row.', width=5.2)
-figure('fig05_b.png', 'leverage', 'Net debt including leases over adjusted EBITDA, FY2021 to FY2025. Values below zero, in the shaded '
-       'band, mean net cash. On has no FY2021 value.', width=4.2)
 table('ratios', 'Key ratios for FY2025',
       ['Ratio', 'adidas', 'PUMA', 'On'],
       [['Current ratio', '1.32', '1.18', '2.71'],
@@ -614,7 +610,7 @@ para("Capital structure. The weights are targets rather than the mix on the valu
      "the five debt weights. This gives 10.49% for adidas, 17.51% for PUMA and 0% for On, which held net cash in every "
      "year. Spot weights on 24 November 2026, using gross debt and leases, would be 17.1%, 43.5% and 7.7%. PUMA's spot "
      "weight is high only because its share price has fallen, and a depressed price should not set the long-run "
-     "financing mix. Table {T:coc} and Figure {F:wacc} show the result.")
+     "financing mix. Table {T:coc} shows the result.")
 table('coc', 'Cost of capital inputs',
       ['Input', 'adidas', 'PUMA', 'On'],
       [['Beta (R²), 96 weekly returns', '1.27 (0.39)', '1.57 (0.24)', '1.39 (0.24)'],
@@ -624,9 +620,6 @@ table('coc', 'Cost of capital inputs',
        ['Target debt weight', '10.49%', '17.51%', '0%'],
        ['WACC', '7.64%', '8.32%', '5.80%']],
       widths=[2.4, 1.3, 1.3, 1.3], note='Source: group valuation model (BAV_Sportswear_Model.xlsx), CostOfCapital sheet, and Damodaran (2026).')
-figure('fig07.png', 'wacc', 'Build-up of the cost of equity and the WACC. The grey segment is the risk-free rate, the coloured segment '
-       'is beta times the equity risk premium, the bar end is the cost of equity and the black tick is the WACC. adidas and PUMA '
-       'are in EUR and On in CHF.', width=4.8)
 para("PUMA's WACC of 8.32% sits 0.6 to 1.3 percentage points below the 8.9% to 9.6% it uses in its own impairment test (PUMA "
      "SE, 2026a). We keep the market-based estimate but treat the gap as a reason for caution. On's low WACC reflects "
      "low Swiss interest rates, and it is matched by a low terminal growth rate of 1.0% in Swiss francs.")

@@ -257,7 +257,7 @@ def chart(slide, s):
     path = PNG / s['image']
     bw, bh = CW * 0.62, BOTTOM - TOP
     iw, ih = Image.open(path).size
-    if iw / ih > 2.2:  # wide chart: full width on top, takeaways underneath
+    if iw / ih > 2.3:  # wide chart: full width on top, takeaways underneath
         h = min(CW * ih / iw, bh * 0.62)
         w = h * iw / ih
         slide.shapes.add_picture(str(path), Inches(MX + (CW - w) / 2), Inches(TOP), Inches(w), Inches(h))

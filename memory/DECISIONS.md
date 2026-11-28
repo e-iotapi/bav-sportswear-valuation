@@ -374,4 +374,5 @@ Never delete an entry. To change a decision, add a new entry that says which one
 - Uses all 16 chart-book PNGs, one per slide. White backgrounds; colours as approved in D-063. Wide charts (aspect ratio > 2.2) go full width with the takeaways underneath.
 - Every number on the slides was traced to model/.vals.pkl, chart_data.json, data/facts.csv or findings. One label was fixed: PUMA FY25 one-offs now read as a €150.2m cost programme plus €41.4m goodwill impairment.
 - Conclusion slide shows the DCF scenario-weighted value and the peer value against the price ("DCF value vs price; method TBD"). It has no final value and no signal.
-- Known issue: fig12a.png (five forces) is cropped at export and the Substitutes row is cut off. Fix the crop in deliverables/charts (export_pngs/chart book), then rebuild.
+- fig12a crop fixed upstream (2026-11-28); PNGs re-exported and the deck rebuilt. The ONLYOFFICE render shows all five forces. Wide-chart threshold set to an aspect ratio of 2.3.
+- The Google Slides import stays a manual step. The Slides API needs a public image URL, and Drive tools cannot replace a file's contents. Making images public or overwriting the master was rejected.
