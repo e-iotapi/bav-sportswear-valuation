@@ -138,10 +138,10 @@ def equation(inner, number):
 
 
 # ------------------------------------------------------------------ cover
-T.cover(doc, 'Equity valuation · Sportswear', '29 November 2026', ['Valuing', 'the race'],
+T.cover(doc, 'Business Analysis & Valuation · Sportswear', '29 November 2026', ['Valuing', 'the race'],
         'Valuing three sportswear brands: adidas AG, PUMA SE and On Holding AG',
-        [('Course', 'Business Analysis & Valuation'), ('Instructor', 'Dr. Mohit Kumar'),
-         ('Valuation date', '25 Nov 2026 (24 Nov closes)'), ('Group', '[group number and names]')])
+        [('Course', 'Business Analysis & Valuation'), ('Instructor', 'Professor Mohit Kumar'),
+         ('Valuation date', '25 Nov 2026 (24 Nov closes)'), ('Group', 'Aayush Agarwal\nSiddharth Mishra\nRayyan Hamdi')])
 note = T.body(doc, 'Data: annual reports FY2021 to FY2025 and 2026 interim results of each company, market prices and '
               'peer filings. Figures are in each company\'s reporting currency (EUR for adidas and PUMA, CHF for On) '
               'unless stated. Per-share values are in the listing currency (EUR for adidas and PUMA, USD for On).')
