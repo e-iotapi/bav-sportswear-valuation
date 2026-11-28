@@ -477,3 +477,11 @@ Never delete an entry. To change a decision, add a new entry that says which one
   - **Decision:** the final value per share is the scenario-weighted DCF (25/50/25 bear/base/bull). Peer multiples are a cross-check only and are not averaged in. On the D-072 model: adidas €154.90 vs price €168.15 (−7.9%); PUMA €24.73 vs €23.05 (+7.3%); On $52.73 vs $31.48 (+67.5%). Peer values (€133.53 / €11.74 / $22.24) are reported beside the DCF values, with the gap explained.
   - **Why:** the DCF carries the company-specific forecast and the course's cost-of-capital method. Multiples depend on a small, mixed peer set (some n.m. for PUMA), so they serve better as a check than as a weight.
   - **Affects:** Summary, report conclusion and executive summary, deck slides 3 and 27 ("method TBD" replaced).
+
+- **D-074** | 2026-11-28 | slides
+  - **Decision:** content.json numbers refreshed to the final model (D-068 to D-072) from model/.vals.pkl: summary, SWOT adidas strength, ROIC−WACC, EVA, CAPM combo, scenarios, sensitivity, football field, conclusion, closing; section 4 agenda now "CAPM with a bottom-up industry beta".
+  - CAPM table rows now: risk-free, beta (bottom-up, relevered), cost of equity, pre-tax cost of debt (rate paid), WACC; ERP 3.79% moved to the source line, debt weights to a takeaway.
+  - **Story change:** PUMA's scenario-weighted DCF €24.73 is now above its €23.05 price (peers €11.74 still below). Summary lanes and conclusion text say so; slide 27 keeps "method TBD".
+  - EVA slide gives On in CHF (264.3m; the workbook has no EUR EVA), adidas and PUMA in EUR.
+  - Football-field axis now ends at the next 25% above the longest bar (On's Gordon range reaches 280% of price).
+  - **Affects:** deliverables/slides/content.json, build_pptx.py (native_football axis). Native charts still read the old chart_data.json until the Doc session re-exports it.

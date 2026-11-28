@@ -537,7 +537,8 @@ def native_football(slide, x, y, w, h):
     cd.add_series('range', span)
     ch = _chart(slide, XL_CHART_TYPE.BAR_STACKED, x, y, w, h, cd, legend=False)
     va, ca = ch.value_axis, ch.category_axis
-    va.minimum_scale, va.maximum_scale, va.major_unit = 0, 225, 25
+    top = 25 * -(-max(b_ + s_ for b_, s_ in zip(base, span)) // 25)  # axis end: next 25% above the longest bar
+    va.minimum_scale, va.maximum_scale, va.major_unit = 0, top, 25 if top <= 225 else 50
     va.tick_labels.number_format, va.tick_labels.number_format_is_linked = '0"%"', False
     ca.reverse_order = True
     ca.tick_labels.font.size = Pt(10)
@@ -564,7 +565,7 @@ def native_football(slide, x, y, w, h):
     for tag, val in (('layoutTarget', 'inner'), ('xMode', 'edge'), ('yMode', 'edge'),
                      ('x', lx), ('y', ly), ('w', lw), ('h', lh)):
         etree.SubElement(ml, qn(f'c:{tag}'), val=str(val))
-    px = x + w * (lx + lw * 100 / 225)
+    px = x + w * (lx + lw * 100 / top)
     vline(slide, px, y + h * ly, h * lh, RUST, 1.5, MSO_LINE_DASH_STYLE.DASH)
     text(slide, px - 0.7, y - 0.1, 1.4, 0.16, [[('SHARE PRICE = 100%', 'bold', 9, RUST, 0.5)]],
          align=PP_ALIGN.CENTER, spacing=1.0)
