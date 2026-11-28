@@ -27,7 +27,7 @@ def ratio_row(co, r, cols='CDEFG'):
 
 
 def pct(xs):
-    return [None if x is None else round(x * 100, 3) for x in xs]
+    return [None if x is None else round(x * 100, 6) for x in xs]  # 6 dp: charts round to 2 dp (3 dp double-rounded 7.8947 to 7.90)
 
 
 D = {'years': ['FY21', 'FY22', 'FY23', 'FY24', 'FY25']}
