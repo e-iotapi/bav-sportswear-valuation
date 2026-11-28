@@ -70,7 +70,7 @@ section { background: var(--paper); padding: 128px 128px 160px; }
 /* split time: one headline number set like a stopwatch readout */
 .split { display: flex; align-items: baseline; gap: 20px; border-top: 6px dotted var(--rust); padding-top: 14px; }
 .split .sv { font-family: 'Doto', 'Courier New', monospace; font-size: 72px; line-height: 1; font-weight: 900; color: var(--ink); }
-.split .sl { font-size: 24px; line-height: 1.25; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+.split .sl { width: 360px; font-size: 24px; line-height: 1.25; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
 /* table + figure */
 .combo-t { position: absolute; left: 128px; top: 344px; width: 800px; }
 .combo-t .tbl { position: static; width: 800px; }
@@ -80,6 +80,11 @@ section { background: var(--paper); padding: 128px 128px 160px; }
 .panel.combo { left: 976px; width: 816px; height: 420px; }
 .panel.combo img { width: 768px; height: 372px; }
 .combo-s { position: absolute; left: 976px; top: 800px; width: 816px; }
+/* sportswear graphics in halftone dots (deliverables/slides/template/dot_graphics.py) */
+.dg { position: absolute; animation: bgin 900ms ease-out both; }
+.dg.shoe { left: 560px; top: 250px; width: 460px; height: 230px; }
+.dg.stopwatch { left: 1682px; top: 826px; width: 110px; height: 121px; }
+.dg.ball { left: 1572px; top: 700px; width: 220px; height: 220px; }
 /* company dot used before company names */
 .dot { display: inline-block; width: 18px; height: 18px; border-radius: 9px; margin-right: 12px; }
 .dot.adidas { background: var(--adidas); } .dot.puma { background: var(--puma); } .dot.on { background: var(--on); }
@@ -220,6 +225,8 @@ def foot(n, src='', finish=False):
     return (f'<div class="foot"><p>{esc(src)}</p><p class="pg">{n:02d} / NN</p></div>\n' + f'<div class="lane"><div style="width:{round(1920 * n / 23)}px"></div></div>\n'
             + (FLAG + '\n' if finish else ''))
 
+DG = json.loads(Path('/home/eiotapi/Desktop/Acads/BAV/Assignment/deliverables/slides/template/assets/dot_graphics.json').read_text())
+
 def bib(n):
     return f'<div class="bib"><i></i><p>FIG {n:02d}</p><i></i></div>'
 
@@ -281,10 +288,10 @@ slides['summary'] = (f'<section id="summary">\n{corner("summary")}\n'
 
 slides['section'] = ('<section id="section" data-transition="fade">\n' + secdisc('sec')
     + '\n<p class="lap rise">Lap 03 / 08</p>\n<p class="secnum rise">03</p>\n<h2 class="sectitle rise" style="--i:1">[Section title]</h2>\n'
-    + '<p class="secsub rise" style="--i:2">[One line on what this section shows]</p>\n'
+    + '<p class="secsub rise" style="--i:2">[One line on what this section shows]</p>\n' + DG['shoe'] + '\n'
     + '<div class="secs rise" style="--i:3">' + ''.join(f'<p class="{"done" if i < 3 else "now" if i == 3 else ""}">{i:02d}</p>' for i in range(1, 9)) + '</div>\n'
     + '<div class="lane"><div style="width:501px"></div></div>\n'
-    + '<aside>Layout D, section title. Paper background, halftone disc bleeding off the right edge, the section number in Doto, title and an italic one-liner. The strip at the bottom shows every section as lap markers: done solid ink, current solid rust, ahead dotted.</aside>\n</section>\n')
+    + '<aside>Layout D, section title. Paper background, halftone running track bending off the right edge, a dotted sportswear graphic under the title (shoe here; ball, jersey or stopwatch for other sections), the section number in Doto, title and an italic one-liner. The strip at the bottom shows every section as lap markers: done solid ink, current solid rust, ahead dotted.</aside>\n</section>\n')
 
 s = S['revenue-growth']
 slides['chart'] = (f'<section id="chart">\n{corner("chart")}\n{head(s)}'
@@ -310,7 +317,7 @@ slides['combo'] = (f'<section id="combo">\n{corner("combo")}\n' + head({'eyebrow
     + '<div class="combo-t rise" style="--i:2">' + table(CT).replace('<table class="tbl rise" style="--i:2">', '<table class="tbl">') + '</div>\n'
     + '<div class="combo-k rise" style="--i:3">' + ''.join(tk(n, b) for n, b in enumerate(B2, 1)) + '</div>\n'
     + '<div class="panel combo rise" style="--i:3">' + bib(4) + '<img src="/_blob/68081bf18d91b0ccecb64be25030774f" alt="Example chart PNG beside the table"></div>\n'
-    + '<div class="combo-s rise" style="--i:4"><div class="split"><p class="sv">[00.0%]</p><p class="sl">[Split stat: the one number this slide is about]</p></div></div>\n'
+    + '<div class="combo-s rise" style="--i:4"><div class="split"><p class="sv">[00.0%]</p><p class="sl">[Split stat: the one number this slide is about]</p></div></div>\n' + DG['stopwatch'] + '\n'
     + foot(12, SRC)
     + '<aside>Layout L5b, table + figure. Compact table on the left (up to 5 rows x 4 columns) with two takeaways under it; one chart panel on the right with a split-time stat under it. Two visuals in total, the cap.</aside>\n</section>\n')
 

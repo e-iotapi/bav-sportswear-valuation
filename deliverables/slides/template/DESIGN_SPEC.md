@@ -277,6 +277,24 @@ Each lap label is 12 pt. Above it is a 3 pt rule: solid ink for a finished secti
 | Image box inside the panel | 6.944 | 2.556 | 5.333 | 2.583 |
 | Split stat under the panel | 6.778 | 5.556 | 5.667 | 0.9 |
 
+### Sportswear graphics in dots
+
+- **Made by:** `dot_graphics.py`. The PNGs are transparent and 2×.
+- **The four graphics:**
+
+  | File | Shape | Colours |
+  |---|---|---|
+  | `assets/dots_shoe.png` | Running shoe | Hero-orange upper, ink sole |
+  | `assets/dots_ball.png` | Football | Pink panels, ink patches |
+  | `assets/dots_jersey.png` | Jersey | Orange body, ink sleeve trim |
+  | `assets/dots_stopwatch.png` | Stopwatch | Rust case, ink hand |
+
+- **Design:** generic shapes, no brand marks.
+- **Where they go:**
+  - **Section title slide:** one graphic beside the Doto number at x 3.889, y 1.736, w 3.194, h 1.597 (the shoe is 2:1). Cycle shoe, ball, jersey and stopwatch through the sections.
+  - **Table + figure slide:** the stopwatch sits at the right end of the split stat, x 11.681, y 5.736, 0.764 × 0.840.
+- **Limit:** at most one dot graphic per slide, and none on chart or table slides, so the charts stay clean.
+
 ## 5. Assets (`deliverables/slides/template/assets/`, all 2×)
 
 | File | Size (px) | Background | Placement |
