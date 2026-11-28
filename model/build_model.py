@@ -1231,7 +1231,7 @@ def build_summary():
     row('DCF (Gordon, base)', lambda co: f'=DCF!C{BLOCK[(co,"base")]["ps_g"]}', key='dcf_g')
     row('DCF (exit multiple, base)', lambda co: f'=DCF!C{BLOCK[(co,"base")]["ps_x"]}', key='dcf_x')
     row('DCF (blended, base)', lambda co: f'=DCF!C{BLOCK[(co,"base")]["ps_blend"]}', key='dcf_b')
-    row('DCF scenario-weighted (bear/base/bull)', lambda co: f'=Scenarios!F{SC[(co,"ps_blend")]}', key='dcf_pw')
+    row('DCF scenario-weighted (bear/base/bull) = FINAL VALUE per share', lambda co: f'=Scenarios!F{SC[(co,"ps_blend")]}', note='final value: probability-weighted DCF (D-073); peer multiples are a cross-check only', key='dcf_pw')
     row('  bear', lambda co: f'=Scenarios!C{SC[(co,"ps_blend")]}', key='bear')
     row('  bull', lambda co: f'=Scenarios!E{SC[(co,"ps_blend")]}', key='bull')
     row('Terminal value % of EV (Gordon, base)', lambda co: f'=DCF!C{BLOCK[(co,"base")]["tvpct_g"]}', PCT, key='tvpct')
@@ -1246,7 +1246,7 @@ def build_summary():
     row('Relative: implied price, EV/Sales (cash-flow ccy -> listing)', lambda co: f'=Relative!O{REL[co]}*DCF!C{BLOCK[(co,"base")]["fx"]}', key='rel_s')
     row('Relative: implied price, EV/EBITDA', lambda co: f'=IF(ISNUMBER(Relative!P{REL[co]}),Relative!P{REL[co]}*DCF!C{BLOCK[(co,"base")]["fx"]},"n.m.")', key='rel_e')
     row('Relative: implied price, P/E', lambda co: f'=IF(ISNUMBER(Relative!Q{REL[co]}),Relative!Q{REL[co]}*DCF!C{BLOCK[(co,"base")]["fx"]},"n.m.")', key='rel_p')
-    row('Relative value used (listing ccy; fallback order if 2026E multiples are n.m.)', lambda co: f'=IF(ISNUMBER(Relative!Y{REL[co]}),Relative!Y{REL[co]}*DCF!C{BLOCK[(co,"base")]["fx"]},"n.m.")', note='Relative sheet, column Y', key='rel_avg')
+    row('Relative value used (cross-check only, not part of the final value; listing ccy; fallback order if 2026E multiples are n.m.)', lambda co: f'=IF(ISNUMBER(Relative!Y{REL[co]}),Relative!Y{REL[co]}*DCF!C{BLOCK[(co,"base")]["fx"]},"n.m.")', note='Relative sheet, column Y', key='rel_avg')
     row('  relative method used', lambda co: f'=Relative!Z{REL[co]}', None, key='rel_method')
     row('Memo: sponsorship commitments FY25 (cash-flow ccy m, undiscounted, NOT capitalised)', lambda co: f'={rc(co,"commit","G")}', NUM, 'D-025', key='commit')
     r += 1
@@ -1266,6 +1266,8 @@ def build_summary():
         for lab, lo, hi in items:
             put(ws, f'A{r}', lab); put(ws, f'B{r}', co); put(ws, f'C{r}', lo, '#,##0.00'); put(ws, f'D{r}', hi, '#,##0.00')
             SM['ff'][(co, lab)] = r; r += 1
+    r += 1
+    row('Memo: final value vs share price 24-Nov-26 (% gap; no buy/sell signal)', lambda co: (lambda c: f'={c}{SM["dcf_pw"]}/{c}{SM["price"]}-1')(CL(2 + CO.index(co))), PCT, 'scenario-weighted DCF / share price - 1', key='fv_gap')
     ws.column_dimensions['A'].width = 72
     for c in 'BCD': ws.column_dimensions[c].width = 16
     ws.column_dimensions['E'].width = 50

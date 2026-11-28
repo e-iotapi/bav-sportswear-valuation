@@ -485,3 +485,18 @@ Never delete an entry. To change a decision, add a new entry that says which one
   - EVA slide gives On in CHF (264.3m; the workbook has no EUR EVA), adidas and PUMA in EUR.
   - Football-field axis now ends at the next 25% above the longest bar (On's Gordon range reaches 280% of price).
   - **Affects:** deliverables/slides/content.json, build_pptx.py (native_football axis). Native charts still read the old chart_data.json until the Doc session re-exports it.
+
+- **D-075** | 2026-11-28 | slides
+  - **Decision:** final rebuild on the D-072 chart book. Applied D-073 (final value = scenario-weighted DCF, peers a cross-check) to the deck: slide 27 heading "Final value: the DCF vs price", figures €154.90 / €24.73 / $52.73 with −7.9% / +7.3% / +67.5% vs price, table columns "Final value (DCF)" and "Peer check"; slide 3 lanes give the final value, % vs price and the peer value. Section 6 one-liner updated. "method TBD" removed.
+  - content_schema.md rules: final value and % vs price now allowed on slides 3 and 27 only.
+  - chart_data.json spot-checked against model/.vals.pkl (WACC, scenarios, EVA, sensitivity base cells, football, CAPM build): all match.
+  - **Affects:** deliverables/slides/content.json, content_schema.md, Valuing_the_Race.pptx, contact_sheet.png.
+
+- **D-073** | 2026-11-28 | doc (report session; orchestrator relay of D-072)
+  - **Decision:** report, chart book and master Google Doc refreshed to the final D-072 model (nine-firm bottom-up beta): β 1.17 / 1.24 / 1.06, Ke 7.76 / 8.04 / 4.54%, WACC 7.06 / 7.18 / 4.53%, scenario DCF 154.90 / 24.73 / 52.73 (PUMA DCF now 7.3% above price), base 153.43 / 24.33 / 52.08, sensitivity, EVA (totals €635.5 M / €146.9 M / CHF 557.1m), USD memo 8.78% / $31.97.
+    - Section 5 beta paragraph lists the six peer raw and unlevered betas and the effective-tax proxy; "three firms only" caveat removed from section 5 and the limitations.
+    - Impairment-test cross-check stated as a limitation in section 5: PUMA 7.18% vs 9.25% (−2.1 pp), adidas pre-tax 9.41% vs 11.85% (−2.4 pp), both beyond the 1.5 pp tolerance; DCF values read as upper estimates.
+    - Chart export fixes: export_chart_data.py pct() keeps 6 dp (3 dp double-rounded 7.8947% to 7.90%); chart_book.src.html fig08 right margin 30 to 64 px (On "Up +110%" was clipped).
+  - **Checks:** 19 pages (ONLYOFFICE); Doc text aligned with the docx except cover spacing; 4 comments open; 16 image slots in caption order.
+  - **Open:** hand swap of 6 images in the Doc (Figures 7, 8, 12, 13, 14, 16) plus optional label-only refresh of Figures 4 and 6.
+  - **Affects:** deliverables/report/build_report.py, the docx, deliverables/charts (data, html, PNGs), the master Google Doc.
