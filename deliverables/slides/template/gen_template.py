@@ -60,6 +60,26 @@ section { background: var(--paper); padding: 128px 128px 160px; }
 /* lane strip: two lane lines along the bottom edge; the rust bar is how far through the race (deck) we are */
 .lane { position: absolute; left: 0; top: 1046px; width: 1920px; height: 20px; border-top: 2px solid var(--line); border-bottom: 2px solid var(--line); }
 .lane div { position: absolute; left: 0; top: 6px; height: 6px; background: var(--rust); }
+/* race bib: figure tag pinned on the top edge of a chart panel */
+.bib { position: absolute; left: 20px; top: -20px; display: flex; align-items: center; gap: 10px; background: var(--ink); padding: 4px 12px; }
+.bib i { width: 8px; height: 8px; border-radius: 4px; background: var(--paper); }
+.bib p { font-family: 'Doto', 'Courier New', monospace; font-size: 24px; line-height: 28px; font-weight: 900; color: var(--paper); letter-spacing: 1px; }
+.ppanel { position: relative; }
+/* finish line: chequered block at the end of the lane strip on the last content slide */
+.flag { position: absolute; left: 1880px; top: 1044px; width: 40px; height: 24px; }
+/* split time: one headline number set like a stopwatch readout */
+.split { display: flex; align-items: baseline; gap: 20px; border-top: 6px dotted var(--rust); padding-top: 14px; }
+.split .sv { font-family: 'Doto', 'Courier New', monospace; font-size: 72px; line-height: 1; font-weight: 900; color: var(--ink); }
+.split .sl { font-size: 24px; line-height: 1.25; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+/* table + figure */
+.combo-t { position: absolute; left: 128px; top: 344px; width: 800px; }
+.combo-t .tbl { position: static; width: 800px; }
+.combo-k { position: absolute; left: 128px; top: 748px; width: 800px; display: flex; flex-direction: column; gap: 14px; }
+.combo-k .tx { font-size: 24px; }
+.combo-k .n { font-size: 30px; width: 48px; }
+.panel.combo { left: 976px; width: 816px; height: 420px; }
+.panel.combo img { width: 768px; height: 372px; }
+.combo-s { position: absolute; left: 976px; top: 800px; width: 816px; }
 /* company dot used before company names */
 .dot { display: inline-block; width: 18px; height: 18px; border-radius: 9px; margin-right: 12px; }
 .dot.adidas { background: var(--adidas); } .dot.puma { background: var(--puma); } .dot.on { background: var(--on); }
@@ -196,8 +216,15 @@ def head(s, cur=CUR):
     d = f'<p class="desc-box rise" style="--i:2">{esc(s["desc"])}</p>\n' if s.get('desc') else ''
     return track(cur) + f'<p class="eyebrow rise">{esc(s["eyebrow"])}</p>\n<h2 class="title rise" style="--i:1">{esc(s["title"])}</h2>\n' + d
 
-def foot(n, src=''):
-    return f'<div class="foot"><p>{esc(src)}</p><p class="pg">{n:02d} / NN</p></div>\n' + f'<div class="lane"><div style="width:{round(1920 * n / 23)}px"></div></div>\n'
+def foot(n, src='', finish=False):
+    return (f'<div class="foot"><p>{esc(src)}</p><p class="pg">{n:02d} / NN</p></div>\n' + f'<div class="lane"><div style="width:{round(1920 * n / 23)}px"></div></div>\n'
+            + (FLAG + '\n' if finish else ''))
+
+def bib(n):
+    return f'<div class="bib"><i></i><p>FIG {n:02d}</p><i></i></div>'
+
+FLAG = ('<svg class="flag" aria-label="Chequered finish flag" width="40" height="24" viewBox="0 0 40 24" xmlns="http://www.w3.org/2000/svg">'
+        + ''.join(f'<rect x="{x * 8}" y="{y * 8}" width="8" height="8" fill="{"#16120F" if (x + y) % 2 == 0 else "#FAF8F5"}"/>' for x in range(5) for y in range(3)) + '</svg>')
 
 def tk(i, b):
     return f'<div class="tk"><p class="n">{i:02d}</p><p class="tx"><b>{esc(b[0])}</b> {esc(b[1])}</p></div>'
@@ -261,11 +288,11 @@ slides['section'] = ('<section id="section" data-transition="fade">\n' + secdisc
 
 s = S['revenue-growth']
 slides['chart'] = (f'<section id="chart">\n{corner("chart")}\n{head(s)}'
-    '<div class="panel rise" style="--i:2"><img src="/_blob/68081bf18d91b0ccecb64be25030774f" alt="Example chart PNG (any figure from the chart book)"></div>\n'
+    '<div class="panel rise" style="--i:2">' + bib(1) + '<img src="/_blob/68081bf18d91b0ccecb64be25030774f" alt="Example chart PNG (any figure from the chart book)"></div>\n'
     + ul(s['bullets']) + foot(7, s['source'])
     + '<aside>Layout 3, chart + takeaways (14 slides). White panel with a 2px line border holds the transparent chart PNG, fitted inside 24px padding and centred. 3–4 takeaways on the right, each a bold lead plus one or two supporting lines: a single visual carries more text.</aside>\n</section>\n')
 
-col = lambda src, alt, i: (f'<div class="pcol rise" style="--i:{i}"><div class="ppanel"><img src="{src}" alt="{alt}"></div>'
+col = lambda src, alt, i: (f'<div class="pcol rise" style="--i:{i}"><div class="ppanel">{bib(i)}<img src="{src}" alt="{alt}"></div>'
                              '<div class="tks">' + ''.join(tk(n, b) for n, b in enumerate(B2, 1)) + '</div></div>')
 slides['pair'] = (f'<section id="pair">\n{corner("pair")}\n{head(S["revenue-growth"])}'
     '<div class="pair">' + col('/_blob/68081bf18d91b0ccecb64be25030774f', 'Example chart PNG, left', 2) + col('/_blob/857fb9ede87a072d80d7e2d4032e732a', 'Example chart PNG, right', 3) + '</div>\n'
@@ -274,9 +301,18 @@ slides['pair'] = (f'<section id="pair">\n{corner("pair")}\n{head(S["revenue-grow
 
 s = S['dcf-sensitivity']
 slides['wide'] = (f'<section id="wide">\n{corner("wide")}\n{head(s)}'
-    '<div class="panel wide rise" style="--i:2"><img src="/_blob/857fb9ede87a072d80d7e2d4032e732a" alt="Example very wide chart PNG"></div>\n'
+    '<div class="panel wide rise" style="--i:2">' + bib(9) + '<img src="/_blob/857fb9ede87a072d80d7e2d4032e732a" alt="Example very wide chart PNG"></div>\n'
     + ul(s['bullets'], 'pts grid') + foot(19, s['source'])
     + '<aside>Layout 4, very wide chart (PNG aspect ratio 3 or more: fig03_a, fig09). Full-width panel, four takeaways (bold lead + support) in a 2 x 2 grid underneath.</aside>\n</section>\n')
+
+CT = {'header': ['[Metric]', 'adidas', 'PUMA', 'On'], 'rows': [[f'[Metric {i}]', '00.0', '00.0', '00.0'] for i in range(1, 6)]}
+slides['combo'] = (f'<section id="combo">\n{corner("combo")}\n' + head({'eyebrow': '0X · [Section name]', 'title': T2, 'desc': D2})
+    + '<div class="combo-t rise" style="--i:2">' + table(CT).replace('<table class="tbl rise" style="--i:2">', '<table class="tbl">') + '</div>\n'
+    + '<div class="combo-k rise" style="--i:3">' + ''.join(tk(n, b) for n, b in enumerate(B2, 1)) + '</div>\n'
+    + '<div class="panel combo rise" style="--i:3">' + bib(4) + '<img src="/_blob/68081bf18d91b0ccecb64be25030774f" alt="Example chart PNG beside the table"></div>\n'
+    + '<div class="combo-s rise" style="--i:4"><div class="split"><p class="sv">[00.0%]</p><p class="sl">[Split stat: the one number this slide is about]</p></div></div>\n'
+    + foot(12, SRC)
+    + '<aside>Layout L5b, table + figure. Compact table on the left (up to 5 rows x 4 columns) with two takeaways under it; one chart panel on the right with a split-time stat under it. Two visuals in total, the cap.</aside>\n</section>\n')
 
 s = S['pestle-swot']
 slides['table'] = (f'<section id="table">\n{corner("table")}\n{head(s)}' + table(s['table']) + foot(5, s['source'])
@@ -284,7 +320,7 @@ slides['table'] = (f'<section id="table">\n{corner("table")}\n{head(s)}' + table
 
 s = S['conclusion']
 slides['conclusion'] = (f'<section id="conclusion">\n{corner("conclusion")}\n{head(s)}' + tiles(s['kpis'], ['adidas', 'puma', 'on'])
-    + f'<p class="lede rise" style="--i:5">{esc(s["bullets"][1])}. {esc(s["bullets"][2])}.</p>\n' + table(s['table'], 'tbl low') + foot(22, s['source'])
+    + f'<p class="lede rise" style="--i:5">{esc(s["bullets"][1])}. {esc(s["bullets"][2])}.</p>\n' + table(s['table'], 'tbl low') + foot(22, s['source'], finish=True)
     + '<aside>Layout 6, conclusion. Three key figures (open stats: hairline dividers, company-colour dotted rule under each value), a two-line lede, then the three-row value table.</aside>\n</section>\n')
 
 s = S['closing']
@@ -300,9 +336,9 @@ for k, v in slides.items():
     (P / 'slides' / f'{k}.html').write_text(v)
 idx = json.loads((P / 'deck.json').read_text()) if (P / 'deck.json').exists() else {}
 idx.update({'title': 'Sportswear Valuation — Slide Template', 'cover': 'cover',
-            'order': ['cover', 'agenda', 'summary', 'section', 'chart', 'pair', 'wide', 'table', 'conclusion', 'closing'],
+            'order': ['cover', 'agenda', 'summary', 'section', 'chart', 'pair', 'wide', 'table', 'combo', 'conclusion', 'closing'],
             'sections': {'s1': {'description': 'Halftone cover with KPI tiles.', 'start': 'cover'},
-                         's2': {'description': 'Opening: agenda and executive summary.', 'start': 'agenda'}, 's4': {'description': 'Section title, then content layouts: one chart, two charts, wide chart, table, conclusion.', 'start': 'section'},
+                         's2': {'description': 'Opening: agenda and executive summary.', 'start': 'agenda'}, 's4': {'description': 'Section title, then content layouts: one chart, two charts, wide chart, table, table + figure, conclusion.', 'start': 'section'},
                          's3': {'description': 'Closing Q&A slide.', 'start': 'closing'}}})
 (P / 'deck.json').write_text(json.dumps(idx, ensure_ascii=False, separators=(',', ':')))
 print(sorted(p.name for p in (P / 'slides').iterdir()))

@@ -248,6 +248,35 @@ Doto Black, Inter Tight ExtraBold, Bold, Regular and Light, plus Light Italic fo
 
 Each lap label is 12 pt. Above it is a 3 pt rule: solid ink for a finished section, solid rust for the current one, and #E4DED7 round-dot for sections ahead.
 
+### Race bib (figure tag)
+
+- Pinned on the top edge of every chart panel at panel x + 0.139, panel y − 0.139.
+- Ink rectangle, about 0.97 × 0.25 in.
+- Text `FIG 07` in Doto 12 pt paper, between two paper dots 0.056 in across.
+- Number the figures in deck order.
+
+### Split stat
+
+- One headline number, set like a stopwatch readout.
+- A 3 pt rust round-dot rule above it.
+- Value in Doto 36 pt ink; label 12 pt Bold CAPS muted, beside the value on the baseline.
+
+### Finish flag
+
+- A chequered block, 5 × 3 squares of 0.056 in in ink and paper.
+- Placed at the right end of the lane strip, x 13.056, y 7.25.
+- Only on the conclusion slide, the last content slide.
+
+### L5b Table + figure
+
+| Element | x | y | w | h |
+|---|---|---|---|---|
+| Table (≤ 5 rows × 4 columns, 12 pt) | 0.889 | 2.389 | 5.556 | ≤ 2.4 |
+| 2 takeaways under the table | 0.889 | 5.194 | 5.556 | 1.36 |
+| Chart panel (with bib) | 6.778 | 2.389 | 5.667 | 2.917 |
+| Image box inside the panel | 6.944 | 2.556 | 5.333 | 2.583 |
+| Split stat under the panel | 6.778 | 5.556 | 5.667 | 0.9 |
+
 ## 5. Assets (`deliverables/slides/template/assets/`, all 2×)
 
 | File | Size (px) | Background | Placement |

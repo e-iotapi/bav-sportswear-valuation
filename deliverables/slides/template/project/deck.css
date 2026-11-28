@@ -33,6 +33,26 @@ section { background: var(--paper); padding: 128px 128px 160px; }
 /* lane strip: two lane lines along the bottom edge; the rust bar is how far through the race (deck) we are */
 .lane { position: absolute; left: 0; top: 1046px; width: 1920px; height: 20px; border-top: 2px solid var(--line); border-bottom: 2px solid var(--line); }
 .lane div { position: absolute; left: 0; top: 6px; height: 6px; background: var(--rust); }
+/* race bib: figure tag pinned on the top edge of a chart panel */
+.bib { position: absolute; left: 20px; top: -20px; display: flex; align-items: center; gap: 10px; background: var(--ink); padding: 4px 12px; }
+.bib i { width: 8px; height: 8px; border-radius: 4px; background: var(--paper); }
+.bib p { font-family: 'Doto', 'Courier New', monospace; font-size: 24px; line-height: 28px; font-weight: 900; color: var(--paper); letter-spacing: 1px; }
+.ppanel { position: relative; }
+/* finish line: chequered block at the end of the lane strip on the last content slide */
+.flag { position: absolute; left: 1880px; top: 1044px; width: 40px; height: 24px; }
+/* split time: one headline number set like a stopwatch readout */
+.split { display: flex; align-items: baseline; gap: 20px; border-top: 6px dotted var(--rust); padding-top: 14px; }
+.split .sv { font-family: 'Doto', 'Courier New', monospace; font-size: 72px; line-height: 1; font-weight: 900; color: var(--ink); }
+.split .sl { font-size: 24px; line-height: 1.25; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+/* table + figure */
+.combo-t { position: absolute; left: 128px; top: 344px; width: 800px; }
+.combo-t .tbl { position: static; width: 800px; }
+.combo-k { position: absolute; left: 128px; top: 748px; width: 800px; display: flex; flex-direction: column; gap: 14px; }
+.combo-k .tx { font-size: 24px; }
+.combo-k .n { font-size: 30px; width: 48px; }
+.panel.combo { left: 976px; width: 816px; height: 420px; }
+.panel.combo img { width: 768px; height: 372px; }
+.combo-s { position: absolute; left: 976px; top: 800px; width: 816px; }
 /* company dot used before company names */
 .dot { display: inline-block; width: 18px; height: 18px; border-radius: 9px; margin-right: 12px; }
 .dot.adidas { background: var(--adidas); } .dot.puma { background: var(--puma); } .dot.on { background: var(--on); }
